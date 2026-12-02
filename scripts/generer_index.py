@@ -24,7 +24,7 @@ TOKEN = os.environ.get("GITHUB_TOKEN", "")
 SITE = f"https://{OWNER.lower()}.github.io"
 INDEX_REPO = f"{OWNER.lower()}.github.io"
 
-TITRE_PAGE = "Animations de mathématiques"
+TITRE_PAGE = "Mathématiques 3e / Terminale"
 
 # topic GitHub -> titre de section (dans l'ordre d'affichage)
 NIVEAUX = {
@@ -154,9 +154,6 @@ MODELE = """<!DOCTYPE html>
          font:17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }}
   main {{ max-width:980px; margin:0 auto; padding:2.5rem 1.25rem 4rem; }}
   h1 {{ font-size:2rem; margin:0 0 1.25rem; }}
-  #recherche {{ width:100%; font:inherit; padding:.7rem 1rem; border:1px solid var(--bord);
-               border-radius:10px; background:var(--carte); color:var(--texte); }}
-  #recherche:focus {{ outline:2px solid var(--accent); outline-offset:1px; }}
   h2 {{ font-size:1.25rem; margin:2.25rem 0 .75rem; padding-bottom:.35rem;
        border-bottom:2px solid var(--accent); }}
   ul {{ list-style:none; margin:0; padding:0; display:grid; gap:.75rem;
@@ -169,33 +166,14 @@ MODELE = """<!DOCTYPE html>
   .d {{ color:var(--texte); font-size:.95rem; }}
   .m {{ color:var(--doux); font-size:.8rem; margin-top:auto; padding-top:.35rem; }}
   footer {{ margin-top:3rem; color:var(--doux); font-size:.8rem; }}
-  .vide {{ display:none; color:var(--doux); margin-top:1.5rem; }}
 </style>
 </head>
 <body>
 <main>
   <h1>{titre}</h1>
-  <input id="recherche" type="search" placeholder="Rechercher une animation…" aria-label="Rechercher">
 {sections}
-  <p class="vide" id="vide">Aucun résultat.</p>
   <footer>{total} page(s) · index mis à jour le {maj}</footer>
 </main>
-<script>
-  const sans = s => s.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
-  document.getElementById("recherche").addEventListener("input", e => {{
-    const q = sans(e.target.value.trim());
-    let n = 0;
-    document.querySelectorAll("section").forEach(sec => {{
-      let vus = 0;
-      sec.querySelectorAll("li").forEach(li => {{
-        const ok = sans(li.textContent).includes(q);
-        li.hidden = !ok; if (ok) vus++;
-      }});
-      sec.hidden = vus === 0; n += vus;
-    }});
-    document.getElementById("vide").style.display = n ? "none" : "block";
-  }});
-</script>
 </body>
 </html>
 """
