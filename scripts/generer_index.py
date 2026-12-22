@@ -60,8 +60,10 @@ NIVEAUX = {
 DOSSIERS = {"Terminale": Path("terminale"), "Troisième": Path("troisieme")}
 # sujets d'examen : onglet affiché juste après celui du niveau (voir <dossier>/centres.json)
 EXAMENS = {"Terminale": Path("bac-2027"), "Troisième": Path("brevet-2027")}
-# onglets annoncés mais pas encore remplis : niveau → [(titre, adresse), …]
-A_VENIR = {"Terminale": [("Grand Oral", "grand-oral"), ("Parcoursup 2027", "parcoursup-2027")]}
+# onglets en construction : niveau → [(titre, adresse), …]. Si le dossier <adresse>/ contient
+# des images, elles s'affichent en galerie, la plus récente (01-…, 02-…) en premier.
+A_VENIR = {"Terminale": [("Grand Oral", "grand-oral"), ("Parcoursup 2027", "parcoursup-2027"),
+                         ("Mathmemes", "mathmemes")]}
 # page « Évaluations » de chaque niveau : texte affiché tant qu'elle est en construction
 EVALUATIONS = {
     "Terminale": "Les interrogations, les DST et les bacs blancs seront publiés ici, "
@@ -308,6 +310,18 @@ def sujets_examen(racine, conf):
             f'    <ul class="chapitres">\n' + "\n".join(blocs) + "\n    </ul>\n  </section>")
 
 
+def galerie(dossier):
+    """Images d'un dossier (jpg, png, webp, gif), la dernière en premier ; chacune s'ouvre en grand."""
+    images = sorted((f for f in dossier.glob("*") if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp", ".gif")),
+                    reverse=True)
+    if not images:
+        return ""
+    shutil.copytree(dossier, Path("_site") / dossier, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".*"))
+    return '<div class="galerie">' + "".join(
+        f'<a href="{(u := html.escape(urllib.parse.quote(f.as_posix())))}">'
+        f'<img src="{u}" loading="lazy" alt="{html.escape(joli_nom(f.stem))}"></a>' for f in images) + "</div>"
+
+
 def versionner_style(sortie):
     """Ajoute ?v=<empreinte> aux liens vers style/ : quand un fichier commun change,
     son adresse change aussi et le navigateur ne peut pas garder l'ancienne version."""
@@ -378,8 +392,8 @@ def main():
             blocs.append(sujets_examen(examen, conf))
             rubriques[niveau].append((conf["titre"], str(examen)))
         for titre, ident in A_VENIR.get(niveau, []):
-            blocs.append(f'  <section id="{ident}">\n    <h2>{html.escape(titre)}</h2>\n'
-                         f'    <div class="encart chantier"><h3>Page en cours de construction</h3></div>\n  </section>')
+            contenu = galerie(Path(ident)) or '<div class="encart chantier"><h3>Page en cours de construction</h3></div>'
+            blocs.append(f'  <section id="{ident}">\n    <h2>{html.escape(titre)}</h2>\n    {contenu}\n  </section>')
             rubriques[niveau].append((titre, ident))
 
     total = sum(len(v) for v in sections.values())
@@ -523,8 +537,11 @@ MODELE = """<!DOCTYPE html>
   .chantier h3 {{ margin:0 0 .25rem; }}
   .chantier p {{ margin:0; }}
   @media (max-width:420px) {{ .rubriques {{ width:100%; }} .rubriques a {{ flex:1 1 auto; text-align:center; padding-inline:.6rem; }} }}
+  .galerie {{ columns:3 260px; column-gap:1rem; }}
+  .galerie a {{ display:block; break-inside:avoid; margin-bottom:1rem; }}
+  .galerie img {{ display:block; width:100%; height:auto; border-radius:12px; border:1px solid var(--bord); }}
   /* plus de trois onglets sur un petit écran : ils passent à la ligne, celui qui est ouvert devient une pastille */
-  @media (max-width:760px) {{
+  @media (max-width:880px) {{
     .nombreux {{ flex-wrap:wrap; gap:.2rem .35rem; width:auto; padding-bottom:.9rem; }}
     .nombreux .glisse {{ display:none; }}
     .nombreux.nombreux a {{ flex:none; padding:.45rem .8rem; border-radius:8px; }}
