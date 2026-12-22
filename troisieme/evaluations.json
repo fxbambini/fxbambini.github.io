@@ -1,0 +1,20 @@
+{
+  "tableaux": [
+    {
+      "titre": "DST et brevet blanc",
+      "fond": true,
+      "lignes": [
+        {"titre": "DST 1", "themes": "Arithmétique, Thalès, Pythagore", "date": "23 septembre", "fichier": "dst-1"},
+        {"titre": "Brevet blanc", "date": "À venir", "fichier": "brevet-blanc"}
+      ]
+    },
+    {
+      "titre": "Interrogations en classe",
+      "lignes": [
+        {"titre": "Interrogation 1", "themes": "Arithmétique, fractions, Thalès, Pythagore", "date": "7 octobre", "fichier": "interrogation-1"},
+        {"titre": "Interrogation 2", "themes": "Calcul littéral, Thalès, Pythagore", "date": "4 novembre", "fichier": "interrogation-2"},
+        {"titre": "Interrogation 3", "themes": "Calcul littéral, trigonométrie", "date": "25 novembre", "fichier": "interrogation-3"}
+      ]
+    }
+  ]
+}

@@ -259,22 +259,23 @@ def evaluations(niveau, racine, ident):
                 + pdf("Corrigé", base / f"{fichier}-corrige.pdf", f"{nom} : corrigé"))
 
     conf = json.loads(f.read_text(encoding="utf-8"))
-    entete = "".join(f"<b>{e(g)}</b>" for g in conf["groupes"])
-    legende = "".join(f"<span><b>{e(g)}</b> : {e(t)}</span>" for g, t in conf["groupes"].items())
+    groupes = conf.get("groupes", {})  # sans groupes : une seule date et un seul sujet par ligne
+    entete = "".join(f"<b>{e(g)}</b>" for g in groupes)
+    legende = "".join(f"<span><b>{e(g)}</b> : {e(t)}</span>" for g, t in groupes.items())
     tableaux = []
     for t in conf["tableaux"]:
         lignes = []
         for v in t["lignes"]:  # une ligne par évaluation, une colonne par groupe
             cellules = "".join(
-                f'<div class="cel"><b class="gr">{e(g)}</b><span class="quand">{e(x["date"])}</span>'
-                f'<div class="bs">{boutons(x["fichier"], v["titre"] + " " + g)}</div></div>'
-                for g, x in v["groupes"].items())
+                f'<div class="cel">' + (f'<b class="gr">{e(g)}</b>' if g else "") + f'<span class="quand">{e(x["date"])}</span>'
+                f'<div class="bs">{boutons(x["fichier"], f'{v["titre"]} {g}'.strip())}</div></div>'
+                for g, x in v.get("groupes", {"": v}).items())
             themes = f'<p class="th">{e(v["themes"])}</p>' if v.get("themes") else ""
             lignes.append(f'        <li><div class="int"><h4>{e(v["titre"])}</h4>{themes}</div>{cellules}</li>')
-        tableaux.append(f'    <div class="tableau{" communs" if t.get("fond") else ""}">'
+        tableaux.append(f'    <div class="tableau{" communs" if t.get("fond") else ""}{"" if groupes else " seul"}">'
                         f'<div class="entete"><h3>{e(t["titre"])}</h3>{entete}</div>\n      <ul>\n'
                         + "\n".join(lignes) + "\n      </ul></div>")
-    return debut + f'    <p class="groupes">{legende}</p>\n' + "\n".join(tableaux) + "\n  </section>"
+    return debut + (f'    <p class="groupes">{legende}</p>\n' if groupes else "") + "\n".join(tableaux) + "\n  </section>"
 
 
 def sujets_examen(racine, conf):
@@ -503,14 +504,16 @@ MODELE = """<!DOCTYPE html>
   .communs .cel .b:not(.vide):not(:hover):not(:focus-visible) {{ background:var(--carte); border-color:transparent; }}
   .communs .vide, .communs .vide:hover {{ border-color:var(--doux); opacity:.6; }}
   .gr {{ display:none; }}
+  .seul .entete, .seul li {{ grid-template-columns:1fr 17rem; }}
   @media (max-width:900px) {{
     .groupes, .tableau {{ padding-inline:1.1rem; }}
     .entete {{ grid-template-columns:1fr; }} .entete b {{ display:none; }}
     .tableau li {{ grid-template-columns:1fr; row-gap:.7rem; padding:1rem 0; }}
     .cel {{ display:grid; grid-template-columns:4.8rem 1fr auto; }}
     .gr {{ display:block; font-size:.95rem; }}
+    .seul .entete, .seul li {{ grid-template-columns:1fr; }} .seul .cel {{ grid-template-columns:1fr auto; }}
   }}
-  @media (max-width:480px) {{ .int {{ display:block; }} .cel {{ grid-template-columns:1fr auto; gap:0 .6rem; line-height:1.3; }} .cel .bs {{ grid-area:1/2/3/3; }} }}
+  @media (max-width:480px) {{ .int {{ display:block; }} .cel {{ grid-template-columns:1fr auto; gap:0 .6rem; line-height:1.3; }} .cel .bs {{ grid-area:1/2/3/3; }} .seul .cel .bs {{ grid-row:1; }} }}
   .chantier h3 {{ margin:0 0 .25rem; }}
   .chantier p {{ margin:0; }}
   @media (max-width:420px) {{ .rubriques {{ width:100%; }} .rubriques a {{ flex:1 1 auto; text-align:center; padding-inline:.6rem; }} }}
