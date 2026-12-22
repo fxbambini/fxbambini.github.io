@@ -80,14 +80,6 @@
     ]
    },
    {
-    "nom": "ECAM LaSalle",
-    "niveau": "Assez sélectif",
-    "texte": "École privée lyonnaise, hors concours. Bonne réputation, profil généraliste tourné vers l’industrie, dans l’esprit des Arts et Métiers. Petites promotions.",
-    "exemples": [
-     [ "ECAM LaSalle", "https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=29282" ]
-    ]
-   },
-   {
     "nom": "CPGE",
     "niveau": "Selon le lycée",
     "texte": "Deux ans de prépa, puis des concours. Les lycées sont plus ou moins sélectifs : parlez-en avec vos professeurs de mathématiques et de physique-chimie pour viser juste. Les notes de français comptent aussi.",
@@ -154,7 +146,7 @@
     "resume": "On entre directement après le bac, pour 5 ans, avec une prépa intégrée les deux premières années. Attention : les INSA sont très difficiles à obtenir sans un excellent dossier.",
     "ecoles": [
      { "nom": "Groupe INSA", "info": "7 INSA et 6 écoles partenaires, publiques. Une seule candidature commune", "url": "https://www.groupe-insa.fr/" },
-     { "nom": "ECAM LaSalle", "info": "Lyon. École privée du réseau La Salle. Dossier et entretien", "url": "https://www.ecam.fr/formation-ingenieur-lyon/" }
+     { "nom": "ECAM LaSalle", "info": "Lyon et d’autres villes, dont Rueil-Malmaison, Reims et Dijon. École privée du réseau La Salle. Dossier et entretien", "url": "https://www.ecam.fr/formation-ingenieur-lyon/" }
     ]
    },
    {
