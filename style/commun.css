@@ -6,6 +6,8 @@
   --c-texte: light-dark(#1d2330, #e8ebf0);
   --c-doux: light-dark(#5f6b7a, #9aa4b2);
   --c-accent: light-dark(#2457c5, #7ea6ff);
+  --c-bandeau: #1b2d69;       /* bleu « aiguilles Breguet » du bandeau d'accueil */
+  --c-bandeau-clair: #28428f;
   --c-accent-fond: light-dark(#eaf0fc, #1c2942);
   --c-bord: light-dark(#e1e5eb, #2c323c);
   --c-trait: light-dark(#ccd3de, #404857);

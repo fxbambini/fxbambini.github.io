@@ -206,7 +206,7 @@ def deroule(niveau, racine, depots):
     plus = (f'\n    <button class="plus" type="button" aria-expanded="false" '
             f'data-plus="Voir les {reste} chapitres suivants">'
             f'Voir les {reste} chapitres suivants</button>') if reste > 0 else ""
-    return (f'  <section>\n    <h2>{html.escape(niveau)}</h2>\n'
+    return (f'  <section id="{racine}">\n    <h2>{html.escape(niveau)}</h2>\n'
             f'    <ol class="chapitres">\n' + "\n".join(blocs) + f'\n    </ol>{plus}\n  </section>')
 
 
@@ -254,6 +254,8 @@ def main():
     total = sum(len(v) for v in sections.values())
     page = MODELE.format(
         titre=html.escape(TITRE_PAGE),
+        onglets="".join(f'<a href="#{dossier}">{html.escape(niveau)}</a>'
+                        for niveau, dossier in DOSSIERS.items()),
         sections="\n".join(blocs) or "  <p>Aucune page pour l'instant.</p>",
         maj=date_fr(datetime.now(timezone.utc).isoformat()),
     )
@@ -282,8 +284,17 @@ MODELE = """<!DOCTYPE html>
   * {{ box-sizing:border-box; }}
   body {{ margin:0; background:var(--fond); color:var(--texte);
          font:17px/1.45 var(--c-police); }}
-  main {{ max-width:980px; margin:0 auto; padding:2.5rem 1.25rem 4rem; }}
-  h1 {{ font-size:2rem; margin:0 0 1.25rem; }}
+  main {{ max-width:980px; margin:0 auto; padding:.25rem 1.25rem 4rem; }}
+  .bandeau {{ background:linear-gradient(100deg, var(--c-bandeau) 35%, var(--c-bandeau-clair)); color:#fff; }}
+  .bandeau > div {{ max-width:980px; margin:0 auto; padding:2.4rem 1.25rem 1.6rem; }}
+  h1 {{ font-size:2.4rem; line-height:1.15; margin:0; }}
+  .bandeau p {{ margin:.35rem 0 1.3rem; font-size:1.05rem; opacity:.85; }}
+  .onglets {{ display:inline-flex; gap:.25rem; padding:.25rem; border-radius:10px; background:rgba(255,255,255,.14); }}
+  .onglets a {{ padding:.5rem 1.15rem; border-radius:7px; font-weight:600; color:#fff; text-decoration:none; }}
+  .onglets a:hover {{ background:rgba(255,255,255,.14); }}
+  .onglets a[aria-current] {{ background:#fff; color:var(--c-bandeau); }}
+  .onglets a:focus-visible {{ outline:3px solid #fff; outline-offset:2px; }}
+  .js section[hidden] {{ display:none; }}
   h2 {{ font-size:1.25rem; margin:2.25rem 0 .75rem; padding-bottom:.35rem;
        border-bottom:2px solid var(--accent); }}
   section > ul {{ list-style:none; margin:0; padding:0; display:grid; gap:.75rem;
@@ -331,12 +342,40 @@ MODELE = """<!DOCTYPE html>
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
+<header class="bandeau"><div>
+  <h1>Mathématiques</h1>
+  <p>Cours, exercices, QCM et animations</p>
+  <nav class="onglets" aria-label="Niveau">{onglets}</nav>
+</div></header>
 <main>
-  <h1>{titre}</h1>
 {sections}
   <footer>Index mis à jour le {maj}</footer>
 </main>
 <script>
+  /* Un seul niveau à la fois. L'adresse …/#troisieme ouvre directement la Troisième ;
+     sinon, on reprend le dernier niveau choisi sur cet appareil. */
+  (function () {{
+    var liens = [].slice.call(document.querySelectorAll(".onglets a"));
+    var ids = liens.map(function (a) {{ return a.hash.slice(1); }});
+    function montrer(id) {{
+      ids.forEach(function (x, i) {{
+        var s = document.getElementById(x);
+        if (s) s.hidden = x !== id;
+        if (x === id) liens[i].setAttribute("aria-current", "true"); else liens[i].removeAttribute("aria-current");
+      }});
+      try {{ localStorage.setItem("niveau", id); }} catch (e) {{}}
+    }}
+    function choix() {{
+      var h = location.hash.slice(1), m = null;
+      try {{ m = localStorage.getItem("niveau"); }} catch (e) {{}}
+      return ids.indexOf(h) >= 0 ? h : ids.indexOf(m) >= 0 ? m : ids[0];
+    }}
+    liens.forEach(function (a, i) {{
+      a.addEventListener("click", function (e) {{ e.preventDefault(); history.replaceState(null, "", a.hash); montrer(ids[i]); }});
+    }});
+    window.addEventListener("hashchange", function () {{ montrer(choix()); }});
+    montrer(choix());
+  }})();
   document.querySelectorAll(".plus").forEach(function (b) {{
     b.addEventListener("click", function () {{
       var ouvert = b.previousElementSibling.classList.toggle("ouvert");
