@@ -146,7 +146,7 @@ def deroule(niveau, racine, depots):
             ("Exercices", fichiers(racine, d, "exercices.pdf")),
             ("QCM", [(q.get("nom") or par_nom[q["depot"]]["titre"], par_nom[q["depot"]]["url"])
                      for q in qcm if q["depot"] in par_nom], False),
-            ("Animations du cours", fichiers(racine, d, "animations/*.html", c.get("noms", {}))),
+            ("Animations du cours", fichiers(racine, d, "animations/*.html", c.get("noms", {})), False),
         ]
         suite = ' class="suite"' if numero > VISIBLES else ""
         blocs.append(

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fonction réciproque animée</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a math lesson projected in class
+   IDEA a sheet of graph paper flipped over its diagonal, like a transparency on an overhead projector
+   PICTURE the live graph, large, whose plane folds over y = x to swap the axes
+   COLOUR white paper, cahier-blue grid, navy for f, magenta for its reciprocal, orange for the equation
+   TYPE STIX Two Text for maths and titles + Source Sans 3
+   LAYOUT navy band with tabs; graph left 55%, lesson and controls right; phone: band, graph, panel */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1220);--ink:light-dark(#14172e,#e8eaf6);--mut:light-dark(#5b6078,#a0a6c4);--grid:light-dark(#d6e3f5,#1f2a46);--navy:light-dark(#1f2a8a,#a3b0ff);--mag:light-dark(#a3007d,#ff7ad6);--or:light-dark(#e8590c,#ff9d52);--panel:light-dark(#f2f4fb,#161b2e);--line:light-dark(#d9ddec,#2a3150)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.mt{font-family:"STIX Two Text",Georgia,serif;font-size:1.08em;white-space:nowrap}
+i{font-family:"STIX Two Text",Georgia,serif;font-size:1.08em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:#1f2a8a;color:#fff;padding:14px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
+.top h1{margin:0;font:600 clamp(26px,3vw,36px)/1.05 "STIX Two Text",Georgia,serif;letter-spacing:-.01em}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{font:600 16px "Source Sans 3",sans-serif;color:#fff;background:transparent;border:1.5px solid rgba(255,255,255,.45);border-radius:22px;padding:9px 16px;min-height:44px;cursor:pointer}
+.tabs button:hover{background:rgba(255,255,255,.12)}
+.tabs button[aria-selected=true]{background:#fff;color:#1f2a8a;border-color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+</style>
+<header class="top">
+  <h1>Fonction réciproque</h1>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-t="0" aria-selected="true">Carré et racine</button>
+    <button role="tab" data-t="1" aria-selected="false">Exp et ln</button>
+    <button role="tab" data-t="2" aria-selected="false">Et en général ?</button>
+  </nav>
+</header>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0;max-width:1400px;margin:0 auto}
+.fig{position:relative;height:clamp(380px,calc(100svh - 90px),760px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.panel{padding:22px max(3vw,16px) 28px;border-left:1px solid var(--line);background:var(--panel)}
+.panel h2{margin:0 0 10px;font:600 clamp(24px,2.4vw,32px)/1.1 "STIX Two Text",Georgia,serif;text-wrap:balance}
+.panel p{margin:0 0 10px;max-width:62ch}
+.pg[hidden]{display:none}
+.def{border:1.5px solid var(--navy);border-radius:10px;padding:10px 14px;margin:12px 0;background:var(--bg)}
+.def b{color:var(--navy)}
+.warn{color:var(--mag)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px;align-items:center}
+.seg span{color:var(--mut);margin-right:4px}
+.chip{font:600 16px "Source Sans 3",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:22px;padding:8px 14px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:var(--bg)}
+.seg .chip .mt{color:inherit}
+.ctl{border-top:1px solid var(--line);margin-top:14px;padding-top:14px;display:grid;gap:12px}
+.krow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.krow label{font-weight:600;color:var(--or);white-space:nowrap;min-width:6.5em}
+input[type=range]{flex:1 1 180px;accent-color:var(--or);height:44px}
+.flip{font:700 19px "Source Sans 3",sans-serif;background:var(--mag);color:#fff;border:0;border-radius:12px;padding:14px 20px;min-height:52px;cursor:pointer}
+.flip:hover{filter:brightness(1.08)}
+.hint{font-size:14px;color:var(--mut)}
+.msg{background:var(--bg);border-left:4px solid var(--or);padding:10px 14px;border-radius:0 10px 10px 0;min-height:3.2em}
+.verd{margin:10px 0;padding:8px 12px;border-radius:10px;font-weight:600}
+.verd.ok{background:color-mix(in srgb,var(--navy) 12%,transparent);color:var(--navy)}
+.verd.no{background:color-mix(in srgb,var(--or) 14%,transparent);color:var(--or)}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;fill:var(--ink);font-family:"STIX Two Text",Georgia,serif}
+.gr{stroke:var(--grid);stroke-width:1}
+.ax{stroke:var(--ink);stroke-width:1.6;fill:var(--ink)}
+.dg{stroke:var(--mut);stroke-width:1.2;stroke-dasharray:7 6}
+.cn{stroke:var(--navy);stroke-width:3.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.cm{stroke:var(--mag);stroke-width:3.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.gh{stroke:var(--navy);stroke-width:1.6;fill:none;opacity:.45}
+.kl{stroke:var(--or);stroke-width:2.4}
+.ks{stroke:var(--or);stroke-width:1.4;stroke-dasharray:5 5}
+.sp{fill:var(--or);stroke:var(--bg);stroke-width:2}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}.fig{height:min(96vw,560px)}.panel{border-left:0;border-top:1px solid var(--line)}}
+</style>
+<main class="stage">
+  <div class="fig" id="fig"><svg id="g" role="img" aria-label="Courbe animée et échange des axes"></svg></div>
+
+  <aside class="panel">
+    <section class="pg" data-p="0">
+      <h2>Carré et racine carrée</h2>
+      <p>Au collège, sur <span class="mt">[0 ; +∞[</span>, l’équation <span class="mt"><i>x</i>² = 4</span> a une seule solution : <span class="mt"><i>x</i> = 2</span>, car <span class="mt">2² = 4</span>.</p>
+      <p>Mais <span class="mt"><i>x</i>² = 2</span> n’a pas de solution évidente. On a créé une nouvelle fonction, la <b>racine carrée</b> : l’unique solution positive est <span class="mt">√2</span>.</p>
+      <div class="seg" id="dom"><span>Fonction carré sur</span>
+        <button class="chip" data-d="0" aria-pressed="false"><span class="mt">ℝ</span></button>
+        <button class="chip" data-d="1" aria-pressed="true"><span class="mt">[0 ; +∞[</span></button>
+      </div>
+    </section>
+
+    <section class="pg" data-p="1" hidden>
+      <h2>Exponentielle et logarithme népérien</h2>
+      <p>On sait résoudre <span class="mt">e<sup><i>x</i></sup> = 1</span> (solution 0) ou <span class="mt">e<sup><i>x</i></sup> = e²</span> (solution 2). Mais <span class="mt">e<sup><i>x</i></sup> = 2</span> n’a pas de solution évidente.</p>
+      <p>Graphiquement, cette équation a une unique solution : on la note <span class="mt">ln(2)</span>. On crée ainsi la fonction <b>logarithme népérien</b>.</p>
+      <div class="def"><b>Définition.</b> Soit <i>x</i> un réel strictement positif. <span class="mt">ln(<i>x</i>)</span> est l’unique réel dont l’exponentielle est <i>x</i>.</div>
+      <p class="hint">Ici, pas besoin de restreindre : exp est strictement croissante sur <span class="mt">ℝ</span>.</p>
+    </section>
+
+    <section class="pg" data-p="2" hidden>
+      <h2>Peut-on toujours échanger les axes ?</h2>
+      <p>Échanger les axes, c’est envoyer chaque point <span class="mt">(<i>a</i> ; <i>b</i>)</span> sur <span class="mt">(<i>b</i> ; <i>a</i>)</span> : c’est la symétrie par rapport à la droite <span class="mt"><i>y</i> = <i>x</i></span>.</p>
+      <div class="seg" id="fns"></div>
+      <div class="verd" id="verd"></div>
+      <div class="def"><b>Fonction réciproque.</b> Si <i>f</i> est strictement monotone sur un intervalle <i>I</i>, chaque droite horizontale coupe sa courbe au plus une fois. En échangeant les axes, on obtient la courbe d’une fonction, notée <span class="mt"><i>f</i><sup> −1</sup></span> : pour <span class="mt"><i>x</i> ∈ <i>I</i></span>,
+        <span class="mt" style="display:block;text-align:center;margin:6px 0"><i>y</i> = <i>f</i>(<i>x</i>) ⟺ <i>x</i> = <i>f</i><sup> −1</sup>(<i>y</i>).</span>
+        Exemples : √ est la réciproque de <span class="mt"><i>x</i> ↦ <i>x</i>²</span> sur <span class="mt">[0 ; +∞[</span>, ln celle de exp : <span class="mt">e<sup>ln <i>x</i></sup> = <i>x</i></span> pour <span class="mt"><i>x</i> &gt; 0</span> et <span class="mt">ln(e<sup><i>x</i></sup>) = <i>x</i></span> pour tout réel <i>x</i>.</div>
+      <p class="warn">Attention : <span class="mt"><i>f</i><sup> −1</sup></span> ne veut pas dire <span class="mt">1/<i>f</i></span>. La réciproque de exp est ln, alors que <span class="mt">1/e<sup><i>x</i></sup> = e<sup>−<i>x</i></sup></span>.</p>
+    </section>
+
+    <div class="ctl">
+      <div class="krow"><label for="k" id="kl">k = 2</label><input type="range" id="k" min="-1" max="4" step="0.1" value="2"></div>
+      <button class="flip" id="flip">Échanger les axes</button>
+      <div class="msg" id="msg"></div>
+      <div class="hint">Espace : échanger les axes · flèches ← → : changer de page</div>
+    </div>
+  </aside>
+</main>
+
+<script>
+{
+const svg = document.getElementById('g');
+const m = -3.2, M = 4.4;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const st = {p: 0, dom: 1, k: [2, 2, 1], fn: 3, th: 0, tg: 0, ren: false, raf: 0, to: 0};
+const KMIN = [-1, -1, -3];
+
+const FN = [
+  {n: 'x ↦ 2x + 1', f: x => 2 * x + 1, a: -Infinity, b: Infinity, ok: 1, ax: 1.4, t: 'f<sup> −1</sup>(x) = (x − 1)/2, car y = 2x + 1 ⟺ x = (y − 1)/2.'},
+  {n: 'x ↦ x³', f: x => x * x * x, a: -Infinity, b: Infinity, ok: 1, ax: 1.45, t: 'f<sup> −1</sup> est la racine cubique : f<sup> −1</sup>(8) = 2.'},
+  {n: 'x ↦ x² sur ℝ', f: x => x * x, a: -Infinity, b: Infinity, ok: 0, ax: 1.8, t: 'f décroît puis croît : la droite y = 1 coupe la courbe en −1 et en 1.'},
+  {n: 'x ↦ x² sur [0 ; +∞[', f: x => x * x, a: 0, b: Infinity, ok: 1, ax: 1.8, t: 'f<sup> −1</sup> est la fonction racine carrée.'},
+  {n: 'x ↦ 1/x sur ]0 ; +∞[', f: x => 1 / x, a: 0, b: Infinity, open: 1, ok: 1, ax: 0.32, t: 'f<sup> −1</sup> = f : la courbe est symétrique par rapport à y = x !'},
+  {n: 'cos sur ℝ', f: Math.cos, a: -Infinity, b: Infinity, ok: 0, ax: 0.6, t: 'cos n’est pas monotone sur ℝ : la droite y = 0,5 coupe la courbe plusieurs fois.'},
+  {n: 'cos sur [0 ; π]', f: Math.cos, a: 0, b: Math.PI, ok: 1, ax: 0.6, t: 'f<sup> −1</sup> existe : elle s’appelle arccos (hors programme).'}
+];
+
+const nb = (v, d = 3) => {
+  const r = Math.round(v * 10 ** d) / 10 ** d;
+  return (r < 0 ? '−' : '') + String(Math.abs(r)).replace('.', ',');
+};
+const kv = () => Math.round(st.k[st.p] * 10) / 10;
+const sq = k => {
+  if (k === 0) return '0';
+  const r = Math.sqrt(k);
+  return Math.abs(r - Math.round(r)) < 1e-9 ? String(Math.round(r)) : '√' + nb(k, 1);
+};
+const lnl = k => k === 1 ? '0' : 'ln(' + nb(k, 1) + ')';
+
+function cur() {
+  if (st.p === 0) return st.dom
+    ? {f: x => x * x, a: 0, b: Infinity, ax: 1.8, lab: ['y = x²', 'y = √x']}
+    : {f: x => x * x, a: -Infinity, b: Infinity, ax: 1.8, lab: ['y = x²', 'x = y²']};
+  if (st.p === 1) return {f: Math.exp, a: -Infinity, b: Infinity, ax: 1.2, lab: ['y = eˣ', 'y = ln x']};
+  const F = FN[st.fn];
+  return {...F, lab: ['y = f(x)', F.ok ? 'y = f⁻¹(x)' : 'x = f(y)']};
+}
+
+function sols(c, k) {
+  if (st.p === 0) {
+    if (k < 0) return [];
+    if (k === 0) return [0];
+    return st.dom ? [Math.sqrt(k)] : [-Math.sqrt(k), Math.sqrt(k)];
+  }
+  if (st.p === 1) return k > 0 ? [Math.log(k)] : [];
+  const lo = Math.max(c.a, m) + (c.open ? 1e-6 : 0), hi = Math.min(c.b, M), N = 3000, h = (hi - lo) / N;
+  const g = x => c.f(x) - k, out = [];
+  for (let i = 0; i <= N; i++) {
+    const x0 = lo + i * h, g0 = g(x0);
+    if (Math.abs(g0) < 1e-9) { out.push(x0); continue; }
+    if (i < N) {
+      const x1 = x0 + h, g1 = g(x1);
+      if (g0 * g1 < 0 && Math.abs(g1) >= 1e-9) {
+        let A = x0, B = x1;
+        for (let j = 0; j < 40; j++) { const C = (A + B) / 2; if (g(A) * g(C) <= 0) B = C; else A = C; }
+        out.push((A + B) / 2);
+      } else if (i > 0) {
+        const gm = Math.abs(g(x0 - h));
+        if (Math.abs(g0) < 1e-4 && Math.abs(g0) < gm && Math.abs(g0) < Math.abs(g1)) out.push(x0);
+      }
+    }
+  }
+  return out.filter((x, i) => i === 0 || x - out[i - 1] > 1e-3);
+}
+
+function draw() {
+  const W = svg.clientWidth, H = svg.clientHeight;
+  if (!W || !H) return;
+  const S = Math.min(W, H) - 24, s = S / (M - m), ox = (W - S) / 2, oy = (H - S) / 2;
+  const T = (x, y, c = Math.cos(st.th)) => {
+    const u = (x + y) / 2, v = (x - y) / 2;
+    return [ox + (u + v * c - m) * s, oy + (M - (u - v * c)) * s];
+  };
+  const P = (x, y) => T(x, y).map(n => n.toFixed(1)).join(',');
+  const ln = (a, b, c, d, cl) => `<line class="${cl}" x1="${T(a, b)[0]}" y1="${T(a, b)[1]}" x2="${T(c, d)[0]}" y2="${T(c, d)[1]}"/>`;
+  const tx = (x, y, t, st2 = '') => { const q = T(x, y); return `<text x="${q[0]}" y="${q[1]}" text-anchor="middle" dominant-baseline="central" ${st2}>${t}</text>`; };
+  const arrow = (x0, y0, x1, y1) => {
+    const a = T(x0, y0), b = T(x1, y1), dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+    return `<polygon class="ax" points="${b[0]},${b[1]} ${b[0] - 12 * ux - 5 * uy},${b[1] - 12 * uy + 5 * ux} ${b[0] - 12 * ux + 5 * uy},${b[1] - 12 * uy - 5 * ux}"/>`;
+  };
+  const c = cur(), k = kv(), fl = st.th > 0.001;
+  let h = `<defs><clipPath id="cp"><rect x="${ox}" y="${oy}" width="${S}" height="${S}"/></clipPath></defs><g clip-path="url(#cp)">`;
+  for (let i = Math.ceil(m); i <= Math.floor(M); i++) h += ln(i, m, i, M, 'gr') + ln(m, i, M, i, 'gr');
+  h += ln(m, m, M, M, 'dg');
+  h += ln(m, 0, M, 0, 'ax') + ln(0, m, 0, M, 'ax') + arrow(m, 0, M, 0) + arrow(0, m, 0, M);
+  for (let i = Math.ceil(m); i <= Math.floor(M - 0.3); i++) {
+    if (!i) continue;
+    h += ln(i, -0.08, i, 0.08, 'ax') + ln(-0.08, i, 0.08, i, 'ax');
+    h += tx(i, -0.36, i < 0 ? '−' + -i : i, 'font-size="15"') + tx(-0.34, i, i < 0 ? '−' + -i : i, 'font-size="15"');
+  }
+  h += tx(-0.3, -0.34, '0', 'font-size="15"');
+  h += tx(M - 0.22, 0.34, st.ren ? 'y' : 'x', 'font-size="21" font-style="italic"');
+  h += tx(0.34, M - 0.22, st.ren ? 'x' : 'y', 'font-size="21" font-style="italic"');
+  const dq = T(M - 0.5, M - 0.5);
+  h += `<text x="${dq[0] + 8}" y="${dq[1] + 4}" font-size="16" font-style="italic" fill="var(--mut)">y = x</text>`;
+
+  const lo = Math.max(c.a, m - 1), hi = Math.min(c.b, M + 1), N = 700, pts = [];
+  for (let i = 0; i <= N; i++) {
+    const x = lo + (hi - lo) * i / N + (c.open && i === 0 ? 1e-3 : 0), y = c.f(x);
+    pts.push(isFinite(y) && y > m - 1.5 && y < M + 1.5 ? [x, y] : null);
+  }
+  const path = (th) => {
+    const cc = Math.cos(th); let d = '', pen = false;
+    for (const p of pts) {
+      if (!p) { pen = false; continue; }
+      const q = T(p[0], p[1], cc); d += (pen ? 'L' : 'M') + q[0].toFixed(1) + ',' + q[1].toFixed(1); pen = true;
+    }
+    return d;
+  };
+  if (fl) h += `<path class="gh" d="${path(0)}"/>`;
+
+  h += ln(m - 1, k, M + 1, k, 'kl');
+  const S0 = sols(c, k).filter(x => x >= m && x <= M);
+  for (const x of S0) h += ln(x, k, x, 0, 'ks');
+  h += `<path class="${st.ren ? 'cm' : 'cn'}" d="${path(st.th)}"/>`;
+  const ends = [];
+  if (isFinite(c.a) && !c.open) ends.push(c.a);
+  if (isFinite(c.b)) ends.push(c.b);
+  for (const x of ends) { const q = T(x, c.f(x)); h += `<circle cx="${q[0]}" cy="${q[1]}" r="5" fill="var(${st.ren ? '--mag' : '--navy'})"/>`; }
+  for (const x of S0) {
+    const q = T(x, k), r = T(x, 0);
+    h += `<circle class="sp" cx="${q[0]}" cy="${q[1]}" r="7"/><circle class="sp" cx="${r[0]}" cy="${r[1]}" r="4.5"/>`;
+    let lb = '';
+    if (st.p === 0) lb = (x < 0 ? '−' : '') + sq(k);
+    if (st.p === 1) lb = lnl(k);
+    if (lb) h += tx(x, k >= 0 ? -0.82 : 0.6, lb, 'font-size="18" fill="var(--or)" font-weight="600"');
+  }
+  h += '</g>';
+  const kq = T(m + 0.15, k + 0.3);
+  if (k > m && k < M - 0.3) h += `<text x="${kq[0]}" y="${kq[1]}" font-size="17" fill="var(--or)" font-style="italic">${st.ren ? 'x' : 'y'} = ${nb(k, 1)}</text>`;
+  const ax = c.ax, a = T(ax, c.f(ax)), right = a[0] > ox + S / 2;
+  h += `<text x="${a[0] + (right ? -12 : 12)}" y="${a[1] - 12}" text-anchor="${right ? 'end' : 'start'}" font-size="22" font-style="italic" fill="var(${st.ren ? '--mag' : '--navy'})">${st.ren ? c.lab[1] : c.lab[0]}</text>`;
+  svg.innerHTML = h;
+}
+
+const msg = document.getElementById('msg');
+function say() {
+  const k = kv(), K = nb(k, 1), flipping = st.th > 0.001 && !st.ren;
+  let t = '';
+  if (flipping) t = 'J’échange les axes : chaque point <span class="mt">(<i>a</i> ; <i>b</i>)</span> devient <span class="mt">(<i>b</i> ; <i>a</i>)</span>. Tout le plan se retourne autour de la droite <span class="mt"><i>y</i> = <i>x</i></span>.';
+  else if (st.p === 0 && !st.ren) {
+    if (k < 0) t = `<span class="mt"><i>x</i>² = ${K}</span> : aucune solution, la droite ne coupe pas la courbe (un carré est positif).`;
+    else if (k === 0) t = '<span class="mt"><i>x</i>² = 0</span> : une seule solution, 0.';
+    else if (st.dom) t = `Sur <span class="mt">[0 ; +∞[</span>, <span class="mt"><i>x</i>² = ${K}</span> a une seule solution : <span class="mt">${sq(k)}</span>${sq(k).includes('√') ? ' ≈ ' + nb(Math.sqrt(k)) : ''}.`;
+    else t = `Sur <span class="mt">ℝ</span>, la droite <span class="mt"><i>y</i> = ${K}</span> coupe la courbe <b>deux fois</b> : <span class="mt"><i>x</i>² = ${K}</span> a deux solutions, <span class="mt">−${sq(k)}</span> et <span class="mt">${sq(k)}</span>. Échangeons les axes pour voir le problème…`;
+  } else if (st.p === 0) {
+    if (!st.dom) t = 'Ce n’est <b>pas</b> la courbe d’une fonction : la droite verticale <span class="mt"><i>x</i> = 4</span> la coupe en <span class="mt">(4 ; 2)</span> et en <span class="mt">(4 ; −2)</span>. Voilà pourquoi on ne garde la fonction carré que sur <span class="mt">[0 ; +∞[</span>.';
+    else t = 'La courbe de <span class="mt"><i>y</i> = <i>x</i>²</span> (<span class="mt"><i>x</i> ≥ 0</span>) est devenue celle de <span class="mt"><i>y</i> = √<i>x</i></span> : chaque verticale <span class="mt"><i>x</i> = <i>a</i></span> (<span class="mt"><i>a</i> ≥ 0</span>) la coupe une seule fois, en <span class="mt">(<i>a</i> ; √<i>a</i>)</span>.' + (k > 0 ? ` Ici le point <span class="mt">(${sq(k)} ; ${K})</span> est devenu <span class="mt">(${K} ; ${sq(k)})</span>.` : '');
+  } else if (st.p === 1 && !st.ren) {
+    if (k <= 0) t = `<span class="mt">e<sup><i>x</i></sup> = ${K}</span> : aucune solution, car <span class="mt">e<sup><i>x</i></sup> &gt; 0</span> pour tout réel <i>x</i>.`;
+    else t = `<span class="mt">e<sup><i>x</i></sup> = ${K}</span> a une unique solution : <span class="mt">${lnl(k)}</span>${k === 1 ? '' : ' ≈ ' + nb(Math.log(k))}.`;
+  } else if (st.p === 1) {
+    t = 'La courbe de <span class="mt"><i>y</i> = e<sup><i>x</i></sup></span> est devenue celle de <span class="mt"><i>y</i> = ln <i>x</i></span>. La fonction ln est la <b>fonction réciproque</b> de la fonction exponentielle.';
+    t += k > 0 ? ` Le point <span class="mt">(${lnl(k)} ; ${K})</span> est devenu <span class="mt">(${K} ; ${lnl(k)})</span>.` : ' Pour <span class="mt"><i>x</i> ≤ 0</span>, la verticale ne coupe pas la courbe : ln n’est définie que sur <span class="mt">]0 ; +∞[</span>.';
+  } else {
+    const n = sols(cur(), k).filter(x => x >= m && x <= M).length;
+    const fois = n === 0 ? 'ne coupe pas la courbe' : n === 1 ? 'coupe la courbe <b>une fois</b>' : `coupe la courbe <b>${n} fois</b>`;
+    t = st.ren ? `La verticale <span class="mt"><i>x</i> = ${K}</span> ${fois}.` + (n > 1 ? ' Plusieurs points sur une même verticale : ce n’est pas la courbe d’une fonction.' : '')
+               : `La droite <span class="mt"><i>y</i> = ${K}</span> ${fois}.` + (n > 1 ? ' Plusieurs antécédents : attention à l’échange des axes…' : '');
+  }
+  msg.innerHTML = t;
+  document.getElementById('kl').textContent = (st.ren ? 'x = ' : 'y = ') + K;
+  document.getElementById('flip').textContent = st.tg ? 'Revenir à la courbe de départ' : 'Échanger les axes';
+}
+const render = () => { draw(); say(); };
+
+function go(tg) {
+  cancelAnimationFrame(st.raf); clearTimeout(st.to);
+  st.tg = tg; st.ren = false;
+  const end = tg * Math.PI, from = st.th;
+  const done = () => { if (tg) st.to = setTimeout(() => { st.ren = true; render(); }, reduce ? 0 : 450); };
+  if (reduce) { st.th = end; render(); done(); return; }
+  const dur = 1700 * Math.abs(end - from) / Math.PI, t0 = performance.now();
+  const step = now => {
+    const u = Math.min(1, (now - t0) / (dur || 1)), e = u < .5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2;
+    st.th = from + (end - from) * e; render();
+    if (u < 1) st.raf = requestAnimationFrame(step); else done();
+  };
+  st.raf = requestAnimationFrame(step);
+}
+
+const kin = document.getElementById('k');
+function page(p) {
+  cancelAnimationFrame(st.raf); clearTimeout(st.to);
+  st.p = p; st.th = 0; st.tg = 0; st.ren = false;
+  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', String(+b.dataset.t === p)));
+  document.querySelectorAll('.pg').forEach(s => { s.hidden = +s.dataset.p !== p; });
+  kin.min = KMIN[p]; kin.value = st.k[p];
+  render();
+}
+function setFn(i) {
+  st.fn = i;
+  document.querySelectorAll('#fns .chip').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.f === i)));
+  const F = FN[i], v = document.getElementById('verd');
+  v.className = 'verd ' + (F.ok ? 'ok' : 'no');
+  v.innerHTML = (F.ok ? 'Réciproque : oui. ' : 'Réciproque : non. ') + F.t.replace(/\b([xyf])\b/g, '<i>$1</i>');
+  go(0); st.th = 0; render();
+}
+
+document.getElementById('fns').innerHTML = '<span>Choisir <i>f</i> :</span>' + FN.map((F, i) =>
+  `<button class="chip" data-f="${i}" aria-pressed="false"><span class="mt">${F.n.replace(/\b([x])\b/g, '<i>$1</i>')}</span></button>`).join('');
+document.getElementById('fns').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) setFn(+b.dataset.f); });
+document.getElementById('dom').addEventListener('click', e => {
+  const b = e.target.closest('[data-d]'); if (!b) return;
+  st.dom = +b.dataset.d;
+  document.querySelectorAll('#dom .chip').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  go(0); st.th = 0; render();
+});
+document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) page(+b.dataset.t); });
+kin.addEventListener('input', () => { st.k[st.p] = +kin.value; render(); });
+document.getElementById('flip').addEventListener('click', () => go(st.tg ? 0 : 1));
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); go(st.tg ? 0 : 1); }
+  if (e.key === 'ArrowRight' && st.p < 2) page(st.p + 1);
+  if (e.key === 'ArrowLeft' && st.p > 0) page(st.p - 1);
+});
+
+const ro = new ResizeObserver(draw); ro.observe(svg);
+setFn(3); page(0);
+if (document.fonts) document.fonts.ready.then(draw);
+}
+</script>
+</body>
+</html>
