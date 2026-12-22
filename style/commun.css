@@ -1,0 +1,103 @@
+/* Style commun à tout le site. Changer une couleur ou une police ici la change partout.
+   Chaque page déclare sa famille : <html data-s="qcm">, "anim", "plan", "espace", "entrainement", "pas", "questions", "test". */
+:root {
+  --c-fond: light-dark(#f6f7f9, #14171c);
+  --c-carte: light-dark(#ffffff, #1d2128);
+  --c-texte: light-dark(#1d2330, #e8ebf0);
+  --c-doux: light-dark(#5f6b7a, #9aa4b2);
+  --c-accent: light-dark(#2457c5, #7ea6ff);
+  --c-accent-fond: light-dark(#eaf0fc, #1c2942);
+  --c-bord: light-dark(#e1e5eb, #2c323c);
+  --c-trait: light-dark(#ccd3de, #404857);
+  --c-juste: light-dark(#1f7a45, #7fd3a1);
+  --c-juste-fond: light-dark(#e8f5ed, #17311f);
+  --c-faux: light-dark(#b3261e, #ff8a80);
+  --c-faux-fond: light-dark(#fcecea, #3a1f1e);
+  --c-police: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --c-maths: "STIX Two Text", "Cambria Math", Cambria, Georgia, serif;
+}
+:root[data-s] { color-scheme: light dark; }
+:root[data-s][data-theme=light], :root[data-s=plan][data-s] { color-scheme: light; }
+:root[data-s][data-theme=dark] { color-scheme: dark; }
+
+/* titres et boutons : communs à toutes les familles */
+:root[data-s][data-s] h1 { font-family: var(--c-police); font-style: normal; font-variant: normal; font-weight: 700; letter-spacing: 0; line-height: 1.2;
+  font-size: clamp(1.4rem, 3vw, 2rem); color: var(--c-texte); }
+:root[data-s][data-s] :is(h2, h3) { font-family: var(--c-police); font-weight: 700; letter-spacing: 0; }
+/* les règles plus précises ci-dessous rendent aux boutons de maths leur police */
+:root[data-s] button { font-family: var(--c-police); }
+:root[data-s][data-s] :is(button, input, a):focus-visible { outline: 3px solid var(--c-accent); outline-offset: 2px; }
+
+/* QCM de Terminale */
+:root[data-s=qcm][data-s][data-s] { --bg: var(--c-fond); --ink: var(--c-texte); --mut: var(--c-doux); --box: var(--c-carte); --card: var(--c-fond);
+  --line: var(--c-trait); --bul: var(--c-accent); --blue: var(--c-accent); --blueb: var(--c-accent-fond);
+  --red: var(--c-faux); --redb: var(--c-faux-fond); --ok: var(--c-juste); --okb: var(--c-juste-fond); }
+:root[data-s=qcm] body { font-family: var(--c-police); }
+:root[data-s=qcm] header { border-bottom: 2px solid var(--c-accent); }
+:root[data-s=qcm] .box { border-color: var(--c-bord); border-radius: 12px; }
+:root[data-s=qcm] :is(.opt, .btn, .pch, .cor, .aide, pre) { border-radius: 8px; }
+:root[data-s=qcm] .dot { background: var(--c-carte); font-family: var(--c-police); }
+:root[data-s=qcm] .dot.ok { background: var(--ok); } :root[data-s=qcm] .dot.ko { background: var(--red); }
+:root[data-s=qcm] .btn { background: var(--c-carte); font-family: var(--c-police); }
+:root[data-s=qcm] .btn.p { background: var(--c-accent); color: var(--c-carte); }
+:root[data-s=qcm] :is(.dot.ok, .dot.ko, .opt.good .l, .opt.bad .l) { color: var(--c-carte); }
+:root[data-s=qcm] .bt .sq { border-radius: 3px; }
+
+/* animations avec bandeau (suites, fonction réciproque) */
+:root[data-s=anim][data-s][data-s] { --bg: var(--c-carte); --ink: var(--c-texte); --mut: var(--c-doux); --navy: var(--c-accent); --panel: var(--c-fond); --line: var(--c-trait); }
+:root[data-s=anim] body { font-family: var(--c-police); }
+:root[data-s=anim] .top { background: var(--c-fond); color: var(--c-texte); border-bottom: 2px solid var(--c-accent); }
+:root[data-s=anim][data-s][data-s] .top h1 { font-size: clamp(1.2rem, 2.2vw, 1.7rem); }
+:root[data-s=anim] .top button { color: var(--c-accent); border: 1px solid var(--c-accent); background: var(--c-carte); font-family: var(--c-police); }
+:root[data-s=anim] .top .fs, :root[data-s=anim] .tabs button { border-radius: 8px; }
+:root[data-s=anim] .top button:hover { background: var(--c-accent-fond); }
+:root[data-s=anim] .top button:is([aria-current=step], [aria-selected=true]) { background: var(--c-accent); color: var(--c-carte); border-color: var(--c-accent); }
+:root[data-s=anim] :is(.btn, .chip, .nav .btn, .flip, .lien) { border-radius: 8px; font-family: var(--c-police); }
+
+/* animations du chapitre 6 : claires uniquement */
+:root[data-s=plan][data-s][data-s] { --ink: var(--c-texte); --muted: var(--c-doux); --bg: var(--c-fond); --card: var(--c-carte); --line: var(--c-trait); }
+:root[data-s=plan], :root[data-s=plan] body { font-family: var(--c-police); }
+:root[data-s=plan] :is(.steps button.on, .nav button.main, .cases button.on .n) { background: var(--c-accent); border-color: var(--c-accent); color: #fff; }
+:root[data-s=plan] .cases button.on { border-color: var(--c-accent); }
+:root[data-s=plan] .tabs button.on { color: var(--c-accent); }
+
+/* animations du chapitre 7 : le texte, plein de coordonnées, garde la police des maths */
+:root[data-s=espace][data-s][data-s] { --bg: var(--c-fond); --ink: var(--c-texte); --mute: var(--c-doux); --mut: var(--c-doux); --muted: var(--c-doux);
+  --panel: var(--c-carte); --pan: var(--c-carte); --line: var(--c-trait); --rule: var(--c-trait); }
+:root[data-s=espace] body { font-family: var(--c-maths); background: var(--c-fond); }
+:root[data-s=espace] button, :root[data-s=espace] :is(.stepbar, .hint) { font-family: var(--c-police); }
+:root[data-s=espace] button { border-radius: 8px; background: var(--c-carte); }
+:root[data-s=espace] .dots button, :root[data-s=espace] #dots button { border-radius: 50%; }
+:root[data-s=espace] .dots button:not(.now, .done) { background: transparent; }
+:root[data-s=espace] .dots button.done { background: var(--c-doux); }
+:root[data-s=espace] :is(.tabs button[aria-selected=true], #dots button[aria-current=step], .nav .pri, button.main, button[aria-current=step], .ctrl button.pri, .dots button.now) {
+  background: var(--c-accent); border-color: var(--c-accent); color: var(--c-carte); }
+:root[data-s=espace][data-play] #play { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-carte); }
+:root[data-s=espace][data-play] .dots button { background: transparent; }
+:root[data-s=espace] .dots button.on::before { background: var(--c-accent); border-color: var(--c-accent); }
+:root[data-s=espace] .opts button[aria-pressed=true] { border-color: var(--c-accent); box-shadow: inset 0 0 0 1px var(--c-accent); color: var(--c-accent); }
+
+/* entraînements de calcul littéral */
+:root[data-s=entrainement][data-s][data-s] { --paper: var(--c-fond); --surface: var(--c-carte); --ink: var(--c-texte); --muted: var(--c-doux); --line: var(--c-trait);
+  --rest: var(--c-accent); --display: var(--c-police); --body: var(--c-police); }
+:root[data-s=entrainement] .eyebrow { color: var(--c-doux); }
+:root[data-s=entrainement] :is(.btn, .opt, .key, .lv, input) { border-radius: 8px; }
+:root[data-s=entrainement] .opt, :root[data-s=entrainement] .key, :root[data-s=entrainement] .exbtn { font-family: var(--math); }
+:root[data-s=entrainement] :is(.btn.primary, .lv[aria-pressed="true"]) { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-carte); }
+
+/* animations pas à pas (trigonométrie, a² − b²) */
+:root[data-s=pas][data-s][data-s] { --bg: var(--c-fond); --panel: var(--c-carte); --ink: var(--c-texte); --muted: var(--c-doux); --line: var(--c-trait);
+  --accent: var(--c-accent); --accent-soft: var(--c-accent-fond); --ui: var(--c-police); }
+:root[data-s=pas][data-s][data-s] h1 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
+:root[data-s=pas] :is(.tab, .opt, .primary) { border-radius: 8px; }
+:root[data-s=pas] :is(.opt.math, .opt.expr), :root[data-s=pas][data-maths] .opt { font-family: var(--math); }
+
+/* QCM fonctions de 3e */
+:root[data-s=questions][data-s][data-s] { --papier: var(--c-fond); --encre: var(--c-texte); --gris: var(--c-doux); --filet: var(--c-trait);
+  --lecture: var(--c-accent); --lecture-fond: var(--c-accent-fond); --bouton: var(--c-accent); --bouton-texte: var(--c-carte); }
+:root[data-s=questions] body { font-family: var(--c-police); }
+:root[data-s=questions] .btn { border-radius: 8px; }
+:root[data-s=questions] svg text { font-family: var(--c-maths); }
+
+/* tests de 3e (pourcentages, probabilités) */
+:root[data-s=test] body { background: var(--c-fond); }

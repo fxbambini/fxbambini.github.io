@@ -12,6 +12,8 @@ Topic « masquer » : le dépôt n'apparaît pas dans l'index.
 Déroulé de l'année : un bloc par chapitre de terminale/chapitres.json, les premiers
 visibles, la suite derrière un bouton. Pour un autre niveau, créer le même dossier
 et l'ajouter à DOSSIERS ci-dessous.
+Couleurs et polices : style/commun.css, utilisé par l'accueil et toutes les pages.
+
 Il suffit de déposer un fichier au bon endroit pour que le bouton s'active :
     terminale/<chapitre>/cours.pdf
     terminale/<chapitre>/exercices.pdf
@@ -257,6 +259,7 @@ def main():
     )
     sortie = Path("_site")
     sortie.mkdir(exist_ok=True)
+    shutil.copytree("style", sortie / "style", dirs_exist_ok=True)
     (sortie / "index.html").write_text(page, encoding="utf-8")
     # Moteurs de recherche : l'accueil reste lisible pour que « noindex » soit vu,
     # tout le reste (PDF, animations, QCM des autres dépôts) est interdit d'exploration.
@@ -272,16 +275,13 @@ MODELE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>{titre}</title>
+<link rel="stylesheet" href="style/commun.css">
 <style>
-  :root {{ --fond:#f6f7f9; --carte:#fff; --texte:#1d2330; --doux:#5f6b7a;
-          --accent:#2457c5; --bord:#e1e5eb; }}
-  @media (prefers-color-scheme: dark) {{
-    :root {{ --fond:#14171c; --carte:#1d2128; --texte:#e8ebf0; --doux:#9aa4b2;
-            --accent:#7ea6ff; --bord:#2c323c; }}
-  }}
+  :root {{ color-scheme:light dark; --fond:var(--c-fond); --carte:var(--c-carte); --texte:var(--c-texte);
+          --doux:var(--c-doux); --accent:var(--c-accent); --bord:var(--c-bord); }}
   * {{ box-sizing:border-box; }}
   body {{ margin:0; background:var(--fond); color:var(--texte);
-         font:17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }}
+         font:17px/1.45 var(--c-police); }}
   main {{ max-width:980px; margin:0 auto; padding:2.5rem 1.25rem 4rem; }}
   h1 {{ font-size:2rem; margin:0 0 1.25rem; }}
   h2 {{ font-size:1.25rem; margin:2.25rem 0 .75rem; padding-bottom:.35rem;
