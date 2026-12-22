@@ -23,7 +23,7 @@
       "qcm": [
         {
           "fichier": "05-continuite/qcm/01-qcm-fonctions.html",
-          "nom": "QCM fonctions"
+          "nom": "QCM synthèse"
         }
       ]
     },
@@ -32,7 +32,7 @@
       "titre": "Continuité",
       "qcm": [],
       "noms": {
-        "01-qcm-fonctions.html": "QCM interrogation 4"
+        "01-qcm-fonctions.html": "QCM synthèse"
       }
     },
     {

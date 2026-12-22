@@ -183,8 +183,8 @@ def deroule(niveau, racine, depots):
             bouton("Cours", fichiers(racine, d, "cours.pdf")),
             bouton("Exercices", fichiers(racine, d, "exercices.pdf")),
             bcor,
-            bouton("QCM", pages(c.get("qcm", []))
-                   + fichiers(racine, d, "qcm/*.html", c.get("noms", {})), False),
+            bouton("QCM", fichiers(racine, d, "qcm/*.html", c.get("noms", {}))
+                   + pages(c.get("qcm", [])), False),
             bouton("Animations du cours", pages(c.get("animations", []))
                    + fichiers(racine, d, "animations/*.html", c.get("noms", {})), False),
         ]

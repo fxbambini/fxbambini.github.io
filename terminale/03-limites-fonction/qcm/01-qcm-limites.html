@@ -1,159 +1,113 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="QCM d'entraînement : exponentielle, limites, dérivées et nombre dérivé (Terminale spécialité maths).">
-<title>Entraînement exponentielle et limites</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="QCM d’entraînement : limites de fonctions (Terminale spécialité maths).">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>QCM limites de fonctions</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-*,*::before,*::after{box-sizing:border-box}
-html{color-scheme:light}
-body{margin:0}
-[hidden]{display:none!important}
-img{max-width:100%}
-/* Layout: une copie à petits carreaux, une question à la fois, marge rouge à gauche de la carte */
-:root{
-  --paper:#f5f7fb; --grid:rgba(36,70,181,.075); --surface:#ffffff; --ink:#1b2440; --muted:#59637f;
-  --line:#d8deeb; --pen:#2446b5; --pen-ink:#ffffff; --pen-soft:#e8edfb; --margin:#d0483f;
-  --ok:#1b7a4b; --ok-soft:#e2f3e9; --ko:#b3372f; --ko-soft:#fbe8e6; --warn-soft:#fff4d6; --warn:#7a5a00;
-  --font-display:"Young Serif", Georgia, "Times New Roman", serif;
-  --font-body:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
-}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --paper:#10141e; --grid:rgba(140,165,255,.06); --surface:#181e2c; --ink:#e3e8f5; --muted:#9aa4c0;
-  --line:#2c3449; --pen:#8ea7ff; --pen-ink:#0f1524; --pen-soft:#212b46; --margin:#e27870;
-  --ok:#62cc94; --ok-soft:#163223; --ko:#f28c83; --ko-soft:#3b1f1d; --warn-soft:#352b10; --warn:#f0cf6e;
-  color-scheme:dark } }
-:root[data-theme="dark"]{
-  --paper:#10141e; --grid:rgba(140,165,255,.06); --surface:#181e2c; --ink:#e3e8f5; --muted:#9aa4c0;
-  --line:#2c3449; --pen:#8ea7ff; --pen-ink:#0f1524; --pen-soft:#212b46; --margin:#e27870;
-  --ok:#62cc94; --ok-soft:#163223; --ko:#f28c83; --ko-soft:#3b1f1d; --warn-soft:#352b10; --warn:#f0cf6e;
-  color-scheme:dark }
-
-body{
-  background-color:var(--paper); color:var(--ink); font-family:var(--font-body); font-size:16px; line-height:1.55;
-  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-  background-size:20px 20px;
-}
-.wrap{max-width:780px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:22px}
-header{display:flex;flex-direction:column;gap:8px}
-.eyebrow{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
-h1{font-family:var(--font-display);font-weight:400;font-size:clamp(1.6rem,4.2vw,2.2rem);line-height:1.15;margin:0;text-wrap:balance}
-.lede{margin:0;color:var(--muted);max-width:62ch}
-.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px}
-.serie{font-family:var(--font-mono);font-size:.8rem;color:var(--muted)}
-
+:root{color-scheme:light;--bg:#ffffff;--ink:#1a1a1a;--mut:#5f6166;--box:#f4f4f4;--line:#9d9d9d;--bul:#6b6b6b;--blue:#1730c4;--blueb:#eef1ff;--red:#b3261e;--redb:#fcecea;--ok:#1f7a45;--okb:#e8f5ed;--card:#ffffff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#16171a;--ink:#e9e9ec;--mut:#a3a6ad;--box:#202226;--line:#4a4d55;--bul:#9a9ca3;--blue:#8fa2ff;--blueb:#1c2240;--red:#ff8a80;--redb:#3a1f1e;--ok:#7fd3a1;--okb:#17311f;--card:#1b1c20}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#16171a;--ink:#e9e9ec;--mut:#a3a6ad;--box:#202226;--line:#4a4d55;--bul:#9a9ca3;--blue:#8fa2ff;--blueb:#1c2240;--red:#ff8a80;--redb:#3a1f1e;--ok:#7fd3a1;--okb:#17311f;--card:#1b1c20}
+:root{--margin:var(--red);--pen:var(--blue);--muted:var(--mut);--font-mono:"STIX Two Text",serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "STIX Two Text",Charter,Georgia,serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(18px,4vw,44px) max(4vw,14px) 60px}
+header{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:18px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px}
+h1{font-size:clamp(22px,4vw,30px);line-height:1.1;margin:0;font-variant:small-caps;letter-spacing:.02em;font-weight:600;text-wrap:balance}
+.sub{color:var(--mut);font-size:15px}
+.nav{display:flex;flex-wrap:wrap;gap:14px 22px;margin:0 0 22px}
+.grp{display:flex;flex-direction:column;gap:6px}
+.grp b{font-size:13px;color:var(--mut);font-weight:600}
 .dots{display:flex;flex-wrap:wrap;gap:6px}
-.dot{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);font-family:var(--font-mono);font-size:.8rem;cursor:pointer;font-variant-numeric:tabular-nums;padding:0}
-.dot:hover{border-color:var(--pen);color:var(--ink)}
-.dot.ok{background:var(--ok);border-color:var(--ok);color:var(--surface)}
-.dot.ko{background:var(--ko);border-color:var(--ko);color:var(--surface)}
-.dot.cur{outline:2px solid var(--pen);outline-offset:2px}
-.dot.end{width:auto;padding:0 12px;border-radius:16px}
-
-.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px 22px 22px 46px;display:flex;flex-direction:column;gap:18px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
-.card::before{content:"";position:absolute;top:0;bottom:0;left:28px;width:1.5px;background:var(--margin);opacity:.75}
-.qhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
-.qnum{font-family:var(--font-mono);font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
-.chip{font-size:.78rem;letter-spacing:.03em;padding:3px 10px;border-radius:999px;background:var(--pen-soft);color:var(--pen);font-weight:700}
-.prompt{font-size:1.08rem;line-height:1.65;min-width:0;overflow-x:auto}
-.prompt p{margin:0 0 .5em}
-.prompt p:last-child{margin:0}
-
-.opts{display:flex;flex-direction:column;gap:10px}
-.opt{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;text-align:left;width:100%;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;font:inherit;cursor:pointer;transition:border-color .15s,background .15s}
-.opt:hover:not([disabled]){border-color:var(--pen);background:var(--pen-soft)}
-.opt[disabled]{cursor:default}
-.opt .l{width:28px;height:28px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-family:var(--font-mono);font-size:.8rem;color:var(--muted)}
-.opt .t{min-width:0;overflow-x:auto;padding-top:2px}
-.opt.good{border-color:var(--ok);background:var(--ok-soft)}
-.opt.good .l{color:var(--ok);border-color:var(--ok)}
-.opt.bad{border-color:var(--ko);background:var(--ko-soft)}
-.opt.bad .l{color:var(--ko);border-color:var(--ko)}
-.opt.dim{opacity:.6}
-.parts{display:flex;flex-direction:column}
-.part{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
-.part:last-child{border-bottom:0}
+.dot{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px/1 "STIX Two Text",serif;cursor:pointer;padding:0}
+.dot.cur{outline:2px solid var(--blue);outline-offset:2px}
+.dot.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.dot.ko{background:var(--red);border-color:var(--red);color:#fff}
+.box{background:var(--box);border:1px solid var(--line);border-radius:14px;padding:16px clamp(14px,3vw,24px) 18px}
+.bt{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.bt .sq{width:13px;height:13px;border-radius:4px;background:var(--bul);display:inline-block;flex:none;transform:translateY(1px)}
+.bt .k{color:var(--mut);font-weight:700}
+.bt .t{font-weight:700}
+.stem{margin:4px 0 0}
+.qrow{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.qrow .stem{flex:1 1 300px}
+.fig{flex:0 1 250px;margin:0 auto}
+.fig svg{width:100%;height:auto;display:block}
+.opts{display:grid;gap:10px;margin:18px 0 0}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;min-height:52px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt:focus-visible,.btn:focus-visible,.dot:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.opt .l{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:14px}
+.opt .c{flex:1;overflow-x:auto}
+.opt:disabled{cursor:default}
+.opt.good{border-color:var(--ok);background:var(--okb)}.opt.good .l{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--red);background:var(--redb)}.opt.bad .l{background:var(--red);border-color:var(--red);color:#fff}
+.verdict{font-weight:700;margin:18px 0 6px;font-size:18px}
+.verdict.ok{color:var(--ok)}.verdict.ko{color:var(--red)}
+.cor{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:10px;padding:12px 16px;background:var(--blueb)}
+.cor h3{margin:0 0 4px;font-size:16px;color:var(--blue)}
+.cor p{margin:.45em 0}.cor .mjx-chtml{max-width:100%}
+.att{color:var(--red);font-weight:700}
+.bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px "STIX Two Text",serif;cursor:pointer}
+.btn.p{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn[disabled]{opacity:.4;cursor:default}
+.sub button{margin-left:10px}
+.serie{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px;color:var(--mut);font-size:15px}
+.serie .btn{min-height:40px;font-size:15px}
+.stem p{margin:.4em 0}.stem svg{color:var(--ink)}
+.why{display:block;margin-top:6px;font-size:.94em;color:var(--red)}
+.aide{border:1px solid var(--line);border-left:4px solid var(--bul);border-radius:10px;padding:10px 16px;margin-top:16px;background:var(--card)}
+.sous{display:flex;gap:10px;margin-top:16px}
+.parts{margin-top:10px}.part{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 0;border-top:1px solid var(--line)}
 .part .lab{min-width:104px}
-.pch{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:6px 14px;cursor:pointer;min-height:44px}
-.pch:hover:not([disabled]){border-color:var(--pen)}
-.pch[disabled]{cursor:default}
-.pch.sel{border-color:var(--pen);background:var(--pen-soft)}
-.pch.good{border-color:var(--ok);background:var(--ok-soft)}
-.pch.bad{border-color:var(--ko);background:var(--ko-soft)}
-.pch.dim{opacity:.5}
-.why{display:block;margin-top:6px;font-size:.92rem;color:var(--ko)}
-
-.panel{border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0;overflow-x:auto}
-.panel h3{margin:0;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;font-family:var(--font-mono);font-weight:500}
-.panel p{margin:0}
-.hint{background:var(--warn-soft);color:var(--ink)}
-.hint h3{color:var(--warn)}
-.feedback{background:var(--pen-soft)}
-.feedback h3{color:var(--pen)}
-.verdict{font-weight:700}
-.verdict.ok{color:var(--ok)} .verdict.ko{color:var(--ko)}
-
-.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.spacer{flex:1}
-.btn{font:inherit;font-weight:700;border-radius:8px;padding:10px 16px;cursor:pointer;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
-.btn:hover{border-color:var(--pen)}
-.btn.primary{background:var(--pen);border-color:var(--pen);color:var(--pen-ink)}
-.btn.primary:hover{filter:brightness(1.08)}
-.btn[disabled]{opacity:.45;cursor:default}
-button:focus-visible{outline:2.5px solid var(--pen);outline-offset:2px}
-.keys{font-size:.82rem;color:var(--muted)}
-.keys kbd{font-family:var(--font-mono);font-size:.75rem;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--surface)}
-
-.score{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.score .big{font-family:var(--font-display);font-size:3rem;line-height:1;font-variant-numeric:tabular-nums}
-.score .sub{color:var(--muted)}
-.themes{display:flex;flex-direction:column;gap:10px}
-.trow{display:grid;grid-template-columns:minmax(0,1fr) 120px 48px;gap:12px;align-items:center}
-.trow .bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
-.trow .bar i{display:block;height:100%;background:var(--pen)}
-.trow .n{font-family:var(--font-mono);font-size:.82rem;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
-.missed{display:flex;flex-wrap:wrap;gap:8px}
-.missed button{font:inherit;font-size:.9rem;border:1.5px solid var(--ko);color:var(--ko);background:var(--ko-soft);border-radius:999px;padding:4px 12px;cursor:pointer}
-h2{font-family:var(--font-display);font-weight:400;font-size:1.25rem;margin:0}
-.foot{font-size:.85rem;color:var(--muted)}
-
-mjx-container{max-width:100%}
-mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden}
-@media (max-width:480px){
-  .card{padding:18px 16px 18px 34px}
-  .card::before{left:18px}
-  .trow{grid-template-columns:minmax(0,1fr) 70px 40px}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.pch{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:6px 14px;min-height:46px;cursor:pointer}
+.pch:hover:not(:disabled),.pch.sel{border-color:var(--blue)}.pch.sel{background:var(--blueb)}
+.pch.good{border-color:var(--ok);background:var(--okb)}.pch.bad{border-color:var(--red);background:var(--redb)}
+.pch:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hint{color:var(--mut);font-size:14px;margin-top:10px}
+.score{font-size:clamp(44px,9vw,64px);line-height:1;font-weight:700}
+.score small{font-size:.45em;color:var(--mut);font-weight:400}
+.th{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:8px 0}
+.th .m{height:10px;border-radius:6px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.th .m i{display:block;height:100%;background:var(--blue)}
+.th span:last-child{text-align:right;white-space:nowrap}
+.miss{margin:10px 0 0;padding-left:1.2em}
+.miss a{color:var(--blue);cursor:pointer}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+@media(max-width:600px){body{font-size:16px}.dot{width:32px;height:32px}.th{grid-template-columns:minmax(0,1fr) 3.5em}.th .m{grid-column:1/-1;order:3}}
+@media(prefers-reduced-motion:reduce){.opt{transition:none}}
 </style>
 </head>
 <body>
-
 <div class="wrap">
-  <header>
-    <span class="eyebrow">Terminale · Spécialité maths</span>
-    <h1>Entraînement : exponentielle, limites et dérivées</h1>
-    <p class="lede">17 questions dans l'esprit du contrôle : cours, limites, dérivées, étude de fonction et lecture graphique. Les valeurs et la forme des questions changent à chaque nouvelle série et à chaque rechargement de la page. Choisis une réponse, lis la correction, puis passe à la suivante.</p>
-    <div class="toolbar"><span class="serie" id="serie"></span><button class="btn" data-new>Nouvelle série</button></div>
-  </header>
-  <nav class="dots" id="dots" aria-label="Questions"></nav>
-  <main class="card" id="view" aria-live="polite"></main>
-  <p class="keys">Raccourcis : <kbd>A</kbd>–<kbd>D</kbd> pour répondre, <kbd>→</kbd> question suivante, <kbd>←</kbd> précédente.</p>
+<header>
+<h1>Limites de fonctions — QCM</h1>
+<span class="sub">Terminale spécialité · asymptotes, opérations, croissances comparées · 18 questions</span>
+</header>
+<div class="serie"><span id="serie"></span><button class="btn" data-new>Nouvelle série</button><span>Les valeurs changent à chaque série.</span></div>
+<nav class="nav" id="nav" aria-label="Questions"></nav>
+<main id="main"><p>Chargement des questions…</p></main>
 </div>
 
 <script>
-window.MathJax = {
-  tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
-  svg: { fontCache: 'global' },
-  startup: { typeset: false, ready() { MathJax.startup.defaultReady(); MathJax.startup.promise.then(() => typesetView()); } }
+window.MathJax={
+ tex:{inlineMath:[['$','$']],displayMath:[['$$','$$'],['\\[','\\]']],
+  macros:{vect:['\\overrightarrow{#1}',1],R:'\\mathbb{R}',e:'\\mathrm{e}'}},
+ options:{skipHtmlTags:['script','noscript','style','textarea']},
+ chtml:{scale:1.02},
+ startup:{typeset:false,ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{window.mjReady=true;if(window.mjRetype)window.mjRetype()})}}
 };
 </script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" async id="MathJax-script"></script>
+
 <script>
+{
 const R = String.raw;
 const rint = (a,b) => a + Math.floor(Math.random()*(b-a+1));
 const pick = a => a[Math.floor(Math.random()*a.length)];
@@ -410,8 +364,8 @@ function gLim0(ctx){
 }
 
 /* 13. Croissance comparée : on transforme l'expression, puis composition */
-function gCroiss(){
-  const k=rint(1,3), v=rint(1,4), kS = k===1 ? '' : `${k}`;
+function gCroiss(vs){
+  const k=rint(1,3), v=pick(vs), kS = k===1 ? '' : `${k}`;
   const brace = (Xx, FX, L, gx) => R`$$\left.\begin{aligned}&\lim_{x\to+\infty} ${Xx} = +\infty\\ &\underset{\text{Par croissance comparée}}{\lim_{X\to+\infty} ${FX} = ${L}}\end{aligned}\right\}\ \text{Par composition :}\ \lim_{x\to+\infty} ${gx} = ${L}$$`;
   let expr, res, expl, hint;
   if(v===1){ expr=R`\dfrac{\mathrm{e}^{${kS}\sqrt{x}}}{\sqrt{x}}`; res=PINF;
@@ -610,7 +564,7 @@ function gAsymPoly(c){
     hint:R`Cherche les limites en $-\infty$ et en $+\infty$. Une forme indéterminée avec une exponentielle se lève par croissance comparée.`,
     expl:R`<p><b>En $${inf}$.</b> Pour tout réel $x$ non nul, $${P}=x^2\left(${fac}\right)$.</p>$$${BR}\lim_{x\to${inf}}x^2&=+\infty\\ \lim_{x\to${inf}}${fac}&=1${ER}\ \text{Par produit :}\ \lim_{x\to${inf}}${P}=+\infty$$${s<0 ? R`$$${BR}&\lim_{x\to-\infty}-x=+\infty\\ &\lim_{X\to+\infty}\mathrm{e}^{X}=+\infty${ER}\ \text{Par composition :}\ \lim_{x\to-\infty}\mathrm{e}^{-x}=+\infty$$` : R`<p>De plus, $\lim\limits_{x\to+\infty}\mathrm{e}^{x}=+\infty$.</p>`}<p>Par produit, $\lim\limits_{x\to${inf}}f(x)=+\infty$ : pas d'asymptote horizontale en $${inf}$.</p>${s<0
  ? R`<p><b>En $+\infty$.</b> Pour tout réel $x$, $f(x)=\dfrac{x^2}{\mathrm{e}^{x}}${cf(F.b)}\dfrac{x}{\mathrm{e}^{x}}${F.cc>0?'+':'-'}\dfrac{${Math.abs(F.cc)}}{\mathrm{e}^{x}}$.</p><p>D'après les croissances comparées, $\lim\limits_{x\to+\infty}\dfrac{\mathrm{e}^{x}}{x^2}=+\infty$ et $\lim\limits_{x\to+\infty}\dfrac{\mathrm{e}^{x}}{x}=+\infty$, donc par quotient $\lim\limits_{x\to+\infty}\dfrac{x^2}{\mathrm{e}^{x}}=0$ et $\lim\limits_{x\to+\infty}\dfrac{x}{\mathrm{e}^{x}}=0$.</p><p>De plus $\lim\limits_{x\to+\infty}\mathrm{e}^{x}=+\infty$, donc $\lim\limits_{x\to+\infty}\dfrac{${Math.abs(F.cc)}}{\mathrm{e}^{x}}=0$.</p>`
- : R`<p><b>En $-\infty$.</b> Pour tout réel $x$, $f(x)=x^2\mathrm{e}^{x}${cf(F.b)}x\mathrm{e}^{x}${cf(F.cc)}\mathrm{e}^{x}$.</p><p>D'après les croissances comparées, $\lim\limits_{x\to-\infty}x^2\mathrm{e}^{x}=0$ et $\lim\limits_{x\to-\infty}x\mathrm{e}^{x}=0$. De plus $\lim\limits_{x\to-\infty}\mathrm{e}^{x}=0$.</p>`}<p>Par somme, $\lim\limits_{x\to${zero}}f(x)=0$ : la droite d'équation $y=0$ est asymptote horizontale à $\mathcal{C}_f$ en $${zero}$.</p><p>$f$ est définie et continue sur $\mathbb{R}$ : $\mathcal{C}_f$ n'admet pas d'asymptote verticale.</p><p>$\boxed{\mathcal{C}_f\text{ admet une seule asymptote : la droite d'équation }y=0\text{ en }${zero}}$</p>`};
+ : R`<p><b>En $-\infty$.</b> Pour tout réel $x$, $f(x)=x^2\mathrm{e}^{x}${cf(F.b)}x\mathrm{e}^{x}${cf(F.cc)}\mathrm{e}^{x}$.</p><p>D'après les croissances comparées, $\lim\limits_{x\to-\infty}x^2\mathrm{e}^{x}=0$ et $\lim\limits_{x\to-\infty}x\mathrm{e}^{x}=0$. De plus $\lim\limits_{x\to-\infty}\mathrm{e}^{x}=0$.</p>`}<p>Par somme, $\lim\limits_{x\to${zero}}f(x)=0$ : la droite d'équation $y=0$ est asymptote horizontale à $\mathcal{C}_f$ en $${zero}$.</p><p>$f$ est définie et continue sur $\mathbb{R}$ : $\mathcal{C}_f$ n'admet pas d'asymptote verticale.</p><p><b>Conclusion :</b> $\mathcal{C}_f$ admet une seule asymptote, la droite d'équation $y=0$, en $${zero}$.</p>`};
 }
 
 /* C5. Dérivée de e^{sx}(x^2+bx+c) */
@@ -917,155 +871,199 @@ function safe(gen, ctx){
   for(let t=0;t<40;t++){ const q=gen(ctx); if(q.parts) return q; const ts=q.opts.map(o=>o.t); if(new Set(ts).size===ts.length) return fixQ(q); }
   return fixQ(gen(ctx));
 }
-function buildSet(){
-  const g={t:pick(['A','B']), k:rint(1,3)}, s={v:pick([1,2]), k:rint(1,3)};
-  let p, q; do { p=nz(-3,3); q=nz(-2,4); } while(q<=p || p+q===0);
-  const tg=mkTang(); tg.horiz=Math.random()<1/3;   /* une seule lecture graphique : tangente horizontale (1 fois sur 3) ou tangente (AB) */
-  const c={p, q, s:pick([-1,-1,1]), deg2:Math.random()<.5};   /* deg2 : la question de dérivée porte sur le polynôme du second degré de la question précédente */
-  return [gFormule, gDefCroiss, gTaux, gPow, gLimQuot, gAsymV, gExpCont, gCroiss,
-          ()=>gDerSqrt(s), ()=>gLimRoot(s),
-          ()=>gAsymPoly(c), ()=>(c.deg2 ? gDerPoly(c) : gDerLin()),
-          ()=>gQuot(g), ()=>gLim0(g), gSqrtVar, gFFF, ()=>(tg.horiz ? gTangH(tg) : gTangS(tg))].map(f=>safe(f));
-}
-
-const LET = ["A","B","C","D"];
-let Q, N, perm, sel, answers, hints, cur, serie = 0;
-
 function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
-function newSet(){ Q = buildSet(); N = Q.length; serie++; reset(); }
-function reset(){
-  perm = Q.map(q => q.parts ? q.parts.map(p => shuffle(p.ch.map((_,i)=>i))) : shuffle(q.opts.map((_,i)=>i)));
-  sel = Q.map(q => q.parts ? Array(q.parts.length).fill(null) : null);
-  answers = Array(N).fill(null);
-  hints = Array(N).fill(false);
-  cur = 0; render();
-}
-const isOk = i => answers[i] !== null && (Q[i].parts ? answers[i].every((c,k) => Q[i].parts[k].ch[c].ok) : Q[i].opts[answers[i]].ok);
-const view = document.getElementById('view');
-const dots = document.getElementById('dots');
-const serieEl = document.getElementById('serie');
 
-function renderDots(){
-  let h = '';
-  for(let i=0;i<N;i++){
-    let c = 'dot';
-    if(answers[i]!==null) c += isOk(i) ? ' ok' : ' ko';
-    if(i===cur) c += ' cur';
-    h += `<button class="${c}" data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`;
-  }
-  h += `<button class="dot end${cur===N?' cur':''}" data-go="${N}">Bilan</button>`;
-  dots.innerHTML = h;
-  serieEl.textContent = `Série n° ${serie}`;
+/* ===== Questions de ce chapitre ===== */
+const LX=(d)=>R`\displaystyle\lim_{x\to ${d}}`, FIN='on ne peut pas conclure : c’est une forme indéterminée';
+function nDef(){ return { q:R`<p>Dire que $\displaystyle\lim_{x\to+\infty}f(x)=+\infty$ signifie que :</p>`,
+  opts:[{t:R`quel que soit le réel $A>0$, il existe un réel $x_0$ tel que, pour tout $x\geqslant x_0$, $f(x)>A$`,ok:true},
+   {t:R`il existe un réel $A>0$ et un réel $x_0$ tels que, pour tout $x\geqslant x_0$, $f(x)>A$`,why:R`Il faut dépasser <b>tous</b> les réels $A$, pas un seul.`},
+   {t:R`quel que soit le réel $A>0$, il existe un réel $x$ tel que $f(x)>A$`,why:R`Il ne suffit pas de dépasser $A$ une fois : il faut rester au-dessus de $A$ à partir de $x_0$.`},
+   {t:R`la fonction $f$ est croissante sur $\mathbb{R}$`,why:R`Une fonction croissante peut avoir une limite finie, par exemple $x\mapsto-\mathrm{e}^{-x}$ en $+\infty$.`}],
+  hint:R`Aussi grand que soit $A$, la courbe finit par rester au-dessus de la droite d'équation $y=A$.`,
+  expl:R`<p>C'est la définition du cours : quel que soit le réel $A>0$, il existe un réel $x_0$ tel que, pour tout $x\geqslant x_0$, $f(x)>A$.</p><p>Plus $A$ est grand, plus $x_0$ est grand en général.</p>`}; }
+function nLire(){ let a,l; do{a=nz(-4,5);l=nz(-4,5)}while(a===l); const s=pick([PINF,MINF]);
+  return { q:R`<p>On sait que $\displaystyle\lim_{x\to+\infty}f(x)=${l}$ et que $\displaystyle\lim_{\substack{x\to ${a}\\ \phantom{x}>\phantom{${a}}}}f(x)=${s}$. On en déduit que $\mathcal{C}_f$ admet pour asymptotes :</p>`,
+  opts:[{t:R`la droite d'équation $y=${l}$, horizontale, et la droite d'équation $x=${a}$, verticale`,ok:true},
+   {t:R`la droite d'équation $x=${l}$, verticale, et la droite d'équation $y=${a}$, horizontale`,why:R`C'est l'inverse : une limite finie en $+\infty$ donne une droite d'équation $y=\ldots$`},
+   {t:R`la droite d'équation $y=${l}$, horizontale, seulement`,why:R`Une limite infinie en $${a}$, même d'un seul côté, donne une asymptote verticale.`},
+   {t:R`la droite d'équation $x=${a}$, verticale, seulement`,why:R`La limite en $+\infty$ est un réel : il y a aussi une asymptote horizontale.`}],
+  hint:R`Limite finie en l'infini : asymptote horizontale. Limite infinie en un réel : asymptote verticale.`,
+  expl:R`<p>$\lim\limits_{x\to+\infty}f(x)=${l}$ : la droite d'équation $\boxed{y=${l}}$ est asymptote <b>horizontale</b> à $\mathcal{C}_f$ en $+\infty$.</p><p>La limite de $f$ en $${a}$ est infinie quand $x>${a}$ : la droite d'équation $\boxed{x=${a}}$ est asymptote <b>verticale</b> à $\mathcal{C}_f$.</p>`}; }
+function nCoupe(){ const l=nz(-3,5); return { q:R`<p>La droite d'équation $y=${l}$ est asymptote horizontale à $\mathcal{C}_f$ en $+\infty$. Laquelle de ces affirmations est certaine ?</p>`,
+  opts:[{t:R`$\displaystyle\lim_{x\to+\infty}f(x)=${l}$`,ok:true},
+   {t:R`La courbe $\mathcal{C}_f$ ne coupe jamais cette droite`,why:R`Une courbe peut couper son asymptote horizontale, et même une infinité de fois.`},
+   {t:R`La fonction $f$ est croissante`,why:R`$f$ peut se rapprocher de $${l}$ en décroissant, ou en oscillant.`},
+   {t:R`$\displaystyle\lim_{x\to-\infty}f(x)=${l}$`,why:R`L'asymptote est donnée en $+\infty$ : on ne sait rien en $-\infty$.`}],
+  hint:R`Reviens à la définition d'une asymptote horizontale en $+\infty$.`,
+  expl:R`<p>Par définition, la droite d'équation $y=${l}$ est asymptote horizontale à $\mathcal{C}_f$ en $+\infty$ si $\lim\limits_{x\to+\infty}f(x)=${l}$.</p><p><span class="att">Attention :</span> la courbe de $x\mapsto ${l}+\dfrac{\sin x}{x}$ admet cette asymptote en $+\infty$ et la coupe une infinité de fois.</p>`}; }
+function nFI(){
+  const f=pick([[R`x^2-x^3`,R`\infty-\infty`],[R`\dfrac{\mathrm{e}^{x}}{x}`,R`\dfrac{\infty}{\infty}`],[R`x\,\mathrm{e}^{-x}`,R`\infty\times0`],[R`\dfrac{x^2+1}{3x+2}`,R`\dfrac{\infty}{\infty}`],[R`\mathrm{e}^{x}-x`,R`\infty-\infty`]]);
+  const n=shuffle([[R`x^2+\mathrm{e}^{x}`,PINF],[R`\dfrac{\mathrm{e}^{-x}}{x}`,'0'],[R`(x+1)\,\mathrm{e}^{x}`,PINF],[R`-x^2-\sqrt{x}`,MINF],[R`\dfrac1x-\mathrm{e}^{x}`,MINF],[R`\dfrac{x^2}{\mathrm{e}^{-x}}`,PINF]]).slice(0,3);
+  return { q:R`<p>Quand $x$ tend vers $+\infty$, laquelle de ces expressions donne une forme indéterminée ?</p>`,
+  opts:[{t:m(f[0]),ok:true},...n.map(([t,r])=>({t:m(t),why:R`Les opérations sur les limites donnent directement $${r}$.`}))],
+  hint:R`Les quatre formes indéterminées : « $\infty-\infty$ », « $0\times\infty$ », « $\frac{\infty}{\infty}$ » et « $\frac00$ ».`,
+  expl:R`<p>$${f[0]}$ est de la forme « $${f[1]}$ » : c'est une forme indéterminée.</p><p>Les autres limites en $+\infty$ s'obtiennent directement par opérations :</p>`+n.map(([t,r])=>R`<p>• $${t}$ a pour limite $${r}$.</p>`).join('')}; }
+function nPoly(){ const n=pick([2,3]),a=nz(-4,4),b=Math.sign(a)*rint(1,6),c=nz(-9,9),pos=(n===2)===(a>0),res=pos?PINF:MINF,oth=pos?MINF:PINF;
+  const P=`${cx(a,`x^${n}`)}${st(b,n===3?'x^2':'x')}${sg(c)}`, br=R`${a}${b>0?'+':'-'}\dfrac{${Math.abs(b)}}{x}${c>0?'+':'-'}\dfrac{${Math.abs(c)}}{x^${n}}`;
+  return { q:R`<p>Calculer $${LX('-\\infty')}\left(${P}\right)$.</p>`,
+  opts:[{t:m(res),ok:true},{t:m(oth),why:R`Quand $x\to-\infty$, $x^${n}$ tend vers $${n===2?PINF:MINF}$. Applique ensuite la règle des signes avec $${a}$.`},{t:m('0'),why:R`Deux termes infinis de signes contraires ne se compensent pas forcément.`},{t:FIN,why:`Une forme indéterminée se lève : ici, on factorise par le terme de plus haut degré.`}],
+  hint:R`Factorise par $x^${n}$.`,
+  expl:R`<p>On a une forme « $\infty-\infty$ ». Je factorise par le terme de plus haut degré. Pour tout réel $x\neq0$ :</p>$$${P}=x^${n}\left(${br}\right)$$$$\left.\begin{aligned}&\lim_{x\to-\infty}x^${n}=${n===2?PINF:MINF}\\ &\lim_{x\to-\infty}\left(${br}\right)=${a}\end{aligned}\right\}\ \text{Par produit :}\ \boxed{\lim_{x\to-\infty}\left(${P}\right)=${res}}$$`}; }
+function nQuot(){ let a,c; do{a=nz(-5,6);c=rint(2,5)}while(a===c); const b=nz(-6,6),d=rint(1,9),D=pick([PINF,MINF]),l=fr(a,c),N=`${cx(a,'x^2')}${st(b)}`,De=`${c}x^2+${d}`;
+  return { q:R`<p>Que vaut $${LX(D)}\dfrac{${N}}{${De}}$ ?</p>`,
+  opts:[{t:m(l),ok:true},{t:m('1'),why:R`« $\frac{\infty}{\infty}$ » ne vaut pas $1$ : c'est une forme indéterminée.`},{t:m('0'),why:R`Le numérateur et le dénominateur ont le même degré : après simplification par $x^2$, il reste $${l}$.`},{t:m(a>0?PINF:MINF),why:R`Le dénominateur tend aussi vers $+\infty$, avec le même degré que le numérateur.`}],
+  hint:R`Factorise le numérateur et le dénominateur par $x^2$.`,
+  expl:R`<p>On a une forme « $\frac{\infty}{\infty}$ ». Pour tout réel $x\neq0$ :</p>$$\dfrac{${N}}{${De}}=\dfrac{x^2\left(${a}${b>0?'+':'-'}\frac{${Math.abs(b)}}{x}\right)}{x^2\left(${c}+\frac{${d}}{x^2}\right)}=\dfrac{${a}${b>0?'+':'-'}\frac{${Math.abs(b)}}{x}}{${c}+\frac{${d}}{x^2}}$$<p>Quand $x\to ${D}$, par somme, le numérateur tend vers $${a}$ et le dénominateur vers $${c}$. Par quotient, la limite est $\boxed{${l}}$.</p><p>La droite d'équation $y=${l}$ est asymptote horizontale à la courbe en $${D}$.</p>`}; }
+function nQuotExp(){ let a,b,c; do{a=rint(2,6);b=nz(-6,6);c=rint(1,4)}while(a*c===b); const p=Math.random()<.5,D=p?PINF:MINF,l=p?`${a}`:fr(b,c),o=p?fr(b,c):`${a}`,F=R`\dfrac{${a}\mathrm{e}^{x}${sg(b)}}{\mathrm{e}^{x}+${c}}`;
+  return { q:R`<p>Que vaut $${LX(D)}${F}$ ?</p>`,
+  opts:[{t:m(l),ok:true},{t:m(o),why:R`C'est la limite en $${p?MINF:PINF}$. Ici, $\mathrm{e}^{x}$ tend vers $${p?PINF:'0'}$.`},{t:m(p?PINF:MINF),why:p?R`Le dénominateur tend aussi vers $+\infty$ : il faut lever la forme indéterminée.`:R`Le numérateur et le dénominateur ont des limites finies.`},{t:m('0'),why:p?R`Le numérateur et le dénominateur sont du même ordre de grandeur que $\mathrm{e}^{x}$.`:R`$\mathrm{e}^{x}$ tend vers $0$, mais il reste les constantes $${b}$ et $${c}$.`}],
+  hint:p?R`Factorise par $\mathrm{e}^{x}$ en haut et en bas.`:R`Que vaut $\lim\limits_{x\to-\infty}\mathrm{e}^{x}$ ?`,
+  expl:p?R`<p>On a une forme « $\frac{\infty}{\infty}$ ». Je factorise par $\mathrm{e}^{x}$. Pour tout réel $x$ :</p>$$${F}=\dfrac{\mathrm{e}^{x}\left(${a}${b>0?'+':'-'}\frac{${Math.abs(b)}}{\mathrm{e}^{x}}\right)}{\mathrm{e}^{x}\left(1+\frac{${c}}{\mathrm{e}^{x}}\right)}=\dfrac{${a}${b>0?'+':'-'}\frac{${Math.abs(b)}}{\mathrm{e}^{x}}}{1+\frac{${c}}{\mathrm{e}^{x}}}$$<p>Comme $\lim\limits_{x\to+\infty}\mathrm{e}^{x}=+\infty$, par quotient et somme le numérateur tend vers $${a}$ et le dénominateur vers $1$. Par quotient, la limite est $\boxed{${a}}$.</p>`
+   :R`<p>$\lim\limits_{x\to-\infty}\mathrm{e}^{x}=0$ : il n'y a pas de forme indéterminée.</p><p>Par somme, le numérateur tend vers $${b}$ et le dénominateur vers $${c}$. Par quotient, la limite est $\boxed{${l}}$.</p>`}; }
+function nEnc(){ const a=rint(1,4),b=rint(2,5),f=`${cx(a)}+${b}\\cos x`;
+  return { q:R`<p>On considère $f$ définie sur $\mathbb{R}$ par $f(x)=${f}$. Quelle est la limite de $f$ en $+\infty$ ?</p>`,
+  opts:[{t:R`$+\infty$, car pour tout réel $x$, $f(x)\geqslant ${cx(a)}-${b}$`,ok:true},{t:R`$+\infty$, car pour tout réel $x$, $f(x)\leqslant ${cx(a)}+${b}$`,why:R`L'inégalité est vraie, mais elle ne permet pas de conclure : pour montrer que la limite est $+\infty$, il faut <b>minorer</b> $f(x)$.`},{t:R`$f$ n'a pas de limite, car $\cos x$ n'en a pas`,why:R`$\cos x$ reste entre $-1$ et $1$ : on peut encadrer $f(x)$.`},{t:R`$${a}$, d'après le théorème d'encadrement`,why:R`$${cx(a)}$ tend vers $+\infty$ : la limite ne peut pas être finie.`}],
+  hint:R`Pour tout réel $x$, $-1\leqslant\cos x\leqslant1$.`,
+  expl:R`<p>Pour tout réel $x$, $\cos x\geqslant-1$, donc $${b}\cos x\geqslant-${b}$ et $f(x)\geqslant ${cx(a)}-${b}$.</p><p>Or $\lim\limits_{x\to+\infty}\left(${cx(a)}-${b}\right)=+\infty$.</p><p>D'après le théorème de minoration, $\boxed{\lim\limits_{x\to+\infty}f(x)=+\infty}$.</p>`}; }
+function nGend(){ const a=nz(-4,5),f=R`\dfrac{${cx(a)}+\sin x}{x}`;
+  return { q:R`<p>On considère $f$ définie sur $\left]0\,;+\infty\right[$ par $f(x)=${f}$. La limite de $f$ en $+\infty$ :</p>`,
+  opts:[{t:R`vaut $${a}$`,ok:true},{t:R`vaut $${a+1}$`,why:R`$\dfrac{\sin x}{x}$ tend vers $0$, pas vers $1$, quand $x$ tend vers $+\infty$.`},{t:R`n'existe pas, car $\sin x$ n'a pas de limite`,why:R`$\sin x$ est divisé par $x$, qui tend vers $+\infty$ : on encadre.`},{t:R`vaut $${a>0?PINF:MINF}$`,why:R`Le dénominateur tend aussi vers $+\infty$.`}],
+  hint:R`Écris $f(x)=${a}+\dfrac{\sin x}{x}$, puis encadre.`,
+  expl:R`<p>Pour tout réel $x>0$, $f(x)=${a}+\dfrac{\sin x}{x}$. De plus $-1\leqslant\sin x\leqslant1$ et $x>0$, donc :</p>$$-\dfrac1x\leqslant\dfrac{\sin x}{x}\leqslant\dfrac1x$$<p>Or $\lim\limits_{x\to+\infty}-\dfrac1x=\lim\limits_{x\to+\infty}\dfrac1x=0$. D'après le théorème d'encadrement, $\lim\limits_{x\to+\infty}\dfrac{\sin x}{x}=0$.</p><p>Par somme, $\boxed{\lim\limits_{x\to+\infty}f(x)=${a}}$.</p>`}; }
+function nIneg(){ const u=Math.random()<.5,L=u?PINF:MINF,s=u?LE:GE;
+  return { q:R`<p>Pour tout réel $x>0$, $f(x)${s} g(x)$, et $\displaystyle\lim_{x\to+\infty}g(x)=${L}$. Que peut-on en déduire ?</p>`,
+  opts:[{t:R`On ne peut pas conclure sur la limite de $f$ en $+\infty$`,ok:true},{t:R`$\displaystyle\lim_{x\to+\infty}f(x)=${L}$, par comparaison`,why:R`L'inégalité est dans le mauvais sens : pour conclure, il faudrait $f(x)${u?GE:LE} g(x)$.`},{t:R`$\displaystyle\lim_{x\to+\infty}f(x)=${u?MINF:PINF}$, par comparaison`,why:R`Rien ne l'impose : $f=g$ convient, et sa limite est $${L}$.`},{t:R`$f$ a une limite finie en $+\infty$`,why:R`Rien ne l'impose : $f=g$ convient, et sa limite est $${L}$.`}],
+  hint:R`Cherche des exemples de fonctions $f$ avec $g(x)=${u?'x':'-x'}$.`,
+  expl:R`<p>Avec $g(x)=${u?'x':'-x'}$, les fonctions $x\mapsto ${u?'x':'-x'}$, $x\mapsto0$ et $x\mapsto ${u?'-x':'x'}$ vérifient toutes $f(x)${s} g(x)$ pour $x>0$. Leurs limites en $+\infty$ sont $${L}$, $0$ et $${u?MINF:PINF}$.</p><p>À retenir : on <b>minore</b> par une fonction qui tend vers $+\infty$, on <b>majore</b> par une fonction qui tend vers $-\infty$.</p>`}; }
+function nSomme(){ const n=rint(1,3),k=rint(2,6),xn=n===1?'x':`x^${n}`,f=R`\mathrm{e}^{x}-${k}${xn}`;
+  return { q:R`<p>Que vaut $${LX('+\\infty')}\left(${f}\right)$ ?</p>`,
+  opts:[{t:m(PINF),ok:true},{t:m(MINF),why:R`C'est l'exponentielle qui l'emporte sur $${k}${xn}$.`},{t:m('0'),why:R`« $\infty-\infty$ » ne vaut pas $0$ : c'est une forme indéterminée.`},{t:FIN,why:R`Une forme indéterminée se lève : factorise par $${xn}$.`}],
+  hint:R`Factorise par $${xn}$ pour faire apparaître $\dfrac{\mathrm{e}^{x}}{${xn}}$.`,
+  expl:R`<p>On a une forme « $\infty-\infty$ ». Pour tout réel $x>0$ :</p>$$${f}=${xn}\left(\dfrac{\mathrm{e}^{x}}{${xn}}-${k}\right)$$<p>Par croissance comparée, $\lim\limits_{x\to+\infty}\dfrac{\mathrm{e}^{x}}{${xn}}=+\infty$, donc par somme $\lim\limits_{x\to+\infty}\left(\dfrac{\mathrm{e}^{x}}{${xn}}-${k}\right)=+\infty$.</p><p>De plus, $\lim\limits_{x\to+\infty}${xn}=+\infty$. Par produit, $\boxed{\lim\limits_{x\to+\infty}\left(${f}\right)=+\infty}$.</p>`}; }
+function nMoins(){ const a=nz(-4,4),b=nz(-6,6),f=R`\left(${lin(a,b)}\right)\mathrm{e}^{x}`;
+  return { q:R`<p>Que vaut $${LX('-\\infty')}${f}$ ?</p>`,
+  opts:[{t:m('0'),ok:true},{t:m(a>0?MINF:PINF),why:R`Le facteur $${lin(a,b)}$ a bien cette limite, mais $\mathrm{e}^{x}$ tend vers $0$ et l'emporte.`},{t:m(`${b}`),why:R`$\mathrm{e}^{x}$ tend vers $0$ en $-\infty$, pas vers $1$.`},{t:FIN,why:R`Une forme indéterminée se lève : développe, puis utilise $\lim\limits_{x\to-\infty}x\,\mathrm{e}^{x}=0$.`}],
+  hint:R`Développe pour faire apparaître $x\,\mathrm{e}^{x}$.`,
+  expl:R`<p>On a une forme « $\infty\times0$ ». Pour tout réel $x$, je développe :</p>$$${f}=${a===1?'':a===-1?'-':a}x\,\mathrm{e}^{x}${b>0?'+':'-'}${Math.abs(b)===1?'':Math.abs(b)}\mathrm{e}^{x}$$<p>Par croissance comparée, $\lim\limits_{x\to-\infty}x\,\mathrm{e}^{x}=0$. De plus $\lim\limits_{x\to-\infty}\mathrm{e}^{x}=0$.</p><p>Par produit et somme, la limite est $\boxed{0}$ : la droite d'équation $y=0$ est asymptote horizontale à la courbe en $-\infty$.</p>`}; }
+const THEMES=['Définitions et asymptotes','Opérations et formes indéterminées','Limite en un réel','Comparaison et encadrement','Croissances comparées'];
+function buildSet(){
+  let p,q; do{p=nz(-3,3);q=nz(-2,4)}while(q<=p||p+q===0);
+  const c={p,q,s:pick([-1,1])};
+  return [[0,'Définition d’une limite',nDef],[0,'Interpréter des limites',nLire],[0,'Asymptote horizontale',nCoupe],[0,'Limite et interprétation',gAsymH],
+   [1,'Reconnaître une forme indéterminée',nFI],[1,'Polynôme',nPoly],[1,'Quotient de polynômes',nQuot],[1,'Quotient avec l’exponentielle',nQuotExp],
+   [2,'Quotient, d’un côté',gLimQuot],[2,'Asymptote verticale',gAsymV],[2,'Limite en 0',()=>gLim0({t:'B',k:rint(1,3)})],
+   [3,'Théorème de minoration',nEnc],[3,'Théorème d’encadrement',nGend],[3,'Une inégalité dans le bon sens',nIneg],
+   [4,'Quotient et exponentielle',()=>gCroiss([3,4])],[4,'Différence',nSomme],[4,'Produit en −∞',nMoins],[4,'Asymptotes d’une courbe',()=>gAsymPoly(c)]].map(mk);
 }
+const CHAP='(chapitre 3)';
 
-function renderMulti(i){
-  const q = Q[i], done = answers[i] !== null, cs = done ? answers[i] : sel[i];
-  const rows = q.parts.map((p,k) => {
-    const bs = perm[i][k].map(ci => { const c = p.ch[ci]; let cls = 'pch';
-      if(done){ if(c.ok) cls += ' good'; else if(cs[k]===ci) cls += ' bad'; else cls += ' dim'; } else if(cs[k]===ci) cls += ' sel';
-      return `<button class="${cls}" data-part="${k}" data-ch="${ci}" ${done?'disabled':''}>${c.t}</button>`; }).join('');
-    return `<div class="part"><span class="lab">${p.label}</span>${bs}</div>`; }).join('');
-  const nb = done ? q.parts.filter((p,k) => !p.ch[cs[k]].ok).length : 0;
-  const fb = done ? `<div class="panel feedback"><h3>Correction</h3><p class="verdict ${nb?'ko':'ok'}">${nb ? `${nb} formule${nb>1?'s':''} fausse${nb>1?'s':''} sur ${q.parts.length}.` : 'Toutes les formules sont justes.'}</p><p>${q.expl}</p></div>` : '';
-  const hint = (hints[i] && !done) ? `<div class="panel hint"><h3>Indice</h3><p>${q.hint}</p></div>` : '';
-  view.innerHTML = `
-    <div class="qhead"><span class="qnum">Question ${i+1} / ${N}</span><span class="chip">${q.theme}</span></div>
-    <div class="prompt">${q.q}</div>
-    <div class="parts">${rows}</div>
-    ${hint}${fb}
-    <div class="actions">
-      <button class="btn" data-hint ${done||hints[i]?'disabled':''}>Un indice</button>
-      <span class="spacer"></span>
-      <button class="btn" data-prev ${i===0?'disabled':''}>Précédente</button>
-      ${done ? '' : `<button class="btn primary" data-validate ${cs.every(v=>v!==null)?'':'disabled'}>Valider</button>`}
-      <button class="btn${done?' primary':''}" data-next>${i===N-1?'Voir le bilan':'Suivante'}</button>
-    </div>`;
+/* espaces insécables devant ? ! : ; » et après «, hors des formules */
+const insec=s=>typeof s!=='string'?s:s.split(/(\$\$[\s\S]*?\$\$|\$[^$]*\$|<[^>]*>)/).map((t,i)=>i%2?t:t.replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0')).join('');
+function mk([th,ti,f]){const q=safe(f);q.th=th;q.ti=ti;for(const k of ['q','hint','expl'])q[k]=insec(q[k]);if(q.opts)q.opts.forEach(o=>{o.t=insec(o.t);o.why=insec(o.why)});return q}
+/* ---------- état ---------- */
+const L='ABCD',$=id=>document.getElementById(id);
+let Q=[],N=0,order=[],ans=[],sel=[],aide=[],cur=0,view='q',pool=null,serie=0;
+function ouvrir(only){
+ pool=only||null;
+ Q.forEach((q,i)=>{if(!only||only.includes(i)){order[i]=q.parts?q.parts.map(p=>shuffle(p.ch.map((_,j)=>j))):shuffle(q.opts.map((_,j)=>j));sel[i]=q.parts?q.parts.map(()=>null):null;ans[i]=null;aide[i]=false}});
+ cur=only?only[0]:0;view='q';render();
 }
-function renderQuestion(i){
-  if(Q[i].parts) return renderMulti(i);
-  const q = Q[i], a = answers[i], done = a !== null;
-  const opts = perm[i].map((oi, k) => {
-    const o = q.opts[oi];
-    let cls = 'opt';
-    if(done){ if(o.ok) cls += ' good'; else if(oi===a) cls += ' bad'; else cls += ' dim'; }
-    const why = (done && oi===a && !o.ok) ? `<span class="why">${o.why}</span>` : '';
-    return `<button class="${cls}" data-pick="${oi}" ${done?'disabled':''}><span class="l">${LET[k]}</span><span class="t">${o.t}${why}</span></button>`;
-  }).join('');
-  const fb = done ? `<div class="panel feedback"><h3>Correction</h3><p class="verdict ${isOk(i)?'ok':'ko'}">${isOk(i)?'Bonne réponse.':'Ce n’est pas la bonne réponse.'}</p><p>${q.expl}</p></div>` : '';
-  const hint = (hints[i] && !done) ? `<div class="panel hint"><h3>Indice</h3><p>${q.hint}</p></div>` : '';
-  view.innerHTML = `
-    <div class="qhead"><span class="qnum">Question ${i+1} / ${N}</span><span class="chip">${q.theme}</span></div>
-    <div class="prompt">${q.q}</div>
-    <div class="opts" role="group" aria-label="Réponses">${opts}</div>
-    ${hint}${fb}
-    <div class="actions">
-      <button class="btn" data-hint ${done||hints[i]?'disabled':''}>Un indice</button>
-      <span class="spacer"></span>
-      <button class="btn" data-prev ${i===0?'disabled':''}>Précédente</button>
-      <button class="btn primary" data-next>${i===N-1?'Voir le bilan':'Suivante'}</button>
-    </div>`;
+function nouvelle(){Q=buildSet();N=Q.length;serie++;ouvrir()}
+const juste=i=>ans[i]!=null&&(Q[i].parts?ans[i].every((c,k)=>Q[i].parts[k].ch[c].ok):!!Q[i].opts[ans[i]].ok);
+let mjq=Promise.resolve();
+function typeset(el){
+ if(!window.mjReady)return;
+ mjq=mjq.then(()=>{if(!el.isConnected)return;MathJax.typesetClear([el]);return MathJax.typesetPromise([el])}).catch(e=>console.error(e));
 }
-
-function renderSummary(){
-  const answered = answers.filter(a=>a!==null).length;
-  const score = Q.reduce((s,_,i)=>s+(isOk(i)?1:0),0);
-  const themes = {};
-  Q.forEach((q,i)=>{ themes[q.theme] ??= {t:0,ok:0}; themes[q.theme].t++; if(isOk(i)) themes[q.theme].ok++; });
-  const rows = Object.entries(themes).map(([k,v])=>`
-    <div class="trow"><span>${k}</span><span class="bar"><i style="width:${Math.round(100*v.ok/v.t)}%"></i></span><span class="n">${v.ok}/${v.t}</span></div>`).join('');
-  const missed = Q.map((q,i)=>i).filter(i=>answers[i]!==null && !isOk(i));
-  const todo = Q.map((q,i)=>i).filter(i=>answers[i]===null);
-  const r = score/N;
-  let msg;
-  if(answered < N) msg = `Il reste ${N-answered} question${N-answered>1?'s':''} sans réponse.`;
-  else if(r >= .85) msg = 'Très bien : tu es prêt·e pour le contrôle. Fais une nouvelle série pour vérifier que ce n’était pas un coup de chance.';
-  else if(r >= .6) msg = 'C’est en bonne voie. Reprends les thèmes les plus faibles ci-dessous, puis fais une nouvelle série.';
-  else msg = 'Reprends le cours sur les thèmes les plus faibles, relis les corrections, puis fais une nouvelle série : les valeurs changeront.';
-  view.innerHTML = `
-    <div class="qhead"><span class="qnum">Bilan</span></div>
-    <div class="score"><span class="big">${score} / ${N}</span><span class="sub">${msg}</span></div>
-    <h2>Par thème</h2>
-    <div class="themes">${rows}</div>
-    ${missed.length?`<h2>À revoir</h2><div class="missed">${missed.map(i=>`<button data-go="${i}">Question ${i+1} · ${Q[i].theme}</button>`).join('')}</div>`:''}
-    ${todo.length?`<p class="foot">Sans réponse : ${todo.map(i=>i+1).join(', ')}.</p>`:''}
-    <div class="actions"><span class="spacer"></span><button class="btn" data-reset>Refaire cette série</button><button class="btn primary" data-new>Nouvelle série</button></div>`;
+window.mjRetype=()=>typeset($('main'));
+function nav(){
+ let h='';
+ THEMES.forEach((t,k)=>{
+  h+=`<div class="grp"><b>${t}</b><div class="dots">`;
+  Q.forEach((q,i)=>{if(q.th!==k)return;
+   h+=`<button class="dot ${ans[i]==null?'':juste(i)?'ok':'ko'} ${i===cur&&view==='q'?'cur':''}" data-q="${i}" aria-label="Question ${i+1}">${i+1}</button>`});
+  h+='</div></div>'});
+ $('nav').innerHTML=h;$('serie').textContent=`Série n° ${serie}`;
 }
-
+function choix(q,done){
+ if(q.parts){
+  const cs=done?ans[cur]:sel[cur];
+  return '<div class="parts">'+q.parts.map((p,k)=>`<div class="part"><span class="lab">${p.label}</span>`+order[cur][k].map(j=>{
+   let c='';if(done)c=p.ch[j].ok?'good':j===cs[k]?'bad':'';else if(cs[k]===j)c='sel';
+   return `<button class="pch ${c}" data-p="${k}" data-c="${j}" aria-pressed="${cs[k]===j}" ${done?'disabled':''}>${p.ch[j].t}</button>`}).join('')+'</div>').join('')+'</div>';
+ }
+ return '<div class="opts">'+order[cur].map((oi,pos)=>{const o=q.opts[oi],a=ans[cur];
+  const c=done?(o.ok?'good':oi===a?'bad':''):'';
+  return `<button class="opt ${c}" data-o="${oi}" ${done?'disabled':''}><span class="l">${L[pos]}</span><span class="c">${o.t}${done&&oi===a&&!o.ok?`<span class="why">${o.why}</span>`:''}</span></button>`}).join('')+'</div>';
+}
 function render(){
-  renderDots();
-  if(cur===N) renderSummary(); else renderQuestion(cur);
-  typesetView();
+ nav();
+ const m=$('main');
+ if(view==='end'){m.innerHTML=endHtml();typeset(m);return}
+ const q=Q[cur],done=ans[cur]!=null,ok=juste(cur),left=seq().filter(i=>ans[i]==null).length;
+ const verd=ok?(q.parts?'Toutes les formules sont justes.':'Bonne réponse.'):q.parts?(n=>`${n} formule${n>1?'s fausses':' fausse'} sur ${q.parts.length}.`)(ans[cur]?ans[cur].filter((c,k)=>!q.parts[k].ch[c].ok).length:0):'Ce n’est pas la bonne réponse.';
+ m.innerHTML=`<section class="box" aria-live="polite">
+  <div class="bt"><span class="sq"></span><span class="k">Question ${cur+1}</span><span class="t">(${q.ti})</span></div>
+  <div class="stem">${q.q}</div>
+  ${choix(q,done)}
+  ${!done&&aide[cur]?`<div class="aide"><b>Indice.</b> ${q.hint}</div>`:''}
+  ${done?`<p class="verdict ${ok?'ok':'ko'}">${verd}</p><div class="cor"><h3>Correction</h3>${/^\s*<p/.test(q.expl)?q.expl:`<p>${q.expl}</p>`}</div>`:''}
+  ${done?'':`<div class="sous">${q.parts?`<button class="btn p" id="val" ${sel[cur].every(v=>v!=null)?'':'disabled'}>Valider</button>`:''}${aide[cur]?'':'<button class="btn" id="aide">Un indice</button>'}</div>`}
+ </section>
+ <div class="bar">
+  <button class="btn" id="prev" ${prevIdx()==null?'disabled':''}>← Précédente</button>
+  ${left===0?`<button class="btn p" id="fin">Voir mon bilan</button>`:`<button class="btn p" id="next" ${nextIdx()==null?'disabled':''}>Suivante →</button>`}
+ </div>
+ <p class="hint">Réponds avec les touches A, B, C, D ; passe d'une question à l'autre avec les flèches ← et →.</p>`;
+ typeset(m);
 }
-function typesetView(){
-  if(window.MathJax && MathJax.typesetPromise){
-    try{ MathJax.typesetClear([view]); }catch(e){}
-    MathJax.typesetPromise([view]).catch(()=>{});
-  }
+function seq(){return pool||Q.map((_,i)=>i)}
+function prevIdx(){const s=seq(),k=s.indexOf(cur);return k>0?s[k-1]:null}
+function nextIdx(){const s=seq(),k=s.indexOf(cur);return k<s.length-1?s[k+1]:null}
+function endHtml(){
+ const s=seq(),sc=s.filter(juste).length,wrong=s.filter(i=>!juste(i));
+ let th='';
+ THEMES.forEach((t,k)=>{const ids=s.filter(i=>Q[i].th===k);if(!ids.length)return;
+  const g=ids.filter(juste).length;
+  th+=`<div class="th"><span>${t}</span><span class="m"><i style="width:${100*g/ids.length}%"></i></span><span>${g} / ${ids.length}</span></div>`});
+ const msg=sc===s.length?'Tout est juste : les méthodes du chapitre sont acquises.':sc>=0.75*s.length?'Bon travail. Relis les corrections des questions manquées.':sc>=0.5*s.length?'Des bases solides, mais plusieurs méthodes sont à revoir dans le cours.':`Reprends le cours ${CHAP} puis refais le QCM.`;
+ return `<section class="box">
+  <div class="bt"><span class="sq"></span><span class="k">Bilan</span>${pool?'<span class="t">(questions revues)</span>':''}</div>
+  <p class="score">${sc}<small> / ${s.length}</small></p>
+  <p>${msg}</p>
+  ${th}
+  ${wrong.length?`<p style="margin-top:16px"><b>Questions à revoir :</b></p><ul class="miss">${wrong.map(i=>`<li><a data-go="${i}">Question ${i+1} — ${Q[i].ti}</a></li>`).join('')}</ul>`:''}
+ </section>
+ <div class="bar">
+  ${wrong.length?`<button class="btn p" id="redo">Refaire mes erreurs</button>`:''}
+  <button class="btn" data-new>Nouvelle série : ${N} questions, autres valeurs</button>
+ </div>`;
 }
-function go(i){ cur = Math.max(0, Math.min(N, i)); render(); window.scrollTo({top:0, behavior:'smooth'}); }
-function pick1(oi){ if(cur<N && answers[cur]===null){ answers[cur]=oi; render(); } }
-
-document.addEventListener('click', e => {
-  const b = e.target.closest('button'); if(!b) return;
-  if(b.dataset.part!==undefined){ if(cur<N && answers[cur]===null){ sel[cur][+b.dataset.part] = +b.dataset.ch; render(); } }
-  else if(b.hasAttribute('data-validate')){ if(sel[cur].every(v=>v!==null)){ answers[cur] = sel[cur].slice(); render(); } }
-  else if(b.dataset.go!==undefined) go(+b.dataset.go);
-  else if(b.dataset.pick!==undefined) pick1(+b.dataset.pick);
-  else if(b.hasAttribute('data-next')) go(cur+1);
-  else if(b.hasAttribute('data-prev')) go(cur-1);
-  else if(b.hasAttribute('data-hint')){ hints[cur]=true; render(); }
-  else if(b.hasAttribute('data-reset')) reset();
-  else if(b.hasAttribute('data-new')) newSet();
+function answer(oi){if(view!=='q'||ans[cur]!=null||Q[cur].parts||oi==null)return;ans[cur]=oi;render()}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,a');if(!t)return;
+ if('new' in t.dataset){nouvelle();window.scrollTo({top:0});return}
+ if(t.dataset.q!=null){cur=+t.dataset.q;view='q';if(pool&&!pool.includes(cur))pool=null;render();return}
+ if(t.dataset.o!=null){answer(+t.dataset.o);return}
+ if(t.dataset.p!=null){sel[cur][+t.dataset.p]=+t.dataset.c;render();return}
+ if(t.dataset.go!=null){cur=+t.dataset.go;view='q';pool=null;render();window.scrollTo({top:0});return}
+ if(t.id==='val'){ans[cur]=sel[cur].slice();render()}
+ if(t.id==='aide'){aide[cur]=true;render()}
+ if(t.id==='prev'){const p=prevIdx();if(p!=null){cur=p;render()}}
+ if(t.id==='next'){const n=nextIdx();if(n!=null){cur=n;render();window.scrollTo({top:0})}}
+ if(t.id==='fin'){view='end';render();window.scrollTo({top:0})}
+ if(t.id==='redo'){ouvrir(seq().filter(i=>!juste(i)))}
 });
-document.addEventListener('keydown', e => {
-  if(e.altKey||e.ctrlKey||e.metaKey) return;
-  const idx = LET.indexOf(e.key.toUpperCase());
-  if(idx>=0 && cur<N && !Q[cur].parts && answers[cur]===null){ pick1(perm[cur][idx]); }
-  else if(e.key==='ArrowRight' && cur<N) go(cur+1);
-  else if(e.key==='ArrowLeft' && cur>0) go(cur-1);
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ const k=e.key.toUpperCase();
+ if(view==='q'&&L.includes(k)&&k.length===1){if(!Q[cur].parts)answer(order[cur][L.indexOf(k)]);return}
+ if(e.key==='ArrowRight'){const n=nextIdx();if(view==='q'&&n!=null){cur=n;render()}}
+ if(e.key==='ArrowLeft'){const p=prevIdx();if(view==='q'&&p!=null){cur=p;render()}}
 });
-newSet();
+nouvelle();
+}
 </script>
-<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
 </body>
 </html>
