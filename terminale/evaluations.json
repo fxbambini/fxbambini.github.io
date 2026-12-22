@@ -1,107 +1,129 @@
 {
-  "communs": {
-    "titre": "DST et bacs blancs",
-    "evaluations": [
-      {
-        "titre": "DST 1",
-        "fichier": "communs/dst-1",
-        "date": "6 novembre",
-        "duree": "2\u00a0h",
-        "note": "commun à tous",
-        "themes": "Suites, Python"
-      },
-      {
-        "titre": "Bac blanc 1",
-        "fichier": "communs/bac-blanc-1"
-      },
-      {
-        "titre": "Bac blanc 2",
-        "fichier": "communs/bac-blanc-2"
-      }
-    ]
+  "groupes": {
+    "MATHS2": "groupe du lundi matin",
+    "MATHS4": "groupe du lundi après-midi"
   },
-  "interrogations": {
-    "titre": "Interrogations en classe",
-    "groupes": {
-      "MATHS2": "groupe du lundi matin",
-      "MATHS4": "groupe du lundi après-midi"
+  "tableaux": [
+    {
+      "titre": "DST et bacs blancs",
+      "fond": true,
+      "lignes": [
+        {
+          "titre": "DST 1",
+          "themes": "Suites, Python",
+          "groupes": {
+            "MATHS2": {
+              "date": "6 novembre",
+              "fichier": "communs/dst-1"
+            },
+            "MATHS4": {
+              "date": "6 novembre",
+              "fichier": "communs/dst-1"
+            }
+          }
+        },
+        {
+          "titre": "Bac blanc 1",
+          "groupes": {
+            "MATHS2": {
+              "date": "15 janvier",
+              "fichier": "maths2/bac-blanc-1"
+            },
+            "MATHS4": {
+              "date": "14 janvier",
+              "fichier": "maths4/bac-blanc-1"
+            }
+          }
+        },
+        {
+          "titre": "Bac blanc 2",
+          "groupes": {
+            "MATHS2": {
+              "date": "À venir",
+              "fichier": "maths2/bac-blanc-2"
+            },
+            "MATHS4": {
+              "date": "À venir",
+              "fichier": "maths4/bac-blanc-2"
+            }
+          }
+        }
+      ]
     },
-    "liste": [
-      {
-        "titre": "Interrogation 1",
-        "themes": "Récurrence, suites",
-        "duree": "1\u00a0h",
-        "groupes": {
-          "MATHS2": {
-            "date": "15 septembre",
-            "fichier": "maths2/interrogation-1"
-          },
-          "MATHS4": {
-            "date": "16 septembre",
-            "fichier": "maths4/interrogation-1"
+    {
+      "titre": "Interrogations en classe",
+      "lignes": [
+        {
+          "titre": "Interrogation 1",
+          "themes": "Récurrence, suites",
+          "groupes": {
+            "MATHS2": {
+              "date": "15 septembre",
+              "fichier": "maths2/interrogation-1"
+            },
+            "MATHS4": {
+              "date": "16 septembre",
+              "fichier": "maths4/interrogation-1"
+            }
+          }
+        },
+        {
+          "titre": "Interrogation 2",
+          "themes": "Limites de suites",
+          "groupes": {
+            "MATHS2": {
+              "date": "2 octobre",
+              "fichier": "maths2/interrogation-2"
+            },
+            "MATHS4": {
+              "date": "30 septembre",
+              "fichier": "maths4/interrogation-2"
+            }
+          }
+        },
+        {
+          "titre": "Interrogation 3",
+          "themes": "Limites de suites, Python",
+          "groupes": {
+            "MATHS2": {
+              "date": "13 octobre",
+              "fichier": "maths2/interrogation-3"
+            },
+            "MATHS4": {
+              "date": "14 octobre",
+              "fichier": "maths4/interrogation-3"
+            }
+          }
+        },
+        {
+          "titre": "Interrogation 4",
+          "themes": "Limites de fonctions, dérivation",
+          "groupes": {
+            "MATHS2": {
+              "date": "20 novembre",
+              "fichier": "maths2/interrogation-4"
+            },
+            "MATHS4": {
+              "date": "18 novembre",
+              "fichier": "maths4/interrogation-4"
+            }
+          }
+        },
+        {
+          "titre": "Interrogation 5",
+          "themes": "Fonctions, géométrie dans l’espace",
+          "groupes": {
+            "MATHS2": {
+              "date": "11 décembre",
+              "fichier": "maths2/interrogation-5"
+            },
+            "MATHS4": {
+              "date": "9 décembre",
+              "fichier": "maths4/interrogation-5"
+            }
           }
         }
-      },
-      {
-        "titre": "Interrogation 2",
-        "themes": "Limites de suites",
-        "duree": "1\u00a0h",
-        "groupes": {
-          "MATHS2": {
-            "date": "2 octobre",
-            "fichier": "maths2/interrogation-2"
-          },
-          "MATHS4": {
-            "date": "30 septembre",
-            "fichier": "maths4/interrogation-2"
-          }
-        }
-      },
-      {
-        "titre": "Interrogation 3",
-        "themes": "Limites de suites, Python",
-        "duree": "1\u00a0h",
-        "groupes": {
-          "MATHS2": {
-            "date": "13 octobre",
-            "fichier": "maths2/interrogation-3"
-          },
-          "MATHS4": {
-            "date": "14 octobre",
-            "fichier": "maths4/interrogation-3"
-          }
-        }
-      },
-      {
-        "titre": "Interrogation 4",
-        "themes": "Limites de fonctions, dérivation",
-        "duree": "1\u00a0h",
-        "groupes": {
-          "MATHS2": {
-            "date": "20 novembre",
-            "fichier": "maths2/interrogation-4"
-          },
-          "MATHS4": {
-            "date": "18 novembre",
-            "fichier": "maths4/interrogation-4"
-          }
-        }
-      },
-      {
-        "titre": "Interrogation 5",
-        "themes": "Fonctions, géométrie dans l’espace",
-        "duree": "1\u00a0h",
-        "groupes": {
-          "MATHS2": {
-            "date": "11 décembre",
-            "fichier": "maths2/interrogation-5"
-          },
-          "MATHS4": {
-            "date": "9 décembre",
-            "fichier": "maths4/interrogation-5"
-          }
-        }
-      }
-    ]
-  }
+      ]
+    }
+  ]
 }
