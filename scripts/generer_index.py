@@ -490,7 +490,7 @@ def parcoursup(dossier):
         for f in l["filieres"]:
             nom, detail = (f, "") if isinstance(f, str) else (f[0], f' <small>maths {e(f[1].replace("; ", " · "))}</small>')
             k = conf["niveaux"].index(niv[nom][0]) + 1 if nom in niv else 0
-            puces += (f'<span data-n="{k}" data-f="{e(nom)}" title="{e(niv[nom][0])}"><i aria-hidden="true"></i>{e(nom)}{detail}'
+            puces += (f'<span data-n="{k}" data-f="{e(nom)}" title="{e(niv[nom][0])}"><i aria-hidden="true"></i>{e(nom)}{detail} <b>{niv[nom][2]} %</b>'
                       f'<em class="cache"> ({e(niv[nom][0].lower())})</em></span>' if k else f"<span>{e(nom)}{detail}</span>")
         quand = ", ".join("{} {}".format(*jour(x["date"])) for x in l.get("jpo", []))
         lignes.append(f'<li data-f="{e(" ".join(noms))}" data-p="{int(l["lieu"].startswith("Paris"))}"><div><b>{e(l["nom"])}</b> <small>{e(l["lieu"])}</small></div>'
@@ -539,6 +539,7 @@ def parcoursup(dossier):
     <details class="encart rub"><summary><h3>CPGE</h3></summary><div class="contenu">
       {bloc("Les filières et les lycées", f'''<div class="filtres" role="group" aria-label="Filtrer les lycées">{boutons}<button class="b lieu" type="button" aria-pressed="false">Paris seulement</button></div>
         <div class="filtres niveaux" role="group" aria-label="Filtrer par sélectivité">{niveaux}</div>
+        <p class="note">Le pourcentage indique la part des admis qui ont eu une mention très bien au bac (Parcoursup 2025).</p>
         <p class="note compte" aria-live="polite"></p>
         <ul class="lycees">{"".join(lignes)}</ul>''', True)}
       {bloc("Journées portes ouvertes 2027", f'''<ol class="jpo">{"".join(jpo)}</ol>
@@ -844,7 +845,7 @@ MODELE = """<!DOCTYPE html>
   .niveaux i, .puces i {{ display:inline-block; width:.7rem; height:.7rem; margin-right:.4rem; border-radius:50%; background:var(--n); }}
   .niveaux [aria-pressed=true] i {{ box-shadow:0 0 0 2px var(--carte); }}
   [data-n="1"] {{ --n:light-dark(#7a1fc2, #c58cff); }} [data-n="2"] {{ --n:light-dark(#dc2626, #ff6b6b); }} [data-n="3"] {{ --n:light-dark(#f5b400, #ffd23f); }} [data-n="4"] {{ --n:light-dark(#16935a, #4cd694); }}
-  .puces [hidden] {{ display:none; }}
+  .puces [hidden] {{ display:none; }} .puces b {{ margin-left:.15rem; font-size:.93em; font-weight:600; }}
   .cache {{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }}
   .note.compte {{ margin:.7rem 0 .3rem; }}
   .lycees li {{ display:grid; grid-template-columns:17rem 1fr 7.5rem; gap:.3rem 1rem; align-items:center; margin:0; padding:.5rem 0; border-top:1px solid var(--c-trait); }}
