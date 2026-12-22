@@ -47,7 +47,7 @@ NIVEAUX = {
     "troisieme": "Troisième",
 }
 # section -> dossier contenant chapitres.json et les fichiers des chapitres
-DOSSIERS = {"Terminale": Path("terminale")}
+DOSSIERS = {"Terminale": Path("terminale"), "Troisième": Path("troisieme")}
 VISIBLES = 2  # nombre de chapitres affichés avant le bouton
 AUTRES = "Autres"
 MASQUER = "masquer"
@@ -155,19 +155,26 @@ def deroule(niveau, racine, depots):
     par_nom = {d["nom"]: d for d in depots}
     utilises, blocs = set(), []
 
+    def pages(liste):
+        """Pages d'autres dépôts : "depot", ou {"depot": …, "page": …, "nom": …}."""
+        liens = []
+        for q in (x if isinstance(x, dict) else {"depot": x} for x in liste):
+            utilises.add(q["depot"])
+            d = par_nom.get(q["depot"])
+            if d:
+                liens.append((q.get("nom") or d["titre"], d["url"] + q.get("page", "")))
+        return liens
+
     for numero, c in enumerate(conf["chapitres"], 1):
-        # un QCM : "depot", ou {"depot": …, "nom": …} pour afficher un autre nom
         d = c["dossier"]
-        qcm = [q if isinstance(q, dict) else {"depot": q} for q in c.get("qcm", [])]
-        utilises.update(q["depot"] for q in qcm)
         bcor, panneau = corrections(racine, d)
         boutons = [
             bouton("Cours", fichiers(racine, d, "cours.pdf")),
             bouton("Exercices", fichiers(racine, d, "exercices.pdf")),
             bcor,
-            bouton("QCM", [(q.get("nom") or par_nom[q["depot"]]["titre"], par_nom[q["depot"]]["url"])
-                     for q in qcm if q["depot"] in par_nom], False),
-            bouton("Animations du cours", fichiers(racine, d, "animations/*.html", c.get("noms", {})), False),
+            bouton("QCM", pages(c.get("qcm", [])), False),
+            bouton("Animations du cours", pages(c.get("animations", []))
+                   + fichiers(racine, d, "animations/*.html", c.get("noms", {})), False),
         ]
         suite = ' class="suite"' if numero > VISIBLES else ""
         blocs.append(

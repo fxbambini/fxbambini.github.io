@@ -1,0 +1,132 @@
+{
+  "titre": "Troisième",
+  "annee": "2026-2027",
+  "chapitres": [
+    {
+      "dossier": "01-arithmetique",
+      "titre": "Arithmétique et calculs",
+      "qcm": []
+    },
+    {
+      "dossier": "02-thales-pythagore",
+      "titre": "Théorèmes de Thalès et de Pythagore",
+      "qcm": []
+    },
+    {
+      "dossier": "03-calcul-litteral",
+      "titre": "Calcul littéral",
+      "qcm": [
+        {
+          "depot": "dev-interro",
+          "nom": "Interro blanche : développer et réduire"
+        },
+        {
+          "depot": "factorisation",
+          "page": "entrainement-factorisation.html",
+          "nom": "Entraînement factorisation"
+        },
+        {
+          "depot": "identite-rmq",
+          "nom": "Identités remarquables"
+        }
+      ],
+      "animations": [
+        {
+          "depot": "factorisation",
+          "nom": "Factorisation pas à pas"
+        },
+        {
+          "depot": "factorisation-a2-b2",
+          "nom": "Factoriser avec a² − b²"
+        }
+      ]
+    },
+    {
+      "dossier": "04-trigonometrie",
+      "titre": "Trigonométrie : cosinus, sinus et tangente d’un angle aigu",
+      "qcm": [],
+      "animations": [
+        {
+          "depot": "trigo-longueur",
+          "nom": "Calculer une longueur, pas à pas"
+        },
+        {
+          "depot": "trigo-angle",
+          "nom": "Calculer un angle, pas à pas"
+        }
+      ]
+    },
+    {
+      "dossier": "05-equations",
+      "titre": "Équations et inéquations",
+      "qcm": []
+    },
+    {
+      "dossier": "06-fonctions",
+      "titre": "Fonction numérique",
+      "qcm": [
+        {
+          "depot": "qcm-fonctions-3e",
+          "nom": "QCM fonctions"
+        }
+      ]
+    },
+    {
+      "dossier": "07-triangles",
+      "titre": "Triangles égaux – Triangles semblables – Agrandissement / réduction",
+      "qcm": []
+    },
+    {
+      "dossier": "08-transformations",
+      "titre": "Symétries, translation et rotation",
+      "qcm": []
+    },
+    {
+      "dossier": "09-racines-puissances",
+      "titre": "Racines carrées et puissances",
+      "qcm": []
+    },
+    {
+      "dossier": "10-homotheties",
+      "titre": "Homothéties",
+      "qcm": []
+    },
+    {
+      "dossier": "11-fonctions-affines",
+      "titre": "Fonctions affines et linéaires",
+      "qcm": []
+    },
+    {
+      "dossier": "12-pourcentages",
+      "titre": "Pourcentages et ratio",
+      "qcm": [
+        {
+          "depot": "maths-3e",
+          "page": "pourcentages-test.html",
+          "nom": "Entraînement pourcentages"
+        }
+      ]
+    },
+    {
+      "dossier": "13-statistiques",
+      "titre": "Statistiques",
+      "qcm": []
+    },
+    {
+      "dossier": "14-probabilites",
+      "titre": "Probabilités",
+      "qcm": [
+        {
+          "depot": "maths-3e",
+          "page": "probas-test.html",
+          "nom": "Test du cours : probabilités"
+        }
+      ]
+    },
+    {
+      "dossier": "15-espace",
+      "titre": "Géométrie dans l’espace",
+      "qcm": []
+    }
+  ]
+}
