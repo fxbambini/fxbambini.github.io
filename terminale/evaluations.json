@@ -2,7 +2,6 @@
   "rubriques": [
     {
       "titre": "DST et bacs blancs",
-      "note": "Communs à tous les groupes",
       "large": true,
       "evaluations": [
         {
@@ -10,6 +9,7 @@
           "fichier": "communs/dst-1",
           "date": "vendredi 6 novembre 2026",
           "duree": "2 h",
+          "groupes": "commun à tous les groupes",
           "themes": "Suites : récurrence, convergence, suite auxiliaire géométrique, limites ; Python"
         },
         {

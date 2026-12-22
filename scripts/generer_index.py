@@ -257,15 +257,15 @@ def evaluations(niveau, racine, ident):
         cartes = []
         for v in r["evaluations"]:
             sujet, corrige = (racine / "evaluations" / f'{v["fichier"]}-{t}.pdf' for t in ("sujet", "corrige"))
-            quand = " · ".join(v[k] for k in ("date", "duree") if v.get(k)) or "À venir"
+            quand = " · ".join(v[k] for k in ("date", "duree", "groupes") if v.get(k)) or "À venir"
             nom = f'{v["titre"]} {"" if r.get("large") else r["titre"]}'.strip()
             themes = f'<p class="themes">{e(v["themes"])}</p>' if v.get("themes") else ""
             boutons = (pdf("Sujet", sujet, f"{nom} : sujet") + pdf("Corrigé", corrige, f"{nom} : corrigé")
                        if v.get("date") or sujet.exists() else "")
             cartes.append(f'        <li{"" if boutons else " class=avenir"}><h4>{e(v["titre"])}</h4><p class="quand">{e(quand)}</p>'
                           f'{themes}' + (f'<div class="bs">{boutons}</div>' if boutons else "") + "</li>")
-        return (f'      <div class="groupe{" large" if r.get("large") else ""}"><h3>{e(r["titre"])} '
-                f'<small>{e(r["note"])}</small></h3>\n        <ul>\n' + "\n".join(cartes) + "\n        </ul></div>")
+        return (f'      <div class="groupe{" large" if r.get("large") else ""}"><h3>{e(r["titre"])}'
+                + (f' <small>{e(r["note"])}</small>' if r.get("note") else "") + '</h3>\n        <ul>\n' + "\n".join(cartes) + "\n        </ul></div>")
 
     conf = json.loads(f.read_text(encoding="utf-8"))
     return (debut + '    <div class="groupes">\n' + "\n".join(map(bloc, conf["rubriques"]))
