@@ -1138,6 +1138,7 @@ function gCubeDot(){ const [s,t]=pick([['AB','HC'],['AB','AG'],['AC','AG'],['AC'
 
 /* ===== Python : bloc de code (les signes < et > sont protégés) ===== */
 const py=t=>`<pre><code>${t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</code></pre>`;
+const src=t=>`<p class="src">Question inspirée du bac : ${t}.</p>`;
 
 /* espaces insécables devant ? ! : ; » et après «, hors des formules */
 const insec=s=>typeof s!=='string'?s:s.split(/(\$\$[\s\S]*?\$\$|\$[^$]*\$|<[^>]*>)/).map((t,i)=>i%2?t:t.replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0')).join('');

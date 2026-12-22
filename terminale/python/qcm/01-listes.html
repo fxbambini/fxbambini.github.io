@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="qcm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Python : les listes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/qcm.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Python : les listes</h1>
+<span class="sub">Terminale spécialité · lire, modifier, construire et parcourir une liste</span>
+</header>
+<div class="serie"><span id="serie"></span><button class="btn" data-new>Nouvelle série</button><span>Les questions changent à chaque série.</span></div>
+<nav class="nav" id="nav" aria-label="Questions"></nav>
+<main id="main"><p>Chargement des questions…</p></main>
+</div>
+<script src="../../../style/qcm.js"></script>
+<script>
+QCM({chap:'et le mémento Python',lien:'<a href="../memento.pdf">le mémento Python</a>.',serie(){
+const n=rint(4,7), S=n*(n-1)/2, L0=[...Array(n).keys()], pas=rint(2,4), k=rint(5,8), but=2+pas*k, nb=rint(8,15), a=rint(2,4);
+const termes='def liste_termes(n):\n    L = []\n    u = 1\n    for i in range(n):\n';
+const T=shuffle([3,5,8,11,14,17,20]).slice(0,5), r=rint(1,3), lg=rint(5,8), T2=shuffle([2,4,6,7,9,12,13,15]).slice(0,lg), x1=rint(15,19), x2=rint(1,4), z=rint(2,4), T3=shuffle([...Array(z).fill(1),2,3,3,5]), T4=shuffle([1,2,3,4,5,6]).slice(0,4), s4=T4.reduce((x,y)=>x+y), T5=shuffle([4,7,8,9,12,13,15,18]).slice(0,6), c5=T5.filter(x=>x>=10).length, p=rint(3,5), q0=rint(20,60), li=l=>`<code>[${l.join(', ')}]</code>`;
+return [
+['Lire une liste',3,[
+{ti:'Premier élément d’une liste',s:`Que renvoie l'instruction <code>Nombres[0]</code> ?`+py(`Nombres = [${a}, ${a+3}, ${a+6}, ${a+9}, ${a+12}]\nNombres[0]`),rep:[`${a}`],
+ c:`<p>L'indice 0 désigne le <b>premier</b> élément de la liste, ici <code>${a}</code>. En Python, on commence toujours à 0.</p>`},
+{ti:'Dernier élément d’une liste',s:`Que renvoie l'instruction <code>Jours[-1]</code> ?`+py(`Jours = ["lundi", "mardi",\n         "mercredi", "jeudi",\n         "vendredi", "samedi",\n         "dimanche"]\nJours[-1]`),rep:['dimanche'],
+ c:`<p>L'indice <code>-1</code> désigne le <b>dernier</b> élément de la liste, ici <code>dimanche</code>.</p>`},
+{ti:'Élément d’indice donné',s:`Que renvoie l'instruction <code>L[${r}]</code> ?`+py(`L = [${T.join(', ')}]\nL[${r}]`),
+ rep:[`${T[r]}`],
+ c:`<p>Les indices commencent à 0 : <code>L[0]</code> est le premier élément, donc <code>L[${r}]</code> est le ${r+1}<sup>e</sup>, ici <code>${T[r]}</code>.</p>`},
+{ti:'Longueur d’une liste',s:`Que renvoie l'instruction <code>len(L)</code> ?`+py(`L = [${T2.join(', ')}]\nlen(L)`),
+ rep:[`${lg}`],
+ c:`<p><code>len(L)</code> donne le nombre d'éléments de la liste, ici ${lg}.</p><p><span class="att">Attention :</span> le dernier élément a pour indice ${lg-1}, car on commence à 0.</p>`}]],
+['Modifier une liste',2,[
+{ti:'Ajouter un élément',s:`Quelle instruction permet d'ajouter l'élément <code>x</code> à la fin de la liste <code>L</code> ?`,
+ o:['<code>L.append(x)</code>','<code>L.add(x)</code>','<code>L.push(x)</code>','<code>append(L, x)</code>'],
+ c:`<p>On utilise <code>L.append(x)</code>. C'est une méthode : elle s'écrit après la liste, avec un point.</p>`},
+{ti:'Suite d’instructions',s:`Que contient la liste <code>L</code> après ces instructions ?`+py(`L = [5, 8, 12]\nL.append(${x1})\nL.remove(8)\nL.insert(1, ${x2})`),
+ o:[`${li([5,x2,12,x1])}`,`${li([x2,5,12,x1])}`,`${li([5,x2,8,12,x1])}`,`${li([x1,5,x2,12])}`],
+ c:`<p>J'écris la liste après chaque ligne :</p><p>• <code>L.append(${x1})</code> ajoute ${x1} à la fin : ${li([5,8,12,x1])}<br>• <code>L.remove(8)</code> retire l'élément 8 : ${li([5,12,x1])}<br>• <code>L.insert(1, ${x2})</code> insère ${x2} au rang 1, donc en deuxième position : ${li([5,x2,12,x1])}</p>`},
+{ti:'Compter dans une liste',s:`Que renvoie l'instruction <code>L.count(1)</code> ?`+py(`L = [${T3.join(', ')}]\nL.count(1)`),
+ rep:[`${z}`],
+ c:`<p><code>L.count(1)</code> donne le nombre de fois où 1 apparaît dans la liste, ici ${z}.</p><p>Ce n'est ni la position de 1, ni l'élément d'indice 1.</p>`}]],
+['Construire une liste',3,[
+{ti:'Construire une liste',s:`Quelle liste <code>L</code> obtient-on avec cette boucle ?`+py(`L = []\nfor i in range(5):\n    L.append(${a} * i)`),
+ o:[[0,1,2,3,4].map(i=>a*i),[1,2,3,4,5].map(i=>a*i),[0,1,2,3,4],[0,1,2,3,4,5].map(i=>a*i)].map(l=>`<code>[${l.join(', ')}]</code>`),
+ c:`<p><code>range(5)</code> donne 0, 1, 2, 3 et 4. On ajoute <code>${a} * i</code> à chaque tour, donc ${[0,1,2,3].map(i=>a*i).join(', ')} et ${4*a}.</p>`},
+{une:[{ti:'Termes d’une suite',s:R`On considère la suite définie par $u_0=1$ et, pour tout entier naturel $n$, $u_{n+1}=u_n+7$. La fonction doit renvoyer la liste des $n$ premiers termes. Quelle ligne est <b>incorrecte</b> ?`+py(termes+'        L.append(u)\n        u = u + 7\n    return L'),
+ o:['Aucune ligne n’est incorrecte','<code>L = []</code>','<code>u = 1</code>','<code>L.append(u)</code>'],
+ c:`<p>Le code est correct : <code>liste_termes(5)</code> renvoie <code>[1, 8, 15, 22, 29]</code>.</p><p>C'est la structure attendue : on ajoute <code>u</code> à la liste <b>avant</b> de calculer le terme suivant.</p>`},
+ {ti:'Trouver l’erreur',s:`Cette fonction doit renvoyer les premiers termes d'une suite, mais elle contient une erreur. Laquelle ?`+py(termes+'        L.append(n)\n        u = u / (1 + u)\n    return L'),
+ o:['On ajoute <code>n</code> à la liste au lieu de <code>u</code>','L’indentation est mauvaise','Il manque un <code>return</code>','<code>range(n)</code> devrait être <code>range(0, n)</code>'],
+ c:`<p><code>L.append(n)</code> ajoute toujours la même valeur, l'argument <code>n</code>, au lieu du terme <code>u</code>. Il faut écrire <code>L.append(u)</code>.</p><p><code>range(n)</code> et <code>range(0, n)</code> donnent les mêmes valeurs.</p>`}]},
+{une:[{ti:'Nombre de termes',s:`Combien d'éléments contient la liste renvoyée par <code>liste_termes(${nb})</code> ?`+py(termes+'        L.append(u)\n        u = u + 2\n    return L'),rep:[`${nb}`],
+ c:`<p>La boucle <code>for i in range(${nb})</code> tourne ${nb} fois, donc on exécute ${nb} fois <code>L.append(u)</code> : la liste contient ${nb} éléments.</p><p>Ce sont les termes de $u_0$ à $u_{${nb-1}}$.</p>`},
+ {ti:'Nombre de termes',s:`Combien d'éléments contient la liste renvoyée par <code>termes(${q0})</code> ?`+py('def termes(n):\n    u = 1\n    L = [u]\n    for i in range(n):\n        u = 0.5 * u + 3\n        L.append(u)\n    return L'),
+ rep:[`${q0+1}`],
+ c:`<p>La liste contient déjà un élément <b>avant</b> la boucle : <code>L = [u]</code>. La boucle en ajoute ${q0}, donc la liste contient ${q0+1} éléments : les termes de $u_0$ à $u_{${q0}}$.</p>`+src('Polynésie, 17 juin 2025')}]},
+{ti:'L’ordre des lignes',s:R`On considère la suite définie par $u_0=${a}$ et, pour tout entier naturel $n$, $u_{n+1}=u_n+5$. Que renvoie <code>termes(3)</code> ?`+py(`def termes(n):\n    L = []\n    u = ${a}\n    for i in range(n):\n        u = u + 5\n        L.append(u)\n    return L`),
+ o:[`${li([a+5,a+10,a+15])}`,`${li([a,a+5,a+10])}`,`${li([a,a+5,a+10,a+15])}`,`${li([a+5,a+10])}`],
+ c:`<p>À chaque tour, on calcule le terme suivant <b>avant</b> de l'ajouter à la liste. Le premier élément ajouté est donc $u_1=${a+5}$, et $u_0=${a}$ n'est pas dans la liste.</p><p>Pour obtenir les 3 premiers termes, il faut échanger les deux lignes de la boucle.</p>`},
+{ti:'Le bon nombre de tours',s:R`On considère la suite définie par $p_1=1$ et, pour tout entier naturel $n\geqslant1$, $p_{n+1}=0{,}3\,p_n+0{,}6$. La fonction doit renvoyer la liste des $n$ premiers termes. Par quoi faut-il compléter la ligne 4 ?`+py('1  def repas(n):\n2      p = 1\n3      L = [p]\n4      for k in ............ :\n5          p = 0.3 * p + 0.6\n6          L.append(p)\n7      return L'),
+ o:[`<code>range(1, n)</code>`,`<code>range(n)</code>`,`<code>range(1, n+1)</code>`,`<code>range(n+1)</code>`],
+ c:R`<p>La liste contient déjà $p_1$ avant la boucle. Il reste $n-1$ termes à ajouter, donc la boucle doit faire $n-1$ tours.</p><p><code>range(1, n)</code> donne les valeurs $1$, $2$, …, $n-1$ : cela fait bien $n-1$ tours.</p><p><code>range(n)</code> et <code>range(1, n+1)</code> font $n$ tours : la liste aurait un terme de trop.</p>`+src('Amérique du Sud, 13 novembre 2025')},
+{ti:'Liste de sommes',s:R`Une suite $(u_n)$ est définie par $u_0=2$ et, pour tout entier naturel $n$, $u_{n+1}=0{,}5\,u_n+3$. On pose $S_n=u_0^2+u_1^2+\ldots+u_{n-1}^2$. La fonction doit renvoyer la liste $S_1,S_2,\ldots,S_p$. Par quoi faut-il compléter la ligne 6 ?`+py('1  def sommes(p):\n2      u = 2\n3      S = 0\n4      L = []\n5      for i in range(p):\n6          S = ............\n7          u = 0.5 * u + 3\n8          L.append(S)\n9      return L'),
+ o:[`<code>S + u**2</code>`,`<code>u**2</code>`,`<code>S + u</code>`,`<code>(S + u)**2</code>`],
+ c:R`<p>À chaque tour, on ajoute le carré du terme suivant à la somme déjà calculée : <code>S = S + u**2</code>.</p><p>Avec <code>S = u**2</code>, on perdrait la somme précédente : la liste contiendrait seulement les carrés.</p><p>On calcule <code>S</code> <b>avant</b> de changer <code>u</code> : au premier tour, on ajoute bien $u_0^2$.</p>`+src('Amérique du Nord, 21 mai 2026')}]],
+['Parcourir une liste',2,[
+{ti:'Parcourir les éléments',s:`Que renvoie <code>total([${T4.join(', ')}])</code> ?`+py('def total(L):\n    s = 0\n    for x in L:\n        s = s + x\n    return s'),
+ rep:[`${s4}`],
+ c:`<p>Avec <code>for x in L</code>, <code>x</code> prend successivement les valeurs des <b>éléments</b> de la liste, pas leurs indices. La fonction renvoie leur somme : $${T4.join('+')}=${s4}$.</p>`},
+{ti:'Parcourir avec un test',s:`Que renvoie <code>mystere([${T5.join(', ')}])</code> ?`+py('def mystere(L):\n    c = 0\n    for x in L:\n        if x >= 10:\n            c = c + 1\n    return c'),
+ rep:[`${c5}`],
+ c:`<p>Le compteur <code>c</code> augmente de 1 chaque fois qu'un élément est supérieur ou égal à 10. Ici, il s'agit de ${T5.filter(x=>x>=10).join(', ')} : la fonction renvoie ${c5}.</p>`},
+{ti:'Tester l’ordre des termes',s:R`La fonction <code>suite(n)</code> renvoie la liste des $n$ premiers termes d'une suite $(u_n)$. On exécute <code>mystere(1000)</code> et on obtient 1. Que peut-on en déduire ?`+py('def mystere(n):\n    L = suite(n)\n    c = 1\n    for i in range(n - 1):\n        if L[i] > L[i + 1]:\n            c = 0\n    return c'),
+ o:[`Les 1000 premiers termes sont rangés dans l’ordre croissant`,`On a démontré que la suite $(u_n)$ est croissante`,`Les 1000 premiers termes sont rangés dans l’ordre décroissant`,`La suite $(u_n)$ converge vers 1`],
+ c:R`<p>La variable <code>c</code> passe à 0 dès qu'un terme est strictement supérieur au suivant. Comme la fonction renvoie 1, cela n'arrive jamais : chaque terme est inférieur ou égal au suivant.</p><p><span class="att">Attention :</span> le programme ne teste que les 1000 premiers termes. On peut <b>conjecturer</b> que la suite est croissante, mais ce n'est pas une démonstration.</p>`+src('Polynésie, 2 septembre 2025')},
+{ti:'Simuler au hasard',s:R`La fonction ci-dessous simule la transmission d'une donnée égale à 0 ou à 1, qui passe de machine en machine. L'instruction <code>rand()</code> renvoie un nombre au hasard dans l'intervalle $\left[0\,;1\right[$. Quel est le rôle des lignes 5 et 6 ?`+py('1  def simulation(n):\n2      d = 1\n3      L = [d]\n4      for k in range(n):\n5          if rand() < 0.1:\n6              d = 1 - d\n7          L.append(d)\n8      return L'),
+ o:[`À chaque transmission, la donnée change avec une probabilité de 0,1`,`À chaque transmission, la donnée change avec une probabilité de 0,9`,`La donnée diminue de 0,1 à chaque transmission`,`La donnée est tirée au hasard entre 0 et 1 à chaque transmission`],
+ c:R`<p>Le nombre <code>rand()</code> est inférieur à 0,1 avec une probabilité de 0,1. Dans ce cas seulement, on exécute la ligne 6.</p><p><code>d = 1 - d</code> change 1 en 0 et 0 en 1 : la donnée est transmise avec une erreur. Sinon, elle ne change pas.</p>`+src('Polynésie, 18 juin 2025')}]]
+];
+}});
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="qcm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Python : les boucles for</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/qcm.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Python : les boucles for</h1>
+<span class="sub">Terminale spécialité · fonctions, range, suites et sommes</span>
+</header>
+<div class="serie"><span id="serie"></span><button class="btn" data-new>Nouvelle série</button><span>Les questions changent à chaque série.</span></div>
+<nav class="nav" id="nav" aria-label="Questions"></nav>
+<main id="main"><p>Chargement des questions…</p></main>
+</div>
+<script src="../../../style/qcm.js"></script>
+<script>
+QCM({chap:'et le mémento Python',lien:'<a href="../memento.pdf">le mémento Python</a>.',serie(){
+const n=rint(4,7), S=n*(n-1)/2, L0=[...Array(n).keys()], pas=rint(2,4), k=rint(5,8), but=2+pas*k, nb=rint(8,15), a=rint(2,4);
+const termes='def liste_termes(n):\n    L = []\n    u = 1\n    for i in range(n):\n';
+const d=rint(2,4), e=d+rint(3,5), N=rint(3,5), F=[...Array(N).keys()].map(i=>i+1), fa=F.reduce((x,y)=>x*y), m1=rint(4,6), t1=1+m1*(m1-1)/2, a0=pick([3,4]), j=rint(1,2), f1=x=>x*x-2*x+2, uj=j===1?f1(a0):f1(f1(a0)), seq=(x,y)=>Array.from({length:y-x},(_,i)=>x+i).join(', ');
+return [
+['Fonctions',2,[
+{ti:'Définir une fonction',s:R`Quel mot-clé Python permet de définir une fonction ?`,
+ o:['<code>def</code>','<code>function</code>','<code>func</code>','<code>define</code>'],
+ c:`<p>Une fonction Python se déclare avec <code>def nom_fonction(arguments):</code></p>`},
+{ti:'Renvoyer un résultat',s:R`Quel mot-clé permet à une fonction de renvoyer un résultat ?`,
+ o:['<code>return</code>','<code>print</code>','<code>yield</code>','<code>out</code>'],
+ c:`<p><code>return</code> renvoie une valeur. <code>print</code>, lui, ne fait qu'afficher : ce n'est pas la même chose.</p>`},
+{une:[{ti:'Appeler une fonction',s:`On a écrit la fonction suivante. Pour la tester avec la valeur ${n}, que suffit-il de taper dans la console Capytale ?`+py('def carre(x):\n    return x * x'),
+ o:[`<code>carre(${n})</code>`,`<code>print(carre(${n}))</code>`,`<code>carre = ${n}</code>`,`<code>return carre(${n})</code>`],
+ c:`<p>Dans la console Capytale, on tape simplement <code>carre(${n})</code> : le résultat, ${n*n}, s'affiche automatiquement. Le <code>print</code> est inutile.</p>`},
+ {ti:'Appeler une fonction',s:`Une fonction <code>ma_fonction</code> est définie avec <code>def</code> et <code>return</code>. Quelle est la bonne façon de l'utiliser dans la console Capytale ?`,
+ o:['<code>ma_fonction(5)</code>','<code>print(ma_fonction(5))</code>','<code>return ma_fonction(5)</code>','<code>def ma_fonction(5)</code>'],
+ c:`<p>Dans Capytale, il suffit d'écrire <code>ma_fonction(5)</code> : le résultat s'affiche automatiquement. Le <code>print</code> est superflu et alourdit le code.</p>`}]}]],
+['L’instruction range',2,[
+{ti:'Valeurs prises par i',s:`Dans la boucle <code>for i in range(${d}, ${e}):</code>, quelles sont les valeurs prises par <code>i</code> ?`,
+ o:[`${seq(d,e)}`,`${seq(d,e+1)}`,`${seq(d+1,e+1)}`,`${seq(0,e)}`],
+ c:`<p><code>range(a, b)</code> commence à <code>a</code> et s'arrête à <code>b-1</code> : la borne de fin est toujours <b>exclue</b>.</p><p>Ici, <code>i</code> prend les valeurs ${seq(d,e)}.</p>`},
+{ti:'Nombre de tours',s:`Combien de fois la boucle <code>for i in range(${d}, ${e}):</code> s'exécute-t-elle ?`,
+ rep:[`${e-d}`],
+ c:`<p><code>i</code> prend les valeurs ${seq(d,e)}, soit $${e}-${d}=${e-d}$ valeurs : la boucle s'exécute ${e-d} fois.</p>`},
+{ti:'Somme de carrés',s:R`Une pyramide de $n$ étages contient $1^2+2^2+\ldots+n^2$ boules. Par quoi faut-il compléter la ligne 3 ?`+py('1  def pyramide(n):\n2      S = 0\n3      for i in ............ :\n4          S = S + i**2\n5      return S'),
+ o:[`<code>range(1, n+1)</code>`,`<code>range(1, n)</code>`,`<code>range(n)</code>`,`<code>range(n**2)</code>`],
+ c:R`<p><code>i</code> doit prendre les valeurs $1$, $2$, …, $n$. La borne de fin est exclue : il faut écrire <code>range(1, n+1)</code>.</p><p>Avec <code>range(1, n)</code> ou <code>range(n)</code>, <code>i</code> s'arrête à $n-1$ : il manque l'étage du bas, qui contient $n^2$ boules.</p>`+src('Polynésie, 5 septembre 2024')}]],
+['Exécuter une boucle',3,[
+{ti:'Somme avec une boucle',s:`Que renvoie <code>somme(${n})</code> ?`+py('def somme(n):\n    s = 0\n    for i in range(n):\n        s = s + i\n    return s'),rep:[`${S}`],
+ c:`<p><code>range(${n})</code> donne les valeurs ${L0.join(', ')}. La somme vaut $${L0.join('+')}=${S}$.</p><p><span class="att">Attention :</span> <code>range(n)</code> s'arrête à $n-1$ : le nombre $n$ n'en fait <b>pas</b> partie.</p>`},
+{ti:'Que fait ce programme ?',s:`Que renvoie <code>mystere(${N})</code> ?`+py('def mystere(n):\n    f = 1\n    for k in range(1, n+1):\n        f = f * k\n    return f'),
+ rep:[`${fa}`],
+ c:`<p><code>k</code> prend les valeurs ${F.join(', ')}. À chaque tour, on multiplie <code>f</code> par <code>k</code> :</p><p>$${F.map(String).join('\\times')}=${fa}$.</p><p>Cette fonction calcule le produit des entiers de $1$ à $n$, noté $n!$.</p>`+src('Polynésie, 16 juin 2026')},
+{ti:'Suivre une variable',s:`Que renvoie <code>terme(${m1})</code> ?`+py('def terme(N):\n    U = 1\n    for i in range(N):\n        U = U + i\n    return U'),
+ rep:[`${t1}`],
+ c:`<p>On part de <code>U = 1</code>, puis on ajoute successivement ${seq(0,m1)}.</p><p>$1+${Array.from({length:m1},(_,i)=>i).join('+')}=${t1}$.</p><p>Au premier tour, <code>i</code> vaut 0 : <code>U</code> ne change pas.</p>`+src('Asie, 10 juin 2024')},
+{ti:'Termes d’une suite récurrente',s:`Que renvoie <code>u(${a0}, ${j})</code> ?`+py('def u(a, n):\n    x = a\n    for k in range(n):\n        x = x**2 - 2*x + 2\n    return x'),
+ rep:[`${uj}`],
+ c:`<p>On part de $x=${a0}$ et la boucle fait ${j} tour${j>1?'s':''}.</p><p>• Premier tour : $${a0}^2-2\\times${a0}+2=${f1(a0)}$.${j>1?`<br>• Deuxième tour : $${f1(a0)}^2-2\\times${f1(a0)}+2=${uj}$.`:''}</p>`+src('Métropole, 20 juin 2024')}]],
+['Suites et sommes',3,[
+{ti:'Compléter le calcul d’un terme',s:R`Un bassin est vide au départ. Chaque heure, il perd 10 % de son contenu, puis on y verse 5 litres. Le volume après $n$ heures est donc donné par $V_0=0$ et $V_{n+1}=0{,}9\,V_n+5$. Par quoi faut-il compléter la ligne 4 ?`+py('1  def volume(n):\n2      v = 0\n3      for k in range(n):\n4          v = ............\n5      return v'),
+ o:[`<code>0.9 * v + 5</code>`,`<code>0.9 * n + 5</code>`,`<code>0.9 * k + 5</code>`,`<code>v + 0.9 * v + 5</code>`],
+ c:R`<p>La variable <code>v</code> contient le terme $V_k$. On le remplace par le terme suivant, $0{,}9\,V_k+5$ : <code>v = 0.9 * v + 5</code>.</p><p><code>n</code> et <code>k</code> sont des rangs, pas des termes de la suite. En Python, la virgule s'écrit avec un point.</p>`+src('Métropole, 17 juin 2026')},
+{ti:'Interpréter une somme',s:R`On considère la suite définie par $u_0=8$ et, pour tout entier naturel $n$, $u_{n+1}=0{,}5\,u_n+2$. Que représente le nombre renvoyé par <code>mystere(10)</code> ?`+py('def mystere(k):\n    u = 8\n    S = 0\n    for i in range(k):\n        S = S + u\n        u = 0.5 * u + 2\n    return S'),
+ o:[`la somme $u_0+u_1+\\ldots+u_9$`,`la somme $u_0+u_1+\\ldots+u_{10}$`,`la somme $u_1+u_2+\\ldots+u_{10}$`,`le terme $u_{10}$`],
+ c:R`<p>Au premier tour, on ajoute $u_0$ à <code>S</code>, <b>puis</b> on calcule $u_1$. Au dixième tour, on ajoute $u_9$.</p><p>La fonction renvoie donc la somme des 10 premiers termes, $u_0+u_1+\ldots+u_9$. Le terme $u_{10}$ est calculé, mais il n'est pas ajouté.</p>`+src('Polynésie, 20 juin 2024')},
+{ti:'Modifier un programme',s:R`La fonction <code>mystere(k)</code> renvoie la somme des $k$ premiers termes d'une suite. Comment la modifier pour qu'elle renvoie la <b>moyenne</b> de ces $k$ termes ?`+py('1  def mystere(k):\n2      u = 8\n3      S = 0\n4      for i in range(k):\n5          S = S + u\n6          u = 0.5 * u + 2\n7      return S'),
+ o:[`Remplacer la ligne 7 par <code>return S / k</code>`,`Remplacer la ligne 7 par <code>return u / k</code>`,`Remplacer la ligne 5 par <code>S = (S + u) / 2</code>`,`Remplacer la ligne 4 par <code>for i in range(S):</code>`],
+ c:R`<p>La moyenne de $k$ nombres est leur somme divisée par $k$. On garde le calcul de la somme et on divise à la fin : <code>return S / k</code>.</p>`+src('Polynésie, 20 juin 2024')},
+{ti:'Une erreur dans une somme',s:R`La fonction doit calculer la somme $1+\dfrac34+\left(\dfrac34\right)^2+\ldots+\left(\dfrac34\right)^{k-1}$, mais elle contient une erreur. Laquelle ?`+py('1  def somme(k):\n2      S = 0\n3      for i in range(k):\n4          S = S + (3/4)**k\n5      return S'),
+ o:[`Ligne 4 : il faut écrire <code>(3/4)**i</code>`,`Ligne 2 : il faut écrire <code>S = 1</code>`,`Ligne 3 : il faut écrire <code>range(k+1)</code>`,`Ligne 4 : il faut écrire <code>S = (3/4)**k</code>`],
+ c:R`<p>À la ligne 4, l'exposant est toujours <code>k</code> : on ajoute $k$ fois le même nombre. Il faut utiliser la variable <code>i</code>, qui change à chaque tour.</p><p>Le reste est correct : au premier tour, $i=0$ et on ajoute $\left(\dfrac34\right)^0=1$ ; au dernier, $i=k-1$.</p>`+src('Centres étrangers (Suède), 7 juin 2024')},
+{ti:'Deux suites à la fois',s:R`On considère deux suites définies par $u_0=30$, $w_0=45$ et, pour tout entier naturel $n$, $u_{n+1}=\dfrac12u_n+10$ et $w_{n+1}=\dfrac12w_n+\dfrac12u_n+7$. La fonction doit renvoyer $w_n$, mais <code>suite(1)</code> ne renvoie pas $w_1$. Comment la corriger ?`+py('1  def suite(n):\n2      U = 30\n3      W = 45\n4      for i in range(1, n+1):\n5          U = U/2 + 10\n6          W = W/2 + U/2 + 7\n7      return W'),
+ o:[`Échanger les lignes 5 et 6`,`Remplacer la ligne 4 par <code>for i in range(n):</code>`,`Échanger les lignes 2 et 3`,`Remplacer la ligne 7 par <code>return U</code>`],
+ c:R`<p>À la ligne 5, <code>U</code> devient $u_{n+1}$. À la ligne 6, on utilise donc $u_{n+1}$ alors que la formule demande $u_n$.</p><p>Il faut calculer <code>W</code> <b>avant</b> de modifier <code>U</code> : on échange les lignes 5 et 6. On obtient alors $w_1=22{,}5+15+7=44{,}5$.</p><p><code>range(1, n+1)</code> et <code>range(n)</code> font tous les deux $n$ tours : la ligne 4 est correcte.</p>`+src('Asie, 12 juin 2025')},
+{ti:'Loi binomiale',s:R`$X$ suit la loi binomiale de paramètres $n=50$ et $p=0{,}3$. La fonction <code>binomiale(i, n, p)</code> renvoie $P(X=i)$. Que renvoie <code>proba(8)</code> ?`+py('def proba(k):\n    p = 0\n    for i in range(k+1):\n        p = p + binomiale(i, 50, 0.3)\n    return p'),
+ o:[`$P(X\\leqslant8)$`,`$P(X\\lt8)$`,`$P(X=8)$`,`$P(X\\geqslant8)$`],
+ c:R`<p>Pour $k=8$, <code>i</code> prend les valeurs de <code>range(9)</code> : $0$, $1$, …, $8$.</p><p>On additionne donc $P(X=0)+P(X=1)+\ldots+P(X=8)=P(X\leqslant8)$.</p>`+src('Amérique du Sud, 22 novembre 2024')}]]
+];
+}});
+</script>
+</body>
+</html>

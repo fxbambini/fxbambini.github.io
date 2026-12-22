@@ -166,19 +166,21 @@ def corrections(racine, dossier):
 
 
 def encarts(racine, conf):
-    """Rubriques hors chapitres (rappels, Python), affichées avant la liste des chapitres."""
+    """Rubriques hors chapitres (rappels, Python), repliées, avant la liste des chapitres."""
     blocs = []
     for e in conf.get("encarts", []):
+        boutons = ""
         for b in e["boutons"]:
-            if not (racine / b["fichier"]).exists():
-                print(f"  ! {racine / b['fichier']} : fichier introuvable", file=sys.stderr)
-        boutons = "".join(
-            bouton(html.escape(b["nom"]),
-                   [(b["nom"], urllib.parse.quote((racine / b["fichier"]).as_posix()))]
-                   if (racine / b["fichier"]).exists() else [])
-            for b in e["boutons"])
-        blocs.append(f'      <div class="encart"><h3>{html.escape(e["titre"])}</h3>'
-                     f'<div class="bs">{boutons}</div></div>')
+            if "dossier" in b:  # toutes les pages d'un dossier, en liste dépliante
+                boutons += bouton(html.escape(b["nom"]), fichiers(racine, b["dossier"], "*.html", b.get("noms", {})), False)
+                continue
+            f = racine / b["fichier"]
+            if not f.exists():
+                print(f"  ! {f} : fichier introuvable", file=sys.stderr)
+            boutons += bouton(html.escape(b["nom"]),
+                              [(b["nom"], urllib.parse.quote(f.as_posix()))] if f.exists() else [])
+        blocs.append(f'      <details class="encart rub"><summary><h3>{html.escape(e["titre"])}</h3></summary>'
+                     f'<div class="bs">{boutons}</div></details>')
     return '    <div class="encarts">\n' + "\n".join(blocs) + "\n    </div>\n" if blocs else ""
 
 
@@ -371,7 +373,7 @@ MODELE = """<!DOCTYPE html>
   :root {{ color-scheme:light dark; --fond:var(--c-fond); --carte:var(--c-carte); --texte:var(--c-texte);
           --doux:var(--c-doux); --accent:var(--c-accent); --bord:var(--c-bord); }}
   * {{ box-sizing:border-box; }}
-  html {{ scrollbar-gutter:stable; }}
+  html {{ overflow-y:scroll; interpolate-size:allow-keywords; }}
   body {{ margin:0; background:var(--fond); color:var(--texte);
          font:17px/1.45 var(--c-police); }}
   main {{ max-width:980px; margin:0 auto; padding:.25rem 1.25rem 4rem; }}
@@ -424,10 +426,21 @@ MODELE = """<!DOCTYPE html>
          background:var(--carte); border:1px solid var(--bord); border-radius:12px; }}
   .chapitres > li > div {{ flex:1; min-width:0; }}
   /* rubriques hors chapitres : fond teinté, sans bordure ni numéro, boutons pleins */
-  .encarts {{ display:grid; gap:.75rem; margin-bottom:.75rem; grid-template-columns:2fr 1fr; }}
+  .encarts {{ display:grid; gap:.75rem; margin-bottom:.75rem; grid-template-columns:1fr 1fr; align-items:start; }}
   .encart {{ padding:1rem 1.1rem; border-radius:12px; background:var(--c-encart); }}
-  .encart .b:not(.vide):not(:hover):not(:focus-visible) {{ background:var(--carte); border-color:transparent; }}
+  .encart .b:not(.vide):not(:hover):not(:focus-visible):not(details[open] > .b) {{ background:var(--carte); border-color:transparent; }}
   @media (max-width:640px) {{ .encarts {{ grid-template-columns:1fr; }} }}
+  .rub {{ padding:0; }}
+  .rub > summary {{ display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.8rem 1.1rem; border-radius:12px; cursor:pointer; }}
+  .rub > summary h3 {{ margin:0; }}
+  .rub > summary::after {{ content:""; flex:none; width:.55rem; height:.55rem; margin:-.25rem .2rem 0 0; border:solid var(--accent); border-width:0 2.5px 2.5px 0; transform:rotate(45deg); transition:transform .3s; }}
+  .rub[open] > summary::after {{ transform:translateY(.25rem) rotate(-135deg); }}
+  .rub > summary:hover h3 {{ color:var(--accent); }}
+  .rub > summary:focus-visible {{ outline:3px solid var(--accent); outline-offset:2px; }}
+  .rub > .bs {{ padding:.1rem 1.1rem 1rem; }}
+  .rub::details-content {{ height:0; opacity:0; overflow:clip; transition:height .32s cubic-bezier(.3,.8,.3,1), opacity .25s, content-visibility .32s allow-discrete; }}
+  .rub[open]::details-content {{ height:auto; opacity:1; }}
+  @media (prefers-reduced-motion:reduce) {{ .rub::details-content, .rub > summary::after {{ transition:none; }} }}
   p.encart {{ margin:0 0 .75rem; }}
   .bs.sujets {{ gap:.5rem 1.5rem; }}
   .paire {{ display:flex; gap:.5rem; }}

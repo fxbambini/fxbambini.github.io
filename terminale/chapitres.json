@@ -13,10 +13,14 @@
       ]
     },
     {
-      "titre": "Programme en Python",
+      "titre": "Programmation en Python",
       "boutons": [
         {"nom": "Mémento Python", "fichier": "python/memento.pdf"},
-        {"nom": "QCM Python", "fichier": "python/qcm/01-qcm-python.html"}
+        {"nom": "QCM", "dossier": "python/qcm", "noms": {
+          "01-listes.html": "Les listes",
+          "02-boucles-for.html": "Les boucles for",
+          "03-boucles-while.html": "Les boucles tant que (while)"
+        }}
       ]
     }
   ],
