@@ -20,12 +20,7 @@
     {
       "dossier": "04-derivation",
       "titre": "Compléments sur la dérivation",
-      "qcm": [
-        {
-          "fichier": "05-continuite/qcm/01-qcm-fonctions.html",
-          "nom": "QCM synthèse"
-        }
-      ]
+      "qcm": []
     },
     {
       "dossier": "05-continuite",
