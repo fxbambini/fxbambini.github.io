@@ -60,6 +60,8 @@ NIVEAUX = {
 DOSSIERS = {"Terminale": Path("terminale"), "Troisième": Path("troisieme")}
 # sujets d'examen : onglet affiché juste après celui du niveau (voir <dossier>/centres.json)
 EXAMENS = {"Terminale": Path("bac-2027"), "Troisième": Path("brevet-2027")}
+# onglets annoncés mais pas encore remplis : niveau → [(titre, adresse), …]
+A_VENIR = {"Terminale": [("Grand Oral", "grand-oral"), ("Parcoursup 2027", "parcoursup-2027")]}
 # page « Évaluations » de chaque niveau : texte affiché tant qu'elle est en construction
 EVALUATIONS = {
     "Terminale": "Les interrogations, les DST et les bacs blancs seront publiés ici, "
@@ -375,6 +377,10 @@ def main():
             conf = json.loads((examen / "centres.json").read_text(encoding="utf-8"))
             blocs.append(sujets_examen(examen, conf))
             rubriques[niveau].append((conf["titre"], str(examen)))
+        for titre, ident in A_VENIR.get(niveau, []):
+            blocs.append(f'  <section id="{ident}">\n    <h2>{html.escape(titre)}</h2>\n'
+                         f'    <div class="encart chantier"><h3>Page en cours de construction</h3></div>\n  </section>')
+            rubriques[niveau].append((titre, ident))
 
     total = sum(len(v) for v in sections.values())
     page = MODELE.format(
@@ -382,7 +388,7 @@ def main():
         niveaux="".join(f'<a href="#{r[0][1]}">{html.escape(niveau)}</a>'
                         for niveau, r in rubriques.items()),
         rubriques="\n  ".join(
-            f'<nav class="rubriques" aria-label="{html.escape(niveau)}">'
+            f'<nav class="rubriques{" nombreux" if len(r) > 3 else ""}" aria-label="{html.escape(niveau)}">'
             + "".join(f'<a href="#{i}">{html.escape(t)}</a>' for t, i in r) + "</nav>"
             for niveau, r in rubriques.items()),
         sections="\n".join(blocs) or "  <p>Aucune page pour l'instant.</p>",
@@ -517,6 +523,13 @@ MODELE = """<!DOCTYPE html>
   .chantier h3 {{ margin:0 0 .25rem; }}
   .chantier p {{ margin:0; }}
   @media (max-width:420px) {{ .rubriques {{ width:100%; }} .rubriques a {{ flex:1 1 auto; text-align:center; padding-inline:.6rem; }} }}
+  /* plus de trois onglets sur un petit écran : ils passent à la ligne, celui qui est ouvert devient une pastille */
+  @media (max-width:760px) {{
+    .nombreux {{ flex-wrap:wrap; gap:.2rem .35rem; width:auto; padding-bottom:.9rem; }}
+    .nombreux .glisse {{ display:none; }}
+    .nombreux.nombreux a {{ flex:none; padding:.45rem .8rem; border-radius:8px; }}
+    .nombreux a[aria-current] {{ background:var(--fond); }}
+  }}
   @media (max-width:350px) {{ .rubriques a {{ padding-inline:.45rem; font-size:.94rem; }} }}
   .n {{ flex:none; width:1.6rem; font-size:1.25rem; line-height:1.3; font-weight:700;
        text-align:right; color:var(--accent); font-variant-numeric:tabular-nums; }}
