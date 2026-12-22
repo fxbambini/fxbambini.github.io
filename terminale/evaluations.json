@@ -21,10 +21,10 @@
     ]
   },
   "interrogations": {
-    "titre": "Interrogations",
+    "titre": "Interrogations en classe",
     "groupes": {
-      "MATHS2": "lundi matin",
-      "MATHS4": "lundi après-midi"
+      "MATHS2": "groupe du lundi matin",
+      "MATHS4": "groupe du lundi après-midi"
     },
     "liste": [
       {

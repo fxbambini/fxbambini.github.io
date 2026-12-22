@@ -264,7 +264,7 @@ def evaluations(niveau, racine, ident):
                 + f'<span class="quand">{e(x["date"])}</span><div class="bs">{boutons(x["fichier"], nom)}</div>')
 
     def intitule(titre, detail):
-        return f'<div><h4>{e(titre)}</h4><p class="th">{e(detail)}</p></div>'
+        return f'<div class="int"><h4>{e(titre)}</h4><p class="th">{e(detail)}</p></div>'
 
     conf = json.loads(f.read_text(encoding="utf-8"))
     communs = []
@@ -276,7 +276,8 @@ def evaluations(niveau, racine, ident):
         else:
             communs.append(f'        <li class="avenir">{intitule(v["titre"], "À venir")}</li>')
     inter = conf["interrogations"]
-    entete = "".join(f'<div><b>{e(g)}</b> <span>{e(t)}</span></div>' for g, t in inter["groupes"].items())
+    entete = "".join(f"<b>{e(g)}</b>" for g in inter["groupes"])
+    legende = "<br>".join(f"{e(g)} : {e(t)}" for g, t in inter["groupes"].items())
     lignes = []
     for v in inter["liste"]:  # une ligne par interrogation, une colonne par groupe
         cellules = "".join(f'<div class="cel">{cellule(x, v["titre"] + " " + g, g)}</div>'
@@ -284,7 +285,7 @@ def evaluations(niveau, racine, ident):
         lignes.append(f'        <li>{intitule(v["titre"], v["themes"] + " · " + v["duree"])}{cellules}</li>')
     return (debut + f'    <div class="tableau communs"><h3>{e(conf["communs"]["titre"])}</h3>\n      <ul>\n'
             + "\n".join(communs) + "\n      </ul></div>\n"
-            f'    <div class="tableau inter"><div class="entete"><h3>{e(inter["titre"])}</h3>{entete}</div>\n      <ul>\n'
+            f'    <div class="tableau inter"><div class="entete"><div><h3>{e(inter["titre"])}</h3><p class="th">{legende}</p></div>{entete}</div>\n      <ul>\n'
             + "\n".join(lignes) + "\n      </ul></div>\n  </section>")
 
 
@@ -498,34 +499,32 @@ MODELE = """<!DOCTYPE html>
   .tableau {{ padding:1.1rem 1.4rem .5rem; border-radius:12px; background:var(--carte); border:1px solid var(--bord); }}
   .tableau.communs {{ margin-bottom:.75rem; background:var(--c-encart); border-color:transparent; }}
   .tableau h3 {{ margin:0; font-size:1.2rem; }}
-  .entete span {{ font-size:.92rem; color:var(--doux); }}
-  .entete h3 {{ visibility:hidden; height:0; }}  /* chaque ligne dit déjà « Interrogation » */
   .tableau ul {{ list-style:none; margin:.6rem 0 0; padding:0; }}
   .tableau li {{ padding:.7rem 0; border-top:1px solid var(--c-trait); }}
-  .entete, .inter li {{ display:grid; grid-template-columns:1fr 16.5rem 16.5rem; column-gap:1.75rem; align-items:center; }}
+  .entete, .inter li {{ display:grid; grid-template-columns:1fr 15.6rem 15.6rem; column-gap:1.6rem; align-items:center; }}
   .entete {{ align-items:end; }}
-  .entete b, .entete span {{ display:block; line-height:1.35; }}
-  .communs li {{ display:grid; grid-template-columns:1fr 16.5rem; column-gap:1rem; align-items:center; }}
+  .communs li {{ display:grid; grid-template-columns:1fr 15.6rem; column-gap:1rem; align-items:center; }}
   .tableau h4 {{ margin:0; font-size:1.02rem; font-weight:600; line-height:1.35; }}
-  .th {{ margin:.1rem 0 0; font-size:.88rem; line-height:1.35; color:var(--doux); }}
+  .int {{ display:grid; grid-template-columns:7.6rem 1fr; column-gap:.75rem; align-items:center; }}
+  .th {{ margin:0; font-size:.9rem; line-height:1.35; color:var(--doux); }}
   .cel {{ display:flex; align-items:center; justify-content:space-between; gap:.6rem; }}
   .cel .bs {{ flex:none; flex-wrap:nowrap; gap:.4rem; }}
   .cel .b {{ padding:.35rem .7rem; }}
   .communs .cel .b:not(.vide):not(:hover):not(:focus-visible) {{ background:var(--carte); border-color:transparent; }}
-  .quand {{ font-size:.95rem; color:var(--doux); white-space:nowrap; }}
+  .quand {{ font-size:.92rem; color:var(--doux); white-space:nowrap; }}
   .communs .quand, .communs .th {{ color:inherit; }}
   .communs .th {{ opacity:.8; }}
   .communs .avenir {{ opacity:.7; }}
   .gr {{ display:none; }}
   @media (max-width:860px) {{
     .tableau {{ padding:1rem 1.1rem .4rem; }}
-    .entete {{ grid-template-columns:auto auto; justify-content:start; row-gap:.4rem; }} .entete h3 {{ display:none; }}
+    .entete {{ grid-template-columns:1fr; }} .entete b {{ display:none; }}
     .inter li {{ grid-template-columns:1fr; row-gap:.55rem; padding:.85rem 0; }}
     .inter .cel {{ display:grid; grid-template-columns:4.6rem 1fr auto; }}
     .gr {{ display:block; font-size:.95rem; }}
     .communs li {{ grid-template-columns:1fr; row-gap:.45rem; }}
   }}
-  @media (max-width:480px) {{ .inter .cel {{ grid-template-columns:1fr auto; gap:0 .6rem; line-height:1.3; }} .inter .cel .bs {{ grid-area:1/2/3/3; }} .quand {{ font-size:.9rem; }} }}
+  @media (max-width:480px) {{ .int {{ display:block; }} .inter .cel {{ grid-template-columns:1fr auto; gap:0 .6rem; line-height:1.3; }} .inter .cel .bs {{ grid-area:1/2/3/3; }} .quand {{ font-size:.9rem; }} }}
   .chantier h3 {{ margin:0 0 .25rem; }}
   .chantier p {{ margin:0; }}
   @media (max-width:420px) {{ .rubriques {{ width:100%; }} .rubriques a {{ flex:1 1 auto; text-align:center; padding-inline:.6rem; }} }}
