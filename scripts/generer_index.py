@@ -455,8 +455,7 @@ def parcoursup(dossier):
     autres = "".join(f"<li><b>{e(a)}</b> : {e(b)}</li>" for a, b in cal["autres"])
     frise = ('<div class="frise"><h3>Calendrier 2027</h3>\n      <div class="phases" aria-hidden="true">'
              + "".join(f'<span style="grid-column:span {n}">{e(t)}</span>' for t, n in phases) + "</div>\n"
-             f'      <ol>{"".join(etapes)}</ol>\n      <div class="bs"><details class="autres"><summary class="b">Autres dates</summary><ul>{autres}</ul></details>'
-             f'<a class="b" href="{lien(cal["pdf"])}">Calendrier officiel (PDF)</a></div></div>')
+             f'      <ol>{"".join(etapes)}</ol>')
 
     # présentations : une vignette par lycée (l'image a le même nom que le document)
     cartes = []
@@ -504,7 +503,7 @@ def parcoursup(dossier):
     niveaux = "".join(f'<button class="b" type="button" aria-pressed="false" data-n="{k}"><i aria-hidden="true"></i>{e(x)}</button>' for k, x in enumerate(conf["niveaux"], 1))
 
     act, avis = conf["activites"], conf["temoignage"]
-    parties = "".join(f'<div class="bloc"><h4>{e(x["titre"])}</h4><ul>{"".join(f"<li>{e(y)}</li>" for y in x["points"])}</ul></div>' for x in act["parties"])
+    parties = "".join(f'<div><h4>{e(x["titre"])}</h4><ul>{"".join(f"<li>{e(y)}</li>" for y in x["points"])}</ul></div>' for x in act["parties"])
     propos = "".join(f"<dt>{e(a)}</dt><dd>{e(b)}</dd>" for a, b in avis["points"])
 
     def bloc(titre, contenu, ouvert=False):
@@ -532,14 +531,15 @@ def parcoursup(dossier):
     commerce = pages(com["programmes"], f'<div class="bloc"><h4>Les concours communs</h4>{liens(com["concours"])}<p class="note">{e(com["note"])}</p></div>')
     ingenieurs = pages(conf["ingenieurs"]["blocs"], f'<p class="note rappel">{e(conf["ingenieurs"]["note"])}</p>')
 
-    # la rubrique du dossier à remplir se déplie dans la carte du calendrier
-    activites = f"""<details class="encart rub"><summary><h3>{e(act["titre"])}</h3></summary><div class="contenu">
-      <p>{e(act["intro"])}</p>
-      <div class="parties">{parties}</div>
-      <div class="bloc"><h4>Conseils</h4><ul>{"".join(f"<li>{e(x)}</li>" for x in act["conseils"])}</ul>
-        <p class="note">{e(act["fin"])} <a href="{e(act["lien"][1])}" rel="noreferrer">{e(act["lien"][0])}</a></p></div>
-    </div></details>"""
-    frise = frise.removesuffix("</div>") + activites + "</div>"
+    # sous la frise : des boutons, et le contenu du bouton choisi en dessous
+    volets = [("dates", "Autres dates", f"<ul class=\"liste-dates\">{autres}</ul>"),
+              ("activites", e(act["titre"]), f"""<p>{e(act["intro"])}</p>
+      <div class="quatre">{parties}</div>
+      <h4>Conseils</h4><ul class="deux">{"".join(f"<li>{e(x)}</li>" for x in act["conseils"])}</ul>
+      <p class="note">{e(act["fin"])} <a href="{e(act["lien"][1])}" rel="noreferrer">{e(act["lien"][0])}</a></p>""")]
+    frise += ('<div class="bs">' + "".join(f'<button class="b" type="button" aria-expanded="false" aria-controls="volet-{k}">{n}</button>' for k, n, _ in volets)
+              + f'<a class="b" href="{lien(cal["pdf"])}">Calendrier officiel (PDF)</a></div>'
+              + "".join(f'<div class="volet" id="volet-{k}" hidden><div>{c}</div></div>' for k, _, c in volets) + "</div>")
 
     return (f"""{frise}
     <div class="rubs">
@@ -807,7 +807,13 @@ MODELE = """<!DOCTYPE html>
   /* Parcoursup : frise (horizontale sur ordinateur, verticale sur téléphone), puis les rubriques */
   .frise {{ padding:1.3rem 1.5rem 1.3rem; border-radius:12px; background:var(--carte); border:1px solid var(--bord); }}
   .frise h3 {{ font-size:1.25rem; margin:0 0 .9rem; }}
-  .frise .rub {{ margin-top:1.1rem; }} .frise .rub h3 {{ margin:0; font-size:1.1rem; }} .frise .rub h4 {{ margin:0 0 .4rem; }}
+  .volet {{ display:grid; grid-template-rows:1fr; transition:grid-template-rows .3s cubic-bezier(.3,.8,.3,1), opacity .25s; }} .volet[hidden] {{ display:none; }} .volet.ferme {{ grid-template-rows:0fr; opacity:0; }}
+  .volet > div {{ overflow:hidden; }} .volet > div::before {{ content:""; display:block; height:1px; margin:1.2rem 0 1.1rem; background:var(--c-trait); }}
+  .volet p {{ margin:0; font-size:.98rem; }} .volet a {{ color:var(--accent); }} .volet ul {{ margin:0; padding-left:1.1rem; font-size:.95rem; line-height:1.45; }} .volet li {{ margin:0 0 .4rem; }}
+  .frise .volet h4 {{ margin:0 0 .35rem; font-size:1rem; color:var(--accent); }} .frise .volet .quatre + h4 {{ margin-top:1.4rem; }} .volet .note {{ margin-top:1rem; }}
+  .quatre {{ display:grid; grid-template-columns:repeat(4, 1fr); gap:1.2rem 1.6rem; margin-top:1.1rem; }} .volet .deux {{ columns:2; column-gap:2rem; }} .deux li {{ break-inside:avoid; }}
+  @media (max-width:980px) {{ .quatre {{ grid-template-columns:1fr 1fr; }} }} @media (max-width:560px) {{ .quatre {{ grid-template-columns:1fr; }} .volet .deux {{ columns:1; }} }}
+  @media (prefers-reduced-motion:reduce) {{ .volet {{ transition:none; }} }}
   .phases, .frise ol {{ display:grid; grid-template-columns:repeat(5, 1fr); gap:0 .5rem; }}
   .phases span {{ padding:.35rem .8rem; border-radius:8px; background:var(--c-encart); font-size:.92rem; font-weight:600; text-align:center; }}
   .frise ol {{ list-style:none; margin:0 0 1.2rem; padding:0; }}
@@ -1078,6 +1084,16 @@ MODELE = """<!DOCTYPE html>
     var d = new Date(), auj = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
     tous("[data-date]").forEach(function (l) {{ if (l.dataset.date < auj) l.classList.add("passee"); }});
     var choix = tous(".filieres [data-f]"), familles = tous(".familles [data-g]"), niveaux = tous(".niveaux [data-n]"), lieu = document.querySelector(".filtres .lieu"), lignes = tous(".lycees li"), compte = document.querySelector(".compte");
+    var volets = tous(".frise [aria-controls]");
+    volets.forEach(function (b) {{ b.addEventListener("click", function () {{
+      var ouvre = b.getAttribute("aria-expanded") !== "true";
+      volets.forEach(function (x) {{
+        var v = document.getElementById(x.getAttribute("aria-controls")), oui = x === b && ouvre;
+        x.setAttribute("aria-expanded", oui);
+        if (oui) {{ v.classList.add("ferme"); v.hidden = false; v.offsetHeight; v.classList.remove("ferme"); }}
+        else if (!v.hidden) v.hidden = true;
+      }});
+    }}); }});
     if (!lieu) return;
     function actif(l) {{ return l.filter(function (b) {{ return b.getAttribute("aria-pressed") === "true"; }})[0]; }}
     function filtrer() {{
