@@ -1060,6 +1060,58 @@ function gPyr(){ const a=pick([2,3,4,6]),q=a**3;
   hint:R`La droite $(EA)$ est orthogonale au plan $(ABC)$.`,
   expl:R`<p>La base est le carré $ABCD$, d'aire $\mathcal{B}=${a}^2=${a*a}$. La droite $(EA)$ est orthogonale au plan $(ABC)$ : la hauteur est $EA=${a}$.</p>$$V=\dfrac13\times\mathcal{B}\times EA=\dfrac13\times${a*a}\times${a}=\boxed{${fr(q,3)}}$$<p>Le volume de la pyramide est le tiers de celui du cube.</p>`}; }
 
+/* ===== Vecteurs de l'espace, produit scalaire ===== */
+const mul=(k,a)=>a.map(x=>k*x), CV=a=>col(...a), difs=t=>new Set(t.map(x=>x.join())).size===t.length;
+const calc=(u,v)=>u.map((x,i)=>`${i?par(x):x}\\times${par(v[i])}`).join('+');
+const VC={A:[0,0,0],B:[1,0,0],C:[1,1,0],D:[0,1,0],E:[0,0,1],F:[1,0,1],G:[1,1,1],H:[0,1,1]};
+function gColin(){ const w=pick([[1,-2,3],[2,1,-1],[1,3,-2],[-1,2,4],[3,1,-2],[2,-3,1]]); let p,n; do{p=pick([2,3,-2]);n=pick([-1,1,2,-3,4])}while(p===n||n===-p);
+  const u=mul(p,w),v=mul(n,w),k=fr(n,p),kk=n/p<0?R`\left(${k}\right)`:k;
+  return { q:R`<p>On considère le vecteur $${vc('u',u)}$. Lequel de ces vecteurs est colinéaire à $\vec u$ ?</p>`,
+  opts:[{t:m(vc('v',v)),ok:true},{t:m(vc('v',[v[0],v[1],-v[2]])),why:R`Le coefficient change de signe pour la troisième coordonnée.`},{t:m(vc('v',[v[0],2*v[1],v[2]])),why:R`Le coefficient n'est pas le même pour la deuxième coordonnée.`},{t:m(vc('v',u.map(x=>x+5))),why:R`On a ajouté $5$ à chaque coordonnée : il faut multiplier par un même réel.`}],
+  hint:R`Cherche un réel $k$ tel que $\vec v=k\,\vec u$, le même pour les trois coordonnées.`,
+  expl:R`<p>$\vec v$ est colinéaire à $\vec u$ si, et seulement si, il existe un réel $k$ tel que $\vec v=k\,\vec u$ : il faut le <b>même</b> coefficient pour les trois coordonnées.</p><p>Pour $${vc('v',v)}$ :</p>$$${v.map((x,i)=>R`${x}=${k}\times${par(u[i])}`).join(R`\ ;\ `)}$$<p>donc $\boxed{\vec v=${n===-p?'-':k}\,\vec u}$.</p>`}; }
+function gAlign(){ let A,w,k,C,B,o; do{A=pick3();w=pick([[1,2,-1],[2,-1,1],[1,-1,3],[-1,2,2],[1,1,-2]]);k=pick([2,3,-1,-2]);B=add(A,w);C=add(A,w,k);o=[C[2],k*w[2],B[2]+k*w[2],A[2]-k*w[2]]}while(!A[2]||new Set(o).size<4);
+  const AC=[C[0]-A[0],C[1]-A[1]];
+  return { q:R`<p>On considère les points $${pt('A',A)}$, $${pt('B',B)}$ et $C(${C[0]}\,;${C[1]}\,;m)$, où $m$ est un réel. Les points $A$, $B$ et $C$ sont alignés pour :</p>`,
+  opts:[{t:m(`m=${o[0]}`),ok:true},{t:m(`m=${o[1]}`),why:R`C'est la cote du vecteur $\vect{AC}$, pas celle du point $C$.`},{t:m(`m=${o[2]}`),why:R`On part du point $A$ : c'est $\vect{AC}$ qui est égal à $${cx(k,R`\vect{AB}`)}$, pas $\vect{BC}$.`},{t:m(`m=${o[3]}`),why:R`Il y a une erreur de signe dans la cote de $\vect{AC}$.`}],
+  hint:R`Calcule les coordonnées de $\vect{AB}$ et de $\vect{AC}$, puis cherche le coefficient avec les deux premières coordonnées.`,
+  expl:R`<p>$A$, $B$ et $C$ sont alignés si, et seulement si, $\vect{AB}$ et $\vect{AC}$ sont colinéaires.</p>$$\vect{AB}${CV(w)}\qquad\vect{AC}${col(AC[0],AC[1],'m'+sg(-A[2]))}$$<p>Les deux premières coordonnées donnent $\vect{AC}=${cx(k,R`\vect{AB}`)}$. La troisième doit vérifier la même relation :</p>$$m${sg(-A[2])}=${k}\times${par(w[2])}\iff\boxed{m=${C[2]}}$$`}; }
+function gCopl(){ let a,b,u,v,w,x,y; do{[u,v]=pick(OBL);a=nz(-3,3);b=nz(-3,3);w=add(mul(a,u),mul(b,v))}while(Math.abs(a)===Math.abs(b)||w.includes(0)&&w.filter(t=>!t).length>1);
+  const cl=(p,q)=>R`\vec w=${cx(p,R`\vec u`)}${st(q,R`\vec v`)}`;
+  return { q:R`<p>On considère les vecteurs $${vc('u',u)}$, $${vc('v',v)}$ et $${vc('w',w)}$. Laquelle de ces affirmations est vraie ?</p>`,
+  opts:[{t:R`$${cl(a,b)}$, donc $\vec u$, $\vec v$ et $\vec w$ sont coplanaires`,ok:true},{t:R`$${cl(b,a)}$, donc $\vec u$, $\vec v$ et $\vec w$ sont coplanaires`,why:R`Les deux coefficients sont échangés : vérifie avec les coordonnées.`},{t:R`$${cl(a,-b)}$, donc $\vec u$, $\vec v$ et $\vec w$ sont coplanaires`,why:R`Il y a une erreur de signe devant $\vec v$ : vérifie avec les coordonnées.`},{t:R`$\vec u$, $\vec v$ et $\vec w$ ne sont pas coplanaires`,why:R`Il existe bien deux réels $\alpha$ et $\beta$ tels que $\vec w=\alpha\vec u+\beta\vec v$.`}],
+  hint:R`Pour chaque égalité proposée, calcule les trois coordonnées du membre de droite.`,
+  expl:R`<p>$\vec u$ et $\vec v$ ne sont pas colinéaires. Les trois vecteurs sont donc coplanaires si, et seulement si, $\vec w$ est une <b>combinaison linéaire</b> de $\vec u$ et $\vec v$.</p>$$${cx(a,R`\vec u`)}${st(b,R`\vec v`)}\ :\quad${col(...u.map((t,i)=>R`${a}\times${par(t)}+${par(b)}\times${par(v[i])}`))}=${CV(w)}$$<p>Conclusion : $\boxed{${cl(a,b)}}$, les vecteurs sont coplanaires.</p><p>Pour trouver les coefficients soi-même, on résout le système avec deux coordonnées, puis on vérifie la troisième.</p>`}; }
+function gParal(){ let A,B,C,D,o; do{A=pick3();B=pick3();C=pick3();D=add(add(A,C),B,-1);o=[D,add(add(A,B),C,-1),add(add(B,C),A,-1),add(A,C)];}while(!difs([A,B,C,...o])||(()=>{const a=add(B,A,-1),b=add(C,A,-1);return a[0]*b[1]===a[1]*b[0]&&a[0]*b[2]===a[2]*b[0]&&a[1]*b[2]===a[2]*b[1]})());
+  const eq=['x','y','z'].map((t,i)=>R`${C[i]}-${t}=${B[i]-A[i]}`).join(R`\\ `),so=['x','y','z'].map((t,i)=>R`${t}=${D[i]}`).join(R`\\ `);
+  return { q:R`<p>On considère les points $${pt('A',A)}$, $${pt('B',B)}$ et $${pt('C',C)}$. Le quadrilatère $ABCD$ est un parallélogramme lorsque :</p>`,
+  opts:[{t:m(pt('D',o[0])),ok:true},{t:m(pt('D',o[1])),why:R`Avec ce point, c'est $ADBC$ qui est un parallélogramme : attention à l'ordre des lettres.`},{t:m(pt('D',o[2])),why:R`Avec ce point, $\vect{AB}=\vect{CD}$ : c'est $ABDC$ qui est un parallélogramme.`},{t:m(pt('D',o[3])),why:R`On a oublié de soustraire les coordonnées de $B$.`}],
+  hint:R`$ABCD$ est un parallélogramme si, et seulement si, $\vect{AB}=\vect{DC}$.`,
+  expl:R`<p>$ABCD$ est un parallélogramme si, et seulement si, $\vect{AB}=\vect{DC}$. Attention à l'ordre des lettres.</p><p>Je note $D(x\,;y\,;z)$. On a $\vect{AB}${CV(add(B,A,-1))}$, donc :</p>$$\left\{\begin{array}{l}${eq}\end{array}\right.\iff\left\{\begin{array}{l}${so}\end{array}\right.$$<p>Conclusion : $\boxed{${pt('D',D)}}$.</p>`}; }
+function gDot(){ let u,v; do{u=[nz(-4,4),nz(-4,4),nz(-4,4)];v=[nz(-4,4),nz(-4,4),nz(-4,4)]}while(dot(u,v)===0||new Set([dot(u,v),-dot(u,v),dot(u.map(Math.abs),v.map(Math.abs))]).size<3);
+  const p=u.map((x,i)=>x*v[i]),s=dot(u,v);
+  return { q:R`<p>L'espace est muni d'un repère orthonormé. On considère $${vc('u',u)}$ et $${vc('v',v)}$. Le produit scalaire $\vec u\cdot\vec v$ est égal à :</p>`,
+  opts:[{t:m(`${s}`),ok:true},{t:R`le vecteur $(${p.join(R`\,;`)})$`,why:R`Un produit scalaire est un nombre réel : il faut ajouter les trois produits.`},{t:m(`${dot(u.map(Math.abs),v.map(Math.abs))}`),why:R`Attention aux signes des produits.`},{t:m(`${-s}`),why:R`Attention aux signes des produits.`}],
+  hint:R`Dans un repère orthonormé, $\vec u\cdot\vec v=xx'+yy'+zz'$.`,
+  expl:R`<p>Dans un repère orthonormé, $\vec u\cdot\vec v=xx'+yy'+zz'$ :</p>$$\begin{aligned}\vec u\cdot\vec v&=${calc(u,v)}\\&=${p.map((x,i)=>i?sg(x):x).join('')}=\boxed{${s}}\end{aligned}$$<p>Le résultat est un <b>nombre réel</b>, jamais un vecteur.</p>`}; }
+function gOrthM(){ let a,b,c,d,e,M; do{a=nz(-4,4);b=nz(-4,4);c=nz(-3,3);d=nz(-5,5);e=nz(-3,3);M=-(a*d+b*e)/c}while(!Number.isInteger(M)||M===0||new Set([M,-M,-(a*d-b*e)/c,M*c]).size<3||Math.abs(M)>15);
+  const S=a*d+b*e,ds=[{v:-M,why:R`Il y a une erreur de signe dans la résolution de l'équation.`},{v:S+c,why:R`Écris l'équation $\vec u\cdot\vec v=0$, puis isole $m$.`},{v:0,why:R`Pour $m=0$, $\vec u\cdot\vec v=${S}\neq0$.`},{v:-S,why:R`Il reste à diviser par $${c}$.`},{v:M+1,why:R`Vérifie en remplaçant $m$ par cette valeur dans $\vec u\cdot\vec v$.`},{v:M-1,why:R`Vérifie en remplaçant $m$ par cette valeur dans $\vec u\cdot\vec v$.`},{v:M+2,why:R`Vérifie en remplaçant $m$ par cette valeur dans $\vec u\cdot\vec v$.`}].filter((o,i,t)=>o.v!==M&&t.findIndex(x=>x.v===o.v)===i&&!(o.v===-S&&Math.abs(c)===1)).slice(0,3);
+  return { q:R`<p>L'espace est muni d'un repère orthonormé. On considère les vecteurs $\vec u\,(${a}\,;${b}\,;m)$ et $${vc('v',[d,e,c])}$, où $m$ est un réel. Les vecteurs $\vec u$ et $\vec v$ sont orthogonaux pour :</p>`,
+  opts:[{t:m(`m=${M}`),ok:true},...ds.map(o=>({t:m(`m=${o.v}`),why:o.why}))],
+  hint:R`$\vec u$ et $\vec v$ sont orthogonaux si, et seulement si, $\vec u\cdot\vec v=0$.`,
+  expl:R`<p>$\vec u$ et $\vec v$ sont orthogonaux si, et seulement si, $\vec u\cdot\vec v=0$. Le repère est orthonormé, donc :</p>$$\begin{aligned}\vec u\cdot\vec v=0&\iff${a}\times${par(d)}+${par(b)}\times${par(e)}+m\times${par(c)}=0\\&\iff${S?S+st(c,'m'):cx(c,'m')}=0\\&\iff\boxed{m=${M}}\end{aligned}$$`}; }
+function gNormS(){ let a,b,c,N; do{a=rint(2,6);b=rint(2,6);c=nz(-10,10);N=a*a+b*b+2*c}while(a===b||Math.abs(c)>=a*b||N<=1||[1,4,9,16,25,36,49,64,81,100].includes(N)||N===a*a+b*b||N===a+b||[8,12,18,20,24,27,28,32,40,44,45,48,50,52,54,56,60,63,68,72,75,76,80,84,88,90,92,96,98,99].includes(N));
+  return { q:R`<p>On considère deux vecteurs $\vec u$ et $\vec v$ tels que $\|\vec u\|=${a}$, $\|\vec v\|=${b}$ et $\vec u\cdot\vec v=${c}$. La norme $\|\vec u+\vec v\|$ est égale à :</p>`,
+  opts:[{t:m(R`\sqrt{${N}}`),ok:true},{t:m(`${a+b}`),why:R`En général, $\|\vec u+\vec v\|\neq\|\vec u\|+\|\vec v\|$.`},{t:m(`${N}`),why:R`C'est $\|\vec u+\vec v\|^2$ : il manque la racine carrée.`},{t:m(R`\sqrt{${a*a+b*b}}`),why:R`On a oublié le terme $2\,\vec u\cdot\vec v$ : cette réponse conviendrait pour des vecteurs orthogonaux.`}],
+  hint:R`Développe $\|\vec u+\vec v\|^2=\left(\vec u+\vec v\right)\cdot\left(\vec u+\vec v\right)$.`,
+  expl:R`<p>J'applique la formule du cours :</p>$$\vec u\cdot\vec v=\frac12\left(\|\vec u+\vec v\|^2-\|\vec u\|^2-\|\vec v\|^2\right)$$<p>donc</p>$$\begin{aligned}\|\vec u+\vec v\|^2&=\|\vec u\|^2+\|\vec v\|^2+2\,\vec u\cdot\vec v\\&=${a*a}+${b*b}+2\times${par(c)}=${N}\end{aligned}$$<p>Une norme est positive, donc $\boxed{\|\vec u+\vec v\|=\sqrt{${N}}}$.</p>`}; }
+function gCubeDot(){ const [s,t]=pick([['AB','HC'],['AB','AG'],['AC','AG'],['AC','BF'],['AC','BD'],['BC','HA'],['AE','GC'],['AF','AH'],['AG','BC']]),V=x=>add(VC[x[1]],VC[x[0]],-1),u=V(s),v=V(t),d=dot(u,v);
+  const no={0:[1,-1,2],1:[0,-1,2],2:[0,1,3],'-1':[1,0,-2]}[d];
+  return { q:R`<p>On considère le cube $ABCDEFGH$ d'arête $1$ ci-dessous. Le produit scalaire $\vect{${s}}\cdot\vect{${t}}$ est égal à :</p><div class="fig" style="max-width:270px">${cube('')}</div>`,
+  opts:[{t:m(`${d}`),ok:true},...no.map(x=>({t:m(`${x}`),why:x===-d?R`Attention au sens des vecteurs.`:x===0?R`Ces deux vecteurs ne sont pas orthogonaux : calcule leurs coordonnées.`:R`Calcule les coordonnées des deux vecteurs dans le repère $\left(A\,;\vect{AB},\vect{AD},\vect{AE}\right)$.`}))],
+  hint:R`Place-toi dans le repère orthonormé $\left(A\,;\vect{AB},\vect{AD},\vect{AE}\right)$.`,
+  expl:R`<p>L'arête du cube mesure $1$, donc le repère $\left(A\,;\vect{AB},\vect{AD},\vect{AE}\right)$ est orthonormé.</p><p>${[...new Set((s+t).split(''))].map(x=>m(pt(x,VC[x]))).join(', ')}, donc :</p>$$\vect{${s}}${CV(u)}\qquad\vect{${t}}${CV(v)}$$$$\vect{${s}}\cdot\vect{${t}}=${calc(u,v)}=\boxed{${d}}$$${d===0?R`<p>Les droites $(${s})$ et $(${t})$ sont donc orthogonales.</p>`:R`<p>On peut aussi décomposer les vecteurs avec la relation de Chasles, ou utiliser un projeté orthogonal.</p>`}`}; }
+
 /* espaces insécables devant ? ! : ; » et après «, hors des formules */
 const insec=s=>typeof s!=='string'?s:s.split(/(\$\$[\s\S]*?\$\$|\$[^$]*\$|<[^>]*>)/).map((t,i)=>i%2?t:t.replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0')).join('');
 /* une question fixe {ti, s, o (la 1re est la bonne), c, f} -> le format des questions tirées au sort */

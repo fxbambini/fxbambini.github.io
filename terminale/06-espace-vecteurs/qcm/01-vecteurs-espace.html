@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="qcm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Vecteurs de l’espace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/qcm.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Vecteurs de l’espace</h1>
+<span class="sub">Terminale spécialité · colinéarité, coplanarité, repérage</span>
+</header>
+<div class="serie"><span id="serie"></span><button class="btn" data-new>Nouvelle série</button><span>Les questions changent à chaque série.</span></div>
+<nav class="nav" id="nav" aria-label="Questions"></nav>
+<main id="main"><p>Chargement des questions…</p></main>
+</div>
+<script src="../../../style/qcm.js"></script>
+<script>
+QCM({chap:'(chapitre 6)',serie(){
+return [
+['Colinéaires, coplanaires',2,[{une:[['Vecteurs colinéaires',gColin],['Points alignés',gAlign]]},{une:[{ti:'Vecteurs coplanaires',
+ s:R`Soient $\vec u$, $\vec v$ et $\vec w$ trois vecteurs de l'espace, avec $\vec u$ et $\vec v$ non colinéaires. Pour démontrer que $\vec u$, $\vec v$ et $\vec w$ sont coplanaires, je cherche :`,
+ o:[R`deux réels $\alpha$ et $\beta$ tels que $\vec w=\alpha\vec u+\beta\vec v$`,R`un réel $k$ tel que $\vec w=k\,\vec u$`,R`à montrer que $\vec w$ n'est colinéaire ni à $\vec u$, ni à $\vec v$`,R`à montrer que $\vec u+\vec v+\vec w=\vec 0$`],
+ c:R`<p>D'après le cours, $\vec u$, $\vec v$ et $\vec w$ sont coplanaires si, et seulement si, $\vec w$ est une <b>combinaison linéaire</b> de $\vec u$ et $\vec v$ : il existe deux réels $\alpha$ et $\beta$ tels que $\vec w=\alpha\vec u+\beta\vec v$.</p>
+<p>Avec des coordonnées, je trouve $\alpha$ et $\beta$ avec deux équations, puis je vérifie la troisième.</p>
+<p>L'égalité $\vec u+\vec v+\vec w=\vec 0$ est un cas particulier ($\alpha=\beta=-1$) : elle n'est pas nécessaire.</p>`},['Combinaison linéaire',gCopl]]}]],
+['Dans un cube',3,[{une:[{ti:'Relation de Chasles',f:'nu',
+ s:R`Dans le cube $ABCDEFGH$ ci-contre, le vecteur $\vect{AB}+\vect{AD}+\vect{AE}$ est égal à :`,
+ o:[R`$\vect{AG}$`,R`$\vect{AC}$`,R`$\vect{AF}$`,R`$\vect{AH}$`],
+ c:R`<p>Dans le carré $ABCD$, $\vect{AB}+\vect{AD}=\vect{AC}$. De plus, $\vect{AE}=\vect{CG}$. D'après la relation de Chasles :</p>\[\vect{AB}+\vect{AD}+\vect{AE}=\vect{AC}+\vect{CG}=\boxed{\vect{AG}}\]`},
+ {ti:'Relation de Chasles',f:'nu',
+ s:R`Dans le cube $ABCDEFGH$ ci-contre, le vecteur $\vect{BC}+\vect{DH}$ est égal à :`,
+ o:[R`$\vect{AH}$`,R`$\vect{BH}$`,R`$\vect{AC}$`,R`$\vect{DG}$`],
+ c:R`<p>$\vect{BC}=\vect{AD}$ car $ABCD$ est un carré. D'après la relation de Chasles :</p>\[\vect{BC}+\vect{DH}=\vect{AD}+\vect{DH}=\boxed{\vect{AH}}\]`},
+ {ti:'Relation de Chasles',f:'nu',
+ s:R`Dans le cube $ABCDEFGH$ ci-contre, le vecteur $\vect{AE}+\vect{HG}$ est égal à :`,
+ o:[R`$\vect{AF}$`,R`$\vect{AG}$`,R`$\vect{AH}$`,R`$\vect{EG}$`],
+ c:R`<p>$\vect{HG}=\vect{EF}$ car $EFGH$ est un carré. D'après la relation de Chasles :</p>\[\vect{AE}+\vect{HG}=\vect{AE}+\vect{EF}=\boxed{\vect{AF}}\]`},
+ {ti:'Relation de Chasles',f:'nu',
+ s:R`Dans le cube $ABCDEFGH$ ci-contre, le vecteur $\vect{AG}-\vect{AE}$ est égal à :`,
+ o:[R`$\vect{AC}$`,R`$\vect{GE}$`,R`$\vect{CG}$`,R`$\vect{AF}$`],
+ c:R`<p>$\vect{AG}-\vect{AE}=\vect{EA}+\vect{AG}=\vect{EG}$ d'après la relation de Chasles.</p><p>$ACGE$ est un rectangle, donc $\vect{EG}=\vect{AC}$. Conclusion : $\boxed{\vect{AG}-\vect{AE}=\vect{AC}}$.</p>`},
+ {ti:'Relation de Chasles',f:'nu',
+ s:R`Dans le cube $ABCDEFGH$ ci-contre, le vecteur $\vect{AB}+\vect{AD}-\vect{AE}$ est égal à :`,
+ o:[R`$\vect{EC}$`,R`$\vect{CE}$`,R`$\vect{AG}$`,R`$\vect{HB}$`],
+ c:R`<p>$\vect{AB}+\vect{AD}=\vect{AC}$ et $-\vect{AE}=\vect{EA}$. D'après la relation de Chasles :</p>\[\vect{AB}+\vect{AD}-\vect{AE}=\vect{EA}+\vect{AC}=\boxed{\vect{EC}}\]`}]},{une:[{ti:'Base de l’espace',f:'base',
+ s:R`On considère le cube $ABCDEFGH$ ci-contre. Le triplet $\left(\vect{AB}\,;\vect{AH}\,;\vect{AG}\right)$ :`,
+ o:[R`n'est pas une base de l'espace, car $\vect{AG}=\vect{AB}+\vect{AH}$`,R`est une base de l'espace, car ces trois vecteurs ne sont pas colinéaires deux à deux`,R`n'est pas une base de l'espace, car $\vect{AB}$ et $\vect{AH}$ sont orthogonaux`,R`est une base de l'espace, car $\vect{AB}$ et $\vect{AH}$ sont orthogonaux`],
+ c:R`<p>Une base de l'espace est formée de trois vecteurs <b>non coplanaires</b>.</p>
+<p>D'après la relation de Chasles, $\vect{AG}=\vect{AB}+\vect{BG}$, et $\vect{BG}=\vect{AH}$ car $ABGH$ est un rectangle. Donc $\vect{AG}=\vect{AB}+\vect{AH}$ : $\vect{AG}$ est une combinaison linéaire de $\vect{AB}$ et $\vect{AH}$, les trois vecteurs sont coplanaires (ils sont dans le plan $(ABG)$).</p>
+<p><span class="att">Attention :</span> trois vecteurs non colinéaires deux à deux peuvent quand même être coplanaires.</p>`},{ti:'Reconnaître une base',f:'nu',
+ s:R`On considère le cube $ABCDEFGH$ ci-contre. Lequel de ces triplets est une base de l’espace ?`,
+ o:[R`$\left(\vect{AB}\,;\vect{AD}\,;\vect{AG}\right)$`,R`$\left(\vect{AB}\,;\vect{AD}\,;\vect{AC}\right)$`,R`$\left(\vect{AB}\,;\vect{AH}\,;\vect{AG}\right)$`,R`$\left(\vect{AB}\,;\vect{EF}\,;\vect{AE}\right)$`],
+ c:R`<p>Une base de l'espace est formée de trois vecteurs <b>non coplanaires</b>.</p>
+<p>$A$, $B$, $D$ et $G$ ne sont pas dans un même plan, car $G$ n'appartient pas au plan $(ABD)$ : $\left(\vect{AB}\,;\vect{AD}\,;\vect{AG}\right)$ est une base de l'espace.</p>
+<p>Les autres triplets sont formés de vecteurs coplanaires :</p>
+<p>• $\vect{AC}=\vect{AB}+\vect{AD}$ ;</p><p>• $\vect{AG}=\vect{AB}+\vect{BG}=\vect{AB}+\vect{AH}$ ;</p><p>• $\vect{EF}=\vect{AB}$.</p>`}]},{une:[{ti:'Droite et plan',f:'nu',
+ s:R`Dans le cube $ABCDEFGH$ ci-contre, la droite $(EG)$ et le plan $(ABC)$ sont :`,
+ o:[R`strictement parallèles`,R`sécants en $C$`,R`sécants en un point qui n’est pas sur la figure`,R`tels que $(EG)$ est incluse dans $(ABC)$`],
+ c:R`<p>$ACGE$ est un rectangle, donc $\vect{EG}=\vect{AC}$, et $\vect{AC}$ est un vecteur directeur du plan $(ABC)$ : la droite $(EG)$ est parallèle au plan $(ABC)$.</p><p>De plus, $E$ n'appartient pas au plan $(ABC)$. Conclusion : $(EG)$ et $(ABC)$ sont <b>strictement parallèles</b>.</p>`},
+ {ti:'Droite et plan',f:'nu',
+ s:R`Dans le cube $ABCDEFGH$ ci-contre, la droite $(FD)$ et le plan $(ABC)$ sont :`,
+ o:[R`sécants en $D$`,R`strictement parallèles`,R`sécants en $B$`,R`tels que $(FD)$ est incluse dans $(ABC)$`],
+ c:R`<p>$ABCD$ est un carré, donc $D$ appartient au plan $(ABC)$ : la droite $(FD)$ et le plan $(ABC)$ ont le point $D$ en commun.</p><p>$F$ n'appartient pas au plan $(ABC)$, donc la droite n'est pas incluse dans ce plan. Conclusion : $(FD)$ et $(ABC)$ sont <b>sécants en $D$</b>.</p>`},
+ {ti:'Intersection de deux plans',f:'nu',
+ s:R`Dans le cube $ABCDEFGH$ ci-contre, l’intersection des plans $(ABG)$ et $(CDH)$ est :`,
+ o:[R`la droite $(GH)$`,R`le point $G$`,R`la droite $(CD)$`,R`vide, car les plans sont parallèles`],
+ c:R`<p>$ABGH$ est un rectangle, donc $H$ appartient au plan $(ABG)$. $CDHG$ est un carré, donc $G$ appartient au plan $(CDH)$.</p><p>Les points $G$ et $H$ appartiennent donc aux deux plans. Ces plans sont distincts, car $A$ n'appartient pas au plan $(CDH)$.</p><p>Deux plans sécants se coupent suivant une <b>droite</b>, jamais en un seul point. Conclusion : l'intersection est la droite $(GH)$.</p>`}]}]],
+['Coordonnées',2,[{ti:'Coordonnées dans un cube',f:'milieu',
+ s:REP+R` On note $I$ le milieu de $[FG]$. Les coordonnées de $I$ sont :`,
+ o:[R`$I\left(1\,;\frac12\,;1\right)$`,R`$I\left(\frac12\,;1\,;1\right)$`,R`$I\left(1\,;\frac12\,;0\right)$`,R`$I\left(\frac12\,;\frac12\,;1\right)$`],
+ c:R`<p>Dans ce repère, l'abscisse se lit selon $\vect{AB}$, l'ordonnée selon $\vect{AD}$ et la cote selon $\vect{AE}$.</p>
+<p>$\vect{AF}=\vect{AB}+\vect{AE}$ donc $F(1\,;0\,;1)$, et $\vect{AG}=\vect{AB}+\vect{AD}+\vect{AE}$ donc $G(1\,;1\,;1)$.</p>
+<p>$I$ est le milieu de $[FG]$ donc $I\left(\dfrac{1+1}{2}\,;\dfrac{0+1}{2}\,;\dfrac{1+1}{2}\right)$, soit $\boxed{I\left(1\,;\frac12\,;1\right)}$.</p>
+<p>La réponse $\left(\frac12\,;1\,;1\right)$ vient d'une confusion entre les axes dirigés par $\vect{AB}$ et $\vect{AD}$.</p>`},['Parallélogramme',gParal]]]
+];
+}});
+</script>
+</body>
+</html>
