@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="anim">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Le raisonnement par récurrence</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1220);--ink:light-dark(#14172e,#e8eaf6);--mut:light-dark(#5b6078,#a0a6c4);--grid:light-dark(#dfe8f6,#1c263f);--navy:light-dark(#1f2a8a,#a3b0ff);--mag:light-dark(#a3007d,#ff7ad6);--or:light-dark(#c2470a,#ff9d52);--panel:light-dark(#f2f4fb,#161b2e);--line:light-dark(#d0d5e8,#2f3759)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;min-height:100svh;display:flex;flex-direction:column}
+.mt{font-family:"STIX Two Text",Georgia,serif;font-size:1.08em;white-space:nowrap}
+i{font-family:"STIX Two Text",Georgia,serif}
+.mt sub,.mt sup{font-size:.7em;line-height:0}
+.eq{display:block;text-align:center;margin:12px 0;overflow-x:auto;overflow-y:hidden;padding:4px 0 8px}
+.top{background:#1f2a8a;color:#fff;padding:12px max(3vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px}
+.top h1{margin:0;font:600 clamp(22px,2.4vw,30px)/1.1 "STIX Two Text",Georgia,serif}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.steps button,.top .fs{font:600 16px "Source Sans 3",sans-serif;color:#fff;background:transparent;border:1.5px solid rgba(255,255,255,.5);border-radius:22px;min-width:42px;height:42px;padding:0 12px;cursor:pointer}
+.steps button:hover,.top .fs:hover{background:rgba(255,255,255,.14)}
+.steps button[aria-current=step]{background:#fff;color:#1f2a8a}
+button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.stage{flex:1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);width:100%;max-width:1440px;margin:0 auto}
+.fig{position:relative;height:clamp(360px,calc(100svh - 150px),760px)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.panel{padding:22px max(2.4vw,16px) 22px;background:var(--panel);border-left:1px solid var(--line)}
+.pg[hidden],.ctl[hidden],.fig[hidden]{display:none}
+h2{margin:0 0 10px;font:600 clamp(23px,2.2vw,30px)/1.15 "STIX Two Text",Georgia,serif;text-wrap:balance}
+h3{margin:0 0 10px;font:600 21px/1.2 "STIX Two Text",Georgia,serif;color:var(--navy)}
+.panel p{margin:0 0 10px;max-width:66ch}
+.box{border:1.5px solid var(--navy);border-radius:10px;padding:12px 16px;margin:12px 0;background:var(--bg)}
+.box>b:first-child{color:var(--navy)}
+.box p:last-child{margin-bottom:0}
+.warn{border-color:var(--or)}.warn>b:first-child{color:var(--or)}
+.box ol{margin:6px 0 0;padding-left:1.4em}.box li{margin:4px 0}
+.hint{font-size:15px;color:var(--mut)}
+.n{color:var(--navy)}.m{color:var(--mag)}.o{color:var(--or)}
+.wide{grid-template-columns:minmax(0,1fr)}.wide .panel{border-left:0;background:var(--bg);padding-top:26px}
+.wide .pg{max-width:1160px;margin:0 auto}
+.eq{line-height:1.9}.wide .pg>p{max-width:none}
+.btn,.chip{font:600 16px "Source Sans 3",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:22px;padding:8px 16px;min-height:42px;cursor:pointer}
+.btn:hover,.chip:hover{border-color:var(--navy)}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--bg)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.nav{display:flex;justify-content:space-between;gap:12px;padding:10px max(3vw,16px);border-top:1px solid var(--line)}
+.nav .go{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+.nav button:disabled{opacity:.35;cursor:default}
+.rep{min-height:1.5em;font-weight:600}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round;fill:var(--ink);font-family:"STIX Two Text",Georgia,serif}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.fig{height:min(92vw,520px)}.panel{border-left:0;border-top:1px solid var(--line)}.two{grid-template-columns:minmax(0,1fr);gap:20px}.two .box{height:auto}.steps{margin-left:0}.steps button{min-width:38px;padding:0 8px}.nav{position:sticky;bottom:0;background:var(--bg)}}
+.copie{list-style:none;margin:0;padding:0}
+.copie li{display:grid;grid-template-columns:6.2em 1fr;gap:14px;padding:9px 0;border-top:1px solid var(--line);transition:opacity .35s}
+.copie li::before{content:attr(data-k);font-weight:700;font-size:15px;color:var(--mut);padding-top:2px}
+.copie li.kn::before{color:var(--navy)}.copie li.km::before{color:var(--mag)}.copie li.ko::before{color:var(--or)}
+.nav [hidden]{display:none}
+.wide .ordre p{max-width:none}
+.go{background:var(--navy);color:var(--bg);border-color:var(--navy)}.btn:disabled{opacity:.35;cursor:default}
+.ord2{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:14px}
+.ord2 h3{font-size:19px}
+.lig{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px;cursor:pointer;min-height:50px}
+.lig:hover{border-color:var(--navy)}.lig b{color:var(--mut);min-width:1.1em}
+.lig.ok{border-color:var(--navy);background:color-mix(in srgb,var(--navy) 9%,var(--bg))}
+.lig.ko{border-color:var(--or);border-style:dashed;background:color-mix(in srgb,var(--or) 9%,var(--bg))}
+.feuille{border:1.5px solid var(--navy);border-radius:12px;padding:12px 12px 4px;min-height:200px;background:var(--panel)}
+.vide{color:var(--mut);padding:6px 4px}
+.rep{min-height:1.6em;font-weight:600;margin:12px 0}
+@media(max-width:860px){.ord2{grid-template-columns:minmax(0,1fr);gap:18px}.copie li{grid-template-columns:1fr;gap:0}.copie li[data-k=""]::before{display:none}.qc{padding:16px}.mini{height:300px}}
+.nav{justify-content:center;gap:16px;padding:14px 16px}
+.nav .btn{min-height:54px;padding:10px 24px;font-size:18px;border-radius:28px}
+.nav .go{min-width:230px;font-size:21px;font-weight:700}
+@media(max-width:860px){.nav{gap:10px;padding:10px 14px}.nav .btn{padding:8px 14px;font-size:16px}.nav .go{flex:1;min-width:0;font-size:19px}}
+.P{width:.78em;height:.77em;fill:currentColor;vertical-align:-.03em;overflow:visible}
+.cap{position:absolute;left:0;right:0;top:0;padding:26px 20px 0;text-align:center;font-size:clamp(18px,1.75vw,25px);line-height:1.45;min-height:3.6em;text-wrap:balance;pointer-events:none}
+.outil{position:absolute;left:0;right:0;bottom:16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 12px}
+.imp{color:var(--or);font-weight:700}
+.copie.brute li{grid-template-columns:7em 1fr}
+.copie .old{opacity:.5}
+.ch{display:grid;grid-template-columns:auto auto 1fr;gap:4px 8px;margin:8px 0;align-items:baseline}
+.ch>span{transition:opacity .3s}.ch .off{opacity:.12}
+.ch small{color:var(--mut);font-size:14px}
+.tab{width:100%;border-collapse:collapse;margin:14px 0}
+.tab th{font-size:15px;color:var(--mut);text-align:left;font-weight:600}
+.tab td,.tab th{padding:9px 10px 9px 0;border-top:1px solid var(--line);vertical-align:top}
+.tab tr:first-child th{border-top:0}
+.barre{text-decoration:line-through;text-decoration-color:var(--c-faux);text-decoration-thickness:2px}
+.dom{cursor:pointer}
+.box.warn b.un,.o{color:var(--or)}
+@media(max-width:860px){.fig{height:clamp(330px,88vw,460px)}.cap{padding:14px 12px 0;font-size:17px}.outil{bottom:10px}.copie.brute li{grid-template-columns:1fr}.ch{grid-template-columns:auto auto}.ch small{grid-column:1/-1;margin:-4px 0 4px}}
+.fig svg.P{position:static;width:.78em;height:.77em}
+.dom{outline:none}.dom:focus-visible line{stroke-width:7}
+.lig span b{color:inherit;min-width:0}.lig span b.imp{color:var(--or)}
+@media(max-width:860px){.steps{gap:4px;flex-wrap:nowrap;width:100%}.steps button{min-width:0;flex:1;max-width:42px;height:36px;padding:0;font-size:15px}.top .fs{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="pcal" transform="scale(1,-1)" d="M647 508C634 457 607 405 562 369C514 330 454 320 400 320L484 655C516 655 547 655 576 646C597 639 617 631 630 615C651 586 657 548 647 508ZM717 515C727 555 727 597 706 626C687 651 661 662 629 672C586 685 543 687 495 687L500 707L493 710L428 685C352 685 272 667 209 619C166 586 129 541 117 493C112 472 106 449 118 434C123 427 131 423 140 423C151 423 162 429 172 436C182 445 187 457 190 469C193 478 190 487 189 496C190 510 190 526 192 537C200 567 227 593 253 614C303 654 396 655 421 655L318 245C308 204 295 164 277 125C265 100 249 71 225 52C204 35 183 21 158 21C146 21 134 23 128 31C119 42 120 59 124 74C128 92 132 108 122 121C118 127 109 130 100 130C89 130 77 127 68 120C56 110 48 98 44 84C38 61 39 38 51 22C67 0 95 -11 126 -11C173 -11 221 8 264 42C326 92 352 159 375 230C382 250 388 270 393 290C470 290 552 312 621 366C670 406 703 460 717 515Z"/></defs></svg>
+<header class="top">
+  <h1>Le raisonnement par récurrence</h1>
+  <nav class="steps" id="steps" aria-label="Étapes"></nav>
+  <button class="fs" id="fs">Plein écran</button>
+</header>
+<main class="stage" id="stage">
+  <div class="fig" id="fig"><svg id="g" role="img"></svg><div class="cap" id="cap" aria-live="polite"></div><div class="outil" id="outil"></div></div>
+  <aside class="panel">
+
+    <section class="pg" data-t="Une ligne infinie de dominos" data-f="ligne">
+      <h2>Une ligne infinie de dominos</h2>
+      <p>Pour que tous les dominos tombent, il faut s’assurer que :</p>
+      <ul>
+        <li>le premier domino tombe (<b class="n">initialisation</b>) ;</li>
+        <li>si l’on fait tomber n’importe quel domino, alors le suivant tombera aussi (<b class="o">hérédité</b>).</li>
+      </ul>
+      <p>Que se passe-t-il s’il manque une des deux conditions ?</p>
+      <div class="seg" id="cond"></div>
+      <div class="box" id="bilan"></div>
+    </section>
+
+    <section class="pg" data-t="L’hérédité : si un domino tombe, le suivant tombe" data-f="test" hidden>
+      <h2>L’hérédité : un domino et son suivant</h2>
+      <p>Touchez <b>n’importe quel domino</b> de la ligne pour le faire tomber.</p>
+      <p>On regarde seulement s’il entraîne le suivant, puis on les redresse.</p>
+      <div class="box warn"><b>Ce que dit l’hérédité</b>
+        <p><b>Si</b> ce domino tombe, <b>alors</b> le suivant tombe.</p>
+        <p>Elle ne dit pas que ce domino tombe. Après tous vos essais, la ligne est encore debout !</p></div>
+    </section>
+
+    <section class="pg" data-t="Le principe de récurrence" data-f="principe" hidden>
+      <h2>Des dominos aux propositions</h2>
+      <p>Soit <span class="mt"><svg class="P" viewBox="-10 -700 740 730" role="img" aria-label="P"><use href="#pcal"/></svg><sub><i>n</i></sub></span> une proposition dépendant d’un entier naturel <i>n</i>. Le domino numéro <i>n</i> qui tombe, c’est <span class="mt"><svg class="P" viewBox="-10 -700 740 730" role="img" aria-label="P"><use href="#pcal"/></svg><sub><i>n</i></sub></span> qui est vraie.</p>
+      <div class="box"><b>Principe de récurrence</b>
+        <p>Si les deux conditions suivantes sont vérifiées :</p>
+        <ul>
+          <li><b class="n">Initialisation :</b> la proposition <span class="mt"><svg class="P" viewBox="-10 -700 740 730" role="img" aria-label="P"><use href="#pcal"/></svg><sub>0</sub></span> est vraie</li>
+          <li><b class="o">Hérédité :</b> pour tout entier naturel <i>n</i>, (<b>si</b> <span class="mt"><svg class="P" viewBox="-10 -700 740 730" role="img" aria-label="P"><use href="#pcal"/></svg><sub><i>n</i></sub></span> est vraie, <b>alors</b> <span class="mt"><svg class="P" viewBox="-10 -700 740 730" role="img" aria-label="P"><use href="#pcal"/></svg><sub><i>n</i>+1</sub></span> est vraie)</li>
+        </ul>
+        <p>alors la proposition <span class="mt"><svg class="P" viewBox="-10 -700 740 730" role="img" aria-label="P"><use href="#pcal"/></svg><sub><i>n</i></sub></span> est vraie pour tout entier naturel <i>n</i>.</p></div>
+      <p>Regardez la parenthèse : dans l’hérédité, le « pour tout entier naturel <i>n</i> » porte sur <b>l’implication</b>, et non sur <span class="mt"><svg class="P" viewBox="-10 -700 740 730" role="img" aria-label="P"><use href="#pcal"/></svg><sub><i>n</i></sub></span>.</p>
+    </section>
+
+    <section class="pg" data-t="L’exemple et l’initialisation" data-f="init" hidden>
+      <h2>Un exemple : l’initialisation</h2>
+      <p>Soit <span class="mt">(<i>u</i><sub><i>n</i></sub>)</span> la suite définie par <span class="mt"><i>u</i><sub>0</sub> = 2</span> et pour tout entier naturel <i>n</i>, <span class="mt"><i>u</i><sub><i>n</i>+1</sub> = 0,3<i>u</i><sub><i>n</i></sub> + 7</span>.</p>
+      <p>Démontrons par récurrence que pour tout entier naturel <i>n</i>, <span class="mt"><i>u</i><sub><i>n</i></sub> ⩽ 10</span>.</p>
+      <p class="hint">Ici, <span class="mt"><svg class="P" viewBox="-10 -700 740 730" role="img" aria-label="P"><use href="#pcal"/></svg><sub><i>n</i></sub></span> est la proposition « <span class="mt"><i>u</i><sub><i>n</i></sub> ⩽ 10</span> ».</p>
+      <ol class="copie brute"><li class="kn" data-k="Initialisation"><span><span class="mt"><i>u</i><sub>0</sub> = 2</span> et <span class="mt">2 ⩽ 10</span> donc <span class="mt"><i>u</i><sub>0</sub> ⩽ 10</span>.<br>La relation est vraie au rang <span class="mt"><i>n</i> = 0</span>.</span></li></ol>
+      <p>Le premier domino tombe. On ne sait encore rien des autres.</p>
+    </section>
+
+    <section class="pg" data-t="L’hypothèse de récurrence : pour un entier n" data-f="hyp" hidden>
+      <h2>Ce que l’on suppose&nbsp;: pour <u>un</u> entier <i>n</i></h2>
+      <ol class="copie brute"><li class="ko" data-k="Hérédité"><span>Soit <i>n</i> <b>un</b> entier naturel. On suppose que <span class="mt"><i>u</i><sub><i>n</i></sub> ⩽ 10</span>.<br>Montrons que <span class="mt"><i>u</i><sub><i>n</i>+1</sub> ⩽ 10</span>.</span></li></ol>
+      <p>Comparez les deux façons d’écrire l’hypothèse :</p>
+      <div class="seg" id="hyp"></div>
+      <div class="box" id="hypt"></div>
+    </section>
+
+    <section class="pg" data-t="On démontre l’implication" data-f="impl" hidden>
+      <h2>Ce que l’on démontre&nbsp;: l’implication</h2>
+      <p>D’après l’hypothèse de récurrence :</p>
+      <div class="ch" id="ch">
+        <span><span class="mt"><i>u</i><sub><i>n</i></sub> ⩽ 10</span></span><span></span><small></small>
+        <span></span><span class="mt"><b class="imp">⟹</b> <i>u</i><sub><i>n</i></sub> × 0,3 ⩽ 10 × 0,3</span><small>on multiplie par 0,3, positif</small>
+        <span></span><span class="mt"><b class="imp">⟹</b> 0,3<i>u</i><sub><i>n</i></sub> ⩽ 3</span><small></small>
+        <span></span><span class="mt"><b class="imp">⟹</b> 0,3<i>u</i><sub><i>n</i></sub> + 7 ⩽ 3 + 7</span><small>on ajoute 7</small>
+        <span></span><span class="mt"><b class="imp">⟹</b> <i>u</i><sub><i>n</i>+1</sub> ⩽ 10</span><small>car <span class="mt"><i>u</i><sub><i>n</i>+1</sub> = 0,3<i>u</i><sub><i>n</i></sub> + 7</span></small>
+      </div>
+      <div class="box warn"><b>Qu’a-t-on démontré ?</b>
+        <p>Ni <span class="mt"><i>u</i><sub><i>n</i></sub> ⩽ 10</span>, ni <span class="mt"><i>u</i><sub><i>n</i>+1</sub> ⩽ 10</span>.</p>
+        <p>On a démontré l’implication : <b>si</b> <span class="mt"><i>u</i><sub><i>n</i></sub> ⩽ 10</span>, <b>alors</b> <span class="mt"><i>u</i><sub><i>n</i>+1</sub> ⩽ 10</span>.</p></div>
+    </section>
+
+    <section class="pg" data-t="L’implication est vraie pour tout entier n" data-f="tous" hidden>
+      <h2>Puis on généralise à tout entier <i>n</i></h2>
+      <p>L’entier <i>n</i> est quelconque : dans le calcul, on ne s’est jamais servi de sa valeur. Le même calcul fonctionne donc pour chaque entier. Essayez :</p>
+      <div class="seg" id="val"></div>
+      <div class="box" id="valt"></div>
+      <ol class="copie brute"><li class="ko" data-k="Hérédité"><span>L’hérédité est établie.</span></li></ol>
+    </section>
+
+    <section class="pg" data-t="La conclusion" data-f="fin" hidden>
+      <h2>La conclusion : tout s’enchaîne</h2>
+      <ol class="copie brute">
+        <li class="kn" data-k="Initialisation"><span><span class="mt"><i>u</i><sub>0</sub> = 2</span> et <span class="mt">2 ⩽ 10</span> donc <span class="mt"><i>u</i><sub>0</sub> ⩽ 10</span>.<br>La relation est vraie au rang <span class="mt"><i>n</i> = 0</span>.</span></li>
+        <li class="ko" data-k="Hérédité"><span>Soit <i>n</i> un entier naturel. On suppose que <span class="mt"><i>u</i><sub><i>n</i></sub> ⩽ 10</span>.<br>Montrons que <span class="mt"><i>u</i><sub><i>n</i>+1</sub> ⩽ 10</span>.<br>D’après l’hypothèse de récurrence :
+          <span class="ch"><span><span class="mt"><i>u</i><sub><i>n</i></sub> ⩽ 10</span></span><span class="mt"><b class="imp">⟹</b> <i>u</i><sub><i>n</i></sub> × 0,3 ⩽ 10 × 0,3</span><small></small>
+          <span></span><span class="mt"><b class="imp">⟹</b> 0,3<i>u</i><sub><i>n</i></sub> ⩽ 3</span><small></small>
+          <span></span><span class="mt"><b class="imp">⟹</b> 0,3<i>u</i><sub><i>n</i></sub> + 7 ⩽ 3 + 7</span><small></small>
+          <span></span><span class="mt"><b class="imp">⟹</b> <i>u</i><sub><i>n</i>+1</sub> ⩽ 10</span><small></small></span>L’hérédité est établie.</span></li>
+        <li class="kn" data-k="Conclusion"><span>La proposition est vraie au rang initial et est héréditaire.<br>D’après le principe de récurrence, pour tout entier naturel <i>n</i>, on a <span class="mt"><i>u</i><sub><i>n</i></sub> ⩽ 10</span>.</span></li>
+      </ol>
+    </section>
+
+    <section class="pg" data-t="L’hérédité ne suffit pas" data-f="douze" hidden>
+      <h2>La preuve : changeons seulement <span class="mt"><i>u</i><sub>0</sub></span></h2>
+      <p>On garde la même relation, <span class="mt"><i>u</i><sub><i>n</i>+1</sub> = 0,3<i>u</i><sub><i>n</i></sub> + 7</span>, mais on part de <span class="mt"><i>u</i><sub>0</sub> = 12</span>.</p>
+      <p><b class="o">L’hérédité est toujours vraie.</b> Le calcul est le même, car il n’utilise pas <span class="mt"><i>u</i><sub>0</sub></span> : si <span class="mt"><i>u</i><sub><i>n</i></sub> ⩽ 10</span>, alors <span class="mt"><i>u</i><sub><i>n</i>+1</sub> ⩽ 10</span>.</p>
+      <p><b class="n">L’initialisation n’est plus vérifiée</b> : <span class="mt">12 &gt; 10</span>.</p>
+      <p>Et en effet, les premiers termes calculés sont tous strictement supérieurs à 10.</p>
+      <div class="box warn"><b>À retenir</b>
+        <p>Démontrer l’hérédité, ce n’est pas démontrer l’inégalité. C’est démontrer que l’inégalité <b>se transmet</b> d’un rang au suivant.</p></div>
+    </section>
+
+    <section class="pg" data-t="À vous : la rédaction" data-w hidden>
+      <h2>À vous : remettez la récurrence dans l’ordre</h2>
+      <p>Soit <span class="mt">(<i>v</i><sub><i>n</i></sub>)</span> la suite définie par <span class="mt"><i>v</i><sub>0</sub> = 1</span> et pour tout entier naturel <i>n</i>, <span class="mt"><i>v</i><sub><i>n</i>+1</sub> = 0,5<i>v</i><sub><i>n</i></sub> + 3</span>. On veut démontrer par récurrence que pour tout entier naturel <i>n</i>, <span class="mt"><i>v</i><sub><i>n</i></sub> ⩽ 6</span>.</p>
+      <div class="ordre"></div>
+    </section>
+
+  </aside>
+</main>
+<footer class="nav"><button class="btn" id="prev">← Précédent</button><button class="btn go" id="next">Suivant →</button></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const pages=$$('.pg'),svg=$('#g'),cap=$('#cap'),outil=$('#outil');
+const calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),ease=t=>t*t*(3-2*t);
+const PG='<svg class="P" viewBox="-10 -700 740 730" role="img" aria-label="P"><use href="#pcal"/></svg>';
+const S=k=>`var(--${k})`;
+const st={s:0,t:0,raf:0,t0:0,cond:'ok',hyp:'un',val:'tout',dom:null,lies:new Set()};
+
+/* ---------- les dominos ----------
+   p : écart entre deux dominos, h : hauteur, w : épaisseur.
+   Un domino pivote autour de son coin bas droit ; tant qu'il s'appuie sur le suivant,
+   sin(a - b) = (p cos b - w)/h, où a et b sont les inclinaisons des deux dominos. */
+let W,H,p,h,w,base,x0,nb,out;
+function mesure(){const r=svg.getBoundingClientRect();W=r.width;H=r.height;
+  p=clamp(W/7.6,46,98);h=Math.min(p*2.5,H*.42);w=p*.24;base=H*.7;x0=p*.62;nb=Math.ceil((W-x0)/p)+2}
+const appui=(b,e=p)=>b+Math.asin(clamp((e*Math.cos(b)-w)/h,-1,1));
+/* inclinaisons quand la chute part du domino s et que la tête l est inclinée de b */
+function chute(s,l,b,ecart=()=>p){const a={[l]:b};for(let i=l-1;i>=s;i--)a[i]=appui(a[i+1],ecart(i));return a}
+/* même chose au temps t, à raison de tau secondes par domino */
+function cascade(t,s,tau){if(t<=0)return{};const l=s+Math.floor(t/tau),f=t/tau%1;return chute(s,l,appui(0)*f**1.6)}
+
+const px=i=>x0+i*p;                                   /* pied du domino placé en i-ième position */
+function domino(x,a,o={}){const c=o.c||(a>.001?'navy':null);
+  out.push(`<g transform="rotate(${(a*180/Math.PI).toFixed(2)} ${x.toFixed(1)} ${base})" opacity="${o.op??1}" ${o.id!=null?`class="dom" data-i="${o.id}" tabindex="0" role="button" aria-label="Domino ${o.id}"`:''}>`+
+   (o.id!=null?`<rect x="${x-w-p*.3}" y="${base-h-10}" width="${w+p*.6}" height="${h+50}" fill="transparent"/>`:'')+
+   `<rect x="${x-w}" y="${base-h}" width="${w}" height="${h}" rx="${w*.22}" fill="${c?S(c):S('bg')}" stroke="${c?S(c):S('mut')}" stroke-width="2" ${o.d?'stroke-dasharray="6 5"':''}/>`+
+   `<line x1="${x-w+4}" x2="${x-4}" y1="${base-h/2}" y2="${base-h/2}" stroke="${c?S('bg'):S('mut')}" stroke-width="1.6"/></g>`)}
+const sol=()=>out.push(`<line x1="0" x2="${W}" y1="${base+1}" y2="${base+1}" stroke="${S('ink')}" stroke-width="1.6"/>`);
+const gros=()=>p<60?17:23;
+const num=(x,t,c='ink')=>out.push(`<text x="${x-w/2}" y="${base+gros()*1.5}" text-anchor="middle" font-size="${gros()}" style="fill:${S(c)}">${t}</text>`);
+/* Pn sous un domino ; ind en indice */
+function prop(x,ind,c='ink',ital=0){const z=gros(),s=z*.00098,L=z*.72,t=String(ind).length*z*.32,X=x-w/2-(L+t)/2+(ind==='n+1'?z*.35:0);
+  out.push(`<g fill="${S(c)}"><use href="#pcal" transform="translate(${X} ${base+z*1.5}) scale(${s})"/></g><text x="${X+L}" y="${base+z*1.5+5}" font-size="${z*.7}" ${ital?'font-style="italic"':''} style="fill:${S(c)}">${ind}</text>`)}
+/* flèche « implique » entre deux dominos ; f : part tracée */
+function fleche(x,f=1,c='or',y=0){const L=p*(p<60?.26:.34),a=x+(p-w)/2-L/2+(p<60?3:2),yy=base+gros()*1.2+y,e=3;
+  if(f<=0)return;const b=a+L*f;
+  out.push(`<path d="M${a} ${yy-e}H${b-3}M${a} ${yy+e}H${b-3}${f>.9?`M${b-9} ${yy-8}L${b+1} ${yy}L${b-9} ${yy+8}`:''}" fill="none" stroke="${S(c)}" stroke-width="2.3" stroke-linecap="round"/>`)}
+const main=(x,f=1)=>{const y=base-h*.8,a=x-w-10-(1-f)*18;
+  out.push(`<path d="M${a-34} ${y}H${a-4}M${a-13} ${y-8}L${a-2} ${y}L${a-13} ${y+8}" fill="none" stroke="${S('navy')}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`)};
+const dit=t=>{if(cap.dataset.t!==t){cap.dataset.t=t;cap.innerHTML=t}};
+
+/* ---------- les scènes : m durée, f(t) dessin ---------- */
+const F={
+ ligne:{m:()=>st.cond==='ok'?(nb+10)*.42:3.6,f(t){const k=3,c=st.cond;x0=p*.62+Math.max(0,46-p*.4);
+   const trou=p+h*1.05,ex=c==='her'?trou-p:0,X=i=>px(i)+(i>k?ex:0);let a={};
+   if(c==='ok')a=cascade(t-.5,0,.42);
+   if(c==='her'){const u=(t-.5)/.42;if(u>0){const l=Math.min(k,Math.floor(u));a=l<k?chute(0,l,appui(0)*(u%1)**1.6):chute(0,k,Math.PI/2*clamp((u-k)/2.2,0,1)**1.8)}}
+   for(let i=0;X(i)-w<W;i++){domino(X(i),a[i]||0);num(X(i),i)}
+   if(c!=='ini')main(px(0),clamp(t/.5,0,1));
+   dit(c==='ok'?'Le premier tombe, et chacun entraîne le suivant.':c==='ini'?'Personne ne fait tomber le premier domino.':'Le domino 3 tombe, mais il n’entraîne pas le domino 4.')}},
+ test:{m:()=>2.6,f(t){const i=st.dom;let a={};
+   if(i!=null){const u=t/.55,q=t>1.9?1-ease(clamp((t-1.9)/.7,0,1)):1,c=appui(0);
+     const b=u<1?0:c*clamp(u-1,0,1)**1.6;a[i+1]=b*q;a[i]=(u<1?c*Math.max(0,u)**1.6:appui(b))*q;
+     if(t>1.1)st.lies.add(i)}
+   for(let j=0;px(j)-w<W;j++){domino(px(j),a[j]||0,{id:j,c:a[j]>.001?(j===i?'or':'navy'):null});num(px(j),j);if(st.lies.has(j))fleche(px(j))}
+   dit(i==null?'Touchez un domino.':t<1.1?`Si le domino ${i} tombe…`:`Si le domino ${i} tombe, <b class="o">alors</b> le domino ${i+1} tombe.`)}},
+ principe:{m:()=>(nb+10)*.42+1.6,f(t){const a=cascade(t-1.6,0,.42);
+   for(let i=0;px(i)-w<W;i++){domino(px(i),a[i]||0);prop(px(i),i);fleche(px(i),clamp(t/.12-i,0,1))}
+   dit(t<1.6?'Chaque flèche est une implication : <b class="o">si</b> le domino tombe, <b class="o">alors</b> le suivant tombe.':'<span class="mt"><svg class="P" viewBox="-10 -700 740 730" role="img" aria-label="P"><use href="#pcal"/></svg><sub>0</sub></span> est vraie, et chaque proposition entraîne la suivante.')}},
+ init:{m:()=>1.2,f(t){const b=appui(0)*clamp((t-.4)/.7,0,1)**1.6;x0=p*.62+Math.max(0,46-p*.4);
+   for(let i=0;px(i)-w<W;i++){domino(px(i),i?0:b);prop(px(i),i,i?'mut':'navy')}main(px(0),clamp(t/.4,0,1));
+   dit('<span class="mt"><svg class="P" viewBox="-10 -700 740 730" role="img" aria-label="P"><use href="#pcal"/></svg><sub>0</sub></span> est vraie : <span class="mt"><i>u</i><sub>0</sub> ⩽ 10</span>.')}},
+ hyp:{m:()=>st.hyp==='un'?1.3:.1,f(t){
+   if(st.hyp==='tout'){const a=chute(0,nb+12,0);for(let i=0;px(i)-w<W;i++){domino(px(i),a[i],{c:'c-faux'});prop(px(i),i,'c-faux')}
+     return dit('Tous les dominos sont déjà par terre : il n’y a plus rien à démontrer !')}
+   paire(appui(0)*clamp(t/.9,0,1)**1.6,0);
+   dit(t<.9?'On suppose que <b class="o">ce domino</b> tombe…':'On suppose que <b class="o">ce domino</b> tombe. Le suivant tombe-t-il ?')}},
+ impl:{m:()=>6.4,f(t){const u=clamp((t-.6)/1.3,0,4),b=appui(0)*(u/4)**1.4;
+   paire(appui(b),b,u/4);$$('#ch>*').forEach((e,i)=>e.classList.toggle('off',Math.floor(i/3)>Math.ceil(u-.001)));
+   dit(u<4?'On part de l’hypothèse et on avance vers <span class="mt"><svg class="P" viewBox="-10 -700 740 730" role="img" aria-label="P"><use href="#pcal"/></svg><sub><i>n</i>+1</sub></span>.':'<b class="o">Si</b> <span class="mt"><svg class="P" viewBox="-10 -700 740 730" role="img" aria-label="P"><use href="#pcal"/></svg><sub><i>n</i></sub></span> est vraie, <b class="o">alors</b> <span class="mt"><svg class="P" viewBox="-10 -700 740 730" role="img" aria-label="P"><use href="#pcal"/></svg><sub><i>n</i>+1</sub></span> est vraie.')}},
+ tous:{m:()=>st.val==='tout'?nb*.28+.3:2.2,f(t){const v=st.val;
+   if(v==='tout'){for(let i=0;px(i)-w<W;i++){domino(px(i),0);prop(px(i),i);fleche(px(i),clamp(t/.28-i,0,1))}
+     return dit('Toutes les <b class="o">implications</b> sont démontrées. Mais les dominos sont encore debout !')}
+   const d=Math.min(v,W<520?2:3),q=t>1.6?1-ease(clamp((t-1.6)/.6,0,1)):1,u=t/.5,b=u<1?0:appui(0)*clamp(u-1,0,1)**1.6,a={[d]:(u<1?appui(0)*u**1.6:appui(b))*q,[d+1]:b*q};
+   for(let i=0;px(i)-w<W;i++){const m=i===d||i===d+1;domino(px(i),a[i]||0,{op:m?1:.25,c:a[i]>.001?(i===d?'or':'navy'):null});if(m)prop(px(i),v-d+i)}
+   fleche(px(d),clamp((t-.5)/.6,0,1),'or',v>99?gros()*1.4:0);
+   dit(`<b class="o">Si</b> <span class="mt"><i>u</i><sub>${v}</sub> ⩽ 10</span>, <b class="o">alors</b> <span class="mt"><i>u</i><sub>${v+1}</sub> ⩽ 10</span>.`)}},
+ fin:{m:()=>(nb+10)*.5+.6,f(t){const a=cascade(t-.6,0,.5),k=Math.floor((t-.6)/.5);x0=p*.62+Math.max(0,46-p*.4);
+   for(let i=0;px(i)-w<W;i++){domino(px(i),a[i]||0);prop(px(i),i,a[i]>.001?'navy':'mut');fleche(px(i))}main(px(0),clamp(t/.5,0,1));
+   dit(k<0?'Initialisation : <span class="mt"><svg class="P" viewBox="-10 -700 740 730" role="img" aria-label="P"><use href="#pcal"/></svg><sub>0</sub></span> est vraie.':k<4?`${[...Array(k+2).keys()].map(i=>`<span class="mt">${PG}<sub>${i}</sub></span>`).join(' <b class="imp">⟹</b> ')}…`:'Pour tout entier naturel <i>n</i>, <span class="mt"><i>u</i><sub><i>n</i></sub> ⩽ 10</span>.')}},
+ douze:{m:()=>.8,f(t){let u=12;
+   for(let i=0;px(i)-w<W;i++){domino(px(i),0);prop(px(i),i);fleche(px(i),clamp(t/.1-i,0,1));
+     const v=i<5?(''+Math.round(u*1e3)/1e3).replace('.',','):'';
+     if(v&&i<5&&(p>=60||i<4))out.push(`<text x="${px(i)-w/2}" y="${base-h-14}" text-anchor="middle" font-size="${p<60?14:19}" style="fill:${S('ink')}">${v}</text>`);u=.3*u+7}
+   out.push(`<text x="${W/2}" y="${base-h-14-(p<60?24:34)}" text-anchor="middle" font-size="${p<60?15:18}" style="fill:${S('mut')}">valeurs de (<tspan font-style="italic">u</tspan><tspan font-style="italic" font-size=".7em" dy="4">n</tspan><tspan dy="-4">), arrondies au millième</tspan></text>`);
+   dit('Toutes les <b class="o">implications</b> sont vraies… et aucun domino ne tombe.')}}
+};
+/* deux dominos nets, n et n+1, au milieu d'une ligne dont on ne sait rien */
+function paire(a,b,f=0){const d=Math.max(1,Math.round((W-x0)/p/2)-1);
+  for(let i=0;px(i)-w<W;i++)if(i!==d&&i!==d+1)domino(px(i),0,{op:.2});
+  domino(px(d+1),b,{c:b>.001?'navy':null,d:b<=.001});domino(px(d),a,{c:'or'});
+  prop(px(d),'n','or',1);prop(px(d+1),'n+1',b>.001?'navy':'ink',1);fleche(px(d),f,'or',0);
+  const z=p<60?15:19;out.push(`<text x="${px(d)-w}" y="${base-h-16}" text-anchor="end" font-size="${z}" style="fill:${S('or')}">supposé</text><text x="${px(d+1)+4}" y="${base-h-16}" text-anchor="start" font-size="${z}" style="fill:${S(f>=1?'navy':'ink')}">${f>=1?'il tombe aussi':'à démontrer'}</text>`)}
+
+const pg=()=>pages[st.s];
+function dessin(){const c=F[pg().dataset.f];if(!c)return;const foc=document.activeElement?.dataset?.i;mesure();out=[];sol();c.f(st.t);svg.innerHTML=out.join('');
+  svg.setAttribute('aria-label',pg().dataset.t);if(foc!=null&&st.clav)svg.querySelector(`[data-i="${foc}"]`)?.focus()}
+function joue(){cancelAnimationFrame(st.raf);const c=F[pg().dataset.f];if(!c)return;mesure();const m=c.m();
+  if(calme){st.t=pg().dataset.f==='test'?1.5:m;return dessin()}
+  st.t0=performance.now();const pas=n=>{st.t=Math.min(m,Math.max(0,(n-st.t0)/1e3));dessin();if(st.t<m)st.raf=requestAnimationFrame(pas)};st.raf=requestAnimationFrame(pas)}
+
+/* ---------- les choix ---------- */
+function choix(id,L,cle,suite){const box=$(id);const maj=()=>[...box.children].forEach((b,i)=>b.setAttribute('aria-pressed',st[cle]===L[i][0]));
+  L.forEach(([v,t])=>{const b=el('button','chip',t);b.onclick=()=>{st[cle]=v;maj();suite();joue()};box.append(b)});maj();suite()}
+choix('#cond',[['ok','Les deux conditions'],['ini','Sans initialisation'],['her','Sans hérédité']],'cond',()=>{$('#bilan').innerHTML={
+  ok:'<b>Tous les dominos tombent.</b><p>Le premier fait tomber le deuxième, qui fait tomber le troisième, et ainsi de suite.</p>',
+  ini:'<b>Aucun domino ne tombe.</b><p>Pourtant, chaque domino est prêt à entraîner le suivant.</p>',
+  her:'<b>La chute s’arrête.</b><p>Il suffit qu’un seul domino n’entraîne pas le suivant.</p>'}[st.cond]});
+choix('#hyp',[['un','pour <b>un</b> entier <i>n</i>'],['tout','pour <b>tout</b> entier <i>n</i>']],'hyp',()=>{const u=st.hyp==='un',b=$('#hypt');b.className='box'+(u?'':' warn');
+  b.innerHTML=u?'<b>C’est ce qu’il faut écrire</b><p>On choisit un seul domino, sans dire lequel, et on suppose qu’il tombe. Il reste une question : le suivant tombe-t-il ?</p>'
+   :'<b>Attention, c’est une erreur</b><p>On ne suppose pas que <span class="mt"><svg class="P" viewBox="-10 -700 740 730" role="img" aria-label="P"><use href="#pcal"/></svg><sub><i>n</i></sub></span> est vraie <span class="barre">pour tout entier <i>n</i></span> !</p><p>Il n’y aurait plus rien à démontrer : c’est justement ce que l’on cherche à prouver.</p>'});
+choix('#val',[[0,'<span class="mt"><i>n</i> = 0</span>'],[1,'<span class="mt"><i>n</i> = 1</span>'],[7,'<span class="mt"><i>n</i> = 7</span>'],[2026,'<span class="mt"><i>n</i> = 2026</span>'],['tout','tout entier <i>n</i>']],'val',()=>{const v=st.val,b=$('#valt');
+  if(v==='tout'){b.className='box warn';b.innerHTML='<b>Ce qui est vrai pour tout entier naturel <i>n</i>, c’est l’implication</b><p>si <span class="mt"><i>u</i><sub><i>n</i></sub> ⩽ 10</span>, alors <span class="mt"><i>u</i><sub><i>n</i>+1</sub> ⩽ 10</span>.</p><p>On n’a pas encore démontré que <span class="mt"><i>u</i><sub><i>n</i></sub> ⩽ 10</span> pour tout entier naturel <i>n</i>.</p>'}
+  else{b.className='box';const U=k=>`<i>u</i><sub>${k}</sub>`,I='<b class="imp">⟹</b>';b.innerHTML=`<b>Le même calcul avec <span class="mt"><i>n</i> = ${v}</span></b><p class="mt">${U(v)} ⩽ 10 ${I} 0,3${U(v)} ⩽ 3<br>${I} 0,3${U(v)} + 7 ⩽ 10 ${I} ${U(v+1)} ⩽ 10</p>`}});
+const touche=e=>{const g=e.target.closest?.('.dom');if(g){st.dom=+g.dataset.i;joue()}};
+svg.addEventListener('pointerdown',()=>{st.clav=0});svg.addEventListener('click',touche);svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();st.clav=1;touche(e)}});
+{const b=el('button','btn','↻ Revoir');b.onclick=()=>{if(pg().dataset.f==='test'){st.dom=null;st.lies.clear()}joue()};outil.append(b)}
+
+/* ---------- navigation ---------- */
+function go(s){st.s=s;pages.forEach((q,i)=>q.hidden=i!==s);const l='w' in pg().dataset;$('#stage').classList.toggle('wide',l);$('#fig').hidden=l;
+  $$('#steps button').forEach((b,i)=>i===s?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+  $('#prev').disabled=!s;$('#next').disabled=s===pages.length-1;outil.firstChild.textContent=pg().dataset.f==='test'?'Recommencer':'↻ Revoir';
+  if(pg().dataset.f==='test'){st.dom=null;st.lies.clear()}scrollTo(0,0);joue()}
+const pas=d=>{if(pages[st.s+d])go(st.s+d)};
+pages.forEach((q,i)=>{const b=el('button','',i+1);b.title=q.dataset.t;b.setAttribute('aria-label',`Étape ${i+1} : ${q.dataset.t}`);b.onclick=()=>go(i);$('#steps').append(b)});
+$('#prev').onclick=()=>pas(-1);$('#next').onclick=()=>pas(1);
+if(document.documentElement.requestFullscreen)$('#fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();else $('#fs').hidden=true;
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')pas(1);if(e.key==='ArrowLeft')pas(-1)});
+new ResizeObserver(dessin).observe(svg);
+
+/* ---------- remettre dans l'ordre ---------- */
+{const I=' <b class="imp">⟹</b> ';
+const o={t:['<b>Initialisation :</b> <span class="mt"><i>v</i><sub>0</sub> = 1</span> et <span class="mt">1 ⩽ 6</span> donc <span class="mt"><i>v</i><sub>0</sub> ⩽ 6</span>. La relation est vraie au rang <span class="mt"><i>n</i> = 0</span>.',
+ '<b>Hérédité :</b> Soit <i>n</i> un entier naturel. On suppose que <span class="mt"><i>v</i><sub><i>n</i></sub> ⩽ 6</span>.',
+ 'Montrons que <span class="mt"><i>v</i><sub><i>n</i>+1</sub> ⩽ 6</span>.',
+ `D’après l’hypothèse de récurrence : <span class="mt"><i>v</i><sub><i>n</i></sub> ⩽ 6</span>${I}<span class="mt"><i>v</i><sub><i>n</i></sub> × 0,5 ⩽ 6 × 0,5</span>${I}<span class="mt">0,5<i>v</i><sub><i>n</i></sub> ⩽ 3</span>${I}<span class="mt">0,5<i>v</i><sub><i>n</i></sub> + 3 ⩽ 3 + 3</span>${I}<span class="mt"><i>v</i><sub><i>n</i>+1</sub> ⩽ 6</span>. L’hérédité est établie.`,
+ '<b>Conclusion :</b> La proposition est vraie au rang initial et est héréditaire. D’après le principe de récurrence, pour tout entier naturel <i>n</i>, on a <span class="mt"><i>v</i><sub><i>n</i></sub> ⩽ 6</span>.',
+ '<b>Hérédité :</b> On suppose que pour tout entier naturel <i>n</i>, <span class="mt"><i>v</i><sub><i>n</i></sub> ⩽ 6</span>.'],m:[3,5,0,4,2,1],
+ w:['','On commence par l’initialisation.','Il faut d’abord écrire l’hypothèse de récurrence.','Il faut d’abord avoir écrit ce que l’on suppose, puis ce que l’on veut montrer.','On conclut après avoir établi l’initialisation <b>et</b> l’hérédité.'],
+ x:'Une ligne est fausse : on suppose l’inégalité pour <b>un</b> entier <i>n</i>, et non pour <b>tout</b> entier <i>n</i>. Sinon, il n’y aurait plus rien à démontrer !'};
+const box=$('.ordre'),faux=o.t.length-1;let pose=[],vu=null;
+box.innerHTML='<p>Touchez les lignes dans l’ordre où vous les écririez. <b>Attention, une ligne est fausse</b> : laissez-la de côté.</p><div class="ord2"><div><h3>Lignes mélangées</h3><div class="pool"></div></div><div><h3>Votre copie</h3><div class="feuille"></div></div></div><p class="rep" aria-live="polite"></p><div class="seg"><button class="btn go">Vérifier</button><button class="btn">Recommencer</button></div>';
+const [pool,fe,rep]=['.pool','.feuille','.rep'].map(q=>box.querySelector(q)),[ver,rec]=box.querySelectorAll('.seg button');
+const dire=(t,c='')=>{rep.className='rep '+c;rep.innerHTML=t};
+const maj=()=>{pool.textContent=fe.textContent='';
+  o.m.filter(i=>!pose.includes(i)).forEach(i=>{const b=el('button','lig',`<span>${o.t[i]}</span>`);b.onclick=()=>{pose.push(i);vu=null;dire('');maj()};pool.append(b)});
+  pose.forEach((i,k)=>{const b=el('button','lig'+(vu?(vu[k]?' ok':' ko'):''),`<b>${k+1}</b><span>${o.t[i]}</span>`);b.title='Retirer cette ligne';b.onclick=()=>{pose.splice(k,1);vu=null;dire('');maj()};fe.append(b)});
+  if(!pose.length)fe.append(el('div','vide','Votre rédaction s’écrira ici. Touchez une ligne posée pour la retirer.'));ver.disabled=!pose.length};
+ver.onclick=()=>{vu=pose.map((i,k)=>i!==faux&&[...Array(i).keys()].every(j=>pose.slice(0,k).includes(j)));maj();const k=vu.indexOf(false);
+  if(pose.includes(faux))dire(o.x,'o');else if(k>=0)dire(`Ligne ${k+1} : ${o.w[pose[k]]}`,'o');
+  else if(pose.length<faux)dire(`Bon début ! Il reste ${faux-pose.length} ligne${faux-pose.length>1?'s':''} à placer.`,'n');
+  else dire('Bravo, la rédaction est complète et bien ordonnée.','n')};
+rec.onclick=()=>{pose=[];vu=null;dire('');maj()};maj()}
+go(0);
+}
+
+</script>
+</body>
+</html>
