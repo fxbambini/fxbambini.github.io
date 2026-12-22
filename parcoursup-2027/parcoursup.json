@@ -676,7 +676,7 @@
    },
    {
     "nom": "Génie électrique et informatique industrielle (GEII)",
-    "niveau": "Très adapté",
+    "niveau": "",
     "texte": "Électronique, automatisme, robotique, énergie. Vers les écoles d’électronique, d’énergie et de systèmes embarqués.",
     "exemples": [
      [ "Cachan", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=11440&typeBac=0&originePc=0" ],
@@ -687,7 +687,7 @@
    },
    {
     "nom": "Génie mécanique et productique (GMP)",
-    "niveau": "Très adapté",
+    "niveau": "",
     "texte": "Conception, fabrication, mécanique. Vers les Arts et Métiers et les écoles de mécanique, d’aéronautique ou d’automobile.",
     "exemples": [
      [ "Cachan", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=11441&typeBac=0&originePc=0" ],
@@ -697,7 +697,7 @@
    },
    {
     "nom": "Informatique",
-    "niveau": "Très adapté",
+    "niveau": "",
     "texte": "Programmation, bases de données, réseaux, IA. Très demandé. Vers les écoles d’informatique et du numérique.",
     "exemples": [
      [ "Paris (Rives de Seine)", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9515&typeBac=0&originePc=0" ],

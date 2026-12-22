@@ -520,7 +520,8 @@ def parcoursup(dossier):
 
     def voies(liste):
         return '<ul class="voies">' + "".join(
-            f'<li><div><b>{e(x["nom"])}</b><div class="puces"><span>{e(x["niveau"])}</span></div></div><div><p>{e(x["texte"])}</p>'
+            f'<li><div><b>{e(x["nom"])}</b>'
+            + (f'<div class="puces"><span>{e(x["niveau"])}</span></div>' if x["niveau"] else "") + f'</div><div><p>{e(x["texte"])}</p>'
             + (f'<p class="ex">Sur Parcoursup : {fiches(x["exemples"])}</p>' if x["exemples"] else "") + "</div></li>" for x in liste) + "</ul>"
 
     com = conf["commerce"]
