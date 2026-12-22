@@ -274,7 +274,7 @@
      "liens": []
     },
     {
-     "question": "En quoi l’héritage de Sophie Germain a-t-il contribué à la conception de la tour Eiffel, alors même qu’elle n’y est pas reconnue ?",
+     "question": "Comment Sophie Germain a-t-elle contribué à la conception de la tour Eiffel, alors même qu’elle n’y est pas reconnue ?",
      "avis": "",
      "texte": "Une équation différentielle et une exponentielle pour décrire la forme de la tour. Plan détaillé dans « Exemples de sujets ».",
      "liens": []
@@ -409,7 +409,7 @@
  "exemples": [
   {
    "titre": "Sophie Germain et la tour Eiffel",
-   "question": "En quoi l’héritage de Sophie Germain a-t-il contribué à la conception de la tour Eiffel, alors même qu’elle n’y est pas reconnue ?",
+   "question": "Comment cette femme a-t-elle contribué à la conception de la tour Eiffel, alors même qu’elle n’y est pas reconnue ?",
    "etapes": [
     [ "Accroche", "72 noms de savants sont inscrits sur la tour, tous des hommes. Sophie Germain n’y est pas, alors que ses travaux portent sur l’élasticité des surfaces." ],
     [ "Histoire", "Elle écrit à Lagrange et à Gauss sous le nom de M. Le Blanc, étudie les nombres premiers qui portent son nom, et reçoit en 1816 le grand prix de l’Académie des sciences pour ses travaux sur les plaques vibrantes." ],
@@ -427,7 +427,7 @@
   {
    "titre": "Les mathématiques au tribunal",
    "proba": "Sujet de probabilités, donc risqué. Il tient grâce à l’histoire et à une vraie démonstration.",
-   "question": "Les mathématiques rendent-elles la justice plus juste, ou lui donnent-elles seulement une apparence d’objectivité ?",
+   "question": "Les mathématiques rendent-elles la justice plus juste ?",
    "etapes": [
     [ "Accroche", "Aux États-Unis, des algorithmes évaluent le risque de récidive. L’idée est ancienne : Condorcet, Laplace et Poisson y pensaient déjà." ],
     [ "Première erreur", "Affaire Sally Clark : on multiplie 1/8 543 par lui-même pour obtenir 1 sur 73 millions, comme si deux décès dans une même famille étaient indépendants." ],
