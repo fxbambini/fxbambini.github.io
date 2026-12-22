@@ -490,7 +490,7 @@ def parcoursup(dossier):
         for f in l["filieres"]:
             nom, detail = (f, "") if isinstance(f, str) else (f[0], f' <small>maths {e(f[1].replace("; ", " · "))}</small>')
             k = conf["niveaux"].index(niv[nom][0]) + 1 if nom in niv else 0
-            puces += (f'<span data-n="{k}" data-f="{e(nom)}" title="{e(niv[nom][0])} : taux d’accès {niv[nom][1]} %, mention très bien {niv[nom][2]} %"><i aria-hidden="true"></i>{e(nom)}{detail}'
+            puces += (f'<span data-n="{k}" data-f="{e(nom)}" title="{e(niv[nom][0])}"><i aria-hidden="true"></i>{e(nom)}{detail}'
                       f'<em class="cache"> ({e(niv[nom][0].lower())})</em></span>' if k else f"<span>{e(nom)}{detail}</span>")
         quand = ", ".join("{} {}".format(*jour(x["date"])) for x in l.get("jpo", []))
         lignes.append(f'<li data-f="{e(" ".join(noms))}" data-p="{int(l["lieu"].startswith("Paris"))}"><div><b>{e(l["nom"])}</b> <small>{e(l["lieu"])}</small></div>'
@@ -540,13 +540,7 @@ def parcoursup(dossier):
       {bloc("Les filières et les lycées", f'''<div class="filtres" role="group" aria-label="Filtrer les lycées">{boutons}<button class="b lieu" type="button" aria-pressed="false">Paris seulement</button></div>
         <div class="filtres niveaux" role="group" aria-label="Filtrer par sélectivité">{niveaux}</div>
         <p class="note compte" aria-live="polite"></p>
-        <ul class="lycees">{"".join(lignes)}</ul>
-        <details class="autres"><summary class="b">Comment la sélectivité est-elle calculée ?</summary>
-          <p>Filière par filière, avec les <a href="https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-parcoursup/" rel="noreferrer">données officielles de Parcoursup 2025</a>.</p>
-          <ul><li><b>Ultra sélectif</b> : taux d’accès de 10 % ou moins, ou au moins un tiers des admis avec les félicitations du jury au bac.</li>
-          <li><b>Très sélectif</b> : au moins 75 % des admis ont une mention très bien.</li>
-          <li><b>Sélectif</b> : entre 40 % et 75 %.</li><li><b>Moins sélectif</b> : moins de 40 %.</li></ul>
-          <p>C’est un repère, pas un classement : la qualité d’une prépa ne se résume pas à sa sélectivité.</p></details>''', True)}
+        <ul class="lycees">{"".join(lignes)}</ul>''', True)}
       {bloc("Journées portes ouvertes 2027", f'''<ol class="jpo">{"".join(jpo)}</ol>
         <p class="note">Lycées à classes scientifiques, d’après <a href="https://prepas.org/index.php?rubrique=16" rel="noreferrer">prepas.org</a>. Vérifiez la date sur le site du lycée avant de vous déplacer.</p>''')}
       {bloc("Présentations de lycées", f'<div class="cartes">{"".join(cartes)}</div>')}
@@ -852,7 +846,6 @@ MODELE = """<!DOCTYPE html>
   [data-n="1"] {{ --n:light-dark(#7a1fc2, #c58cff); }} [data-n="2"] {{ --n:light-dark(#dc2626, #ff6b6b); }} [data-n="3"] {{ --n:light-dark(#f5b400, #ffd23f); }} [data-n="4"] {{ --n:light-dark(#16935a, #4cd694); }}
   .puces [hidden] {{ display:none; }}
   .cache {{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }}
-  .dedans .autres {{ margin-top:.8rem; font-size:.95rem; }} .dedans .autres p {{ margin:.6rem 0 0; }}
   .note.compte {{ margin:.7rem 0 .3rem; }}
   .lycees li {{ display:grid; grid-template-columns:17rem 1fr 7.5rem; gap:.3rem 1rem; align-items:center; margin:0; padding:.5rem 0; border-top:1px solid var(--c-trait); }}
   .lycees li[hidden] {{ display:none; }}
