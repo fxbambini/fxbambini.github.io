@@ -48,7 +48,7 @@
  "pieges": [ "Un catalogue d’exemples, ou un exercice déguisé.", "Un récit historique sans mathématiques.", "Une démonstration lue ligne à ligne : donnez l’idée, gardez les calculs pour les questions.", "Un texte appris par cœur ou écrit par une IA : la première question du jury le révèle.", "Le même sujet que votre voisin : mettez-vous d’accord dans la classe." ],
  "alerte": {
   "titre": "Attention aux probabilités",
-  "texte": [ "Ce sont les questions les plus proposées. Un jury peut entendre plusieurs fois la même dans la journée : vous êtes comparé aux autres, l’échange tourne court, et la note risque d’être plus basse, même si la prestation est bonne.", "Choisissez plutôt un autre thème. Si vous y tenez, il vous faut un angle vraiment original et une démonstration solide." ]
+  "texte": [ "Ce sont les questions les plus proposées. Un jury peut entendre plusieurs fois la même dans la journée." ]
  },
  "themes": [
   {
@@ -294,7 +294,7 @@
    ]
   },
   {
-   "titre": "Probabilités : à vos risques",
+   "titre": "Probabilités",
    "proba": true,
    "questions": [
     {
