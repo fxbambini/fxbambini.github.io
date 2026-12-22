@@ -310,16 +310,45 @@ def sujets_examen(racine, conf):
             f'    <ul class="chapitres">\n' + "\n".join(blocs) + "\n    </ul>\n  </section>")
 
 
+def taille(f):
+    """(largeur, hauteur) d'une image jpg, png ou gif ; carrée par défaut."""
+    b = f.read_bytes()
+    if b[:4] == b"\x89PNG":
+        return int.from_bytes(b[16:20], "big"), int.from_bytes(b[20:24], "big")
+    if b[:3] == b"GIF":
+        return int.from_bytes(b[6:8], "little"), int.from_bytes(b[8:10], "little")
+    i = 2
+    while b[:2] == b"\xff\xd8" and i < len(b) - 9:
+        if 0xC0 <= b[i + 1] <= 0xCF and b[i + 1] not in (0xC4, 0xC8, 0xCC):
+            return int.from_bytes(b[i + 7:i + 9], "big"), int.from_bytes(b[i + 5:i + 7], "big")
+        i += 2 + int.from_bytes(b[i + 2:i + 4], "big")
+    return 1, 1
+
+
 def galerie(dossier):
-    """Images d'un dossier (jpg, png, webp, gif), la dernière en premier ; chacune s'ouvre en grand."""
+    """Images d'un dossier, la dernière (46, 45, …) en premier ; chacune s'ouvre en grand.
+    legendes.json décrit les images ; 46.mp4 à côté de 46.jpg : l'image annonce la vidéo."""
     images = sorted((f for f in dossier.glob("*") if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp", ".gif")),
                     reverse=True)
     if not images:
         return ""
-    shutil.copytree(dossier, Path("_site") / dossier, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".*"))
-    return '<div class="galerie">' + "".join(
-        f'<a href="{(u := html.escape(urllib.parse.quote(f.as_posix())))}">'
-        f'<img src="{u}" loading="lazy" alt="{html.escape(joli_nom(f.stem))}"></a>' for f in images) + "</div>"
+    textes = dossier / "legendes.json"
+    textes = json.loads(textes.read_text(encoding="utf-8")) if textes.exists() else {}
+    shutil.copytree(dossier, Path("_site") / dossier, dirs_exist_ok=True,
+                    ignore=shutil.ignore_patterns("*.json", ".*"))
+    vignettes = []
+    for f in images:
+        l, h = taille(f)
+        video = f.with_suffix(".mp4")
+        cible = html.escape(urllib.parse.quote((video if video.exists() else f).as_posix()))
+        vignettes.append(
+            f'<a href="{cible}" style="--r:{l / h:.3f}"{" class=video" if video.exists() else ""}>'
+            f'<img src="{html.escape(urllib.parse.quote(f.as_posix()))}" loading="lazy" width="{l}" height="{h}" '
+            f'alt="{html.escape(textes.get(f.stem) or joli_nom(f.stem))}"></a>')
+    return ('<div class="galerie">' + "".join(vignettes) + "</div>\n"
+            '    <dialog class="visionneuse" aria-label="Image en grand">'
+            '<button class="vf" aria-label="Fermer">✕</button><button class="vp" aria-label="Image précédente">‹</button>'
+            '<div class="vi"></div><button class="vs" aria-label="Image suivante">›</button><p class="vn"></p></dialog>')
 
 
 def versionner_style(sortie):
@@ -434,6 +463,7 @@ MODELE = """<!DOCTYPE html>
           --doux:var(--c-doux); --accent:var(--c-accent); --bord:var(--c-bord); }}
   * {{ box-sizing:border-box; }}
   html {{ overflow-y:scroll; interpolate-size:allow-keywords; }}
+  main > section {{ scroll-margin-top:100vh; }}  /* un lien direct vers un onglet garde l'en-tête visible */
   body {{ margin:0; background:var(--fond); color:var(--texte);
          font:17px/1.45 var(--c-police); }}
   main {{ max-width:1060px; margin:0 auto; padding:.25rem 1.25rem 4rem; }}
@@ -537,9 +567,28 @@ MODELE = """<!DOCTYPE html>
   .chantier h3 {{ margin:0 0 .25rem; }}
   .chantier p {{ margin:0; }}
   @media (max-width:420px) {{ .rubriques {{ width:100%; }} .rubriques a {{ flex:1 1 auto; text-align:center; padding-inline:.6rem; }} }}
-  .galerie {{ columns:3 260px; column-gap:1rem; }}
-  .galerie a {{ display:block; break-inside:avoid; margin-bottom:1rem; }}
-  .galerie img {{ display:block; width:100%; height:auto; border-radius:12px; border:1px solid var(--bord); }}
+  /* galerie : des rangées de même hauteur, sans couper les images */
+  .galerie {{ --h:230px; display:flex; flex-wrap:wrap; gap:.6rem; }}
+  .galerie::after {{ content:""; flex:20 1 0; }}
+  .galerie a {{ position:relative; flex:var(--r) 1 calc(var(--r) * var(--h)); aspect-ratio:var(--r); max-width:calc(var(--r) * 1.45 * var(--h));
+    border-radius:10px; overflow:hidden; border:1px solid var(--bord); background:var(--carte); }}
+  .galerie img {{ display:block; width:100%; height:100%; object-fit:cover; transition:transform .25s; }}
+  .galerie a:hover img {{ transform:scale(1.03); }}
+  .galerie .video::after {{ content:"▶"; position:absolute; inset:0; margin:auto; width:3.2rem; height:3.2rem; display:grid; place-items:center;
+    padding-left:.25rem; border-radius:50%; background:rgba(0,0,0,.65); color:#fff; font-size:1.4rem; }}
+  .visionneuse {{ width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; background:rgba(10,13,20,.94); color:#fff; overflow:hidden; }}
+  .visionneuse::backdrop {{ background:none; }}
+  .vi {{ position:absolute; inset:3.6rem 4.5rem 2.6rem; display:grid; place-items:center; }}
+  .vi > * {{ position:absolute; inset:0; margin:auto; width:auto; height:auto; max-width:100%; max-height:100%; border-radius:8px; }}
+  .vi img {{ min-width:min(100%, 420px); object-fit:contain; }}
+  .visionneuse button {{ position:absolute; z-index:1; width:3rem; height:3rem; border:0; border-radius:50%; background:rgba(255,255,255,.14); color:#fff;
+    font:400 1.9rem/1 var(--c-police); cursor:pointer; }}
+  .visionneuse button:hover {{ background:rgba(255,255,255,.28); }}
+  .visionneuse button:focus-visible {{ outline:3px solid #fff; }}
+  .visionneuse .vf {{ top:.5rem; right:.7rem; font-size:1.2rem; width:2.7rem; height:2.7rem; }}
+  .vp {{ left:.7rem; top:calc(50% - 1.5rem); }} .vs {{ right:.7rem; top:calc(50% - 1.5rem); }}
+  .vn {{ position:absolute; bottom:.7rem; left:0; right:0; margin:0; text-align:center; font-size:.9rem; color:rgba(255,255,255,.75); }}
+  @media (max-width:560px) {{ .galerie {{ --h:150px; gap:.4rem; }} .vi {{ inset:3.6rem .5rem 4.4rem; }} .vp, .vs {{ top:auto; bottom:.6rem; }} .vn {{ bottom:1.4rem; }} }}
   /* plus de trois onglets sur un petit écran : ils passent à la ligne, celui qui est ouvert devient une pastille */
   @media (max-width:880px) {{
     .nombreux {{ flex-wrap:wrap; gap:.2rem .35rem; width:auto; padding-bottom:.9rem; }}
@@ -649,6 +698,32 @@ MODELE = """<!DOCTYPE html>
       var p = document.getElementById(b.getAttribute("aria-controls"));
       b.setAttribute("aria-expanded", p.classList.toggle("ouvert"));
     }});
+  }});
+</script>
+<script>
+  /* galerie : une image s'ouvre en grand ; flèches, clavier ou glissement pour passer à la suivante */
+  document.querySelectorAll(".galerie").forEach(function (g) {{
+    var liens = [].slice.call(g.querySelectorAll("a")), v = g.nextElementSibling, vue = v.querySelector(".vi"), k = 0, x0 = null;
+    if (!v.showModal) return; /* ancien navigateur : le lien ouvre simplement l'image */
+    function montre(i) {{
+      k = (i + liens.length) % liens.length;
+      var a = liens[k], img = a.querySelector("img"), film = a.classList.contains("video"), e = document.createElement(film ? "video" : "img");
+      if (film) {{ e.controls = true; e.playsInline = true; e.poster = img.src; e.autoplay = true; }} else e.alt = img.alt;
+      e.src = a.href; vue.replaceChildren(e);
+      v.querySelector(".vn").textContent = (k + 1) + " / " + liens.length;
+      if (!film) new Image().src = liens[(k + 1) % liens.length].querySelector("img").src;
+    }}
+    liens.forEach(function (a, i) {{ a.addEventListener("click", function (ev) {{
+      if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+      ev.preventDefault(); montre(i); v.showModal(); document.documentElement.style.overflow = "hidden"; }}); }});
+    v.querySelector(".vp").onclick = function () {{ montre(k - 1); }};
+    v.querySelector(".vs").onclick = function () {{ montre(k + 1); }};
+    v.querySelector(".vf").onclick = function () {{ v.close(); }};
+    v.addEventListener("click", function (ev) {{ if (ev.target === v || ev.target === vue) v.close(); }});
+    v.addEventListener("close", function () {{ vue.replaceChildren(); document.documentElement.style.overflow = ""; liens[k].focus(); }});
+    v.addEventListener("keydown", function (ev) {{ if (ev.key === "ArrowRight") montre(k + 1); if (ev.key === "ArrowLeft") montre(k - 1); }});
+    v.addEventListener("touchstart", function (ev) {{ x0 = ev.touches.length === 1 && ev.target.tagName !== "VIDEO" ? ev.touches[0].clientX : null; }}, {{ passive:true }});
+    v.addEventListener("touchend", function (ev) {{ if (x0 === null) return; var d = ev.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) montre(k + (d < 0 ? 1 : -1)); x0 = null; }});
   }});
 </script>
 </body>
