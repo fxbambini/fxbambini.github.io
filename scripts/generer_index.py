@@ -21,7 +21,8 @@ Il suffit de déposer un fichier au bon endroit pour que le bouton s'active :
     terminale/<chapitre>/qcm/*.html
         (style/qcm.js : moteur commun des QCM de Terminale, questions tirées au sort)
 Sujets du bac : bac-2027/<centre>/sujet-1.pdf, corrige-1.pdf, sujet-2.pdf, corrige-2.pdf
-(centres et texte d'introduction dans bac-2027/centres.json).
+Sujets du brevet : brevet-2027/<centre>/sujet.pdf, corrige.pdf
+(centres, nombre de sujets et texte d'introduction dans le centres.json de chaque dossier).
 Dans chapitres.json, « encarts » décrit les rubriques hors chapitres (rappels, Python) ; « noms » donne le titre affiché d'un fichier. Un QCM commun à deux
 chapitres est rangé dans un seul ; l'autre y renvoie avec {"fichier": …, "nom": …}.
 """
@@ -55,8 +56,8 @@ NIVEAUX = {
 }
 # section -> dossier contenant chapitres.json et les fichiers des chapitres
 DOSSIERS = {"Terminale": Path("terminale"), "Troisième": Path("troisieme")}
-# page des sujets du bac : bac-2027/centres.json, puis bac-2027/<centre>/sujet-1.pdf, corrige-1.pdf…
-BAC = Path("bac-2027")
+# sujets d'examen : onglet affiché juste après celui du niveau (voir <dossier>/centres.json)
+EXAMENS = {"Terminale": Path("bac-2027"), "Troisième": Path("brevet-2027")}
 AUTRES = "Autres"
 MASQUER = "masquer"
 
@@ -226,9 +227,9 @@ def deroule(niveau, racine, depots):
             f'{encarts(racine, conf)}    <ol class="chapitres">\n' + "\n".join(blocs) + f'\n    </ol>\n  </section>')
 
 
-def sujets_bac():
-    """Section des sujets du bac : un bloc par centre, boutons grisés tant que le fichier manque."""
-    conf = json.loads((BAC / "centres.json").read_text(encoding="utf-8"))
+def sujets_examen(racine, conf):
+    """Section des sujets d'un examen : un bloc par centre, boutons grisés tant que le fichier manque."""
+    seul = conf["sujets"] == 1  # un seul sujet par centre : ni numéro affiché, ni dans le nom du fichier
 
     def lien(libelle, f, nom):
         if not f.exists():
@@ -240,15 +241,16 @@ def sujets_bac():
     for c in conf["centres"]:
         paires = "".join(
             '<span class="paire">'
-            + lien(f"Sujet {i}", BAC / c["dossier"] / f"sujet-{i}.pdf", f'{c["titre"]}, sujet {i}')
-            + lien("Corrigé", BAC / c["dossier"] / f"corrige-{i}.pdf", f'{c["titre"]}, corrigé du sujet {i}')
+            + lien(f"Sujet{n}", racine / c["dossier"] / f"sujet{t}.pdf", f'{c["titre"]}, sujet{n}')
+            + lien("Corrigé", racine / c["dossier"] / f"corrige{t}.pdf", f'{c["titre"]}, corrigé du sujet{n}')
             + "</span>"
-            for i in range(1, conf["sujets"] + 1))
+            for n, t in ([("", "")] if seul else
+                         [(f" {i}", f"-{i}") for i in range(1, conf["sujets"] + 1)]))
         blocs.append(f'      <li><div><h3>{html.escape(c["titre"])}</h3>'
                      f'<div class="bs sujets">{paires}</div></div></li>')
-    shutil.copytree(BAC, Path("_site") / BAC, dirs_exist_ok=True,
+    shutil.copytree(racine, Path("_site") / racine, dirs_exist_ok=True,
                     ignore=shutil.ignore_patterns("*.json", ".*"))
-    return (f'  <section id="{BAC}">\n    <h2>{html.escape(conf["titre"])}</h2>\n'
+    return (f'  <section id="{racine}">\n    <h2>{html.escape(conf["titre"])}</h2>\n'
             f'    <p class="encart">{html.escape(conf["intro"])}</p>\n'
             f'    <ul class="chapitres">\n' + "\n".join(blocs) + "\n    </ul>\n  </section>")
 
@@ -311,10 +313,14 @@ def main():
             f'  <section>\n    <h2>{html.escape(niveau)}</h2>\n'
             f'    <ul>\n{cartes}\n    </ul>\n  </section>')
 
-    onglets = [(niveau, dossier) for niveau, dossier in DOSSIERS.items()]
-    if (BAC / "centres.json").exists():  # juste après la Terminale
-        blocs.append(sujets_bac())
-        onglets.insert(1, ("Bac 2027", BAC))
+    onglets = []
+    for niveau, dossier in DOSSIERS.items():
+        onglets.append((niveau, dossier))
+        examen = EXAMENS.get(niveau)
+        if examen and (examen / "centres.json").exists():
+            conf = json.loads((examen / "centres.json").read_text(encoding="utf-8"))
+            blocs.append(sujets_examen(examen, conf))
+            onglets.append((conf["titre"], examen))
 
     total = sum(len(v) for v in sections.values())
     page = MODELE.format(
@@ -389,8 +395,8 @@ MODELE = """<!DOCTYPE html>
   .bs.sujets {{ gap:.5rem 1.5rem; }}
   .paire {{ display:flex; gap:.5rem; }}
   .onglets a {{ white-space:nowrap; }}
-  @media (max-width:400px) {{ .onglets a {{ padding:.5rem .8rem; }} }}
-  @media (max-width:350px) {{ .onglets a {{ padding:.5rem .55rem; font-size:.92rem; }} }}
+  /* téléphone : deux par ligne, chaque niveau à côté de son examen */
+  @media (max-width:520px) {{ .onglets {{ display:grid; grid-template-columns:1fr 1fr; }} .onglets a {{ text-align:center; padding:.5rem .6rem; }} }}
   .n {{ flex:none; width:1.6rem; font-size:1.25rem; line-height:1.3; font-weight:700;
        text-align:right; color:var(--accent); font-variant-numeric:tabular-nums; }}
   h3 {{ font-size:1.1rem; line-height:1.45; margin:0 0 .6rem; }}
