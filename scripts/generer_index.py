@@ -470,7 +470,7 @@ def parcoursup(dossier):
       {bloc("Quelles filières dans quel lycée ?", f'''<div class="filtres" role="group" aria-label="Filtrer les lycées">{boutons}<button class="b lieu" type="button" aria-pressed="false">Paris seulement</button></div>
         <p class="note compte" aria-live="polite"></p>
         <ul class="lycees">{"".join(lignes)}</ul>
-        <p class="note">Première année, session 2027 de Parcoursup. TSI, TPC, TB et ECT : après un bac technologique.</p>''')}
+        <p class="note">Première année, session 2027 de Parcoursup. TSI, TB et ECT : après un bac technologique.</p>''')}
       {bloc(e(avis["titre"]), f'<p class="source">{e(avis["source"])}</p><dl>{propos}</dl>')}
     </div></details>
     <details class="encart rub"><summary><h3>Écoles d’ingénieurs</h3></summary>{ingenieurs}</details>

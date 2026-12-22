@@ -281,11 +281,6 @@
    ]
   },
   {
-   "nom": "Saint-Nicolas (privé)", "lieu": "Paris 6e", "filieres": [ "TSI" ], "jpo": [
-    { "date": "2027-01-23" }
-   ]
-  },
-  {
    "nom": "Victor Duruy", "lieu": "Paris 7e", "filieres": [ "Lettres" ]
   },
   {
@@ -453,74 +448,6 @@
    ]
   },
   {
-   "nom": "Jules Ferry", "lieu": "Versailles (78)", "filieres": [ "PTSI", "TSI" ], "jpo": [
-    { "date": "2027-01-23" }
-   ]
-  },
-  {
-   "nom": "Descartes", "lieu": "Montigny-le-Bretonneux (78)", "filieres": [ "PCSI" ], "jpo": [
-    { "date": "2027-01-30" }
-   ]
-  },
-  {
-   "nom": "Jeanne d’Albret", "lieu": "Saint-Germain-en-Laye (78)", "filieres": [
-    "MPSI",
-    "PCSI",
-    [ "ECG", "appliquées; HGG" ],
-    "Lettres"
-   ], "jpo": [
-    { "date": "2027-01-30" }
-   ]
-  },
-  {
-   "nom": "La Fayette", "lieu": "Champagne-sur-Seine (77)", "filieres": [ "PTSI" ], "jpo": [
-    { "date": "2027-02-27" }
-   ]
-  },
-  {
-   "nom": "François-Ier", "lieu": "Fontainebleau (77)", "filieres": [ "MPSI", "PCSI", "BCPST" ], "jpo": [
-    { "date": "2027-01-30", "heure": "9h – 16h" }
-   ]
-  },
-  {
-   "nom": "Henri Moissan", "lieu": "Meaux (77)", "filieres": [
-    "PCSI",
-    [ "ECG", "appliquées; ESH" ],
-    "ECT"
-   ], "jpo": [
-    { "date": "2027-01-30", "heure": "9h – 12h" }
-   ]
-  },
-  {
-   "nom": "Pierre de Coubertin", "lieu": "Meaux (77)", "filieres": [ "PTSI", "TSI" ], "jpo": [
-    { "date": "2027-01-30" }
-   ]
-  },
-  {
-   "nom": "Jacques Amyot", "lieu": "Melun (77)", "filieres": [
-    "MPSI",
-    "PCSI",
-    [ "ECG", "approfondies; HGG" ],
-    "B/L"
-   ], "jpo": [
-    { "date": "2027-01-23" }
-   ]
-  },
-  {
-   "nom": "Parc des Loges", "lieu": "Évry (91)", "filieres": [ "MPSI", "PCSI" ], "jpo": [
-    { "date": "2027-01-30" }
-   ]
-  },
-  {
-   "nom": "Parc de Vilgénis", "lieu": "Massy (91)", "filieres": [
-    "PTSI",
-    [ "ECG", "appliquées; HGG" ],
-    "ECT"
-   ], "jpo": [
-    { "date": "2027-01-30" }
-   ]
-  },
-  {
    "nom": "Blaise Pascal", "lieu": "Orsay (91)", "filieres": [ "MPSI", "PCSI" ], "jpo": [
     { "date": "2027-01-16" }
    ]
@@ -563,11 +490,6 @@
    ]
   },
   {
-   "nom": "Richelieu", "lieu": "Rueil-Malmaison (92)", "filieres": [ "TSI" ], "jpo": [
-    { "date": "2027-01-23" }
-   ]
-  },
-  {
    "nom": "Lakanal", "lieu": "Sceaux (92)", "filieres": [
     "MPSI",
     "PCSI",
@@ -591,33 +513,9 @@
    ]
   },
   {
-   "nom": "Le Corbusier", "lieu": "Aubervilliers (93)", "filieres": [ "PTSI", "TSI" ]
-  },
-  {
-   "nom": "Albert Schweitzer", "lieu": "Le Raincy (93)", "filieres": [
-    "MPSI",
-    "PCSI",
-    "BCPST",
-    [ "ECG", "approfondies; HGG" ],
-    "Lettres"
-   ], "jpo": [
-    { "date": "2027-01-30" }
-   ]
-  },
-  {
    "nom": "Cachan (lycée polyvalent)", "lieu": "Cachan (94)", "filieres": [ "PTSI", "TSI" ], "jpo": [
     { "date": "2027-01-23" },
     { "date": "2027-01-27" }
-   ]
-  },
-  {
-   "nom": "Langevin-Wallon", "lieu": "Champigny-sur-Marne (94)", "filieres": [ "PTSI" ], "jpo": [
-    { "date": "2027-01-16" }
-   ]
-  },
-  {
-   "nom": "D’Arsonval", "lieu": "Saint-Maur-des-Fossés (94)", "filieres": [ "PCSI", "TPC" ], "jpo": [
-    { "date": "2027-01-23" }
    ]
   },
   {
@@ -629,16 +527,6 @@
     "Lettres"
    ], "jpo": [
     { "date": "2027-01-23" }
-   ]
-  },
-  {
-   "nom": "Gustave Monod", "lieu": "Enghien-les-Bains (95)", "filieres": [ "MPSI", "PCSI", "Lettres" ], "jpo": [
-    { "date": "2027-01-23" }
-   ]
-  },
-  {
-   "nom": "Camille Pissarro", "lieu": "Pontoise (95)", "filieres": [ "MPSI" ], "jpo": [
-    { "date": "2027-01-30" }
    ]
   },
   {
