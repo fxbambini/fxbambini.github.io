@@ -208,7 +208,11 @@
   ],
   "note": "Un concours correspond à un seul vœu sur Parcoursup, à formuler avant le 11 mars. Les frais d’inscription et de scolarité sont à vérifier sur le site de chaque école."
  },
- "filtres": [ "MPSI", "MP2I", "PCSI", "PTSI", "BCPST", "ECG", "B/L" ],
+ "familles": [
+  [ "Scientifiques", [ "MPSI", "MP2I", "PCSI", "PTSI", "BCPST" ] ],
+  [ "Commerciales", [ "ECG" ] ],
+  [ "Littéraires", [ "B/L" ] ]
+ ],
  "lycees": [
   {
    "nom": "Turgot", "lieu": "Paris 3e", "filieres": [ "PCSI" ], "jpo": [

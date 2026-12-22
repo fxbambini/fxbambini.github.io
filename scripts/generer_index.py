@@ -495,7 +495,9 @@ def parcoursup(dossier):
         quand = ", ".join("{} {}".format(*jour(x["date"])) for x in l.get("jpo", []))
         lignes.append(f'<li data-f="{e(" ".join(noms))}" data-p="{int(l["lieu"].startswith("Paris"))}"><div><b>{e(l["nom"])}</b> <small>{e(l["lieu"])}</small></div>'
                       f'<div class="puces">{puces}</div><div class="po">{"<small>JPO</small> " + quand if quand else ""}</div></li>')
-    boutons = "".join(f'<button class="b" type="button" aria-pressed="false" data-f="{e(f)}">{e(f)}</button>' for f in conf["filtres"])
+    boutons = "".join(f'<button class="b" type="button" aria-pressed="false" data-g="{i}" data-f="{e(f)}">{e(f)}</button>'
+                      for i, (_, filieres) in enumerate(conf["familles"]) for f in filieres)
+    familles = "".join(f'<button type="button" aria-pressed="{"false" if i else "true"}" data-g="{i}">{e(nom)}</button>' for i, (nom, _) in enumerate(conf["familles"]))
     niveaux = "".join(f'<button class="b" type="button" aria-pressed="false" data-n="{k}"><i aria-hidden="true"></i>{e(x)}</button>' for k, x in enumerate(conf["niveaux"], 1))
 
     act, avis = conf["activites"], conf["temoignage"]
@@ -537,7 +539,8 @@ def parcoursup(dossier):
     </div></details>
     <details class="encart rub"><summary><h3>{e(sc["titre"])}</h3></summary>{sciences}</details>
     <details class="encart rub"><summary><h3>CPGE</h3></summary><div class="contenu">
-      {bloc("Les filières et les lycées", f'''<div class="filtres" role="group" aria-label="Filtrer les lycées">{boutons}<button class="b lieu" type="button" aria-pressed="false">Paris seulement</button></div>
+      {bloc("Les filières et les lycées", f'''<div class="filtres tete"><div class="familles" role="group" aria-label="Type de prépa">{familles}</div><button class="b lieu" type="button" aria-pressed="false">Paris seulement</button></div>
+        <div class="filtres filieres" role="group" aria-label="Filtrer par filière">{boutons}</div>
         <div class="filtres niveaux" role="group" aria-label="Filtrer par sélectivité">{niveaux}</div>
         <p class="note">Le pourcentage est le taux de mentions très bien au bac parmi les admis, avec ou sans les félicitations du jury (Parcoursup 2025).</p>
         <p class="note compte" aria-live="polite"></p>
@@ -841,7 +844,12 @@ MODELE = """<!DOCTYPE html>
   .filtres {{ display:flex; flex-wrap:wrap; gap:.4rem; }} .filtres .b {{ padding:.35rem .75rem; }} .filtres .lieu {{ margin-left:auto; }}
   .encart .filtres .b[aria-pressed=true] {{ background:var(--accent) !important; border-color:var(--accent) !important; color:var(--carte) !important; }}
   .encart .filtres.filtres.filtres .b[aria-pressed=false]:not(:hover) {{ border-color:var(--c-trait); }}
-  .niveaux {{ margin-top:.5rem; }} .niveaux [hidden] {{ display:none; }}
+  .niveaux, .filieres {{ margin-top:.5rem; }} .filtres[hidden], .filtres [hidden] {{ display:none; }} .tete {{ align-items:center; margin-bottom:.8rem; }}
+  .familles {{ display:flex; gap:.2rem; padding:.25rem; border-radius:10px; background:var(--c-encart); }}
+  .familles button {{ padding:.45rem 1.1rem; border:0; border-radius:7px; background:none; font:inherit; font-weight:600; color:var(--c-texte, inherit); cursor:pointer; }}
+  .familles button:hover {{ background:var(--c-accent-fond); }} .familles button[aria-pressed=true] {{ background:var(--accent); color:var(--carte); }}
+  .familles button:focus-visible {{ outline:2px solid var(--accent); outline-offset:2px; }}
+  @media (max-width:560px) {{ .familles {{ width:100%; }} .familles button {{ flex:1; padding:.45rem .2rem; font-size:.88rem; }} }}
   .niveaux i, .puces i {{ display:inline-block; width:.7rem; height:.7rem; margin-right:.4rem; border-radius:50%; background:var(--n); }}
   .niveaux [aria-pressed=true] i {{ box-shadow:0 0 0 2px var(--carte); }}
   [data-n="1"] {{ --n:light-dark(#7a1fc2, #c58cff); }} [data-n="2"] {{ --n:light-dark(#dc2626, #ff6b6b); }} [data-n="3"] {{ --n:light-dark(#f5b400, #ffd23f); }} [data-n="4"] {{ --n:light-dark(#16935a, #4cd694); }}
@@ -1059,25 +1067,27 @@ MODELE = """<!DOCTYPE html>
     var tous = function (q) {{ return [].slice.call(document.querySelectorAll(q)); }};
     var d = new Date(), auj = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
     tous("[data-date]").forEach(function (l) {{ if (l.dataset.date < auj) l.classList.add("passee"); }});
-    var choix = tous(".filtres [data-f]"), niveaux = tous(".niveaux [data-n]"), lieu = document.querySelector(".filtres .lieu"), lignes = tous(".lycees li"), compte = document.querySelector(".compte");
+    var choix = tous(".filieres [data-f]"), familles = tous(".familles [data-g]"), niveaux = tous(".niveaux [data-n]"), lieu = document.querySelector(".filtres .lieu"), lignes = tous(".lycees li"), compte = document.querySelector(".compte");
     if (!lieu) return;
     function actif(l) {{ return l.filter(function (b) {{ return b.getAttribute("aria-pressed") === "true"; }})[0]; }}
     function filtrer() {{
-      var f = actif(choix), paris = lieu.getAttribute("aria-pressed") === "true", n = 0, dispo = {{}};
+      var g = actif(familles).dataset.g, groupe = choix.filter(function (b) {{ b.hidden = b.dataset.g !== g; if (b.hidden) b.setAttribute("aria-pressed", false); return !b.hidden; }});
+      if (groupe[0]) groupe[0].parentNode.hidden = groupe.length < 2;
+      var noms = groupe.map(function (b) {{ return b.dataset.f; }}), f = actif(groupe), paris = lieu.getAttribute("aria-pressed") === "true", n = 0, dispo = {{}};
       function garde(l) {{ return !paris || l.dataset.p === "1"; }}
-      function puce(s) {{ return !f || s.dataset.f === f.dataset.f; }}
+      function puce(s) {{ return f ? s.dataset.f === f.dataset.f : noms.indexOf(s.dataset.f) >= 0; }}
       // seuls les niveaux qui existent pour la filière choisie sont proposés
       lignes.filter(garde).forEach(function (l) {{ [].forEach.call(l.querySelectorAll("[data-n]"), function (s) {{ if (puce(s)) dispo[s.dataset.n] = 1; }}); }});
       niveaux.forEach(function (b) {{ b.hidden = !dispo[b.dataset.n]; if (b.hidden) b.setAttribute("aria-pressed", false); }});
       var k = actif(niveaux);
       lignes.forEach(function (l) {{
-        var ok = garde(l) && (!f || l.dataset.f.split(" ").indexOf(f.dataset.f) >= 0), trouve = false;
+        var ok = garde(l), trouve = false;
         [].forEach.call(l.querySelectorAll(".puces span"), function (s) {{
           var bon = puce(s) && (!k || s.dataset.n === k.dataset.n);
           if (bon) trouve = true;
           s.hidden = !bon;
         }});
-        if (k && !trouve) ok = false;
+        if (!trouve) ok = false;
         l.hidden = !ok; if (ok) n++;
       }});
       compte.textContent = n + (n > 1 ? " lycées" : " lycée");
@@ -1086,6 +1096,7 @@ MODELE = """<!DOCTYPE html>
       var oui = b.getAttribute("aria-pressed") !== "true";
       groupe.forEach(function (x) {{ x.setAttribute("aria-pressed", x === b && oui); }}); filtrer();
     }}); }}); }});
+    familles.forEach(function (b) {{ b.addEventListener("click", function () {{ familles.forEach(function (x) {{ x.setAttribute("aria-pressed", x === b); }}); filtrer(); }}); }});
     lieu.addEventListener("click", function () {{ lieu.setAttribute("aria-pressed", lieu.getAttribute("aria-pressed") !== "true"); filtrer(); }});
     filtrer();
     var film = document.querySelector(".film"), vue = film.querySelector(".vi");
