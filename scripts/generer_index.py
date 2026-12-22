@@ -23,6 +23,8 @@ Il suffit de déposer un fichier au bon endroit pour que le bouton s'active :
 Sujets du bac : bac-2027/<centre>/sujet-1.pdf, corrige-1.pdf, sujet-2.pdf, corrige-2.pdf
 Sujets du brevet : brevet-2027/<centre>/sujet.pdf, corrige.pdf
 (centres, nombre de sujets et texte d'introduction dans le centres.json de chaque dossier).
+Évaluations : <niveau>/evaluations.json (rubriques, dates, durées, thèmes) et les fichiers
+<niveau>/evaluations/<fichier>-sujet.pdf et -corrige.pdf. Sans ce .json, la page est « En construction ».
 Dans chapitres.json, « encarts » décrit les rubriques hors chapitres (rappels, Python) ; « noms » donne le titre affiché d'un fichier. Un QCM commun à deux
 chapitres est rangé dans un seul ; l'autre y renvoie avec {"fichier": …, "nom": …}.
 """
@@ -231,9 +233,43 @@ def deroule(niveau, racine, depots):
             print(f"  ! {d['nom']} : rattaché à aucun chapitre, non affiché", file=sys.stderr)
 
     shutil.copytree(racine, Path("_site") / racine, dirs_exist_ok=True,
-                    ignore=shutil.ignore_patterns("chapitres.json", ".*"))
+                    ignore=shutil.ignore_patterns("*.json", ".*"))
     return (f'  <section id="{racine}">\n    <h2>{html.escape(niveau)}</h2>\n'
             f'{encarts(racine, conf)}    <ol class="chapitres">\n' + "\n".join(blocs) + f'\n    </ol>\n  </section>')
+
+
+def evaluations(niveau, racine, ident):
+    """Page « Évaluations » d'un niveau, dans l'ordre de evaluations.json."""
+    debut = f'  <section id="{ident}">\n    <h2>{html.escape(niveau)} : évaluations</h2>\n'
+    f = racine / "evaluations.json"
+    if not f.exists():
+        return (debut + '    <div class="encart chantier"><h3>En construction</h3>'
+                f'<p>{html.escape(EVALUATIONS[niveau])}</p></div>\n  </section>')
+    e = html.escape
+
+    def pdf(libelle, chemin, nom):
+        if not chemin.exists():
+            return bouton(libelle, [])
+        return (f'<a class="b" href="{e(urllib.parse.quote(chemin.as_posix()))}" '
+                f'aria-label="{e(nom)}">{libelle}</a>')
+
+    def bloc(r):
+        cartes = []
+        for v in r["evaluations"]:
+            sujet, corrige = (racine / "evaluations" / f'{v["fichier"]}-{t}.pdf' for t in ("sujet", "corrige"))
+            quand = " · ".join(v[k] for k in ("date", "duree") if v.get(k)) or "À venir"
+            nom = f'{v["titre"]} {"" if r.get("large") else r["titre"]}'.strip()
+            themes = f'<p class="themes">{e(v["themes"])}</p>' if v.get("themes") else ""
+            boutons = (pdf("Sujet", sujet, f"{nom} : sujet") + pdf("Corrigé", corrige, f"{nom} : corrigé")
+                       if v.get("date") or sujet.exists() else "")
+            cartes.append(f'        <li{"" if boutons else " class=avenir"}><h4>{e(v["titre"])}</h4><p class="quand">{e(quand)}</p>'
+                          f'{themes}' + (f'<div class="bs">{boutons}</div>' if boutons else "") + "</li>")
+        return (f'      <div class="groupe{" large" if r.get("large") else ""}"><h3>{e(r["titre"])} '
+                f'<small>{e(r["note"])}</small></h3>\n        <ul>\n' + "\n".join(cartes) + "\n        </ul></div>")
+
+    conf = json.loads(f.read_text(encoding="utf-8"))
+    return (debut + '    <div class="groupes">\n' + "\n".join(map(bloc, conf["rubriques"]))
+            + "\n    </div>\n  </section>")
 
 
 def sujets_examen(racine, conf):
@@ -327,9 +363,7 @@ def main():
     for niveau, dossier in DOSSIERS.items():
         ident = f"{dossier}-evaluations"
         rubriques[niveau] = [("Cours", str(dossier)), ("Évaluations", ident)]
-        blocs.append(f'  <section id="{ident}">\n    <h2>{html.escape(niveau)} : évaluations</h2>\n'
-                     f'    <div class="encart chantier"><h3>En construction</h3>'
-                     f'<p>{html.escape(EVALUATIONS[niveau])}</p></div>\n  </section>')
+        blocs.append(evaluations(niveau, dossier, ident))
         examen = EXAMENS.get(niveau)
         if examen and (examen / "centres.json").exists():
             conf = json.loads((examen / "centres.json").read_text(encoding="utf-8"))
@@ -444,6 +478,24 @@ MODELE = """<!DOCTYPE html>
   p.encart {{ margin:0 0 .75rem; }}
   .bs.sujets {{ gap:.5rem 1.5rem; }}
   .paire {{ display:flex; gap:.5rem; }}
+  /* évaluations : la rubrique commune sur toute la largeur, puis une colonne par groupe */
+  .groupes {{ display:grid; grid-template-columns:1fr 1fr; gap:1.75rem 1rem; align-items:start; }}
+  .groupe {{ min-width:0; }}
+  .groupe.large {{ grid-column:1/-1; padding:1rem 1.1rem 1.1rem; border-radius:12px; background:var(--c-encart); }}
+  .groupe > h3 {{ margin:0 0 .7rem; font-size:1.2rem; }}
+  .groupe > h3 small {{ margin-left:.35rem; font-size:.92rem; font-weight:400; color:var(--doux); }}
+  .groupe.large > h3 small {{ color:inherit; opacity:.8; }}
+  .groupe > ul {{ list-style:none; margin:0; padding:0; display:grid; gap:.75rem; }}
+  .groupe.large > ul {{ grid-template-columns:2fr 1fr 1fr; }}
+  .groupe li {{ padding:.9rem 1.1rem 1rem; background:var(--carte); border:1px solid var(--bord); border-radius:12px; }}
+  .groupe.large li {{ border-color:transparent; }}
+  .groupe li.avenir {{ background:none; border:1px dashed var(--doux); }}
+  .groupe h4 {{ margin:0; font-size:1.05rem; }}
+  .groupe p {{ margin:.15rem 0 0; }}
+  .quand {{ color:var(--doux); font-size:.92rem; }}
+  .groupe .themes {{ margin-top:.45rem; font-size:.97rem; }}
+  .groupe .bs {{ margin-top:.7rem; }}
+  @media (max-width:760px) {{ .groupes, .groupe.large > ul {{ grid-template-columns:1fr; }} }}
   .chantier h3 {{ margin:0 0 .25rem; }}
   .chantier p {{ margin:0; }}
   @media (max-width:420px) {{ .rubriques {{ width:100%; }} .rubriques a {{ flex:1 1 auto; text-align:center; padding-inline:.6rem; }} }}
