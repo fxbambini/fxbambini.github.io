@@ -15,27 +15,29 @@
     {
       "dossier": "03-limites-fonction",
       "titre": "Limites d’une fonction",
-      "qcm": [
-        "interro4-term"
-      ]
+      "qcm": []
     },
     {
       "dossier": "04-derivation",
       "titre": "Compléments sur la dérivation",
       "qcm": [
-        "qcm-fonctions",
-        "interro4-term"
+        {
+          "fichier": "05-continuite/qcm/01-qcm-fonctions.html",
+          "nom": "QCM fonctions"
+        },
+        {
+          "fichier": "03-limites-fonction/qcm/01-exponentielle-limites.html",
+          "nom": "Entraînement exponentielle et limites"
+        }
       ]
     },
     {
       "dossier": "05-continuite",
       "titre": "Continuité",
-      "qcm": [
-        {
-          "depot": "qcm-fonctions",
-          "nom": "QCM interrogation 4"
-        }
-      ]
+      "qcm": [],
+      "noms": {
+        "01-qcm-fonctions.html": "QCM interrogation 4"
+      }
     },
     {
       "dossier": "06-espace-vecteurs",
@@ -45,16 +47,12 @@
     {
       "dossier": "07-espace-produit-scalaire",
       "titre": "Produit scalaire et plans de l’espace",
-      "qcm": [
-        {
-          "depot": "qcm-espace",
-          "nom": "QCM interrogation 5 (géométrie)"
-        }
-      ],
+      "qcm": [],
       "noms": {
         "06-exercice-1.html": "Exercice 1 : produits scalaires dans le cube",
         "07-exercice-5.html": "Exercice 5 : le cube animé",
-        "08-exercice-13.html": "Exercice 13 : la pyramide FBGI"
+        "08-exercice-13.html": "Exercice 13 : la pyramide FBGI",
+        "01-qcm-espace.html": "QCM interrogation 5 (géométrie)"
       }
     },
     {

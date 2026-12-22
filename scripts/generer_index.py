@@ -18,7 +18,8 @@ Il suffit de déposer un fichier au bon endroit pour que le bouton s'active :
     terminale/<chapitre>/corrections/05.pdf, 01-02-03.pdf… (numéros des exercices)
     terminale/<chapitre>/animations/*.html
     terminale/<chapitre>/qcm/*.html
-Les QCM (un dépôt chacun) sont rattachés aux chapitres dans chapitres.json.
+Dans chapitres.json, « noms » donne le titre affiché d'un fichier. Un QCM commun à deux
+chapitres est rangé dans un seul ; l'autre y renvoie avec {"fichier": …, "nom": …}.
 """
 
 import html
@@ -157,9 +158,18 @@ def deroule(niveau, racine, depots):
     utilises, blocs = set(), []
 
     def pages(liste):
-        """Pages d'autres dépôts : "depot", ou {"depot": …, "page": …, "nom": …}."""
+        """Pages d'autres dépôts : "depot", ou {"depot": …, "page": …, "nom": …}.
+
+        Ou un fichier du site : {"fichier": "<chapitre>/qcm/x.html", "nom": …}."""
         liens = []
         for q in (x if isinstance(x, dict) else {"depot": x} for x in liste):
+            if "fichier" in q:  # fichier d'un autre chapitre du même niveau
+                f = racine / q["fichier"]
+                if f.exists():
+                    liens.append((q["nom"], urllib.parse.quote(f.as_posix())))
+                else:
+                    print(f"  ! {f} : fichier introuvable", file=sys.stderr)
+                continue
             utilises.add(q["depot"])
             d = par_nom.get(q["depot"])
             if d:

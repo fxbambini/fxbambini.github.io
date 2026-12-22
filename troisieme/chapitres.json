@@ -15,46 +15,23 @@
     {
       "dossier": "03-calcul-litteral",
       "titre": "Calcul littéral",
-      "qcm": [
-        {
-          "depot": "dev-interro",
-          "nom": "Interro blanche : développer et réduire"
-        },
-        {
-          "depot": "factorisation",
-          "page": "entrainement-factorisation.html",
-          "nom": "Entraînement factorisation"
-        },
-        {
-          "depot": "identite-rmq",
-          "nom": "Identités remarquables"
-        }
-      ],
-      "animations": [
-        {
-          "depot": "factorisation",
-          "nom": "Factorisation pas à pas"
-        },
-        {
-          "depot": "factorisation-a2-b2",
-          "nom": "Factoriser avec a² − b²"
-        }
-      ]
+      "qcm": [],
+      "noms": {
+        "01-developper-reduire.html": "Interro blanche : développer et réduire",
+        "02-entrainement-factorisation.html": "Entraînement factorisation",
+        "03-identites-remarquables.html": "Identités remarquables",
+        "01-factorisation-pas-a-pas.html": "Factorisation pas à pas",
+        "02-factoriser-a2-b2.html": "Factoriser avec a² − b²"
+      }
     },
     {
       "dossier": "04-trigonometrie",
       "titre": "Trigonométrie : cosinus, sinus et tangente d’un angle aigu",
       "qcm": [],
-      "animations": [
-        {
-          "depot": "trigo-longueur",
-          "nom": "Calculer une longueur, pas à pas"
-        },
-        {
-          "depot": "trigo-angle",
-          "nom": "Calculer un angle, pas à pas"
-        }
-      ]
+      "noms": {
+        "01-calculer-longueur.html": "Calculer une longueur, pas à pas",
+        "02-calculer-angle.html": "Calculer un angle, pas à pas"
+      }
     },
     {
       "dossier": "05-equations",
@@ -64,12 +41,10 @@
     {
       "dossier": "06-fonctions",
       "titre": "Fonction numérique",
-      "qcm": [
-        {
-          "depot": "qcm-fonctions-3e",
-          "nom": "QCM fonctions"
-        }
-      ]
+      "qcm": [],
+      "noms": {
+        "01-qcm-fonctions.html": "QCM fonctions"
+      }
     },
     {
       "dossier": "07-triangles",
@@ -99,13 +74,10 @@
     {
       "dossier": "12-pourcentages",
       "titre": "Pourcentages et ratio",
-      "qcm": [
-        {
-          "depot": "maths-3e",
-          "page": "pourcentages-test.html",
-          "nom": "Entraînement pourcentages"
-        }
-      ]
+      "qcm": [],
+      "noms": {
+        "01-pourcentages.html": "Entraînement pourcentages"
+      }
     },
     {
       "dossier": "13-statistiques",
@@ -115,13 +87,10 @@
     {
       "dossier": "14-probabilites",
       "titre": "Probabilités",
-      "qcm": [
-        {
-          "depot": "maths-3e",
-          "page": "probas-test.html",
-          "nom": "Test du cours : probabilités"
-        }
-      ]
+      "qcm": [],
+      "noms": {
+        "01-probabilites.html": "Test du cours : probabilités"
+      }
     },
     {
       "dossier": "15-espace",

@@ -1,0 +1,284 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+</head><body>
+<title>Factorisation pas à pas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap">
+<style>
+/* Layout : une colonne — choix de l'exemple, tableau quadrillé façon cahier (lignes de calcul + flèches), explication, commandes */
+:root{
+  --paper:#f4f6fb; --surface:#ffffff; --grid:#e3e9f4; --margin:#eeb3ae;
+  --ink:#1b2a4a; --muted:#5a6785; --line:#cfd8e8;
+  --cf:#cf3426; --cf-soft:#fde6e2; --rest:#2556cf; --rest-soft:#e5ecfd;
+  --ok:#1b8553; --ok-soft:#e0f3e8;
+  --display:'Bricolage Grotesque','Atkinson Hyperlegible',system-ui,sans-serif;
+  --body:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --math:'STIX Two Text','Cambria Math','Times New Roman',serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0f1522; --surface:#161f31; --grid:#1f2a40; --margin:#5e3134;
+  --ink:#e7ecf6; --muted:#9ba8c2; --line:#2c3a56;
+  --cf:#ff7b6c; --cf-soft:#3b1f24; --rest:#8aaaff; --rest-soft:#1c2a4c;
+  --ok:#52cc8f; --ok-soft:#14321f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0f1522; --surface:#161f31; --grid:#1f2a40; --margin:#5e3134;
+  --ink:#e7ecf6; --muted:#9ba8c2; --line:#2c3a56;
+  --cf:#ff7b6c; --cf-soft:#3b1f24; --rest:#8aaaff; --rest-soft:#1c2a4c;
+  --ok:#52cc8f; --ok-soft:#14321f; color-scheme:dark}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:22px}
+.eyebrow{font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--cf);margin:0}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.1;letter-spacing:-.015em;margin:.15em 0 .25em;text-wrap:balance}
+.lede{margin:0;color:var(--muted);max-width:65ch}
+.lede a{color:var(--rest);font-weight:700}
+.m{font-family:var(--math)}
+.m i,.lines i{font-style:italic}
+
+.picker{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.picker{grid-template-columns:1fr}}
+.group h2{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.exbtn{font-family:var(--math);font-size:1.05rem;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:5px 14px;cursor:pointer;white-space:nowrap}
+.exbtn:hover{border-color:var(--muted)}
+.exbtn[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--paper)}
+.exbtn small{font-family:var(--body);font-size:.68rem;font-weight:700;color:var(--cf);margin-left:6px;letter-spacing:.03em}
+
+.board{position:relative;background-color:var(--surface);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.board::before{content:"";position:absolute;top:0;bottom:0;left:38px;width:2px;background:var(--margin)}
+.inner{position:relative;display:inline-block;min-width:100%;box-sizing:border-box;padding:30px 32px 38px 62px}
+.lines{--z:1;display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:.35em;row-gap:.85em;align-items:baseline;font-family:var(--math);font-size:calc(clamp(19px,3.1vw,31px)*var(--z));white-space:nowrap;line-height:1.35}
+.pre{text-align:right;color:var(--muted)}
+.pre.l2,.ln.l2{margin-top:1.5em}
+.ln.l0{padding-bottom:.55em}
+.ln.enter{animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+svg.arrows{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.arrow{fill:none;stroke:var(--cf);stroke-width:2.2;stroke-linecap:round}
+
+.fac{border-radius:.22em;padding:0 .1em;transition:background-color .35s,color .35s,box-shadow .35s}
+.cf{color:var(--cf);background:var(--cf-soft);font-weight:600}
+.rs{color:var(--rest);background:var(--rest-soft)}
+.ghost{box-shadow:inset 0 0 0 1.5px currentColor;border-radius:.2em}
+.ghost:not(.cf):not(.rs){color:var(--muted)}
+.pick{cursor:pointer;box-shadow:inset 0 -3px 0 var(--line);background:var(--paper)}
+.pick:hover{background:var(--rest-soft)}
+.pick.ghost{box-shadow:inset 0 0 0 1.5px var(--muted)}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+.fac{display:inline-block}
+.op{color:var(--muted)}
+.bk{font-size:1.18em;line-height:1}
+.final{display:inline-block;box-shadow:0 0 0 2px var(--ok);border-radius:.22em;padding:.02em .3em;background:var(--ok-soft)}
+.wt{position:relative;display:inline-block}
+.lab .wt{box-shadow:inset 0 -2px 0 var(--line)}
+.lab .wt::after{content:attr(data-k);position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:3px;font-family:var(--body);font-size:.4em;color:var(--muted);letter-spacing:.04em;white-space:nowrap}
+
+.cap{display:flex;gap:16px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px}
+.stepno{font-family:var(--display);font-weight:800;font-size:1.05rem;color:var(--cf);white-space:nowrap;padding-top:2px;font-variant-numeric:tabular-nums}
+.cap p{margin:0;font-size:1.08rem;max-width:72ch;min-width:0}
+.cap .m{font-size:1.12em}
+.cfx{color:var(--cf);font-weight:600}
+.rsx{color:var(--rest);font-weight:700}
+.okx{color:var(--ok);font-weight:700}
+
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font:inherit;font-weight:700;border-radius:6px;padding:10px 16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn:hover:not(:disabled){border-color:var(--muted)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.sm{padding:8px 12px;min-width:44px}
+.spacer{flex:1}
+.toggle{display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;user-select:none}
+.toggle input{width:18px;height:18px;accent-color:var(--cf)}
+:focus-visible{outline:3px solid var(--rest);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.92rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.sw{width:22px;height:14px;border-radius:3px;display:inline-block}
+.dots{display:flex;gap:5px;margin-top:6px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--cf)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Calcul littéral · Factoriser</p>
+    <h1>Factorisation pas à pas</h1>
+    <p class="lede">Choisissez une expression, puis avancez étape par étape : on repère les termes, on écrit chaque terme comme un produit, on trouve le facteur commun, on le sort devant. <span id="trainLink"></span></p>
+  </header>
+
+  <section class="picker" aria-label="Choix de l'expression">
+    <div class="group"><h2>Niveau 1 · Facteur numérique ou en x</h2><div class="chips" id="g1"></div></div>
+    <div class="group"><h2>Niveau 2 · Une parenthèse en facteur commun</h2><div class="chips" id="g2"></div></div>
+  </section>
+
+  <div class="board" id="board">
+    <div class="inner" id="inner">
+      <div class="lines" id="lines" aria-live="polite"></div>
+      <svg class="arrows" id="arrows" aria-hidden="true"></svg>
+    </div>
+  </div>
+
+  <div class="cap">
+    <div><div class="stepno" id="stepno">Étape 1/6</div><div class="dots" id="dots"></div></div>
+    <p id="caption"></p>
+  </div>
+
+  <div class="bar">
+    <button class="btn" id="prev">← Précédent</button>
+    <button class="btn primary" id="next">Étape suivante →</button>
+    <button class="btn" id="restart">Recommencer</button>
+    <label class="toggle"><input type="checkbox" id="guess"> Les élèves cherchent d'abord</label>
+    <span class="spacer"></span>
+    <button class="btn sm" id="zout" aria-label="Réduire la taille">A−</button>
+    <button class="btn sm" id="zin" aria-label="Agrandir pour projeter">A+</button>
+  </div>
+
+  <div class="legend">
+    <span><i class="sw" style="background:var(--cf-soft);box-shadow:inset 0 0 0 2px var(--cf)"></i>facteur commun</span>
+    <span><i class="sw" style="background:var(--rest-soft);box-shadow:inset 0 0 0 2px var(--rest)"></i>ce qui reste de chaque terme</span>
+    <span><i class="sw" style="box-shadow:inset 0 0 0 1.5px var(--muted)"></i>facteur 1 « invisible »</span>
+    <span>Clavier : ← →</span>
+  </div>
+</div>
+
+<script>
+const TRAIN_URL = "../qcm/02-entrainement-factorisation.html";
+const EX = [
+ {g:1,src:'modèle',e:'18a + 9',t:[{s:'',f:['9','2a']},{s:'+',f:['9','1'],gh:[1]}],c:[0,0],br:'(',red:['{9}(2a + 1)'],n1:'On fait apparaître le facteur 1 : `9 = 9 * 1`.'},
+ {g:1,e:'10x + 15',t:[{s:'',f:['5','2x']},{s:'+',f:['5','3']}],c:[0,0],br:'(',red:['{5}(2x + 3)'],n1:'10 et 15 sont tous les deux dans la table de 5.'},
+ {g:1,e:'4x^2 + 10x',t:[{s:'',f:['2x','2x']},{s:'+',f:['2x','5']}],c:[0,0],br:'(',red:['{2x}(2x + 5)'],n1:'`4x^2 = 2x * 2x` et `10x = 2x * 5`.'},
+ {g:1,e:'14x^2 - 7x',t:[{s:'',f:['7x','2x']},{s:'-',f:['7x','1'],gh:[1]}],c:[0,0],br:'(',red:['{7x}(2x - 1)'],n1:'`7x = 7x * 1` : sans ce 1, il manquerait un terme dans la parenthèse.'},
+ {g:1,e:'12x^2 - 18x + 30',t:[{s:'',f:['6','2x^2']},{s:'-',f:['6','3x']},{s:'+',f:['6','5']}],c:[0,0,0],br:'(',red:['{6}(2x^2 - 3x + 5)'],n1:'Le facteur commun doit apparaître dans les trois termes.'},
+ {g:1,e:'-6x - 15',t:[{s:'',f:['(-3)','2x']},{s:'+',f:['(-3)','5']}],c:[0,0],br:'(',red:['{-3}(2x + 5)'],n1:'Les deux termes sont négatifs : on peut prendre `-3` comme facteur commun.'},
+ {g:1,e:'-20x^3 + 15x',t:[{s:'-',f:['5x','4x^2']},{s:'+',f:['5x','3']}],c:[0,0],br:'(',red:['{5x}(-4x^2 + 3)'],n1:'`20x^3 = 5x * 4x^2` et `15x = 5x * 3`. Le signe − du premier terme le suit dans la parenthèse.'},
+ {g:2,src:'modèle',e:'(x + 2)(2x - 1) - (x + 2)(x - 2)',t:[{s:'',f:['(x + 2)','(2x - 1)']},{s:'-',f:['(x + 2)','(x - 2)']}],c:[0,0],br:'[',red:['{(x + 2)}[2x - 1 - x + 2]','{(x + 2)}(x + 1)'],n1:'Chaque terme est déjà un produit de deux facteurs.',nr:['Le signe − devant `(x - 2)` change ses signes : `-(x - 2) = -x + 2`.','On réduit : `2x - x = x` et `-1 + 2 = 1`.']},
+ {g:2,e:'3(x + 1) - x(x + 1)',t:[{s:'',f:['3','(x + 1)']},{s:'-',f:['x','(x + 1)']}],c:[1,1],br:'(',red:['{(x + 1)}(3 - x)'],n1:'Le facteur commun est une parenthèse entière : `(x + 1)`.'},
+ {g:2,e:'(x + 4)(x - 2) + 5(x + 4)',t:[{s:'',f:['(x + 4)','(x - 2)']},{s:'+',f:['5','(x + 4)']}],c:[0,1],br:'[',red:['{(x + 4)}[x - 2 + 5]','{(x + 4)}(x + 3)'],n1:'Le facteur commun n’est pas à la même place dans les deux termes.',nr:['Signe + devant la parenthèse : on l’enlève sans rien changer.','On réduit : `-2 + 5 = 3`.']},
+ {g:2,e:'(x + 3)(2x + 1) - (x + 3)^2',t:[{s:'',f:['(x + 3)','(2x + 1)']},{s:'-',f:['(x + 3)','(x + 3)']}],c:[0,0],br:'[',red:['{(x + 3)}[2x + 1 - x - 3]','{(x + 3)}(x - 2)'],n1:'Un carré est un produit : `(x + 3)^2 = (x + 3)(x + 3)`.',nr:['Le signe − change les signes : `-(x + 3) = -x - 3`.','On réduit : `2x - x = x` et `1 - 3 = -2`.']},
+ {g:2,e:'(2x + 5) - (x - 3)(2x + 5)',t:[{s:'',f:['(2x + 5)','1'],gh:[1]},{s:'-',f:['(x - 3)','(2x + 5)']}],c:[0,1],br:'[',red:['{(2x + 5)}[1 - x + 3]','{(2x + 5)}(-x + 4)'],n1:'Le premier terme est seul : `(2x + 5) = (2x + 5) * 1`. Ce 1 ne doit pas disparaître.',nr:['Le signe − change les signes : `-(x - 3) = -x + 3`.','On réduit : `1 + 3 = 4`.']},
+ {g:2,e:'(3x + 1)(x + 2) - (2x - 3)(x + 2)',t:[{s:'',f:['(3x + 1)','(x + 2)']},{s:'-',f:['(2x - 3)','(x + 2)']}],c:[1,1],br:'[',red:['{(x + 2)}[3x + 1 - 2x + 3]','{(x + 2)}(x + 4)'],n1:'Ici le facteur commun est le second facteur de chaque terme.',nr:['`-(2x - 3) = -2x + 3` : les deux signes changent.','On réduit : `3x - 2x = x` et `1 + 3 = 4`.']}
+];
+
+const $ = s => document.querySelector(s);
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = c => c==='<'?'&lt;':c==='>'?'&gt;':c==='&'?'&amp;':c;
+function fm(s){let o='',i=0;while(i<s.length){const ch=s[i];
+  if(ch==='{'){o+='<span class="fac cf">';i++;continue}
+  if(ch==='}'){o+='</span>';i++;continue}
+  if(ch==='^'){let j=i+1,d='';while(j<s.length&&/\d/.test(s[j]))d+=s[j++];o+='<sup>'+d+'</sup>';i=j;continue}
+  if(ch==='-'){o+='−';i++;continue}
+  if(ch==='*'){o+='×';i++;continue}
+  if(ch==='x'||ch==='a'){o+='<i>'+ch+'</i>';i++;continue}
+  if(ch==='['||ch===']'){o+='<span class="bk">'+ch+'</span>';i++;continue}
+  o+=esc(ch);i++}
+  return o}
+const tx = s => s.replace(/`([^`]+)`/g,(_,m)=>'<span class="m">'+fm(m)+'</span>');
+function splitTerms(s){let d=0,cur='',parts=[],ops=[];for(let i=0;i<s.length;i++){const ch=s[i];
+  if(ch==='('||ch==='[')d++; if(ch===')'||ch===']')d--;
+  if(d===0&&(s.substr(i,3)===' + '||s.substr(i,3)===' - ')){parts.push(cur);ops.push(s[i+1]);cur='';i+=2;continue}
+  cur+=ch}
+  parts.push(cur);return{parts,ops}}
+
+const st={ex:0,step:0,guess:false,found:[],done:false,msg:null,z:1};
+const total = ex => 4+ex.red.length;
+const rowsAt = s => 1+(s>=1)+(s>=3)+Math.max(0,s-3);
+const common = ex => ex.t[0].f[ex.c[0]];
+
+function L0(ex){const {parts,ops}=splitTerms(ex.e);
+  return parts.map((p,i)=>(i?' '+(ops[i-1]==='-'?'−':'+')+' ':'')+`<span class="wt" data-k="terme ${i+1}">${fm(p)}</span>`).join('')}
+function sign(t,ti){return ti===0?(t.s==='-'?'−':''):(t.s==='-'?' − ':' + ')}
+function L1(ex){const hl=st.step>=2&&(!st.guess||st.done), rsOn=st.step>=3, pick=st.step===2&&st.guess&&!st.done;
+  return ex.t.map((t,ti)=>sign(t,ti)+t.f.map((f,i)=>{
+    const isC=i===ex.c[ti], found=pick&&st.found[ti]===i;let cl='fac',at='';
+    if((hl&&isC)||found)cl+=' cf src'; else if(rsOn)cl+=' rs';
+    if(t.gh&&t.gh.includes(i))cl+=' ghost';
+    if(pick&&!found&&st.found[ti]==null){cl+=' pick';at=` role="button" tabindex="0" data-t="${ti}" data-i="${i}"`}
+    return `<span class="${cl}"${at}>${fm(f)}</span>`}).join('<span class="op"> × </span>')).join('')}
+function L2(ex){const [o,c]=ex.br==='['?['[',']']:['(',')'];
+  const inner=ex.t.map((t,ti)=>sign(t,ti)+`<span class="fac rs${t.gh&&t.f[ex.c[ti]===0?1:0]==='1'?' ghost':''}">${t.f.filter((_,i)=>i!==ex.c[ti]).map(fm).join(' × ')}</span>`).join('');
+  return `<span class="fac cf tgt">${fm(common(ex))}</span><span class="op"> × </span><span class="bk">${o}</span>${inner}<span class="bk">${c}</span>`}
+
+function caption(ex){const n=ex.t.length, com=`<span class="m cfx">${fm(common(ex))}</span>`, s=st.step;
+  if(s===0) return `Une somme de ${n} termes : les signes + et − séparent les termes. Pour factoriser, on cherche ce que les ${n} termes ont en commun.`;
+  if(s===1) return 'On écrit chaque terme comme un produit de facteurs. '+(ex.n1?tx(ex.n1):'');
+  if(s===2){ if(st.guess&&!st.done) return st.msg||'À vous : cliquez sur le facteur commun dans chaque terme.';
+    return (st.guess?'<span class="okx">Bravo !</span> ':'')+`Le facteur commun est ${com} : on le retrouve dans chacun des ${n} termes.`}
+  if(s===3) return `On écrit ${com} une seule fois, devant. Ce qui reste de chaque terme <span class="rsx">(en bleu)</span> va entre ${ex.br==='['?'crochets':'parenthèses'}, avec son signe.`;
+  const i=s-4, last=i===ex.red.length-1, note=ex.nr&&ex.nr[i]?tx(ex.nr[i])+' ':'';
+  if(last) return note+(ex.red.length===1?'On n’écrit plus le signe ×. ':'')+'<span class="okx">Le résultat est un produit : l’expression est factorisée.</span>';
+  return note||'On supprime les parenthèses.'}
+
+function render(anim){const ex=EX[st.ex], N=total(ex), rows=[];
+  rows.push({p:'',h:L0(ex),c:'l0'});
+  if(st.step>=1) rows.push({p:'=',h:L1(ex),c:'l1'});
+  if(st.step>=3) rows.push({p:'=',h:L2(ex),c:'l2'});
+  for(let i=0;i<st.step-3;i++){const last=i===ex.red.length-1;rows.push({p:'=',h:last?`<span class="final">${fm(ex.red[i])}</span>`:fm(ex.red[i]),c:''})}
+  const prev=anim?rowsAt(st.step-1):rows.length;
+  const L=$('#lines');L.classList.toggle('lab',st.step<=1);
+  L.innerHTML=rows.map((r,i)=>`<span class="pre ${r.c}">${r.p}</span><span class="ln ${r.c}${i>=prev?' enter':''}">${r.h}</span>`).join('');
+  $('#caption').innerHTML=caption(ex);
+  $('#stepno').textContent=`Étape ${st.step+1}/${N}`;
+  $('#dots').innerHTML=Array.from({length:N},(_,i)=>`<i class="${i<=st.step?'on':''}"></i>`).join('');
+  $('#prev').disabled=st.step===0;
+  const nx=$('#next');
+  if(st.step===2&&st.guess&&!st.done){nx.textContent='Montrer la réponse';nx.disabled=false}
+  else if(st.step===N-1){nx.textContent='Terminé';nx.disabled=true}
+  else{nx.textContent='Étape suivante →';nx.disabled=false}
+  const fresh=anim&&st.step===3;
+  if(fresh&&!reduceMotion) setTimeout(()=>drawArrows(true),460); else drawArrows(false);
+}
+
+const NS='http://www.w3.org/2000/svg';
+function drawArrows(animate){const svg=$('#arrows'),inner=$('#inner');
+  svg.innerHTML='<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--cf)"/></marker></defs>';
+  svg.setAttribute('width',inner.scrollWidth);svg.setAttribute('height',inner.scrollHeight);
+  if(st.step<3)return;
+  const tgt=inner.querySelector('.tgt');if(!tgt)return;
+  const R=inner.getBoundingClientRect(),tr=tgt.getBoundingClientRect();
+  const tx=tr.left+tr.width/2-R.left, ty=tr.top-R.top-3;
+  inner.querySelectorAll('.src').forEach((s,k)=>{const r=s.getBoundingClientRect();
+    const sx=r.left+r.width/2-R.left, sy=r.bottom-R.top+3, h=ty-sy;
+    const p=document.createElementNS(NS,'path');
+    p.setAttribute('d',`M${sx},${sy} C${sx},${sy+h*0.95} ${tx+(sx-tx)*0.15},${ty-h*0.8} ${tx},${ty}`);
+    p.setAttribute('class','arrow');svg.appendChild(p);
+    if(animate){const len=p.getTotalLength();p.style.strokeDasharray=len;p.style.strokeDashoffset=len;p.getBoundingClientRect();
+      p.style.transition=`stroke-dashoffset .75s ease ${k*0.18}s`;p.style.strokeDashoffset=0;
+      p.addEventListener('transitionend',()=>p.setAttribute('marker-end','url(#ah)'),{once:true})}
+    else p.setAttribute('marker-end','url(#ah)')})}
+
+function resetGuess(){st.found=EX[st.ex].t.map(()=>null);st.done=false;st.msg=null}
+function choose(i){st.ex=i;st.step=0;resetGuess();
+  document.querySelectorAll('.exbtn').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));render(false)}
+function next(){const ex=EX[st.ex];
+  if(st.step===2&&st.guess&&!st.done){st.done=true;st.found=ex.c.slice();render(false);return}
+  if(st.step<total(ex)-1){st.step++;render(true)}}
+function prev(){if(st.step>0){st.step--;if(st.step<2)resetGuess();render(false)}}
+function pickAt(el){const ex=EX[st.ex],ti=+el.dataset.t,i=+el.dataset.i;
+  if(ex.t[ti].f[i]===common(ex)){st.found[ti]=i;
+    if(st.found.every(v=>v!=null)){st.done=true;st.msg=null}
+    else st.msg='<span class="okx">Bien vu.</span> Cherchez-le maintenant dans les autres termes.';
+    render(false)}
+  else{el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');
+    st.msg=`<span class="m">${fm(ex.t[ti].f[i])}</span> n’apparaît pas dans tous les termes. Cherchez le facteur qui se répète.`;
+    $('#caption').innerHTML=caption(ex)}}
+
+// sélecteur
+EX.forEach((ex,i)=>{const b=document.createElement('button');b.className='exbtn';b.dataset.i=i;b.setAttribute('aria-pressed','false');
+  b.innerHTML=fm(ex.e)+(ex.src?`<small>${ex.src}</small>`:'');b.onclick=()=>choose(i);$('#g'+ex.g).appendChild(b)});
+$('#next').onclick=next;$('#prev').onclick=prev;
+$('#restart').onclick=()=>{st.step=0;resetGuess();render(false)};
+$('#guess').onchange=e=>{st.guess=e.target.checked;resetGuess();render(false)};
+const zoom=d=>{st.z=Math.min(2,Math.max(.7,+(st.z+d).toFixed(2)));$('#lines').style.setProperty('--z',st.z);drawArrows(false)};
+$('#zin').onclick=()=>zoom(.15);$('#zout').onclick=()=>zoom(-.15);
+$('#lines').addEventListener('click',e=>{const el=e.target.closest('.pick');if(el)pickAt(el)});
+$('#lines').addEventListener('keydown',e=>{const el=e.target.closest('.pick');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pickAt(el)}});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;
+  if(e.key==='ArrowRight'){e.preventDefault();next()} else if(e.key==='ArrowLeft'){e.preventDefault();prev()}});
+addEventListener('resize',()=>drawArrows(false));
+if(document.fonts)document.fonts.ready.then(()=>drawArrows(false));
+if(TRAIN_URL)$('#trainLink').innerHTML=`Ensuite, place à l’<a href="${TRAIN_URL}" target="_blank" rel="noopener">entraînement</a>.`;
+choose(0);
+</script>
+</body></html>

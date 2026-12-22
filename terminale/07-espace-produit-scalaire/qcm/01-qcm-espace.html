@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="QCM d'entraînement : vecteurs, droites, plans, produit scalaire dans l'espace (Terminale spécialité maths).">
+<title>QCM géométrie dans l'espace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calme et scolaire, comme une page du poly de cours.
+   IDEA: la page du poly — chaque question est un encadré gris « ■ Question n (thème) ».
+   PICTURE: la question elle-même, avec la figure du cube quand elle sert.
+   COLOUR and TYPE: papier blanc, gris des encadrés, bleu des exemples du cours, rouge des « Attention » ; STIX Two Text.
+   LAYOUT: une colonne ; frise des 20 questions en haut, encadré question, correction dessous. */
+:root{color-scheme:light;--bg:#ffffff;--ink:#1a1a1a;--mut:#5f6166;--box:#f4f4f4;--line:#9d9d9d;--bul:#6b6b6b;--blue:#1730c4;--blueb:#eef1ff;--red:#b3261e;--redb:#fcecea;--ok:#1f7a45;--okb:#e8f5ed;--card:#ffffff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#16171a;--ink:#e9e9ec;--mut:#a3a6ad;--box:#202226;--line:#4a4d55;--bul:#9a9ca3;--blue:#8fa2ff;--blueb:#1c2240;--red:#ff8a80;--redb:#3a1f1e;--ok:#7fd3a1;--okb:#17311f;--card:#1b1c20}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#16171a;--ink:#e9e9ec;--mut:#a3a6ad;--box:#202226;--line:#4a4d55;--bul:#9a9ca3;--blue:#8fa2ff;--blueb:#1c2240;--red:#ff8a80;--redb:#3a1f1e;--ok:#7fd3a1;--okb:#17311f;--card:#1b1c20}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "STIX Two Text",Charter,Georgia,serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(18px,4vw,44px) max(4vw,14px) 60px}
+header{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:18px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px}
+h1{font-size:clamp(22px,4vw,30px);line-height:1.1;margin:0;font-variant:small-caps;letter-spacing:.02em;font-weight:600;text-wrap:balance}
+.sub{color:var(--mut);font-size:15px}
+.nav{display:flex;flex-wrap:wrap;gap:14px 22px;margin:0 0 22px}
+.grp{display:flex;flex-direction:column;gap:6px}
+.grp b{font-size:13px;color:var(--mut);font-weight:600}
+.dots{display:flex;flex-wrap:wrap;gap:6px}
+.dot{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px/1 "STIX Two Text",serif;cursor:pointer;padding:0}
+.dot.cur{outline:2px solid var(--blue);outline-offset:2px}
+.dot.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.dot.ko{background:var(--red);border-color:var(--red);color:#fff}
+.box{background:var(--box);border:1px solid var(--line);border-radius:14px;padding:16px clamp(14px,3vw,24px) 18px}
+.bt{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.bt .sq{width:13px;height:13px;border-radius:4px;background:var(--bul);display:inline-block;flex:none;transform:translateY(1px)}
+.bt .k{color:var(--mut);font-weight:700}
+.bt .t{font-weight:700}
+.stem{margin:4px 0 0}
+.qrow{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.qrow .stem{flex:1 1 300px}
+.fig{flex:0 1 250px;margin:0 auto}
+.fig svg{width:100%;height:auto;display:block}
+.opts{display:grid;gap:10px;margin:18px 0 0}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;min-height:52px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt:focus-visible,.btn:focus-visible,.dot:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.opt .l{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:14px}
+.opt .c{flex:1;overflow-x:auto}
+.opt:disabled{cursor:default}
+.opt.good{border-color:var(--ok);background:var(--okb)}.opt.good .l{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--red);background:var(--redb)}.opt.bad .l{background:var(--red);border-color:var(--red);color:#fff}
+.verdict{font-weight:700;margin:18px 0 6px;font-size:18px}
+.verdict.ok{color:var(--ok)}.verdict.ko{color:var(--red)}
+.cor{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:10px;padding:12px 16px;background:var(--blueb)}
+.cor h3{margin:0 0 4px;font-size:16px;color:var(--blue)}
+.cor p{margin:.45em 0}.cor .mjx-chtml{max-width:100%}
+.att{color:var(--red);font-weight:700}
+.bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px "STIX Two Text",serif;cursor:pointer}
+.btn.p{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn[disabled]{opacity:.4;cursor:default}
+.hint{color:var(--mut);font-size:14px;margin-top:10px}
+.score{font-size:clamp(44px,9vw,64px);line-height:1;font-weight:700}
+.score small{font-size:.45em;color:var(--mut);font-weight:400}
+.th{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:8px 0}
+.th .m{height:10px;border-radius:6px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.th .m i{display:block;height:100%;background:var(--blue)}
+.th span:last-child{text-align:right;white-space:nowrap}
+.miss{margin:10px 0 0;padding-left:1.2em}
+.miss a{color:var(--blue);cursor:pointer}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+@media(max-width:600px){body{font-size:16px}.dot{width:32px;height:32px}.th{grid-template-columns:minmax(0,1fr) 3.5em}.th .m{grid-column:1/-1;order:3}}
+@media(prefers-reduced-motion:reduce){.opt{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Géométrie dans l'espace — QCM</h1>
+<span class="sub">Terminale spécialité · 25 questions de cours et de méthode</span>
+</header>
+<nav class="nav" id="nav" aria-label="Questions"></nav>
+<main id="main"><p>Chargement des questions…</p></main>
+</div>
+
+<script>
+window.MathJax={
+ tex:{inlineMath:[['$','$']],displayMath:[['\\[','\\]']],
+  macros:{vect:['\\overrightarrow{#1}',1],R:'\\mathbb{R}',e:'\\mathrm{e}'}},
+ options:{skipHtmlTags:['script','noscript','style','textarea']},
+ chtml:{scale:1.02},
+ startup:{typeset:false,ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{window.mjReady=true;if(window.mjRetype)window.mjRetype()})}}
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" async id="MathJax-script"></script>
+
+<script>
+{
+const R=String.raw;
+const THEMES=['Vecteurs et repérage','Droites de l’espace','Produit scalaire','Plans de l’espace','Volumes et distances'];
+const REP=R`Dans le cube $ABCDEFGH$ d'arête $1$, on se place dans le repère orthonormé $\left(A\,;\vect{AB},\vect{AD},\vect{AE}\right)$.`;
+const sys=(a,b,c,p)=>R`\left\{\begin{array}{l}x=`+a+R`\\ y=`+b+R`\\ z=`+c+R`\end{array}\right.\quad `+(p||R`t\in\R`);
+const col=(a,b,c)=>R`\begin{pmatrix}`+a+R`\\ `+b+R`\\ `+c+R`\end{pmatrix}`;
+
+/* Q : th = thème, ti = titre, s = énoncé, o = options (la 1re est la bonne), c = correction, f = figure */
+const Q=[
+{th:0,ti:'Vecteurs colinéaires',
+ s:R`On considère le vecteur $\vec u\,(2\,;-4\,;6)$. Lequel de ces vecteurs est colinéaire à $\vec u$ ?`,
+ o:[R`$\vec v\,(-1\,;2\,;-3)$`,R`$\vec v\,(1\,;-2\,;-3)$`,R`$\vec v\,(4\,;-8\,;3)$`,R`$\vec v\,(-2\,;4\,;6)$`],
+ c:R`<p>Deux vecteurs sont colinéaires si, et seulement si, il existe un réel $k$ tel que $\vec v=k\,\vec u$ : il faut le <b>même</b> coefficient pour les trois coordonnées.</p>
+<p>Pour $\vec v\,(-1\,;2\,;-3)$ : $-1=-\frac12\times2$, $\ 2=-\frac12\times(-4)$, $\ -3=-\frac12\times6$, donc $\boxed{\vec v=-\frac12\,\vec u}$.</p>
+<p>Dans les autres cas, le coefficient change d'une coordonnée à l'autre (par exemple $(1\,;-2\,;-3)$ : $\frac12$, $\frac12$ puis $-\frac12$).</p>`},
+
+{th:0,ti:'Définir un plan',
+ s:R`$A$, $B$ et $C$ sont trois points de l'espace. Pour démontrer qu'ils définissent un plan, je montre que :`,
+ o:[R`les vecteurs $\vect{AB}$ et $\vect{AC}$ ne sont pas colinéaires`,R`les vecteurs $\vect{AB}$ et $\vect{AC}$ sont colinéaires`,R`$\vect{AB}\cdot\vect{AC}=0$`,R`$AB=AC$`],
+ c:R`<p>Un plan est défini par trois points <b>non alignés</b>. Or $A$, $B$ et $C$ sont alignés si, et seulement si, $\vect{AB}$ et $\vect{AC}$ sont colinéaires.</p>
+<p>Je calcule donc les coordonnées de $\vect{AB}$ et $\vect{AC}$, puis je montre qu'elles ne sont pas proportionnelles.</p>
+<p>Le produit scalaire nul (triangle rectangle en $A$) ou $AB=AC$ (triangle isocèle) sont des cas particuliers : ce n'est pas ce qu'on demande.</p>`},
+
+{th:0,ti:'Vecteurs coplanaires',
+ s:R`Soient $\vec u$, $\vec v$ et $\vec w$ trois vecteurs de l'espace, avec $\vec u$ et $\vec v$ non colinéaires. Pour démontrer que $\vec u$, $\vec v$ et $\vec w$ sont coplanaires, je cherche :`,
+ o:[R`deux réels $\alpha$ et $\beta$ tels que $\vec w=\alpha\vec u+\beta\vec v$`,R`un réel $k$ tel que $\vec w=k\,\vec u$`,R`à montrer que $\vec u\cdot\vec v=0$`,R`à montrer que $\vec w\cdot\vec u=0$ et $\vec w\cdot\vec v=0$`],
+ c:R`<p>D'après le cours, $\vec u$, $\vec v$ et $\vec w$ sont coplanaires si, et seulement si, $\vec w$ est une <b>combinaison linéaire</b> de $\vec u$ et $\vec v$ : il existe deux réels $\alpha$ et $\beta$ tels que $\vec w=\alpha\vec u+\beta\vec v$.</p>
+<p>Avec des coordonnées, cela revient à résoudre un système de trois équations à deux inconnues : on trouve $\alpha$ et $\beta$ avec deux équations, puis on vérifie la troisième.</p>
+<p><span class="att">Attention :</span> $\vec w\cdot\vec u=0$ et $\vec w\cdot\vec v=0$ signifie au contraire que $\vec w$ est <b>normal</b> au plan dirigé par $\vec u$ et $\vec v$.</p>`},
+
+{th:0,ti:'Base de l’espace',f:'base',
+ s:R`On considère le cube $ABCDEFGH$ ci-contre. Le triplet $\left(\vect{AB}\,;\vect{AH}\,;\vect{AG}\right)$ :`,
+ o:[R`n'est pas une base de l'espace, car $\vect{AG}=\vect{AB}+\vect{AH}$`,R`est une base de l'espace, car ces trois vecteurs ne sont pas colinéaires deux à deux`,R`n'est pas une base de l'espace, car $\vect{AB}$ et $\vect{AH}$ sont orthogonaux`,R`est une base de l'espace, car $\vect{AB}$ et $\vect{AH}$ sont orthogonaux`],
+ c:R`<p>Une base de l'espace est formée de trois vecteurs <b>non coplanaires</b>.</p>
+<p>D'après la relation de Chasles, $\vect{AG}=\vect{AB}+\vect{BG}$, et $\vect{BG}=\vect{AH}$ car $ABGH$ est un rectangle. Donc $\vect{AG}=\vect{AB}+\vect{AH}$ : $\vect{AG}$ est une combinaison linéaire de $\vect{AB}$ et $\vect{AH}$, les trois vecteurs sont coplanaires (ils sont dans le plan $(ABG)$).</p>
+<p><span class="att">Attention :</span> trois vecteurs non colinéaires deux à deux peuvent quand même être coplanaires.</p>`},
+
+{th:0,ti:'Positions relatives de deux droites',f:'abcg',
+ s:R`Dans le cube $ABCDEFGH$ ci-contre, les droites $(AB)$ et $(CG)$ sont :`,
+ o:[R`non coplanaires`,R`sécantes, car elles sont orthogonales`,R`parallèles`,R`sécantes en $B$`],
+ c:R`<p>$(CG)$ est dirigée par $\vect{CG}=\vect{AE}$, qui n'est pas colinéaire à $\vect{AB}$ : les droites ne sont pas parallèles.</p>
+<p>La droite $(AB)$ est incluse dans le plan $(ABC)$ et la droite $(CG)$ coupe ce plan uniquement en $C$, qui n'est pas sur $(AB)$ : les droites ne sont pas sécantes.</p>
+<p>Conclusion : $(AB)$ et $(CG)$ sont <b>non coplanaires</b>.</p>
+<p><span class="att">Attention :</span> elles sont orthogonales ($\vect{AB}\cdot\vect{AE}=0$), mais pas perpendiculaires, car elles ne se coupent pas.</p>`},
+
+{th:0,ti:'Coordonnées dans un cube',f:'milieu',
+ s:REP+R` On note $I$ le milieu de $[FG]$. Les coordonnées de $I$ sont :`,
+ o:[R`$I\left(1\,;\frac12\,;1\right)$`,R`$I\left(\frac12\,;1\,;1\right)$`,R`$I\left(1\,;\frac12\,;0\right)$`,R`$I\left(\frac12\,;\frac12\,;1\right)$`],
+ c:R`<p>Dans ce repère, l'abscisse se lit selon $\vect{AB}$, l'ordonnée selon $\vect{AD}$ et la cote selon $\vect{AE}$.</p>
+<p>$\vect{AF}=\vect{AB}+\vect{AE}$ donc $F(1\,;0\,;1)$, et $\vect{AG}=\vect{AB}+\vect{AD}+\vect{AE}$ donc $G(1\,;1\,;1)$.</p>
+<p>$I$ est le milieu de $[FG]$ donc $I\left(\dfrac{1+1}{2}\,;\dfrac{0+1}{2}\,;\dfrac{1+1}{2}\right)$, soit $\boxed{I\left(1\,;\frac12\,;1\right)}$.</p>
+<p>La réponse $\left(\frac12\,;1\,;1\right)$ vient d'une confusion entre les axes dirigés par $\vect{AB}$ et $\vect{AD}$.</p>`},
+
+{th:1,ti:'Représentation paramétrique',
+ s:R`Une représentation paramétrique de la droite $d$ passant par $A(2\,;-1\,;0)$ et de vecteur directeur $\vec u\,(1\,;3\,;-2)$ est :`,
+ o:['$'+sys('2+t','-1+3t','-2t')+'$','$'+sys('1+2t','3-t','-2')+'$','$'+sys('2+t','1+3t','-2t')+'$','$'+sys('2+t','-1+3t','-2')+'$'],
+ c:R`<p>$M(x\,;y\,;z)$ appartient à $d$ si, et seulement si, il existe $t\in\R$ tel que $\vect{AM}=t\,\vec u$, c'est-à-dire :</p>
+\[\left\{\begin{array}{l}x-2=1\times t\\ y-(-1)=3\times t\\ z-0=-2\times t\end{array}\right.\iff\left\{\begin{array}{l}x=2+t\\ y=-1+3t\\ z=-2t\end{array}\right.\quad t\in\R\]
+<p>Les coordonnées du <b>point</b> sont les constantes, celles du <b>vecteur directeur</b> sont les coefficients de $t$.</p>`},
+
+{th:1,ti:'Lire une représentation paramétrique',
+ s:R`On considère la droite $d$ de représentation paramétrique $`+sys('3-2k','k','-1+4k',R`k\in\R`)+R`$. Elle passe par le point $A$ et a pour vecteur directeur $\vec u$, avec :`,
+ o:[R`$A(3\,;0\,;-1)$ et $\vec u\,(-2\,;1\,;4)$`,R`$A(3\,;0\,;-1)$ et $\vec u\,(-2\,;0\,;4)$`,R`$A(-2\,;1\,;4)$ et $\vec u\,(3\,;0\,;-1)$`,R`$A(3\,;1\,;-1)$ et $\vec u\,(-2\,;1\,;4)$`],
+ c:R`<p>J'écris la représentation en faisant apparaître les constantes et les coefficients de $k$ :</p>
+\[\left\{\begin{array}{l}x=3+(-2)\times k\\ y=0+1\times k\\ z=-1+4\times k\end{array}\right.\]
+<p>Pour $k=0$, on obtient le point $\boxed{A(3\,;0\,;-1)}$, et un vecteur directeur est $\boxed{\vec u\,(-2\,;1\,;4)}$.</p>
+<p>Erreur classique : $y=k$ donne une ordonnée $0$ pour le point et un coefficient $1$ pour le vecteur.</p>`},
+
+{th:1,ti:'Un point appartient-il à une droite ?',
+ s:R`On considère la droite $d$ de représentation paramétrique $`+sys('1+2t','-t','3+t')+R`$ et le point $C(5\,;-2\,;4)$.`,
+ o:[R`$C\notin d$ : les deux premières équations donnent $t=2$, la troisième $t=1$`,R`$C\in d$, pour $t=2$`,R`$C\in d$, pour $t=1$`,R`On ne peut pas conclure sans connaître un vecteur directeur`],
+ c:R`<p>Je cherche s'il existe <b>une seule</b> valeur de $t$ vérifiant le système :</p>
+\[\left\{\begin{array}{l}5=1+2t\\ -2=-t\\ 4=3+t\end{array}\right.\iff\left\{\begin{array}{l}t=2\\ t=2\\ t=1\end{array}\right.\]
+<p>Les trois équations ne donnent pas la même valeur de $t$, donc $\boxed{C\notin d}$.</p>
+<p>Il faut toujours vérifier les <b>trois</b> équations : deux ne suffisent pas.</p>`},
+
+{th:1,ti:'Droites parallèles',
+ s:R`On considère les droites $d : `+sys('1+t','2-t','t')+R`$ et $d' : `+sys('3+2k','-2k','1+2k',R`k\in\R`)+R`$. Les droites $d$ et $d'$ sont :`,
+ o:[R`strictement parallèles`,R`confondues`,R`sécantes`,R`non coplanaires`],
+ c:R`<p>$d$ est dirigée par $\vec u\,(1\,;-1\,;1)$ et $d'$ par $\vec v\,(2\,;-2\,;2)$. Comme $\vec v=2\vec u$, les vecteurs sont colinéaires : les droites sont <b>parallèles</b>.</p>
+<p>Pour savoir si elles sont confondues, je teste un point de $d'$ : $B(3\,;0\,;1)$ (obtenu pour $k=0$).</p>
+\[\left\{\begin{array}{l}3=1+t\\ 0=2-t\\ 1=t\end{array}\right.\iff\left\{\begin{array}{l}t=2\\ t=2\\ t=1\end{array}\right.\]
+<p>Donc $B\notin d$ : les droites sont <b>strictement parallèles</b>.</p>
+<p>Si les vecteurs directeurs n'étaient pas colinéaires, les droites seraient sécantes ou non coplanaires : il faudrait alors résoudre un système pour trancher.</p>`},
+
+{th:1,ti:'Droites non parallèles',
+ s:R`Deux droites $d$ et $d'$ de l'espace ont des vecteurs directeurs <b>non colinéaires</b>. On peut en conclure que :`,
+ o:[R`elles sont sécantes ou non coplanaires : il faut résoudre un système pour trancher`,R`elles sont sécantes`,R`elles sont non coplanaires`,R`elles sont orthogonales`],
+ c:R`<p>Des vecteurs directeurs non colinéaires montrent seulement que les droites ne sont <b>pas parallèles</b>. Dans l'espace, il reste deux possibilités : sécantes ou non coplanaires.</p>
+<p>Pour trancher, je cherche un point commun : j'égalise les deux représentations paramétriques (avec deux paramètres <b>différents</b>, par exemple $t$ et $k$).</p>
+<p>Je trouve $t$ et $k$ avec deux des trois équations, puis je vérifie la troisième :</p>
+<p>• si elle est vérifiée, les droites sont sécantes et je calcule les coordonnées du point d'intersection ;<br>• sinon, le système n'a pas de solution : les droites sont non coplanaires.</p>
+<p><span class="att">Attention :</span> dans un plan, deux droites non parallèles sont toujours sécantes ; ce n'est plus vrai dans l'espace.</p>`},
+
+{th:2,ti:'Expression analytique',
+ s:R`L'espace est muni d'un repère orthonormé. On considère $\vec u\,(1\,;-2\,;3)$ et $\vec v\,(4\,;5\,;2)$. Le produit scalaire $\vec u\cdot\vec v$ vaut :`,
+ o:[R`$0$ : les vecteurs $\vec u$ et $\vec v$ sont orthogonaux`,R`le vecteur $(4\,;-10\,;6)$`,R`$20$`,R`on ne peut pas le calculer sans connaître l'angle $\left(\vec u,\vec v\right)$`],
+ c:R`<p>Dans un repère orthonormé, $\vec u\cdot\vec v=xx'+yy'+zz'$ :</p>
+\[\vec u\cdot\vec v=1\times4+(-2)\times5+3\times2=4-10+6=0\]
+<p>Donc $\boxed{\vec u\cdot\vec v=0}$ : $\vec u$ et $\vec v$ sont orthogonaux.</p>
+<p>Un produit scalaire est un <b>nombre réel</b>, jamais un vecteur.</p>`},
+
+{th:2,ti:'Distance entre deux points',
+ s:R`L'espace est muni d'un repère orthonormé. On considère $A(1\,;2\,;-1)$ et $B(3\,;0\,;0)$. La distance $AB$ vaut :`,
+ o:[R`$3$`,R`$9$`,R`$1$`,R`$5$`],
+ c:R`<p>$\vect{AB}`+col('3-1','0-2','0-(-1)')+'='+col('2','-2','1')+R`$ donc, le repère étant orthonormé :</p>
+\[AB=\sqrt{2^2+(-2)^2+1^2}=\sqrt{4+4+1}=\sqrt9=3\]
+<p>Conclusion : $\boxed{AB=3}$. Le résultat $9$ est $AB^2$ : il ne faut pas oublier la racine carrée.</p>`},
+
+{th:2,ti:'Norme d’une somme',
+ s:R`On considère deux vecteurs $\vec u$ et $\vec v$ tels que $\|\vec u\|=3$, $\|\vec v\|=4$ et $\vec u\cdot\vec v=6$. La norme $\|\vec u+\vec v\|$ vaut :`,
+ o:[R`$\sqrt{37}$`,R`$7$`,R`$37$`,R`$5$`],
+ c:R`<p>J'utilise la formule du cours avec les normes :</p>
+\[\vec u\cdot\vec v=\frac12\left(\|\vec u+\vec v\|^2-\|\vec u\|^2-\|\vec v\|^2\right)\]
+<p>donc $\|\vec u+\vec v\|^2=2\,\vec u\cdot\vec v+\|\vec u\|^2+\|\vec v\|^2=2\times6+9+16=37$.</p>
+<p>Une norme est positive, donc $\boxed{\|\vec u+\vec v\|=\sqrt{37}}$.</p>
+<p><span class="att">Attention :</span> erreur très grave, $\|\vec u+\vec v\|$ n'est pas égale à $\|\vec u\|+\|\vec v\|=7$. Le résultat $5$ correspondrait à des vecteurs orthogonaux ($\vec u\cdot\vec v=0$).</p>`},
+
+{th:2,ti:'Produit scalaire et projeté',f:'abhc',
+ s:R`On considère le cube $ABCDEFGH$ d'arête $1$ ci-contre. Le produit scalaire $\vect{AB}\cdot\vect{HC}$ vaut :`,
+ o:[R`$1$`,R`$0$, car les droites $(AB)$ et $(HC)$ ne sont pas coplanaires`,R`$\sqrt2$`,R`$-1$`],
+ c:R`<p><b>Avec les projetés :</b> le projeté orthogonal de $H$ sur $(AB)$ est $A$, celui de $C$ est $B$. D'après la remarque du cours :</p>
+\[\vect{AB}\cdot\vect{HC}=\vect{AB}\cdot\vect{AB}=AB^2=1\]
+<p><b>Avec les coordonnées</b> dans $\left(A\,;\vect{AB},\vect{AD},\vect{AE}\right)$ : $\vect{AB}\,(1\,;0\,;0)$ et $\vect{HC}\,(1\,;0\,;-1)$, donc $\vect{AB}\cdot\vect{HC}=1+0+0=1$.</p>
+<p>Conclusion : $\boxed{\vect{AB}\cdot\vect{HC}=1}$. Deux droites non coplanaires ne sont pas forcément orthogonales.</p>`},
+
+{th:2,ti:'Triangle rectangle',
+ s:R`L'espace est muni d'un repère orthonormé. On considère les points $A(1\,;0\,;0)$, $B(0\,;1\,;1)$ et $C(1\,;2\,;1)$. Le triangle $ABC$ est :`,
+ o:[R`rectangle en $B$`,R`rectangle en $A$`,R`rectangle en $C$`,R`non rectangle`],
+ c:R`<p>Pour savoir si $ABC$ est rectangle en $B$, je calcule $\vect{BA}\cdot\vect{BC}$.</p>
+<p>$\vect{BA}`+col('1','-1','-1')+R`$ et $\vect{BC}`+col('1','1','0')+R`$, donc $\vect{BA}\cdot\vect{BC}=1\times1+(-1)\times1+(-1)\times0=0$.</p>
+<p>Les vecteurs $\vect{BA}$ et $\vect{BC}$ sont orthogonaux : $\boxed{ABC\text{ est rectangle en }B}$.</p>
+<p>En $A$ : $\vect{AB}\cdot\vect{AC}=3\neq0$ ; en $C$ : $\vect{CA}\cdot\vect{CB}=2\neq0$. Il faut bien choisir les deux vecteurs qui partent du sommet testé.</p>`},
+
+{th:3,ti:'Vecteur normal à un plan',
+ s:R`$A$, $B$ et $C$ sont trois points non alignés. Pour démontrer qu'un vecteur $\vec n$ non nul est normal au plan $(ABC)$, je montre que :`,
+ o:[R`$\vec n\cdot\vect{AB}=0$ et $\vec n\cdot\vect{AC}=0$`,R`$\vec n\cdot\vect{AB}=0$`,R`$\vec n$ et $\vect{AB}$ sont colinéaires`,R`$\vec n\cdot\left(\vect{AB}+\vect{AC}\right)=0$`],
+ c:R`<p>Un vecteur est normal à un plan s'il est orthogonal à <b>deux vecteurs non colinéaires</b> de ce plan.</p>
+<p>$A$, $B$, $C$ n'étant pas alignés, $\vect{AB}$ et $\vect{AC}$ ne sont pas colinéaires et dirigent le plan $(ABC)$. Je calcule donc :</p>
+\[\vec n\cdot\vect{AB}=0\qquad\text{et}\qquad\vec n\cdot\vect{AC}=0\]
+<p>Conclusion : « $\vec n$ est orthogonal à deux vecteurs non colinéaires du plan $(ABC)$, donc $\vec n$ est normal au plan $(ABC)$. »</p>
+<p>Un seul produit scalaire nul ne suffit pas : $\vec n$ serait seulement orthogonal à la droite $(AB)$.</p>`},
+
+{th:3,ti:'Équation cartésienne d’un plan',
+ s:R`L'espace est muni d'un repère orthonormé. Une équation cartésienne du plan $\mathcal P$ passant par $A(1\,;-1\,;2)$ et de vecteur normal $\vec n\,(2\,;1\,;-3)$ est :`,
+ o:[R`$2x+y-3z+5=0$`,R`$2x+y-3z-5=0$`,R`$x-y+2z+5=0$`,R`$2x+y-3z+3=0$`],
+ c:R`<p>$\vec n\,(2\,;1\,;-3)$ est normal à $\mathcal P$, donc $\mathcal P$ admet une équation de la forme $2x+y-3z+d=0$ avec $d\in\R$.</p>
+\[A(1\,;-1\,;2)\in\mathcal P\iff2\times1+(-1)-3\times2+d=0\iff-5+d=0\iff d=5\]
+<p>Conclusion : une équation cartésienne de $\mathcal P$ est $\boxed{2x+y-3z+5=0}$.</p>
+<p>Les coefficients de $x$, $y$, $z$ sont ceux du <b>vecteur normal</b>, pas ceux du point.</p>`},
+
+{th:3,ti:'Lire une équation de plan',
+ s:R`L'espace est muni d'un repère orthonormé. On considère le plan $\mathcal P$ d'équation $3x-z+2=0$. Laquelle de ces affirmations est vraie ?`,
+ o:[R`Le point $M(0\,;7\,;2)$ appartient à $\mathcal P$`,R`Le vecteur $\vec n\,(3\,;-1\,;2)$ est normal à $\mathcal P$`,R`Le vecteur $\vec n\,(3\,;-1\,;0)$ est normal à $\mathcal P$`,R`Le plan $\mathcal P$ passe par l'origine $O$`],
+ c:R`<p>J'écris l'équation avec tous ses coefficients : $3x+0\,y+(-1)\,z+2=0$. Un vecteur normal est donc $\vec n\,(3\,;0\,;-1)$ ; le $2$ n'en fait pas partie.</p>
+<p>Je remplace les coordonnées de $M$ : $3\times0-2+2=0$, donc $\boxed{M\in\mathcal P}$ (son ordonnée peut prendre n'importe quelle valeur).</p>
+<p>Pour $O$ : $3\times0-0+2=2\neq0$, donc $O\notin\mathcal P$.</p>`},
+
+{th:3,ti:'Intersection d’une droite et d’un plan',
+ s:R`L'espace est muni d'un repère orthonormé. On considère la droite $d : `+sys('1+t','2t','3-t')+R`$ et le plan $\mathcal P : x+y+z-6=0$. La droite $d$ coupe le plan $\mathcal P$ :`,
+ o:[R`au point de coordonnées $(2\,;2\,;2)$`,R`au point de coordonnées $(1\,;0\,;3)$`,R`au point de coordonnées $(3\,;4\,;1)$`,R`nulle part : $d$ est parallèle à $\mathcal P$`],
+ c:R`<p>$d$ est dirigée par $\vec u\,(1\,;2\,;-1)$ et $\mathcal P$ a pour vecteur normal $\vec n\,(1\,;1\,;1)$. Comme $\vec u\cdot\vec n=1+2-1=2\neq0$, $d$ n'est pas parallèle à $\mathcal P$ : elle le coupe en un unique point.</p>
+<p>Je remplace $x$, $y$ et $z$ dans l'équation du plan :</p>
+\[(1+t)+2t+(3-t)-6=0\iff2t-2=0\iff t=1\]
+<p>Pour $t=1$ : $x=1+1=2$, $y=2\times1=2$, $z=3-1=2$.</p>
+<p>Conclusion : $d$ coupe $\mathcal P$ au point de coordonnées $\boxed{(2\,;2\,;2)}$. Vérification : $2+2+2-6=0$.</p>
+<p>$(1\,;0\,;3)$ est le point de $d$ obtenu pour $t=0$ : il n'est pas dans $\mathcal P$.</p>`},
+
+{th:3,ti:'Projeté orthogonal sur un plan',
+ s:R`$M$ est un point de l'espace et $\mathcal P$ un plan de vecteur normal $\vec n$. Pour déterminer les coordonnées du projeté orthogonal $H$ de $M$ sur $\mathcal P$ :`,
+ o:[R`je détermine une représentation paramétrique de la droite passant par $M$ et dirigée par $\vec n$, puis je cherche son intersection avec $\mathcal P$`,R`je cherche le point $H$ de $\mathcal P$ tel que $\vect{MH}\cdot\vec n=0$`,R`je garde l'abscisse et l'ordonnée de $M$, et je cherche la cote pour que le point soit dans $\mathcal P$`,R`je cherche le point $H$ de $\mathcal P$ tel que $\vect{OH}$ soit colinéaire à $\vec n$`],
+ c:R`<p>Le projeté orthogonal $H$ de $M$ sur $\mathcal P$ est le point d'intersection de $\mathcal P$ avec <b>la perpendiculaire à $\mathcal P$ passant par $M$</b>.</p>
+<p>Cette droite est dirigée par un vecteur normal $\vec n$ : j'écris sa représentation paramétrique, puis je remplace $x$, $y$ et $z$ dans l'équation de $\mathcal P$ pour trouver $t$, et donc $H$.</p>
+<p>La distance $MH$ est alors la distance du point $M$ au plan $\mathcal P$ (comme $FL$ dans l'exercice 13).</p>
+<p><span class="att">Attention :</span> $\vect{MH}$ est <b>colinéaire</b> à $\vec n$, pas orthogonal.</p>`},
+
+{th:3,ti:'Positions relatives de deux plans',
+ s:R`L'espace est muni d'un repère orthonormé. On considère les plans $\mathcal P_1 : x+2y-z+1=0$ et $\mathcal P_2 : 3x-y+z-4=0$. Les plans $\mathcal P_1$ et $\mathcal P_2$ sont :`,
+ o:[R`perpendiculaires`,R`strictement parallèles`,R`confondus`,R`sécants, mais pas perpendiculaires`],
+ c:R`<p>$\vec{n_1}\,(1\,;2\,;-1)$ est normal à $\mathcal P_1$ et $\vec{n_2}\,(3\,;-1\,;1)$ est normal à $\mathcal P_2$.</p>
+<p>Ces vecteurs ne sont pas colinéaires ($\frac31\neq\frac{-1}{2}$) : les plans ne sont pas parallèles, ils sont sécants.</p>
+<p>$\vec{n_1}\cdot\vec{n_2}=1\times3+2\times(-1)+(-1)\times1=3-2-1=0$ : les vecteurs normaux sont orthogonaux.</p>
+<p>Conclusion : $\boxed{\mathcal P_1\text{ et }\mathcal P_2\text{ sont perpendiculaires}}$.</p>
+<p>Rappel : plans parallèles $\iff$ vecteurs normaux colinéaires ; plans perpendiculaires $\iff$ vecteurs normaux orthogonaux.</p>`},
+
+{th:4,ti:'Volume d’un tétraèdre dans un cube',f:'abde',
+ s:R`On considère le cube $ABCDEFGH$ d'arête $1$ ci-contre. Le volume du tétraèdre $ABDE$ est égal à :`,
+ o:[R`$\dfrac16$`,R`$\dfrac12$`,R`$\dfrac13$`,R`$1$`],
+ c:R`<p>Le volume d'un tétraèdre est $V=\dfrac13\times\mathcal B\times h$, où $\mathcal B$ est l'aire d'une base et $h$ la hauteur relative à cette base.</p>
+<p>Je prends pour base le triangle $ABD$, rectangle en $A$ : $\mathcal B=\dfrac{AB\times AD}{2}=\dfrac{1\times1}{2}=\dfrac12$.</p>
+<p>La droite $(AE)$ est orthogonale au plan $(ABD)$, donc la hauteur relative à cette base est $AE=1$.</p>
+\[V=\frac13\times\frac12\times1=\frac16\]
+<p>Conclusion : $\boxed{V=\dfrac16}$. Les réponses $\frac12$ et $\frac13$ viennent de l'oubli du $\frac13$ ou de l'oubli du $\frac12$ dans l'aire du triangle.</p>`},
+
+{th:4,ti:'Volume avec des coordonnées',
+ s:R`L'espace est muni d'un repère orthonormé $\left(O\,;\vec\imath,\vec\jmath,\vec k\right)$. On considère les points $A(3\,;0\,;0)$, $B(0\,;2\,;0)$ et $C(0\,;0\,;4)$. Le volume du tétraèdre $OABC$ est égal à :`,
+ o:[R`$4$`,R`$12$`,R`$8$`,R`$24$`],
+ c:R`<p>Les points $A$, $B$, $C$ sont sur les axes du repère, qui est orthonormé : les droites $(OA)$, $(OB)$ et $(OC)$ sont deux à deux perpendiculaires.</p>
+<p>Je prends pour base le triangle $OAB$, rectangle en $O$ : $\mathcal B=\dfrac{OA\times OB}{2}=\dfrac{3\times2}{2}=3$.</p>
+<p>La droite $(OC)$ est orthogonale au plan $(OAB)$, donc la hauteur est $OC=4$.</p>
+\[V=\frac13\times\mathcal B\times OC=\frac13\times3\times4=4\]
+<p>Conclusion : $\boxed{V=4}$. Le bon choix de base est celui dont la hauteur se lit directement.</p>`},
+
+{th:4,ti:'Distance d’un point à un plan',
+ s:R`Un tétraèdre $ABCD$ a pour volume $V=2$ et le triangle $BCD$ a pour aire $3$. La distance du point $A$ au plan $(BCD)$ est égale à :`,
+ o:[R`$2$`,R`$\dfrac23$`,R`$\dfrac92$`,R`$\dfrac29$`],
+ c:R`<p>Je note $H$ le projeté orthogonal de $A$ sur le plan $(BCD)$. La hauteur relative à la base $BCD$ est $AH$, qui est la distance de $A$ au plan $(BCD)$.</p>
+\[V=\frac13\times\text{aire}(BCD)\times AH\iff AH=\frac{3\times V}{\text{aire}(BCD)}=\frac{3\times2}{3}=2\]
+<p>Conclusion : la distance de $A$ au plan $(BCD)$ est $\boxed{2}$.</p>
+<p>C'est la même idée que dans l'exercice 13 : on calcule le volume de deux façons (avec deux bases différentes) pour en déduire une aire ou une distance.</p>`}
+];
+
+/* ---------- figure du cube (même disposition que dans les sujets) ---------- */
+const P={A:[150,160],D:[300,160],H:[300,42],E:[150,42],B:[78,222],C:[228,222],G:[228,104],F:[78,104]};
+const LAB={A:[-16,-6],D:[8,12],H:[8,-4],E:[-16,-4],B:[-16,14],C:[4,18],G:[7,16],F:[-18,-2]};
+function cube(k){
+ const seg=(a,b,dash)=>`<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" stroke="currentColor" stroke-width="1.4" ${dash?'stroke-dasharray="5 4"':''}/>`;
+ let s='';
+ [['A','B'],['A','D'],['A','E']].forEach(e=>s+=seg(e[0],e[1],1));
+ [['B','C'],['C','D'],['D','H'],['H','E'],['E','F'],['F','B'],['F','G'],['G','C'],['G','H']].forEach(e=>s+=seg(e[0],e[1]));
+ const vec=(a,b,c)=>`<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" style="stroke:${c}" stroke-width="2.4" marker-end="url(#ar-${c.replace(/\W/g,'')})"/>`;
+ const line=(a,b,c)=>{const [x1,y1]=P[a],[x2,y2]=P[b],dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),u=34/L;
+  return `<line x1="${x1-dx*u}" y1="${y1-dy*u}" x2="${x2+dx*u}" y2="${y2+dy*u}" style="stroke:${c}" stroke-width="2.4"/>`};
+ const line2=(a,b,c,dash)=>`<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" style="stroke:${c}" stroke-width="2.2" ${dash?'stroke-dasharray="5 4"':''}/>`;
+ const red='var(--red)',blue='var(--blue)';
+ let extra='',lab='';
+ if(k==='base'){extra=vec('A','B',red)+vec('A','H',red)+vec('A','G',blue)}
+ if(k==='abcg'){extra=line('A','B',blue)+line('C','G',red)}
+ if(k==='abhc'){extra=vec('A','B',blue)+vec('H','C',red)}
+ if(k==='abde'){extra=[['A','B'],['A','D'],['A','E']].map(e=>line2(e[0],e[1],'var(--red)',1)).join('')+[['B','D'],['D','E'],['E','B']].map(e=>line2(e[0],e[1],'var(--red)',1)).join('')+`<polygon points="${P.B} ${P.D} ${P.E}" style="fill:var(--red);fill-opacity:.12"/>`}
+ if(k==='milieu'){extra=`<line x1="${P.F[0]}" y1="${P.F[1]}" x2="${P.G[0]}" y2="${P.G[1]}" style="stroke:var(--red)" stroke-width="2.4"/><circle cx="153" cy="104" r="4" style="fill:var(--red)"/>`;lab=`<text x="147" y="96" style="fill:var(--red)" font-style="italic">I</text>`}
+ for(const n in P){lab+=`<text x="${P[n][0]+LAB[n][0]}" y="${P[n][1]+LAB[n][1]}" font-style="italic">${n}</text>`}
+ const mk=c=>`<marker id="ar-${c.replace(/\W/g,'')}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:${c}"/></marker>`;
+ return `<svg viewBox="40 20 290 225" role="img" aria-label="Cube ABCDEFGH"><defs>${mk(red)}${mk(blue)}</defs><g fill="currentColor" font-size="17" font-family="STIX Two Text,serif">${s}${extra}${lab}</g></svg>`;
+}
+
+/* ---------- état ---------- */
+const N=Q.length,L='ABCD';
+let order=[],ans=[],cur=0,view='q',pool=null;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function start(only){
+ pool=only||null;
+ Q.forEach((q,i)=>{if(!only||only.includes(i)){order[i]=shuffle([0,1,2,3]);ans[i]=null}});
+ cur=only?only[0]:0;view='q';render();
+}
+const $=id=>document.getElementById(id);
+let mjq=Promise.resolve();
+function typeset(el){
+ if(!window.mjReady)return; /* MathJax pas encore prêt : mjRetype s'en chargera */
+ mjq=mjq.then(()=>{if(!el.isConnected)return;MathJax.typesetClear([el]);return MathJax.typesetPromise([el])}).catch(e=>console.error(e));
+}
+window.mjRetype=()=>typeset(document.getElementById('main'));
+function nav(){
+ let h='';
+ THEMES.forEach((t,k)=>{
+  h+=`<div class="grp"><b>${t}</b><div class="dots">`;
+  Q.forEach((q,i)=>{if(q.th!==k)return;
+   const st=ans[i]==null?'':(ans[i]===0?'ok':'ko');
+   h+=`<button class="dot ${st} ${i===cur&&view==='q'?'cur':''}" data-q="${i}" aria-label="Question ${i+1}">${i+1}</button>`});
+  h+='</div></div>'});
+ $('nav').innerHTML=h;
+}
+function render(){
+ nav();
+ const m=$('main');
+ if(view==='end'){m.innerHTML=endHtml();typeset(m);return}
+ const q=Q[cur],a=ans[cur],done=a!=null;
+ let o='';
+ order[cur].forEach((oi,pos)=>{
+  let cls='';
+  if(done){if(oi===0)cls='good';else if(oi===a)cls='bad'}
+  o+=`<button class="opt ${cls}" data-o="${oi}" ${done?'disabled':''}><span class="l">${L[pos]}</span><span class="c">${q.o[oi]}</span></button>`;
+ });
+ const left=(pool||Q.map((_,i)=>i)).filter(i=>ans[i]==null).length;
+ m.innerHTML=`<section class="box" aria-live="polite">
+  <div class="bt"><span class="sq"></span><span class="k">Question ${cur+1}</span><span class="t">(${q.ti})</span></div>
+  <div class="qrow"><div class="stem">${q.s}</div>${q.f?`<div class="fig">${cube(q.f)}</div>`:''}</div>
+  <div class="opts">${o}</div>
+  ${done?`<p class="verdict ${a===0?'ok':'ko'}">${a===0?'Bonne réponse.':'Ce n’est pas la bonne réponse.'}</p><div class="cor"><h3>Correction</h3>${q.c}</div>`:''}
+ </section>
+ <div class="bar">
+  <button class="btn" id="prev" ${prevIdx()==null?'disabled':''}>← Précédente</button>
+  ${left===0?`<button class="btn p" id="fin">Voir mon bilan</button>`:`<button class="btn p" id="next" ${nextIdx()==null?'disabled':''}>Suivante →</button>`}
+ </div>
+ <p class="hint">Réponds avec les touches A, B, C, D ; passe d'une question à l'autre avec les flèches ← et →.</p>`;
+ typeset(m);
+}
+function seq(){return pool||Q.map((_,i)=>i)}
+function prevIdx(){const s=seq(),k=s.indexOf(cur);return k>0?s[k-1]:null}
+function nextIdx(){const s=seq(),k=s.indexOf(cur);return k<s.length-1?s[k+1]:null}
+function endHtml(){
+ const s=seq(),sc=s.filter(i=>ans[i]===0).length,wrong=s.filter(i=>ans[i]!==0);
+ let th='';
+ THEMES.forEach((t,k)=>{const ids=s.filter(i=>Q[i].th===k);if(!ids.length)return;
+  const g=ids.filter(i=>ans[i]===0).length;
+  th+=`<div class="th"><span>${t}</span><span class="m"><i style="width:${100*g/ids.length}%"></i></span><span>${g} / ${ids.length}</span></div>`});
+ const msg=sc===s.length?'Tout est juste : les méthodes du chapitre sont acquises.':sc>=0.75*s.length?'Bon travail. Relis les corrections des questions manquées.':sc>=0.5*s.length?'Des bases solides, mais plusieurs méthodes sont à revoir dans le cours.':'Reprends le cours (chapitres 6 et 7) puis refais le QCM.';
+ return `<section class="box">
+  <div class="bt"><span class="sq"></span><span class="k">Bilan</span>${pool?'<span class="t">(questions revues)</span>':''}</div>
+  <p class="score">${sc}<small> / ${s.length}</small></p>
+  <p>${msg}</p>
+  ${th}
+  ${wrong.length?`<p style="margin-top:16px"><b>Questions à revoir :</b></p><ul class="miss">${wrong.map(i=>`<li><a data-go="${i}">Question ${i+1} — ${Q[i].ti}</a></li>`).join('')}</ul>`:''}
+ </section>
+ <div class="bar">
+  ${wrong.length?`<button class="btn p" id="redo">Refaire mes erreurs</button>`:''}
+  <button class="btn" id="restart">Recommencer les ${N} questions</button>
+ </div>`;
+}
+function answer(oi){if(view!=='q'||ans[cur]!=null)return;ans[cur]=oi;render()}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,a');if(!t)return;
+ if(t.dataset.q!=null){cur=+t.dataset.q;view='q';if(pool&&!pool.includes(cur))pool=null;render();return}
+ if(t.dataset.o!=null){answer(+t.dataset.o);return}
+ if(t.dataset.go!=null){cur=+t.dataset.go;view='q';pool=null;render();window.scrollTo({top:0});return}
+ if(t.id==='prev'){const p=prevIdx();if(p!=null){cur=p;render()}}
+ if(t.id==='next'){const n=nextIdx();if(n!=null){cur=n;render();window.scrollTo({top:0})}}
+ if(t.id==='fin'){view='end';render();window.scrollTo({top:0})}
+ if(t.id==='redo'){const w=seq().filter(i=>ans[i]!==0);start(w)}
+ if(t.id==='restart'){start()}
+});
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ const k=e.key.toUpperCase();
+ if(view==='q'&&L.includes(k)&&k.length===1){answer(order[cur][L.indexOf(k)]);return}
+ if(e.key==='ArrowRight'){const n=nextIdx();if(view==='q'&&n!=null){cur=n;render()}}
+ if(e.key==='ArrowLeft'){const p=prevIdx();if(view==='q'&&p!=null){cur=p;render()}}
+});
+start();
+}
+</script>
+</body>
+</html>
