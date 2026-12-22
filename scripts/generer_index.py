@@ -288,6 +288,9 @@ MODELE = """<!DOCTYPE html>
   .onglets a[aria-current] {{ background:#fff; color:var(--c-bandeau); }}
   .onglets a:focus-visible {{ outline:3px solid #fff; outline-offset:2px; }}
   .js section[hidden] {{ display:none; }}
+  /* l'onglet indique déjà le niveau : le titre reste pour les lecteurs d'écran */
+  .js section[id] > h2 {{ position:absolute; width:1px; height:1px; margin:0; padding:0; border:0; overflow:hidden; clip-path:inset(50%); }}
+  .js section[id] {{ margin-top:1.5rem; }}
   h2 {{ font-size:1.25rem; margin:2.25rem 0 .75rem; padding-bottom:.35rem;
        border-bottom:2px solid var(--accent); }}
   section > ul {{ list-style:none; margin:0; padding:0; display:grid; gap:.75rem;
