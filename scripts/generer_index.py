@@ -433,6 +433,15 @@ def parcoursup(dossier):
         return (f'<details class="bloc rub"{" open" if ouvert else ""}><summary><h3>{titre}</h3></summary>'
                 f'<div class="dedans">{contenu}</div></details>')
 
+    sc = conf["sciences"]
+    voies = "".join(
+        f'<li><div><b>{e(x["nom"])}</b><div class="puces"><span>{e(x["niveau"])}</span></div></div><div><p>{e(x["texte"])}</p>'
+        + ("<p class=\"ex\">Sur Parcoursup : " + ", ".join(f'<a href="{e(u)}" rel="noreferrer">{e(n)}</a>' for n, u in x["exemples"]) + "</p>" if x["exemples"] else "")
+        + "</div></li>" for x in sc["voies"])
+    sciences = (f'<div class="contenu"><div class="bloc"><h4>{e(sc["titre_ingenieur"]["titre"])}</h4><ul>'
+                + "".join(f"<li>{e(x)}</li>" for x in sc["titre_ingenieur"]["points"])
+                + f'</ul></div><div class="bloc"><h4>Toutes les voies pour devenir ingénieur</h4><ul class="voies">{voies}</ul><p class="note">{e(sc["note"])}</p></div>'
+                + '<div class="bloc"><h4>Choisir sa filière en prépa</h4><dl>' + "".join(f"<dt>{e(a)}</dt><dd>{e(b)}</dd>" for a, b in sc["filieres"]) + "</dl></div></div>")
     com = conf["commerce"]
 
     def liens(liste):
@@ -453,6 +462,7 @@ def parcoursup(dossier):
       <div class="bloc"><h4>Conseils</h4><ul>{"".join(f"<li>{e(x)}</li>" for x in act["conseils"])}</ul>
         <p class="note">{e(act["fin"])} <a href="{e(act["lien"][1])}" rel="noreferrer">{e(act["lien"][0])}</a></p></div>
     </div></details>
+    <details class="encart rub"><summary><h3>{e(sc["titre"])}</h3></summary>{sciences}</details>
     <details class="encart rub"><summary><h3>CPGE</h3></summary><div class="contenu">
       {bloc("Présentations de lycées", f'<div class="cartes">{"".join(cartes)}</div>', True)}
       {bloc("Journées portes ouvertes 2027", f'''<ol class="jpo">{"".join(jpo)}</ol>
@@ -728,11 +738,13 @@ MODELE = """<!DOCTYPE html>
   .contenu {{ padding:.1rem 1.1rem 1.1rem; }} .contenu > p {{ margin:0; }}
   .bloc {{ padding:1.1rem 1.25rem 1.2rem; border-radius:10px; background:var(--carte); }} .contenu > .bloc + .bloc, .parties + .bloc {{ margin-top:.75rem; }}
   .bloc.rub {{ padding:0; }} .bloc.rub > summary {{ padding:.9rem 1.25rem; }} .bloc.rub > summary h3 {{ font-size:1.05rem; }} .dedans {{ padding:.2rem 1.25rem 1.2rem; }}
+  .contenu .bloc > .voies {{ list-style:none; padding:0; }} .voies > li {{ display:grid; grid-template-columns:13rem 1fr; gap:.4rem 1rem; margin:0; padding:.85rem 0; border-top:1px solid var(--c-trait); }}
+  .voies > li:first-child {{ border-top:0; padding-top:0; }} .voies .puces {{ margin-top:.3rem; }} .voies p {{ margin:0; }} .voies .ex {{ margin-top:.3rem; font-size:.92rem; color:var(--doux); }}
   .contenu .bloc > ul {{ margin:0; padding-left:1.1rem; font-size:.95rem; }}
   .parties {{ display:grid; grid-template-columns:1fr 1fr; gap:.75rem; margin-top:.9rem; }}
   .contenu > .rappel {{ margin:.8rem .15rem 0; color:inherit; opacity:.85; }}
   .source {{ margin:0 0 1rem; padding:.7rem 1rem; border-left:3px solid var(--accent); border-radius:0 8px 8px 0; background:var(--c-accent-fond); font-size:.95rem; }}
-  .bloc dl {{ display:grid; grid-template-columns:13rem 1fr; gap:.7rem 1rem; margin:0; }} .bloc dt {{ font-weight:600; }} .bloc dd {{ margin:0; }}
+  .bloc dl {{ font-size:.95rem; display:grid; grid-template-columns:13rem 1fr; gap:.7rem 1rem; margin:0; }} .bloc dt {{ font-weight:600; }} .bloc dd {{ margin:0; }}
   .bloc h4 {{ margin:0 0 .8rem; font-size:1.1rem; }}
   .note {{ margin:.9rem 0 0; font-size:.87rem; color:var(--doux); }}
   .cartes {{ display:grid; grid-template-columns:repeat(5, 1fr); gap:1.2rem .9rem; }}
@@ -769,7 +781,7 @@ MODELE = """<!DOCTYPE html>
     .frise li[data-date]:last-child::before {{ display:none; }} .frise li[data-date]::after {{ top:.55rem; left:0; }}
     .frise h4 {{ margin-top:0; }} .frise time b {{ font-size:1.4rem; }}
     .cartes {{ grid-template-columns:1fr 1fr; }} .contenu {{ padding-inline:.6rem; }} .bloc:not(.rub), .bloc.rub > summary, .dedans {{ padding-inline:.9rem; }}
-    .parties, .bloc dl {{ grid-template-columns:1fr; }} .bloc dl {{ gap:.1rem; }} .bloc dd {{ margin-bottom:.7rem; }}
+    .parties, .bloc dl, .voies > li {{ grid-template-columns:1fr; }} .voies > li > div:first-child {{ display:flex; flex-wrap:wrap; gap:.2rem .6rem; align-items:center; }} .voies .puces {{ margin:0; }} .bloc dl {{ gap:.1rem; }} .bloc dd {{ margin-bottom:.7rem; }}
     .jpo > li {{ grid-template-columns:1fr; }} .jpo time small {{ display:inline; }}
     .lycees li {{ grid-template-columns:1fr auto; padding:.7rem 0; }} .puces {{ grid-area:2/1/3/3; }} .filtres .lieu {{ margin-left:0; }}
   }}

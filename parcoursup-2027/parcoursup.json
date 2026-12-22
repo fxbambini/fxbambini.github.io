@@ -36,9 +36,89 @@
     "points": [ "Sport, musique, théâtre… en club, au conservatoire ou au lycée", "Séjours à l’étranger, langue non étudiée au lycée", "Concours, projets culturels, cordées de la réussite" ]
    }
   ],
-  "conseils": [ "Soyez précis : depuis combien d’années, à quelle fréquence, avec quels résultats ou quelles compétitions.", "Expliquez vos motivations et les qualités que l’activité vous a apportées.", "Une activité sans lien avec la formation visée compte aussi.", "Ne citez un diplôme ou une certification que si vous pouvez le justifier.", "Faites relire votre texte par un proche ou par votre professeur principal." ],
+  "conseils": [ "Soyez précis : depuis combien d’années, à quelle fréquence, avec quels résultats ou quelles compétitions.", "Expliquez vos motivations et les qualités que l’activité vous a apportées.", "Une activité sans lien avec la formation visée compte aussi.", "Ne citez un diplôme ou une certification que si vous pouvez le justifier.", "Faites relire votre texte par un proche ou par votre professeur principal." ],
   "fin": "À compléter avant le 1er avril 2027, comme le reste du dossier.",
   "lien": [ "Fiche officielle de Parcoursup (décembre 2025)", "https://www.parcoursup.gouv.fr/sites/default/files/database/documents/2025-12/fiche-l-ve---activit-s-et-centres-d-int-r-t-856.pdf" ]
+ },
+ "sciences": {
+  "titre": "Les études scientifiques en France",
+  "titre_ingenieur": {
+   "titre": "Le titre d’ingénieur",
+   "points": [ "En France, le titre d’« ingénieur diplômé » est protégé par la loi. Seules les écoles accréditées après évaluation de la CTI (Commission des titres d’ingénieur) peuvent le délivrer.", "Il confère le grade de master. À l’étranger, on parle le plus souvent de master en ingénierie.", "Un bachelor, même dans une école d’ingénieurs, ne donne pas ce titre. Si une formation n’est pas accréditée par la CTI, examinez-la avec prudence." ]
+  },
+  "voies": [
+   {
+    "nom": "INSA",
+    "niveau": "Très sélectif",
+    "texte": "Réseau public. Excellente formation. Sélection sur dossier et entretien, souvent plus exigeante que celle de nombreuses prépas : le taux d’accès était de 12 % à Lyon et de 13 % à Toulouse en 2025.",
+    "exemples": [
+     [ "INSA Toulouse", "https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=59" ]
+    ]
+   },
+   {
+    "nom": "Réseau Polytech",
+    "niveau": "Sélectif",
+    "texte": "Écoles publiques, au sein des universités, sur concours (Geipi Polytech). Formation sérieuse et très bonne insertion, mais un cadre universitaire qui demande de l’autonomie.",
+    "exemples": [
+     [ "Polytech Sorbonne", "https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=31" ]
+    ]
+   },
+   {
+    "nom": "Universités de technologie",
+    "niveau": "Sélectif",
+    "texte": "Il faut un bon niveau, sans que ce soit élitiste. Dossier puis entretien. L’UTC est la plus difficile à obtenir (22 % de taux d’accès en 2025), puis viennent l’UTT (43 %) et l’UTBM (67 %).",
+    "exemples": [
+     [ "UTC", "https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=55" ]
+    ]
+   },
+   {
+    "nom": "Écoles privées sur concours",
+    "niveau": "Variable",
+    "texte": "Avenir (8 écoles), Puissance Alpha (17) et Advance (4), avec des épreuves en avril ou mai. Stages longs, alternance, intervenants venus de l’industrie et très bonne insertion. Le niveau demandé change beaucoup d’une école à l’autre.",
+    "exemples": [
+     [ "ESTACA", "https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=105" ]
+    ]
+   },
+   {
+    "nom": "ECAM LaSalle",
+    "niveau": "Assez sélectif",
+    "texte": "École privée lyonnaise, hors concours. Bonne réputation, profil généraliste tourné vers l’industrie, dans l’esprit des Arts et Métiers. Petites promotions.",
+    "exemples": [
+     [ "ECAM LaSalle", "https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=29282" ]
+    ]
+   },
+   {
+    "nom": "CPGE",
+    "niveau": "Selon le lycée",
+    "texte": "Deux ans de prépa, puis des concours. Les lycées sont plus ou moins sélectifs : parlez-en avec vos professeurs de mathématiques et de physique-chimie pour viser juste. Les notes de français comptent aussi.",
+    "exemples": []
+   },
+   {
+    "nom": "BUT",
+    "niveau": "Plus accessible",
+    "texte": "Diplôme en 3 ans, puis entrée possible en école d’ingénieurs sur dossier et entretien. Mesures physiques est le plus recommandé pour cela. Rythme progressif, beaucoup de TP, un encadrement proche du lycée. Avec un dossier un peu juste, on a souvent plus de chances d’y réussir. On peut aussi s’arrêter au BUT, sans être ingénieur.",
+    "exemples": [
+     [ "BUT Mesures physiques, Orsay", "https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10903" ]
+    ]
+   },
+   {
+    "nom": "Licence scientifique",
+    "niveau": "Non sélectif",
+    "texte": "Après une L2 ou une L3, certaines écoles recrutent sur dossier. Quinze grandes écoles, dont Télécom Paris et Polytechnique, passent par la procédure commune GEI-UNIV après la L3. Attention : une double licence est très sélective, et une licence demandée peut manquer de places.",
+    "exemples": [
+     [ "Maths, informatique, Sorbonne", "https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47331" ],
+     [ "Maths, physique, mécanique, Sorbonne", "https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47334" ]
+    ]
+   }
+  ],
+  "note": "Taux d’accès : part des candidats qui pouvaient recevoir une proposition d’admission, d’après les données officielles de Parcoursup 2025 (bac général).",
+  "filieres": [
+   [ "MPSI et PCSI", "Très proches, et très théoriques. Un peu plus de mathématiques en MPSI, un peu plus de chimie en PCSI. Si vous demandez MPSI, ajoutez aussi des vœux en PCSI : certains lycées n’ont que cette filière." ],
+   [ "MP2I", "Pour ceux qui aiment l’informatique autant que les mathématiques. La spécialité NSI est conseillée, mais pas obligatoire." ],
+   [ "PTSI", "Plus concrète, avec un peu moins de théorie, au même rythme exigeant. Un seul jeu d’épreuves, la Banque PT, ouvre aux élèves de PT des places dans tous les grands concours, dont celui des Arts et Métiers." ],
+   [ "BCPST", "Très polyvalente et très exigeante, avec beaucoup de biologie. Les mathématiques y sont importantes sans être au centre. Elle mène aux écoles d’agronomie et vétérinaires, de géologie, et aux ENS." ],
+   [ "Les concours", "Après MP, MPI, PC ou PSI, on en présente plusieurs, et le rang obtenu décide de l’école : X-ENS (le plus sélectif), Mines-Ponts, Centrale-Supélec, CCINP (plus accessible, beaucoup d’écoles) et e3a-Polytech." ]
+  ]
  },
  "presentations": [
   { "lycee": "Buffon", "filieres": "MPSI, PCSI", "annee": 2021, "fichier": "lycees/buffon-mpsi-pcsi.pdf" },
@@ -53,25 +133,25 @@
   { "lycee": "Saint-Louis", "filieres": "MPSI, PCSI", "fichier": "lycees/saint-louis-mpsi-pcsi.mp4" }
  ],
  "temoignage": {
-  "titre": "Comment les dossiers sont-ils lus ? L’avis d’un professeur",
-  "source": "Résumé des propos de Roger Mansuy, professeur de mathématiques en PSI* au lycée Saint-Louis, publiés sur Twitter le 17 mai 2019. Il décrit la pratique de son lycée cette année-là : ce n’est pas une règle officielle.",
+  "titre": "Comment les dossiers sont-ils lus ? L’avis d’un professeur",
+  "source": "Résumé des propos de Roger Mansuy, professeur de mathématiques en PSI* au lycée Saint-Louis, publiés sur Twitter le 17 mai 2019. Il décrit la pratique de son lycée cette année-là : ce n’est pas une règle officielle.",
   "points": [
-   [ "Qui lit les dossiers ?", "Les professeurs de la filière. Chaque dossier est lu par deux d’entre eux, puis les classements sont discutés et fusionnés ; aucune formule ne fait le travail à leur place." ],
-   [ "Les notes", "Une note seule ne dit rien : il la compare à la moyenne de la classe et regarde le rang. Un 15 dans une classe à 7 de moyenne lui en apprend plus qu’un 18,1 dans une classe à 18." ],
-   [ "Le niveau de la classe", "Il est connu, et il nuance le rang : être deuxième dans une classe forte n’est pas un handicap." ],
-   [ "Les appréciations", "Elles comptent beaucoup. « Sérieux et ponctuel » convainc peu ; une appréciation qui décrit le talent de l’élève est bien plus utile." ],
+   [ "Qui lit les dossiers ?", "Les professeurs de la filière. Chaque dossier est lu par deux d’entre eux, puis les classements sont discutés et fusionnés ; aucune formule ne fait le travail à leur place." ],
+   [ "Les notes", "Une note seule ne dit rien : il la compare à la moyenne de la classe et regarde le rang. Un 15 dans une classe à 7 de moyenne lui en apprend plus qu’un 18,1 dans une classe à 18." ],
+   [ "Le niveau de la classe", "Il est connu, et il nuance le rang : être deuxième dans une classe forte n’est pas un handicap." ],
+   [ "Les appréciations", "Elles comptent beaucoup. « Sérieux et ponctuel » convainc peu ; une appréciation qui décrit le talent de l’élève est bien plus utile." ],
    [ "Les autres matières", "Les notes du bac de français sont regardées. Ni les lettres ni l’EPS ne sont à négliger." ],
    [ "La lettre de motivation", "Elle est lue. Les lettres copiées sur internet lassent, les lettres sincères servent. C’est aussi l’endroit où expliquer un redoublement ou un accident de parcours." ],
-   [ "Les activités", "Un club scientifique ou le concours Kangourou valorisent un dossier ; d’autres activités sont intéressantes sans être décisives." ],
+   [ "Les activités", "Un club scientifique ou le concours Kangourou valorisent un dossier ; d’autres activités sont intéressantes sans être décisives." ],
    [ "L’origine", "Il ne tient compte ni du lieu d’habitation, ni du caractère public ou privé du lycée." ],
-   [ "La liste d’attente", "Il y a bien plus d’excellents dossiers que de places : la plupart des admis sont d’abord passés par la liste d’attente." ]
+   [ "La liste d’attente", "Il y a bien plus d’excellents dossiers que de places : la plupart des admis sont d’abord passés par la liste d’attente." ]
   ]
  },
  "ingenieurs": {
   "blocs": [
    {
     "titre": "Écoles en 5 ans, sur dossier et entretien",
-    "resume": "On entre directement après le bac, pour 5 ans, avec une prépa intégrée les deux premières années. Attention : les INSA sont très difficiles à obtenir sans un excellent dossier.",
+    "resume": "On entre directement après le bac, pour 5 ans, avec une prépa intégrée les deux premières années. Attention : les INSA sont très difficiles à obtenir sans un excellent dossier.",
     "ecoles": [
      { "nom": "Groupe INSA", "info": "7 INSA et 6 écoles partenaires, publiques. Une seule candidature commune", "url": "https://www.groupe-insa.fr/" },
      { "nom": "ECAM LaSalle", "info": "Lyon. École privée du réseau La Salle. Dossier et entretien", "url": "https://www.ecam.fr/formation-ingenieur-lyon/" }
@@ -79,21 +159,21 @@
    },
    {
     "titre": "Les concours",
-    "resume": "Un concours ouvre plusieurs écoles d’un coup, avec étude du dossier puis épreuves. Le concours Avenir est souvent considéré comme le plus sélectif.",
+    "resume": "Un concours ouvre plusieurs écoles d’un coup, avec étude du dossier puis épreuves. Le concours Avenir est souvent le plus sélectif des concours d’écoles privées, surtout pour l’ESTACA et l’ESILV à Paris.",
     "ecoles": [
-     { "nom": "Concours Avenir", "info": "8 écoles privées : Builders, EBI, ECE, EIGSI, EPF, ESIGELEC, ESILV, ESTACA", "url": "https://www.concoursavenir.fr/" },
+     { "nom": "Concours Avenir", "info": "8 écoles privées : Builders, EBI, ECE, EIGSI, EPF, ESIGELEC, ESILV, ESTACA", "url": "https://www.concoursavenir.fr/" },
      { "nom": "Concours Geipi Polytech", "info": "35 écoles publiques, dont le réseau Polytech. Écrit le 28 avril 2027", "url": "https://www.geipi-polytech.org/" },
-     { "nom": "Concours Advance", "info": "4 écoles privées : EPITA, ESME, IPSA, SupBiotech", "url": "https://www.concours-advance.com/" },
+     { "nom": "Concours Advance", "info": "4 écoles privées : EPITA, ESME, IPSA, SupBiotech", "url": "https://www.concours-advance.fr/" },
      { "nom": "Concours Puissance Alpha", "info": "17 écoles privées non lucratives, dont EFREI, ESIEA et Isep. Écrit le 24 avril 2027", "url": "https://www.puissance-alpha.fr/" }
     ]
    },
    {
     "titre": "Les universités de technologie (UT)",
-    "resume": "Ce sont des écoles d’ingénieurs publiques, à mi-chemin entre l’université et la grande école. Deux ans de tronc commun, puis trois ans de spécialité : chacun choisit ses cours et construit son parcours à la carte, ce qui demande de l’autonomie. La candidature est commune aux trois UT, sur dossier puis entretien. C’est sélectif sans être élitiste : il faut un bon niveau.",
+    "resume": "Ce sont des écoles d’ingénieurs publiques, à mi-chemin entre l’université et la grande école. Deux ans de tronc commun, puis trois ans de spécialité : chacun choisit ses cours et construit son parcours à la carte, ce qui demande de l’autonomie. La candidature est commune aux trois UT, sur dossier puis entretien. C’est sélectif sans être élitiste : il faut un bon niveau.",
     "ecoles": [
-     { "nom": "UTC", "info": "Compiègne", "url": "https://www.utc.fr/formations/diplome-dingenieur/" },
+     { "nom": "UTC", "info": "Compiègne. La plus sélective des trois", "url": "https://www.utc.fr/formations/diplome-dingenieur/" },
      { "nom": "UTT", "info": "Troyes", "url": "https://www.utt.fr/formations" },
-     { "nom": "UTBM", "info": "Belfort-Montbéliard", "url": "https://www.utbm.fr/formation/cursus-ingenieur/" }
+     { "nom": "UTBM", "info": "Belfort-Montbéliard. La plus accessible des trois", "url": "https://www.utbm.fr/formation/cursus-ingenieur/" }
     ]
    }
   ],
@@ -105,8 +185,8 @@
     "titre": "Programme Grande École (PGE)",
     "resume": "5 ans après le bac, diplôme de niveau bac + 5 (grade de master). On y entre directement après le bac, ou après une prépa ECG (2 ans de prépa, puis 3 ans d’école). C’est le parcours le plus complet.",
     "ecoles": [
-     { "nom": "NEOMA", "info": "Reims, Rouen. Pas d’entrée juste après le bac : après une prépa ou un bac + 2", "url": "https://neoma-bs.fr/formations/programme-grande-ecole" },
-     { "nom": "NEOMA : TEMA", "info": "Management et numérique, 5 ans dès le bac. Concours SESAME", "url": "https://neoma-bs.fr/formations/tema" },
+     { "nom": "NEOMA", "info": "Reims, Rouen. Pas d’entrée juste après le bac : après une prépa ou un bac + 2", "url": "https://neoma-bs.fr/formations/programme-grande-ecole" },
+     { "nom": "NEOMA : TEMA", "info": "Management et numérique, 5 ans dès le bac. Concours SESAME", "url": "https://neoma-bs.fr/formations/tema" },
      { "nom": "ESSCA", "info": "5 ans dès le bac. Concours ACCÈS", "url": "https://www.essca.fr/programmes/programme-grande-ecole" },
      { "nom": "EM Normandie", "info": "5 ans dès le bac. Concours SESAME", "url": "https://www.em-normandie.com/programmes/programme-grande-ecole/programme-grande-ecole-en-5-ans" },
      { "nom": "IÉSEG", "info": "Lille, Paris. 5 ans dès le bac. Concours ACCÈS", "url": "https://www.ieseg.fr/programmes/programme-grande-ecole/admissions/" }
@@ -116,9 +196,9 @@
     "titre": "Bachelor",
     "resume": "3 ou 4 ans après le bac (4 ans pour un BBA), diplôme de niveau bac + 3 ou bac + 4. Plus court, souvent très international, il permet de travailler ensuite ou de poursuivre en master. Vérifiez qu’il confère le grade de licence.",
     "ecoles": [
-     { "nom": "ESCP : Bachelor in Management", "info": "3 ans dans 3 pays. Dossier et entretien", "url": "https://escp.eu/fr/programmes/bachelor-in-management-BSc" },
-     { "nom": "emlyon : Global BBA", "info": "Lyon, 4 ans. Concours SESAME", "url": "https://em-lyon.com/fr/etudiant/bachelor/global-bba" },
-     { "nom": "EDHEC : International BBA", "info": "Lille, Nice, 4 ans. Dossier sur Parcoursup", "url": "https://www.edhec.edu/fr/programmes/bba" }
+     { "nom": "ESCP : Bachelor in Management", "info": "3 ans dans 3 pays. Dossier et entretien", "url": "https://escp.eu/fr/programmes/bachelor-in-management-BSc" },
+     { "nom": "emlyon : Global BBA", "info": "Lyon, 4 ans. Concours SESAME", "url": "https://em-lyon.com/fr/etudiant/bachelor/global-bba" },
+     { "nom": "EDHEC : International BBA", "info": "Lille, Nice, 4 ans. Dossier sur Parcoursup", "url": "https://www.edhec.edu/fr/programmes/bba" }
     ]
    }
   ],
