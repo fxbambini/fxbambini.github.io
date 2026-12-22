@@ -847,9 +847,9 @@ MODELE = """<!DOCTYPE html>
   .encart .filtres .b[aria-pressed=true] {{ background:var(--accent) !important; border-color:var(--accent) !important; color:var(--carte) !important; }}
   .encart .filtres.filtres.filtres .b[aria-pressed=false]:not(:hover) {{ border-color:var(--c-trait); }}
   .niveaux {{ margin-top:.5rem; }} .niveaux [hidden] {{ display:none; }}
-  .niveaux i, .puces i {{ display:inline-block; width:.6rem; height:.6rem; margin-right:.4rem; border-radius:50%; background:var(--n); }}
+  .niveaux i, .puces i {{ display:inline-block; width:.7rem; height:.7rem; margin-right:.4rem; border-radius:50%; background:var(--n); }}
   .niveaux [aria-pressed=true] i {{ box-shadow:0 0 0 2px var(--carte); }}
-  [data-n="1"] {{ --n:light-dark(#b3261e, #ff8a80); }} [data-n="2"] {{ --n:light-dark(#d9730d, #ffb066); }} [data-n="3"] {{ --n:light-dark(#c9a400, #f2d14b); }} [data-n="4"] {{ --n:light-dark(#2e8b57, #7fd3a1); }}
+  [data-n="1"] {{ --n:light-dark(#7a1fc2, #c58cff); }} [data-n="2"] {{ --n:light-dark(#dc2626, #ff6b6b); }} [data-n="3"] {{ --n:light-dark(#f5b400, #ffd23f); }} [data-n="4"] {{ --n:light-dark(#16935a, #4cd694); }}
   .puces [hidden] {{ display:none; }}
   .cache {{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }}
   .dedans .autres {{ margin-top:.8rem; font-size:.95rem; }} .dedans .autres p {{ margin:.6rem 0 0; }}
