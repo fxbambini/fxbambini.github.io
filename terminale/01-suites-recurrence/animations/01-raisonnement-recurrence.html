@@ -79,7 +79,7 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:ro
 .imp{color:var(--or);font-weight:700}
 .copie.brute li{grid-template-columns:7em 1fr}
 .copie .old{opacity:.5}
-.ch{display:grid;grid-template-columns:auto auto 1fr;gap:4px 8px;margin:8px 0;align-items:baseline}
+.ch{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;margin:8px 0;align-items:baseline}
 .ch>span{transition:opacity .3s}.ch .off{opacity:.12}
 .ch small{color:var(--mut);font-size:14px}
 .tab{width:100%;border-collapse:collapse;margin:14px 0}
@@ -89,7 +89,7 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:ro
 .barre{text-decoration:line-through;text-decoration-color:var(--c-faux);text-decoration-thickness:2px}
 .dom{cursor:pointer}
 .box.warn b.un,.o{color:var(--or)}
-@media(max-width:860px){.fig{height:clamp(330px,88vw,460px)}.cap{padding:14px 12px 0;font-size:17px}.outil{bottom:10px}.copie.brute li{grid-template-columns:1fr}.ch{grid-template-columns:auto auto}.ch small{grid-column:1/-1;margin:-4px 0 4px}}
+@media(max-width:860px){.fig{height:clamp(330px,88vw,460px)}.cap{padding:14px 12px 0;font-size:17px}.outil{bottom:10px}.copie.brute li{grid-template-columns:1fr}}
 .fig svg.P{position:static;width:.78em;height:.77em}
 .dom{outline:none}.dom:focus-visible line{stroke-width:7}
 .lig span b{color:inherit;min-width:0}.lig span b.imp{color:var(--or)}
@@ -114,100 +114,49 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:ro
         <li>le premier domino tombe (<b class="n">initialisation</b>) ;</li>
         <li>si l’on fait tomber n’importe quel domino, alors le suivant tombera aussi (<b class="o">hérédité</b>).</li>
       </ul>
-      <p>Que se passe-t-il s’il manque une des deux conditions ?</p>
       <div class="seg" id="cond"></div>
-      <div class="box" id="bilan"></div>
     </section>
 
     <section class="pg" data-t="L’hérédité : si un domino tombe, le suivant tombe" data-f="test" hidden>
       <h2>L’hérédité : un domino et son suivant</h2>
-      <p>Touchez <b>n’importe quel domino</b> de la ligne pour le faire tomber.</p>
-      <p>On regarde seulement s’il entraîne le suivant, puis on les redresse.</p>
-      <div class="box warn"><b>Ce que dit l’hérédité</b>
-        <p><b>Si</b> ce domino tombe, <b>alors</b> le suivant tombe.</p>
-        <p>Elle ne dit pas que ce domino tombe. Après tous vos essais, la ligne est encore debout !</p></div>
+      <p>Touchez <b>n’importe quel domino</b>.</p>
+      <div class="box warn"><p><b>Si</b> ce domino tombe, <b>alors</b> le suivant tombe.</p>
+        <p>On ne dit pas que ce domino tombe.</p></div>
     </section>
 
-    <section class="pg" data-t="Le principe de récurrence" data-f="principe" hidden>
-      <h2>Des dominos aux propositions</h2>
-      <p>Soit <span class="mt"><svg class="P" viewBox="-10 -700 740 730" role="img" aria-label="P"><use href="#pcal"/></svg><sub><i>n</i></sub></span> une proposition dépendant d’un entier naturel <i>n</i>. Le domino numéro <i>n</i> qui tombe, c’est <span class="mt"><svg class="P" viewBox="-10 -700 740 730" role="img" aria-label="P"><use href="#pcal"/></svg><sub><i>n</i></sub></span> qui est vraie.</p>
-      <div class="box"><b>Principe de récurrence</b>
-        <p>Si les deux conditions suivantes sont vérifiées :</p>
-        <ul>
-          <li><b class="n">Initialisation :</b> la proposition <span class="mt"><svg class="P" viewBox="-10 -700 740 730" role="img" aria-label="P"><use href="#pcal"/></svg><sub>0</sub></span> est vraie</li>
-          <li><b class="o">Hérédité :</b> pour tout entier naturel <i>n</i>, (<b>si</b> <span class="mt"><svg class="P" viewBox="-10 -700 740 730" role="img" aria-label="P"><use href="#pcal"/></svg><sub><i>n</i></sub></span> est vraie, <b>alors</b> <span class="mt"><svg class="P" viewBox="-10 -700 740 730" role="img" aria-label="P"><use href="#pcal"/></svg><sub><i>n</i>+1</sub></span> est vraie)</li>
-        </ul>
-        <p>alors la proposition <span class="mt"><svg class="P" viewBox="-10 -700 740 730" role="img" aria-label="P"><use href="#pcal"/></svg><sub><i>n</i></sub></span> est vraie pour tout entier naturel <i>n</i>.</p></div>
-      <p>Regardez la parenthèse : dans l’hérédité, le « pour tout entier naturel <i>n</i> » porte sur <b>l’implication</b>, et non sur <span class="mt"><svg class="P" viewBox="-10 -700 740 730" role="img" aria-label="P"><use href="#pcal"/></svg><sub><i>n</i></sub></span>.</p>
-    </section>
-
-    <section class="pg" data-t="L’exemple et l’initialisation" data-f="init" hidden>
-      <h2>Un exemple : l’initialisation</h2>
+    <section class="pg" data-t="L’initialisation" data-f="init" hidden>
+      <h2>Un exemple</h2>
       <p>Soit <span class="mt">(<i>u</i><sub><i>n</i></sub>)</span> la suite définie par <span class="mt"><i>u</i><sub>0</sub> = 2</span> et pour tout entier naturel <i>n</i>, <span class="mt"><i>u</i><sub><i>n</i>+1</sub> = 0,3<i>u</i><sub><i>n</i></sub> + 7</span>.</p>
       <p>Démontrons par récurrence que pour tout entier naturel <i>n</i>, <span class="mt"><i>u</i><sub><i>n</i></sub> ⩽ 10</span>.</p>
-      <p class="hint">Ici, <span class="mt"><svg class="P" viewBox="-10 -700 740 730" role="img" aria-label="P"><use href="#pcal"/></svg><sub><i>n</i></sub></span> est la proposition « <span class="mt"><i>u</i><sub><i>n</i></sub> ⩽ 10</span> ».</p>
+      <p class="hint">On note <span class="mt"><svg class="P" viewBox="-10 -700 740 730" role="img" aria-label="P"><use href="#pcal"/></svg><sub><i>n</i></sub></span> la proposition « <span class="mt"><i>u</i><sub><i>n</i></sub> ⩽ 10</span> ».</p>
       <ol class="copie brute"><li class="kn" data-k="Initialisation"><span><span class="mt"><i>u</i><sub>0</sub> = 2</span> et <span class="mt">2 ⩽ 10</span> donc <span class="mt"><i>u</i><sub>0</sub> ⩽ 10</span>.<br>La relation est vraie au rang <span class="mt"><i>n</i> = 0</span>.</span></li></ol>
-      <p>Le premier domino tombe. On ne sait encore rien des autres.</p>
     </section>
 
     <section class="pg" data-t="L’hypothèse de récurrence : pour un entier n" data-f="hyp" hidden>
-      <h2>Ce que l’on suppose&nbsp;: pour <u>un</u> entier <i>n</i></h2>
-      <ol class="copie brute"><li class="ko" data-k="Hérédité"><span>Soit <i>n</i> <b>un</b> entier naturel. On suppose que <span class="mt"><i>u</i><sub><i>n</i></sub> ⩽ 10</span>.<br>Montrons que <span class="mt"><i>u</i><sub><i>n</i>+1</sub> ⩽ 10</span>.</span></li></ol>
-      <p>Comparez les deux façons d’écrire l’hypothèse :</p>
+      <h2>On suppose, pour <u>un</u> entier <i>n</i></h2>
+      <ol class="copie brute"><li class="ko" data-k="Hérédité"><span>Soit <i>n</i> un entier naturel. On suppose que <span class="mt"><i>u</i><sub><i>n</i></sub> ⩽ 10</span>.<br>Montrons que <span class="mt"><i>u</i><sub><i>n</i>+1</sub> ⩽ 10</span>.</span></li></ol>
       <div class="seg" id="hyp"></div>
-      <div class="box" id="hypt"></div>
     </section>
 
     <section class="pg" data-t="On démontre l’implication" data-f="impl" hidden>
-      <h2>Ce que l’on démontre&nbsp;: l’implication</h2>
+      <h2>On démontre l’implication</h2>
       <p>D’après l’hypothèse de récurrence :</p>
       <div class="ch" id="ch">
-        <span><span class="mt"><i>u</i><sub><i>n</i></sub> ⩽ 10</span></span><span></span><small></small>
-        <span></span><span class="mt"><b class="imp">⟹</b> <i>u</i><sub><i>n</i></sub> × 0,3 ⩽ 10 × 0,3</span><small>on multiplie par 0,3, positif</small>
-        <span></span><span class="mt"><b class="imp">⟹</b> 0,3<i>u</i><sub><i>n</i></sub> ⩽ 3</span><small></small>
-        <span></span><span class="mt"><b class="imp">⟹</b> 0,3<i>u</i><sub><i>n</i></sub> + 7 ⩽ 3 + 7</span><small>on ajoute 7</small>
-        <span></span><span class="mt"><b class="imp">⟹</b> <i>u</i><sub><i>n</i>+1</sub> ⩽ 10</span><small>car <span class="mt"><i>u</i><sub><i>n</i>+1</sub> = 0,3<i>u</i><sub><i>n</i></sub> + 7</span></small>
+        <span><span class="mt"><i>u</i><sub><i>n</i></sub> ⩽ 10</span></span><span class="mt"><b class="imp">⟹</b> <i>u</i><sub><i>n</i></sub> × 0,3 ⩽ 10 × 0,3</span>
+        <span></span><span class="mt"><b class="imp">⟹</b> 0,3<i>u</i><sub><i>n</i></sub> ⩽ 3</span>
+        <span></span><span class="mt"><b class="imp">⟹</b> 0,3<i>u</i><sub><i>n</i></sub> + 7 ⩽ 3 + 7</span>
+        <span></span><span class="mt"><b class="imp">⟹</b> <i>u</i><sub><i>n</i>+1</sub> ⩽ 10</span>
       </div>
-      <div class="box warn"><b>Qu’a-t-on démontré ?</b>
-        <p>Ni <span class="mt"><i>u</i><sub><i>n</i></sub> ⩽ 10</span>, ni <span class="mt"><i>u</i><sub><i>n</i>+1</sub> ⩽ 10</span>.</p>
-        <p>On a démontré l’implication : <b>si</b> <span class="mt"><i>u</i><sub><i>n</i></sub> ⩽ 10</span>, <b>alors</b> <span class="mt"><i>u</i><sub><i>n</i>+1</sub> ⩽ 10</span>.</p></div>
-    </section>
-
-    <section class="pg" data-t="L’implication est vraie pour tout entier n" data-f="tous" hidden>
-      <h2>Puis on généralise à tout entier <i>n</i></h2>
-      <p>L’entier <i>n</i> est quelconque : dans le calcul, on ne s’est jamais servi de sa valeur. Le même calcul fonctionne donc pour chaque entier. Essayez :</p>
-      <div class="seg" id="val"></div>
-      <div class="box" id="valt"></div>
-      <ol class="copie brute"><li class="ko" data-k="Hérédité"><span>L’hérédité est établie.</span></li></ol>
+      <p>L’hérédité est établie.</p>
+      <div class="box warn"><p>On n’a pas démontré <span class="mt"><i>u</i><sub><i>n</i></sub> ⩽ 10</span>. On a démontré : <b>si</b> <span class="mt"><i>u</i><sub><i>n</i></sub> ⩽ 10</span>, <b>alors</b> <span class="mt"><i>u</i><sub><i>n</i>+1</sub> ⩽ 10</span>.</p>
+        <p>L’entier <i>n</i> est quelconque : cette <b>implication</b> est donc vraie pour tout entier naturel <i>n</i>.</p></div>
     </section>
 
     <section class="pg" data-t="La conclusion" data-f="fin" hidden>
-      <h2>La conclusion : tout s’enchaîne</h2>
+      <h2>Tout s’enchaîne</h2>
       <ol class="copie brute">
-        <li class="kn" data-k="Initialisation"><span><span class="mt"><i>u</i><sub>0</sub> = 2</span> et <span class="mt">2 ⩽ 10</span> donc <span class="mt"><i>u</i><sub>0</sub> ⩽ 10</span>.<br>La relation est vraie au rang <span class="mt"><i>n</i> = 0</span>.</span></li>
-        <li class="ko" data-k="Hérédité"><span>Soit <i>n</i> un entier naturel. On suppose que <span class="mt"><i>u</i><sub><i>n</i></sub> ⩽ 10</span>.<br>Montrons que <span class="mt"><i>u</i><sub><i>n</i>+1</sub> ⩽ 10</span>.<br>D’après l’hypothèse de récurrence :
-          <span class="ch"><span><span class="mt"><i>u</i><sub><i>n</i></sub> ⩽ 10</span></span><span class="mt"><b class="imp">⟹</b> <i>u</i><sub><i>n</i></sub> × 0,3 ⩽ 10 × 0,3</span><small></small>
-          <span></span><span class="mt"><b class="imp">⟹</b> 0,3<i>u</i><sub><i>n</i></sub> ⩽ 3</span><small></small>
-          <span></span><span class="mt"><b class="imp">⟹</b> 0,3<i>u</i><sub><i>n</i></sub> + 7 ⩽ 3 + 7</span><small></small>
-          <span></span><span class="mt"><b class="imp">⟹</b> <i>u</i><sub><i>n</i>+1</sub> ⩽ 10</span><small></small></span>L’hérédité est établie.</span></li>
         <li class="kn" data-k="Conclusion"><span>La proposition est vraie au rang initial et est héréditaire.<br>D’après le principe de récurrence, pour tout entier naturel <i>n</i>, on a <span class="mt"><i>u</i><sub><i>n</i></sub> ⩽ 10</span>.</span></li>
       </ol>
-    </section>
-
-    <section class="pg" data-t="L’hérédité ne suffit pas" data-f="douze" hidden>
-      <h2>La preuve : changeons seulement <span class="mt"><i>u</i><sub>0</sub></span></h2>
-      <p>On garde la même relation, <span class="mt"><i>u</i><sub><i>n</i>+1</sub> = 0,3<i>u</i><sub><i>n</i></sub> + 7</span>, mais on part de <span class="mt"><i>u</i><sub>0</sub> = 12</span>.</p>
-      <p><b class="o">L’hérédité est toujours vraie.</b> Le calcul est le même, car il n’utilise pas <span class="mt"><i>u</i><sub>0</sub></span> : si <span class="mt"><i>u</i><sub><i>n</i></sub> ⩽ 10</span>, alors <span class="mt"><i>u</i><sub><i>n</i>+1</sub> ⩽ 10</span>.</p>
-      <p><b class="n">L’initialisation n’est plus vérifiée</b> : <span class="mt">12 &gt; 10</span>.</p>
-      <p>Et en effet, les premiers termes calculés sont tous strictement supérieurs à 10.</p>
-      <div class="box warn"><b>À retenir</b>
-        <p>Démontrer l’hérédité, ce n’est pas démontrer l’inégalité. C’est démontrer que l’inégalité <b>se transmet</b> d’un rang au suivant.</p></div>
-    </section>
-
-    <section class="pg" data-t="À vous : la rédaction" data-w hidden>
-      <h2>À vous : remettez la récurrence dans l’ordre</h2>
-      <p>Soit <span class="mt">(<i>v</i><sub><i>n</i></sub>)</span> la suite définie par <span class="mt"><i>v</i><sub>0</sub> = 1</span> et pour tout entier naturel <i>n</i>, <span class="mt"><i>v</i><sub><i>n</i>+1</sub> = 0,5<i>v</i><sub><i>n</i></sub> + 3</span>. On veut démontrer par récurrence que pour tout entier naturel <i>n</i>, <span class="mt"><i>v</i><sub><i>n</i></sub> ⩽ 6</span>.</p>
-      <div class="ordre"></div>
     </section>
 
   </aside>
@@ -223,7 +172,7 @@ const calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),ease=t=>t*t*(3-2*t);
 const PG='<svg class="P" viewBox="-10 -700 740 730" role="img" aria-label="P"><use href="#pcal"/></svg>';
 const S=k=>`var(--${k})`;
-const st={s:0,t:0,raf:0,t0:0,cond:'ok',hyp:'un',val:'tout',dom:null,lies:new Set()};
+const st={s:0,t:0,raf:0,t0:0,cond:'ok',hyp:'un',dom:null,lies:new Set()};
 
 /* ---------- les dominos ----------
    p : écart entre deux dominos, h : hauteur, w : épaisseur.
@@ -266,43 +215,30 @@ const F={
    if(c==='her'){const u=(t-.5)/.42;if(u>0){const l=Math.min(k,Math.floor(u));a=l<k?chute(0,l,appui(0)*(u%1)**1.6):chute(0,k,Math.PI/2*clamp((u-k)/2.2,0,1)**1.8)}}
    for(let i=0;X(i)-w<W;i++){domino(X(i),a[i]||0);num(X(i),i)}
    if(c!=='ini')main(px(0),clamp(t/.5,0,1));
-   dit(c==='ok'?'Le premier tombe, et chacun entraîne le suivant.':c==='ini'?'Personne ne fait tomber le premier domino.':'Le domino 3 tombe, mais il n’entraîne pas le domino 4.')}},
+   dit(c==='ok'?'Le premier tombe, et chacun entraîne le suivant.':c==='ini'?'Personne ne fait tomber le premier : aucun domino ne tombe.':'Le domino 3 n’entraîne pas le suivant : la chute s’arrête.')}},
  test:{m:()=>2.6,f(t){const i=st.dom;let a={};
    if(i!=null){const u=t/.55,q=t>1.9?1-ease(clamp((t-1.9)/.7,0,1)):1,c=appui(0);
      const b=u<1?0:c*clamp(u-1,0,1)**1.6;a[i+1]=b*q;a[i]=(u<1?c*Math.max(0,u)**1.6:appui(b))*q;
      if(t>1.1)st.lies.add(i)}
    for(let j=0;px(j)-w<W;j++){domino(px(j),a[j]||0,{id:j,c:a[j]>.001?(j===i?'or':'navy'):null});num(px(j),j);if(st.lies.has(j))fleche(px(j))}
    dit(i==null?'Touchez un domino.':t<1.1?`Si le domino ${i} tombe…`:`Si le domino ${i} tombe, <b class="o">alors</b> le domino ${i+1} tombe.`)}},
- principe:{m:()=>(nb+10)*.42+1.6,f(t){const a=cascade(t-1.6,0,.42);
-   for(let i=0;px(i)-w<W;i++){domino(px(i),a[i]||0);prop(px(i),i);fleche(px(i),clamp(t/.12-i,0,1))}
-   dit(t<1.6?'Chaque flèche est une implication : <b class="o">si</b> le domino tombe, <b class="o">alors</b> le suivant tombe.':'<span class="mt"><svg class="P" viewBox="-10 -700 740 730" role="img" aria-label="P"><use href="#pcal"/></svg><sub>0</sub></span> est vraie, et chaque proposition entraîne la suivante.')}},
  init:{m:()=>1.2,f(t){const b=appui(0)*clamp((t-.4)/.7,0,1)**1.6;x0=p*.62+Math.max(0,46-p*.4);
    for(let i=0;px(i)-w<W;i++){domino(px(i),i?0:b);prop(px(i),i,i?'mut':'navy')}main(px(0),clamp(t/.4,0,1));
-   dit('<span class="mt"><svg class="P" viewBox="-10 -700 740 730" role="img" aria-label="P"><use href="#pcal"/></svg><sub>0</sub></span> est vraie : <span class="mt"><i>u</i><sub>0</sub> ⩽ 10</span>.')}},
+   dit('Le premier domino tombe : <span class="mt"><svg class="P" viewBox="-10 -700 740 730" role="img" aria-label="P"><use href="#pcal"/></svg><sub>0</sub></span> est vraie.')}},
  hyp:{m:()=>st.hyp==='un'?1.3:.1,f(t){
    if(st.hyp==='tout'){const a=chute(0,nb+12,0);for(let i=0;px(i)-w<W;i++){domino(px(i),a[i],{c:'c-faux'});prop(px(i),i,'c-faux')}
-     return dit('Tous les dominos sont déjà par terre : il n’y a plus rien à démontrer !')}
+     return dit('<b class="o">Erreur :</b> tous les dominos seraient déjà par terre, il n’y aurait plus rien à démontrer !')}
    paire(appui(0)*clamp(t/.9,0,1)**1.6,0);
    dit(t<.9?'On suppose que <b class="o">ce domino</b> tombe…':'On suppose que <b class="o">ce domino</b> tombe. Le suivant tombe-t-il ?')}},
- impl:{m:()=>6.4,f(t){const u=clamp((t-.6)/1.3,0,4),b=appui(0)*(u/4)**1.4;
-   paire(appui(b),b,u/4);$$('#ch>*').forEach((e,i)=>e.classList.toggle('off',Math.floor(i/3)>Math.ceil(u-.001)));
-   dit(u<4?'On part de l’hypothèse et on avance vers <span class="mt"><svg class="P" viewBox="-10 -700 740 730" role="img" aria-label="P"><use href="#pcal"/></svg><sub><i>n</i>+1</sub></span>.':'<b class="o">Si</b> <span class="mt"><svg class="P" viewBox="-10 -700 740 730" role="img" aria-label="P"><use href="#pcal"/></svg><sub><i>n</i></sub></span> est vraie, <b class="o">alors</b> <span class="mt"><svg class="P" viewBox="-10 -700 740 730" role="img" aria-label="P"><use href="#pcal"/></svg><sub><i>n</i>+1</sub></span> est vraie.')}},
- tous:{m:()=>st.val==='tout'?nb*.28+.3:2.2,f(t){const v=st.val;
-   if(v==='tout'){for(let i=0;px(i)-w<W;i++){domino(px(i),0);prop(px(i),i);fleche(px(i),clamp(t/.28-i,0,1))}
-     return dit('Toutes les <b class="o">implications</b> sont démontrées. Mais les dominos sont encore debout !')}
-   const d=Math.min(v,W<520?2:3),q=t>1.6?1-ease(clamp((t-1.6)/.6,0,1)):1,u=t/.5,b=u<1?0:appui(0)*clamp(u-1,0,1)**1.6,a={[d]:(u<1?appui(0)*u**1.6:appui(b))*q,[d+1]:b*q};
-   for(let i=0;px(i)-w<W;i++){const m=i===d||i===d+1;domino(px(i),a[i]||0,{op:m?1:.25,c:a[i]>.001?(i===d?'or':'navy'):null});if(m)prop(px(i),v-d+i)}
-   fleche(px(d),clamp((t-.5)/.6,0,1),'or',v>99?gros()*1.4:0);
-   dit(`<b class="o">Si</b> <span class="mt"><i>u</i><sub>${v}</sub> ⩽ 10</span>, <b class="o">alors</b> <span class="mt"><i>u</i><sub>${v+1}</sub> ⩽ 10</span>.`)}},
+ impl:{m:()=>7+nb*.2,f(t){const u=clamp((t-.5)/1,0,4),l=1-ease(clamp((t-6)/.6,0,1)),b=appui(0)*(u/4)**1.4*l;
+   $$('#ch>*').forEach((e,i)=>e.classList.toggle('off',i>0&&(i>>1)>=Math.ceil(u-.001)));
+   if(t<6.6){paire(u<4?appui(b):appui(b)*l,b,u/4);
+     return dit('<b class="o">Si</b> <span class="mt"><i>u</i><sub><i>n</i></sub> ⩽ 10</span>, <b class="o">alors</b> <span class="mt"><i>u</i><sub><i>n</i>+1</sub> ⩽ 10</span>.')}
+   for(let i=0;px(i)-w<W;i++){domino(px(i),0);prop(px(i),i);fleche(px(i),clamp((t-6.6)/.2-i,0,1))}
+   dit('Toutes les <b class="o">implications</b> sont vraies, mais les dominos sont encore debout !')}},
  fin:{m:()=>(nb+10)*.5+.6,f(t){const a=cascade(t-.6,0,.5),k=Math.floor((t-.6)/.5);x0=p*.62+Math.max(0,46-p*.4);
    for(let i=0;px(i)-w<W;i++){domino(px(i),a[i]||0);prop(px(i),i,a[i]>.001?'navy':'mut');fleche(px(i))}main(px(0),clamp(t/.5,0,1));
    dit(k<0?'Initialisation : <span class="mt"><svg class="P" viewBox="-10 -700 740 730" role="img" aria-label="P"><use href="#pcal"/></svg><sub>0</sub></span> est vraie.':k<4?`${[...Array(k+2).keys()].map(i=>`<span class="mt">${PG}<sub>${i}</sub></span>`).join(' <b class="imp">⟹</b> ')}…`:'Pour tout entier naturel <i>n</i>, <span class="mt"><i>u</i><sub><i>n</i></sub> ⩽ 10</span>.')}},
- douze:{m:()=>.8,f(t){let u=12;
-   for(let i=0;px(i)-w<W;i++){domino(px(i),0);prop(px(i),i);fleche(px(i),clamp(t/.1-i,0,1));
-     const v=i<5?(''+Math.round(u*1e3)/1e3).replace('.',','):'';
-     if(v&&i<5&&(p>=60||i<4))out.push(`<text x="${px(i)-w/2}" y="${base-h-14}" text-anchor="middle" font-size="${p<60?14:19}" style="fill:${S('ink')}">${v}</text>`);u=.3*u+7}
-   out.push(`<text x="${W/2}" y="${base-h-14-(p<60?24:34)}" text-anchor="middle" font-size="${p<60?15:18}" style="fill:${S('mut')}">valeurs de (<tspan font-style="italic">u</tspan><tspan font-style="italic" font-size=".7em" dy="4">n</tspan><tspan dy="-4">), arrondies au millième</tspan></text>`);
-   dit('Toutes les <b class="o">implications</b> sont vraies… et aucun domino ne tombe.')}}
 };
 /* deux dominos nets, n et n+1, au milieu d'une ligne dont on ne sait rien */
 function paire(a,b,f=0){const d=Math.max(1,Math.round((W-x0)/p/2)-1);
@@ -321,16 +257,8 @@ function joue(){cancelAnimationFrame(st.raf);const c=F[pg().dataset.f];if(!c)ret
 /* ---------- les choix ---------- */
 function choix(id,L,cle,suite){const box=$(id);const maj=()=>[...box.children].forEach((b,i)=>b.setAttribute('aria-pressed',st[cle]===L[i][0]));
   L.forEach(([v,t])=>{const b=el('button','chip',t);b.onclick=()=>{st[cle]=v;maj();suite();joue()};box.append(b)});maj();suite()}
-choix('#cond',[['ok','Les deux conditions'],['ini','Sans initialisation'],['her','Sans hérédité']],'cond',()=>{$('#bilan').innerHTML={
-  ok:'<b>Tous les dominos tombent.</b><p>Le premier fait tomber le deuxième, qui fait tomber le troisième, et ainsi de suite.</p>',
-  ini:'<b>Aucun domino ne tombe.</b><p>Pourtant, chaque domino est prêt à entraîner le suivant.</p>',
-  her:'<b>La chute s’arrête.</b><p>Il suffit qu’un seul domino n’entraîne pas le suivant.</p>'}[st.cond]});
-choix('#hyp',[['un','pour <b>un</b> entier <i>n</i>'],['tout','pour <b>tout</b> entier <i>n</i>']],'hyp',()=>{const u=st.hyp==='un',b=$('#hypt');b.className='box'+(u?'':' warn');
-  b.innerHTML=u?'<b>C’est ce qu’il faut écrire</b><p>On choisit un seul domino, sans dire lequel, et on suppose qu’il tombe. Il reste une question : le suivant tombe-t-il ?</p>'
-   :'<b>Attention, c’est une erreur</b><p>On ne suppose pas que <span class="mt"><svg class="P" viewBox="-10 -700 740 730" role="img" aria-label="P"><use href="#pcal"/></svg><sub><i>n</i></sub></span> est vraie <span class="barre">pour tout entier <i>n</i></span> !</p><p>Il n’y aurait plus rien à démontrer : c’est justement ce que l’on cherche à prouver.</p>'});
-choix('#val',[[0,'<span class="mt"><i>n</i> = 0</span>'],[1,'<span class="mt"><i>n</i> = 1</span>'],[7,'<span class="mt"><i>n</i> = 7</span>'],[2026,'<span class="mt"><i>n</i> = 2026</span>'],['tout','tout entier <i>n</i>']],'val',()=>{const v=st.val,b=$('#valt');
-  if(v==='tout'){b.className='box warn';b.innerHTML='<b>Ce qui est vrai pour tout entier naturel <i>n</i>, c’est l’implication</b><p>si <span class="mt"><i>u</i><sub><i>n</i></sub> ⩽ 10</span>, alors <span class="mt"><i>u</i><sub><i>n</i>+1</sub> ⩽ 10</span>.</p><p>On n’a pas encore démontré que <span class="mt"><i>u</i><sub><i>n</i></sub> ⩽ 10</span> pour tout entier naturel <i>n</i>.</p>'}
-  else{b.className='box';const U=k=>`<i>u</i><sub>${k}</sub>`,I='<b class="imp">⟹</b>';b.innerHTML=`<b>Le même calcul avec <span class="mt"><i>n</i> = ${v}</span></b><p class="mt">${U(v)} ⩽ 10 ${I} 0,3${U(v)} ⩽ 3<br>${I} 0,3${U(v)} + 7 ⩽ 10 ${I} ${U(v+1)} ⩽ 10</p>`}});
+choix('#cond',[['ok','Les deux conditions'],['ini','Sans initialisation'],['her','Sans hérédité']],'cond',()=>{});
+choix('#hyp',[['un','pour <b>un</b> entier <i>n</i>'],['tout','pour <b>tout</b> entier <i>n</i> ?']],'hyp',()=>{});
 const touche=e=>{const g=e.target.closest?.('.dom');if(g){st.dom=+g.dataset.i;joue()}};
 svg.addEventListener('pointerdown',()=>{st.clav=0});svg.addEventListener('click',touche);svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();st.clav=1;touche(e)}});
 {const b=el('button','btn','↻ Revoir');b.onclick=()=>{if(pg().dataset.f==='test'){st.dom=null;st.lies.clear()}joue()};outil.append(b)}
@@ -347,29 +275,6 @@ if(document.documentElement.requestFullscreen)$('#fs').onclick=()=>document.full
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')pas(1);if(e.key==='ArrowLeft')pas(-1)});
 new ResizeObserver(dessin).observe(svg);
 
-/* ---------- remettre dans l'ordre ---------- */
-{const I=' <b class="imp">⟹</b> ';
-const o={t:['<b>Initialisation :</b> <span class="mt"><i>v</i><sub>0</sub> = 1</span> et <span class="mt">1 ⩽ 6</span> donc <span class="mt"><i>v</i><sub>0</sub> ⩽ 6</span>. La relation est vraie au rang <span class="mt"><i>n</i> = 0</span>.',
- '<b>Hérédité :</b> Soit <i>n</i> un entier naturel. On suppose que <span class="mt"><i>v</i><sub><i>n</i></sub> ⩽ 6</span>.',
- 'Montrons que <span class="mt"><i>v</i><sub><i>n</i>+1</sub> ⩽ 6</span>.',
- `D’après l’hypothèse de récurrence : <span class="mt"><i>v</i><sub><i>n</i></sub> ⩽ 6</span>${I}<span class="mt"><i>v</i><sub><i>n</i></sub> × 0,5 ⩽ 6 × 0,5</span>${I}<span class="mt">0,5<i>v</i><sub><i>n</i></sub> ⩽ 3</span>${I}<span class="mt">0,5<i>v</i><sub><i>n</i></sub> + 3 ⩽ 3 + 3</span>${I}<span class="mt"><i>v</i><sub><i>n</i>+1</sub> ⩽ 6</span>. L’hérédité est établie.`,
- '<b>Conclusion :</b> La proposition est vraie au rang initial et est héréditaire. D’après le principe de récurrence, pour tout entier naturel <i>n</i>, on a <span class="mt"><i>v</i><sub><i>n</i></sub> ⩽ 6</span>.',
- '<b>Hérédité :</b> On suppose que pour tout entier naturel <i>n</i>, <span class="mt"><i>v</i><sub><i>n</i></sub> ⩽ 6</span>.'],m:[3,5,0,4,2,1],
- w:['','On commence par l’initialisation.','Il faut d’abord écrire l’hypothèse de récurrence.','Il faut d’abord avoir écrit ce que l’on suppose, puis ce que l’on veut montrer.','On conclut après avoir établi l’initialisation <b>et</b> l’hérédité.'],
- x:'Une ligne est fausse : on suppose l’inégalité pour <b>un</b> entier <i>n</i>, et non pour <b>tout</b> entier <i>n</i>. Sinon, il n’y aurait plus rien à démontrer !'};
-const box=$('.ordre'),faux=o.t.length-1;let pose=[],vu=null;
-box.innerHTML='<p>Touchez les lignes dans l’ordre où vous les écririez. <b>Attention, une ligne est fausse</b> : laissez-la de côté.</p><div class="ord2"><div><h3>Lignes mélangées</h3><div class="pool"></div></div><div><h3>Votre copie</h3><div class="feuille"></div></div></div><p class="rep" aria-live="polite"></p><div class="seg"><button class="btn go">Vérifier</button><button class="btn">Recommencer</button></div>';
-const [pool,fe,rep]=['.pool','.feuille','.rep'].map(q=>box.querySelector(q)),[ver,rec]=box.querySelectorAll('.seg button');
-const dire=(t,c='')=>{rep.className='rep '+c;rep.innerHTML=t};
-const maj=()=>{pool.textContent=fe.textContent='';
-  o.m.filter(i=>!pose.includes(i)).forEach(i=>{const b=el('button','lig',`<span>${o.t[i]}</span>`);b.onclick=()=>{pose.push(i);vu=null;dire('');maj()};pool.append(b)});
-  pose.forEach((i,k)=>{const b=el('button','lig'+(vu?(vu[k]?' ok':' ko'):''),`<b>${k+1}</b><span>${o.t[i]}</span>`);b.title='Retirer cette ligne';b.onclick=()=>{pose.splice(k,1);vu=null;dire('');maj()};fe.append(b)});
-  if(!pose.length)fe.append(el('div','vide','Votre rédaction s’écrira ici. Touchez une ligne posée pour la retirer.'));ver.disabled=!pose.length};
-ver.onclick=()=>{vu=pose.map((i,k)=>i!==faux&&[...Array(i).keys()].every(j=>pose.slice(0,k).includes(j)));maj();const k=vu.indexOf(false);
-  if(pose.includes(faux))dire(o.x,'o');else if(k>=0)dire(`Ligne ${k+1} : ${o.w[pose[k]]}`,'o');
-  else if(pose.length<faux)dire(`Bon début ! Il reste ${faux-pose.length} ligne${faux-pose.length>1?'s':''} à placer.`,'n');
-  else dire('Bravo, la rédaction est complète et bien ordonnée.','n')};
-rec.onclick=()=>{pose=[];vu=null;dire('');maj()};maj()}
 go(0);
 }
 
