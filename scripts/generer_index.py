@@ -828,7 +828,7 @@ MODELE = """<!DOCTYPE html>
   .volet > div {{ overflow:hidden; }} .volet > div::before {{ content:""; display:block; height:1px; margin:1.2rem 0 1.1rem; background:var(--c-trait); }}
   .volet p {{ margin:0; font-size:.98rem; }} .volet a {{ color:var(--accent); }} .volet ul {{ margin:0; padding-left:1.1rem; font-size:.95rem; line-height:1.45; }} .volet li {{ margin:0 0 .4rem; }}
   .frise .volet h4 {{ margin:0 0 .35rem; font-size:1rem; color:var(--accent); }} .frise .volet .quatre + h4 {{ margin-top:1.4rem; }} .volet .note {{ margin-top:1rem; }}
-  .quatre {{ display:grid; grid-template-columns:repeat(4, 1fr); gap:1.2rem 1.6rem; margin-top:1.1rem; }} .volet .deux {{ columns:2; column-gap:2rem; }} .deux li {{ break-inside:avoid; }}
+  .quatre {{ display:grid; grid-template-columns:repeat(4, 1fr); gap:1.2rem 1.6rem; margin-top:1.1rem; }} .volet .deux {{ columns:2; column-gap:2rem; }} .volet .deux li {{ break-inside:avoid; margin:0; padding-bottom:.4rem; }}
   @media (max-width:980px) {{ .quatre {{ grid-template-columns:1fr 1fr; }} }} @media (max-width:560px) {{ .quatre {{ grid-template-columns:1fr; }} .volet .deux {{ columns:1; }} }}
   @media (prefers-reduced-motion:reduce) {{ .volet {{ transition:none; }} }}
   .phases, .frise ol {{ display:grid; grid-template-columns:repeat(5, 1fr); gap:0 .5rem; }}
