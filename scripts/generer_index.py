@@ -15,6 +15,7 @@ et l'ajouter à DOSSIERS ci-dessous.
 Il suffit de déposer un fichier au bon endroit pour que le bouton s'active :
     terminale/<chapitre>/cours.pdf
     terminale/<chapitre>/exercices.pdf
+    terminale/<chapitre>/corrections/05.pdf, 01-02-03.pdf… (numéros des exercices)
     terminale/<chapitre>/animations/*.html
 Les QCM (un dépôt chacun) sont rattachés aux chapitres dans chapitres.json.
 """
@@ -130,6 +131,22 @@ def fichiers(racine, dossier, motif, noms={}):
     return liens
 
 
+def corrections(racine, dossier):
+    """(bouton « Corrections », panneau) : une pastille par fichier, avec les numéros d'exercice."""
+    pastilles = []
+    for f in sorted((racine / dossier).glob("corrections/*.pdf")):
+        n = [int(x) for x in re.findall(r"\d+", f.stem)]
+        nom = f"{n[0]} à {n[-1]}" if len(n) > 2 else " et ".join(map(str, n)) or joli_nom(f.stem)
+        pastilles.append(f'<a href="{html.escape(urllib.parse.quote(f.as_posix()))}" '
+                         f'aria-label="Correction exercice {nom}">{nom}</a>')
+    if not pastilles:
+        return "", ""  # rien à montrer : pas de bouton, pour ne pas surcharger
+    ident = f"cor-{dossier}"
+    return (f'<button class="b bcor" type="button" aria-expanded="false" '
+            f'aria-controls="{ident}">Corrections</button>',
+            f'<div class="cor" id="{ident}"><span>Exercice</span>{"".join(pastilles)}</div>')
+
+
 def deroule(niveau, racine, depots):
     """Section d'un niveau : ses chapitres, les premiers visibles. Copie aussi les fichiers."""
     conf = json.loads((racine / "chapitres.json").read_text(encoding="utf-8"))
@@ -141,18 +158,20 @@ def deroule(niveau, racine, depots):
         d = c["dossier"]
         qcm = [q if isinstance(q, dict) else {"depot": q} for q in c.get("qcm", [])]
         utilises.update(q["depot"] for q in qcm)
+        bcor, panneau = corrections(racine, d)
         boutons = [
-            ("Cours", fichiers(racine, d, "cours.pdf")),
-            ("Exercices", fichiers(racine, d, "exercices.pdf")),
-            ("QCM", [(q.get("nom") or par_nom[q["depot"]]["titre"], par_nom[q["depot"]]["url"])
+            bouton("Cours", fichiers(racine, d, "cours.pdf")),
+            bouton("Exercices", fichiers(racine, d, "exercices.pdf")),
+            bcor,
+            bouton("QCM", [(q.get("nom") or par_nom[q["depot"]]["titre"], par_nom[q["depot"]]["url"])
                      for q in qcm if q["depot"] in par_nom], False),
-            ("Animations du cours", fichiers(racine, d, "animations/*.html", c.get("noms", {})), False),
+            bouton("Animations du cours", fichiers(racine, d, "animations/*.html", c.get("noms", {})), False),
         ]
         suite = ' class="suite"' if numero > VISIBLES else ""
         blocs.append(
             f'      <li{suite}><span class="n">{numero}</span><div>'
             f'<h3>{html.escape(c["titre"])}</h3>'
-            f'<div class="bs">{"".join(bouton(*b) for b in boutons)}</div></div></li>')
+            f'<div class="bs">{"".join(boutons)}</div>{panneau}</div></li>')
 
     for d in depots:
         if d["nom"] not in utilises:
@@ -218,6 +237,10 @@ def main():
     sortie = Path("_site")
     sortie.mkdir(exist_ok=True)
     (sortie / "index.html").write_text(page, encoding="utf-8")
+    # Moteurs de recherche : l'accueil reste lisible pour que « noindex » soit vu,
+    # tout le reste (PDF, animations, QCM des autres dépôts) est interdit d'exploration.
+    (sortie / "robots.txt").write_text(
+        "User-agent: *\nAllow: /$\nDisallow: /\n", encoding="utf-8")
     print(f"index.html : {total} page(s)", file=sys.stderr)
 
 
@@ -226,6 +249,7 @@ MODELE = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
 <title>{titre}</title>
 <style>
   :root {{ --fond:#f6f7f9; --carte:#fff; --texte:#1d2330; --doux:#5f6b7a;
@@ -268,6 +292,14 @@ MODELE = """<!DOCTYPE html>
   details ul {{ margin:.5rem 0 .25rem; padding-left:1.1rem; font-size:.95rem; }}
   details li {{ margin:.3rem 0; }}
   details a {{ color:var(--accent); }}
+  button.b {{ font-family:inherit; background:none; }}
+  .b[aria-expanded=true] {{ background:var(--accent); color:var(--carte); }}
+  .js .cor:not(.ouvert) {{ display:none; }}
+  .cor {{ display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; margin-top:.6rem; }}
+  .cor span {{ color:var(--doux); font-size:.92rem; margin-right:.2rem; }}
+  .cor a {{ color:var(--accent); min-width:2.4rem; padding:.3rem .6rem; text-align:center; text-decoration:none; font-size:.92rem;
+           border:1px solid var(--bord); border-radius:8px; font-variant-numeric:tabular-nums; }}
+  .cor a:hover, .cor a:focus-visible {{ border-color:var(--accent); }}
   .plus {{ display:none; width:100%; margin-top:.75rem; padding:.7rem 1rem; font:inherit; font-weight:600;
           color:var(--accent); background:none; border:1px solid var(--bord); border-radius:12px; cursor:pointer; }}
   .js .plus {{ display:block; }}
@@ -289,6 +321,12 @@ MODELE = """<!DOCTYPE html>
       b.setAttribute("aria-expanded", ouvert);
       b.textContent = ouvert ? "Réduire" : b.dataset.plus;
       if (!ouvert) b.parentElement.scrollIntoView();
+    }});
+  }});
+  document.querySelectorAll(".bcor").forEach(function (b) {{
+    b.addEventListener("click", function () {{
+      var p = document.getElementById(b.getAttribute("aria-controls"));
+      b.setAttribute("aria-expanded", p.classList.toggle("ouvert"));
     }});
   }});
 </script>
