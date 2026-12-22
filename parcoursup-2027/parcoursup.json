@@ -208,17 +208,22 @@
   ],
   "note": "Un concours correspond à un seul vœu sur Parcoursup, à formuler avant le 11 mars. Les frais d’inscription et de scolarité sont à vérifier sur le site de chaque école."
  },
- "filtres": [ "MPSI", "MP2I", "PCSI", "PTSI", "BCPST", "ECG", "Lettres", "B/L" ],
+ "filtres": [ "MPSI", "MP2I", "PCSI", "PTSI", "BCPST", "ECG", "B/L" ],
  "lycees": [
   {
-   "nom": "Turgot", "lieu": "Paris 3e", "filieres": [ "PCSI", "ECT" ], "jpo": [
+   "nom": "Turgot", "lieu": "Paris 3e", "filieres": [ "PCSI" ], "jpo": [
     { "date": "2027-01-23" }
-   ]
+   ], "selectivite": {
+    "PCSI": [ "Moins sélectif", 30, 9 ]
+   }
   },
   {
    "nom": "Charlemagne", "lieu": "Paris 4e", "filieres": [ "MPSI", "PCSI" ], "jpo": [
     { "date": "2027-01-23", "heure": "matin" }
-   ]
+   ], "selectivite": {
+    "MPSI": [ "Très sélectif", 18, 86 ],
+    "PCSI": [ "Très sélectif", 27, 79 ]
+   }
   },
   {
    "nom": "Henri-IV", "lieu": "Paris 5e", "filieres": [
@@ -226,20 +231,29 @@
     "PCSI",
     "BCPST",
     [ "ECG", "approfondies et appliquées; ESH/HGG" ],
-    "Lettres",
     "B/L"
    ], "jpo": [
     { "date": "2027-01-30" }
-   ]
+   ], "selectivite": {
+    "MPSI": [ "Ultra sélectif", 6, 98 ],
+    "PCSI": [ "Ultra sélectif", 8, 98 ],
+    "BCPST": [ "Ultra sélectif", 15, 96 ],
+    "ECG": [ "Ultra sélectif", 5, 94 ],
+    "B/L": [ "Ultra sélectif", 4, 100 ]
+   }
   },
   {
    "nom": "Louis-le-Grand", "lieu": "Paris 5e", "filieres": [
     "MPSI",
     "MP2I",
     "PCSI",
-    [ "ECG", "approfondies; HGG" ],
-    "Lettres"
-   ]
+    [ "ECG", "approfondies; HGG" ]
+   ], "selectivite": {
+    "MPSI": [ "Ultra sélectif", 4, 90 ],
+    "MP2I": [ "Ultra sélectif", 5, 96 ],
+    "PCSI": [ "Ultra sélectif", 7, 95 ],
+    "ECG": [ "Ultra sélectif", 11, 98 ]
+   }
   },
   {
    "nom": "Lavoisier", "lieu": "Paris 5e", "filieres": [
@@ -247,12 +261,19 @@
     [ "ECG", "approfondies; HGG" ]
    ], "jpo": [
     { "date": "2027-01-30" }
-   ]
+   ], "selectivite": {
+    "PCSI": [ "Sélectif", 27, 43 ],
+    "ECG": [ "Moins sélectif", 54, 12 ]
+   }
   },
   {
-   "nom": "Fénelon", "lieu": "Paris 6e", "filieres": [ "PCSI", "BCPST", "Lettres" ], "jpo": [
+   "nom": "Fénelon", "lieu": "Paris 6e", "filieres": [ "MPSI", "PCSI", "BCPST" ], "jpo": [
     { "date": "2027-01-30" }
-   ]
+   ], "selectivite": {
+    "MPSI": [ "Sélectif", 22, 62 ],
+    "PCSI": [ "Très sélectif", 24, 84 ],
+    "BCPST": [ "Moins sélectif", 40, 36 ]
+   }
   },
   {
    "nom": "Saint-Louis", "lieu": "Paris 6e", "filieres": [
@@ -263,7 +284,13 @@
     [ "ECG", "approfondies; HGG" ]
    ], "jpo": [
     { "date": "2027-01-30", "heure": "12h – 17h" }
-   ]
+   ], "selectivite": {
+    "MPSI": [ "Ultra sélectif", 13, 99 ],
+    "MP2I": [ "Ultra sélectif", 9, 96 ],
+    "PCSI": [ "Ultra sélectif", 21, 96 ],
+    "BCPST": [ "Très sélectif", 26, 81 ],
+    "ECG": [ "Très sélectif", 23, 85 ]
+   }
   },
   {
    "nom": "Stanislas (privé)", "lieu": "Paris 6e", "filieres": [
@@ -273,15 +300,19 @@
     "B/L"
    ], "jpo": [
     { "date": "2027-01-23" }
-   ]
+   ], "selectivite": {
+    "MPSI": [ "Très sélectif", 14, 95 ],
+    "PCSI": [ "Très sélectif", 18, 93 ],
+    "ECG": [ "Très sélectif", 18, 88 ],
+    "B/L": [ "Sélectif", 24, 69 ]
+   }
   },
   {
    "nom": "Montaigne", "lieu": "Paris 6e", "filieres": [
     [ "ECG", "approfondies et appliquées; ESH/HGG" ]
-   ]
-  },
-  {
-   "nom": "Victor Duruy", "lieu": "Paris 7e", "filieres": [ "Lettres" ]
+   ], "selectivite": {
+    "ECG": [ "Moins sélectif", 31, 31 ]
+   }
   },
   {
    "nom": "Chaptal", "lieu": "Paris 8e", "filieres": [
@@ -289,15 +320,23 @@
     "PCSI",
     "BCPST",
     "PTSI",
-    "TSI",
-    [ "ECG", "approfondies; HGG" ],
-    "Lettres"
+    [ "ECG", "approfondies; HGG" ]
    ], "jpo": [
     { "date": "2027-01-23", "heure": "9h – 15h" }
-   ]
+   ], "selectivite": {
+    "MPSI": [ "Très sélectif", 23, 78 ],
+    "PCSI": [ "Sélectif", 23, 66 ],
+    "BCPST": [ "Moins sélectif", 38, 23 ],
+    "PTSI": [ "Sélectif", 22, 57 ],
+    "ECG": [ "Moins sélectif", 44, 22 ]
+   }
   },
   {
-   "nom": "Fénelon Sainte-Marie (privé)", "lieu": "Paris 8e", "filieres": [ "MPSI", "MP2I", "PCSI" ]
+   "nom": "Fénelon Sainte-Marie (privé)", "lieu": "Paris 8e", "filieres": [ "MPSI", "MP2I", "PCSI" ], "selectivite": {
+    "MPSI": [ "Sélectif", 27, 57 ],
+    "MP2I": [ "Sélectif", 26, 54 ],
+    "PCSI": [ "Très sélectif", 24, 77 ]
+   }
   },
   {
    "nom": "Jacques Decour", "lieu": "Paris 9e", "filieres": [
@@ -306,63 +345,83 @@
     [ "ECG", "appliquées; HGG" ]
    ], "jpo": [
     { "date": "2027-01-30" }
-   ]
+   ], "selectivite": {
+    "MPSI": [ "Moins sélectif", 23, 35 ],
+    "PCSI": [ "Moins sélectif", 32, 35 ],
+    "ECG": [ "Moins sélectif", 57, 0 ]
+   }
   },
   {
-   "nom": "Condorcet", "lieu": "Paris 9e", "filieres": [ "MPSI", "PCSI", "Lettres" ], "jpo": [
+   "nom": "Condorcet", "lieu": "Paris 9e", "filieres": [ "MPSI", "PCSI" ], "jpo": [
     { "date": "2027-02-27" }
-   ]
-  },
-  {
-   "nom": "Lamartine", "lieu": "Paris 9e", "filieres": [ "Lettres" ]
-  },
-  {
-   "nom": "Jules Ferry", "lieu": "Paris 9e", "filieres": [ "Lettres" ]
+   ], "selectivite": {
+    "MPSI": [ "Très sélectif", 18, 80 ],
+    "PCSI": [ "Sélectif", 22, 70 ]
+   }
   },
   {
    "nom": "Dorian", "lieu": "Paris 11e", "filieres": [ "PTSI" ], "jpo": [
     { "date": "2027-02-27" }
-   ]
+   ], "selectivite": {
+    "PTSI": [ "Moins sélectif", 39, 12 ]
+   }
   },
   {
    "nom": "Voltaire", "lieu": "Paris 11e", "filieres": [ "PTSI", "B/L" ], "jpo": [
     { "date": "2027-01-30" }
-   ]
+   ], "selectivite": {
+    "PTSI": [ "Moins sélectif", 41, 2 ],
+    "B/L": [ "Sélectif", 35, 65 ]
+   }
   },
   {
-   "nom": "Paul Valéry", "lieu": "Paris 12e", "filieres": [ "MPSI", "MP2I", "PCSI", "Lettres" ], "jpo": [
+   "nom": "Paul Valéry", "lieu": "Paris 12e", "filieres": [ "MPSI", "MP2I", "PCSI" ], "jpo": [
     { "date": "2027-01-23", "heure": "9h – 15h" }
-   ]
+   ], "selectivite": {
+    "MPSI": [ "Moins sélectif", 27, 33 ],
+    "MP2I": [ "Moins sélectif", 25, 37 ],
+    "PCSI": [ "Moins sélectif", 41, 20 ]
+   }
   },
   {
    "nom": "Saint-Michel-de-Picpus (privé)", "lieu": "Paris 12e", "filieres": [
     [ "ECG", "approfondies et appliquées; ESH/HGG" ]
-   ]
+   ], "selectivite": {
+    "ECG": [ "Sélectif", 26, 45 ]
+   }
   },
   {
    "nom": "Claude Monet", "lieu": "Paris 13e", "filieres": [
-    [ "ECG", "appliquées; ESH" ],
-    "Lettres"
-   ]
+    [ "ECG", "appliquées; ESH" ]
+   ], "selectivite": {
+    "ECG": [ "Moins sélectif", 33, 16 ]
+   }
   },
   {
-   "nom": "Pierre-Gilles de Gennes – ENCPB", "lieu": "Paris 13e", "filieres": [ "MPSI", "PCSI", "BCPST", "TB" ], "jpo": [
+   "nom": "Pierre-Gilles de Gennes – ENCPB", "lieu": "Paris 13e", "filieres": [ "MPSI", "PCSI", "BCPST" ], "jpo": [
     { "date": "2027-01-23" }
-   ]
+   ], "selectivite": {
+    "MPSI": [ "Moins sélectif", 28, 16 ],
+    "PCSI": [ "Moins sélectif", 37, 15 ],
+    "BCPST": [ "Moins sélectif", 46, 11 ]
+   }
   },
   {
-   "nom": "Raspail", "lieu": "Paris 14e", "filieres": [ "PCSI", "PTSI", "TSI" ], "jpo": [
+   "nom": "Raspail", "lieu": "Paris 14e", "filieres": [ "PCSI", "PTSI" ], "jpo": [
     { "date": "2027-01-30" },
     { "date": "2027-03-20" }
-   ]
+   ], "selectivite": {
+    "PCSI": [ "Moins sélectif", 27, 21 ],
+    "PTSI": [ "Moins sélectif", 25, 17 ]
+   }
   },
   {
    "nom": "Buffon", "lieu": "Paris 15e", "filieres": [ "MPSI", "PCSI" ], "jpo": [
     { "date": "2027-01-30" }
-   ]
-  },
-  {
-   "nom": "Blomet (privé)", "lieu": "Paris 15e", "filieres": [ "Lettres" ]
+   ], "selectivite": {
+    "MPSI": [ "Sélectif", 18, 72 ],
+    "PCSI": [ "Sélectif", 24, 69 ]
+   }
   },
   {
    "nom": "Claude Bernard", "lieu": "Paris 16e", "filieres": [
@@ -371,7 +430,11 @@
     [ "ECG", "appliquées; HGG" ]
    ], "jpo": [
     { "date": "2027-01-30", "heure": "matin" }
-   ]
+   ], "selectivite": {
+    "MP2I": [ "Moins sélectif", 32, 28 ],
+    "PCSI": [ "Moins sélectif", 26, 30 ],
+    "ECG": [ "Moins sélectif", 46, 10 ]
+   }
   },
   {
    "nom": "Janson de Sailly", "lieu": "Paris 16e", "filieres": [
@@ -380,29 +443,40 @@
     "PCSI",
     "BCPST",
     [ "ECG", "approfondies et appliquées; ESH/HGG" ],
-    "Lettres",
     "B/L"
    ], "jpo": [
     { "date": "2027-01-30", "heure": "9h – 16h" }
-   ]
-  },
-  {
-   "nom": "Molière", "lieu": "Paris 16e", "filieres": [ "Lettres" ]
+   ], "selectivite": {
+    "MPSI": [ "Très sélectif", 22, 78 ],
+    "MP2I": [ "Sélectif", 12, 66 ],
+    "PCSI": [ "Très sélectif", 26, 87 ],
+    "BCPST": [ "Sélectif", 32, 65 ],
+    "ECG": [ "Sélectif", 23, 68 ],
+    "B/L": [ "Ultra sélectif", 13, 96 ]
+   }
   },
   {
    "nom": "Jean-Baptiste Say", "lieu": "Paris 16e", "filieres": [ "PCSI", "BCPST", "PTSI" ], "jpo": [
     { "date": "2027-01-23" }
-   ]
+   ], "selectivite": {
+    "PCSI": [ "Sélectif", 29, 68 ],
+    "BCPST": [ "Moins sélectif", 41, 29 ],
+    "PTSI": [ "Très sélectif", 13, 91 ]
+   }
   },
   {
    "nom": "Saint-Jean-de-Passy (privé)", "lieu": "Paris 16e", "filieres": [
     [ "ECG", "approfondies et appliquées; HGG" ]
-   ]
+   ], "selectivite": {
+    "ECG": [ "Sélectif", 29, 47 ]
+   }
   },
   {
    "nom": "Saint-Louis-de-Gonzague (privé)", "lieu": "Paris 16e", "filieres": [
     [ "ECG", "approfondies et appliquées; ESH" ]
-   ]
+   ], "selectivite": {
+    "ECG": [ "Très sélectif", 12, 84 ]
+   }
   },
   {
    "nom": "Carnot", "lieu": "Paris 17e", "filieres": [
@@ -410,22 +484,29 @@
     [ "ECG", "approfondies et appliquées; ESH/HGG" ]
    ], "jpo": [
     { "date": "2027-01-16" }
-   ]
+   ], "selectivite": {
+    "PCSI": [ "Sélectif", 25, 56 ],
+    "ECG": [ "Moins sélectif", 41, 26 ]
+   }
   },
   {
-   "nom": "Honoré de Balzac", "lieu": "Paris 17e", "filieres": [ "PCSI", "Lettres" ]
+   "nom": "Honoré de Balzac", "lieu": "Paris 17e", "filieres": [ "PCSI" ], "selectivite": {
+    "PCSI": [ "Moins sélectif", 38, 12 ]
+   }
   },
   {
    "nom": "École nationale de commerce", "lieu": "Paris 17e", "filieres": [
-    [ "ECG", "appliquées; ESH" ],
-    "ECT"
-   ]
+    [ "ECG", "appliquées; ESH" ]
+   ], "selectivite": {
+    "ECG": [ "Moins sélectif", 45, 7 ]
+   }
   },
   {
    "nom": "Hélène Boucher", "lieu": "Paris 20e", "filieres": [
-    [ "ECG", "approfondies; HGG" ],
-    "Lettres"
-   ]
+    [ "ECG", "approfondies; HGG" ]
+   ], "selectivite": {
+    "ECG": [ "Moins sélectif", 52, 0 ]
+   }
   },
   {
    "nom": "Sainte-Geneviève (privé)", "lieu": "Versailles (78)", "filieres": [
@@ -434,7 +515,13 @@
     "BCPST",
     "PTSI",
     [ "ECG", "approfondies; HGG" ]
-   ]
+   ], "selectivite": {
+    "MPSI": [ "Ultra sélectif", 9, 98 ],
+    "PCSI": [ "Ultra sélectif", 8, 99 ],
+    "BCPST": [ "Ultra sélectif", 13, 95 ],
+    "PTSI": [ "Ultra sélectif", 8, 94 ],
+    "ECG": [ "Ultra sélectif", 14, 99 ]
+   }
   },
   {
    "nom": "Hoche", "lieu": "Versailles (78)", "filieres": [
@@ -445,49 +532,51 @@
     [ "ECG", "approfondies et appliquées; ESH/HGG" ]
    ], "jpo": [
     { "date": "2027-01-23" }
-   ]
-  },
-  {
-   "nom": "Blaise Pascal", "lieu": "Orsay (91)", "filieres": [ "MPSI", "PCSI" ], "jpo": [
-    { "date": "2027-01-16" }
-   ]
-  },
-  {
-   "nom": "Jean-Baptiste Corot", "lieu": "Savigny-sur-Orge (91)", "filieres": [
-    "MPSI",
-    "PCSI",
-    [ "ECG", "appliquées; ESH" ],
-    "Lettres"
-   ], "jpo": [
-    { "date": "2027-01-23" }
-   ]
+   ], "selectivite": {
+    "MPSI": [ "Ultra sélectif", 10, 92 ],
+    "MP2I": [ "Très sélectif", 11, 92 ],
+    "PCSI": [ "Très sélectif", 16, 90 ],
+    "BCPST": [ "Sélectif", 41, 53 ],
+    "ECG": [ "Sélectif", 19, 75 ]
+   }
   },
   {
    "nom": "Sainte-Marie (privé)", "lieu": "Antony (92)", "filieres": [ "MPSI", "PCSI" ], "jpo": [
     { "date": "2027-02-03" },
     { "date": "2027-02-27" }
-   ]
+   ], "selectivite": {
+    "MPSI": [ "Sélectif", 24, 74 ],
+    "PCSI": [ "Très sélectif", 25, 81 ]
+   }
   },
   {
    "nom": "Newton-ENREA", "lieu": "Clichy (92)", "filieres": [ "PTSI" ], "jpo": [
     { "date": "2027-01-30" }
-   ]
+   ], "selectivite": {
+    "PTSI": [ "Moins sélectif", 24, 28 ]
+   }
   },
   {
    "nom": "Pasteur", "lieu": "Neuilly-sur-Seine (92)", "filieres": [ "MPSI", "PCSI" ], "jpo": [
     { "date": "2027-01-23" }
-   ]
+   ], "selectivite": {
+    "MPSI": [ "Très sélectif", 15, 90 ],
+    "PCSI": [ "Très sélectif", 12, 88 ]
+   }
   },
   {
    "nom": "Daniélou (privé)", "lieu": "Rueil-Malmaison (92)", "filieres": [
-    [ "ECG", "appliquées; ESH" ],
-    "Lettres"
-   ]
+    [ "ECG", "appliquées; ESH" ]
+   ], "selectivite": {
+    "ECG": [ "Très sélectif", 11, 88 ]
+   }
   },
   {
    "nom": "Passy-Buzenval (privé)", "lieu": "Rueil-Malmaison (92)", "filieres": [ "PTSI" ], "jpo": [
     { "date": "2027-01-23" }
-   ]
+   ], "selectivite": {
+    "PTSI": [ "Très sélectif", 14, 85 ]
+   }
   },
   {
    "nom": "Lakanal", "lieu": "Sceaux (92)", "filieres": [
@@ -495,42 +584,61 @@
     "PCSI",
     "BCPST",
     [ "ECG", "approfondies; HGG" ],
-    "Lettres",
     "B/L"
    ], "jpo": [
     { "date": "2027-01-23" }
-   ]
+   ], "selectivite": {
+    "MPSI": [ "Très sélectif", 16, 98 ],
+    "PCSI": [ "Très sélectif", 18, 93 ],
+    "BCPST": [ "Moins sélectif", 47, 30 ],
+    "ECG": [ "Sélectif", 26, 70 ],
+    "B/L": [ "Très sélectif", 13, 94 ]
+   }
   },
   {
    "nom": "Michelet", "lieu": "Vanves (92)", "filieres": [
     "MPSI",
     "PCSI",
-    [ "ECG", "appliquées; HGG" ],
-    "ECT",
-    "Lettres"
+    [ "ECG", "appliquées; HGG" ]
    ], "jpo": [
     { "date": "2027-01-23" }
-   ]
+   ], "selectivite": {
+    "MPSI": [ "Très sélectif", 24, 89 ],
+    "PCSI": [ "Très sélectif", 23, 92 ],
+    "ECG": [ "Sélectif", 28, 53 ]
+   }
   },
   {
-   "nom": "Cachan (lycée polyvalent)", "lieu": "Cachan (94)", "filieres": [ "PTSI", "TSI" ], "jpo": [
+   "nom": "Cachan (lycée polyvalent)", "lieu": "Cachan (94)", "filieres": [ "PTSI" ], "jpo": [
     { "date": "2027-01-23" },
     { "date": "2027-01-27" }
-   ]
+   ], "selectivite": {
+    "PTSI": [ "Sélectif", 21, 71 ]
+   }
   },
   {
    "nom": "Marcelin Berthelot", "lieu": "Saint-Maur-des-Fossés (94)", "filieres": [
     "MPSI",
     "PCSI",
     "BCPST",
-    [ "ECG", "approfondies et appliquées; ESH/HGG" ],
-    "Lettres"
+    [ "ECG", "approfondies et appliquées; ESH/HGG" ]
    ], "jpo": [
     { "date": "2027-01-23" }
-   ]
+   ], "selectivite": {
+    "MPSI": [ "Très sélectif", 11, 87 ],
+    "PCSI": [ "Sélectif", 26, 63 ],
+    "BCPST": [ "Moins sélectif", 51, 13 ],
+    "ECG": [ "Moins sélectif", 40, 22 ]
+   }
   },
   {
-   "nom": "Aux Lazaristes (privé)", "lieu": "Lyon 5e", "filieres": [ "MPSI", "MP2I", "PCSI", "PTSI", "TSI" ]
+   "nom": "Aux Lazaristes (privé)", "lieu": "Lyon 5e", "filieres": [ "MPSI", "MP2I", "PCSI", "PTSI" ], "selectivite": {
+    "MPSI": [ "Ultra sélectif", 17, 99 ],
+    "MP2I": [ "Ultra sélectif", 13, 100 ],
+    "PCSI": [ "Ultra sélectif", 18, 98 ],
+    "PTSI": [ "Moins sélectif", 62, 31 ]
+   }
   }
- ]
+ ],
+ "niveaux": [ "Ultra sélectif", "Très sélectif", "Sélectif", "Moins sélectif" ]
 }

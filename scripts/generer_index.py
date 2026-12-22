@@ -485,12 +485,18 @@ def parcoursup(dossier):
     lignes = []
     for l in conf["lycees"]:
         noms = [f if isinstance(f, str) else f[0] for f in l["filieres"]]
-        puces = "".join(f"<span>{e(f)}</span>" if isinstance(f, str) else
-                        f'<span>{e(f[0])} <small>maths {e(f[1].replace("; ", " · "))}</small></span>' for f in l["filieres"])
+        niv = l.get("selectivite", {})
+        puces = ""
+        for f in l["filieres"]:
+            nom, detail = (f, "") if isinstance(f, str) else (f[0], f' <small>maths {e(f[1].replace("; ", " · "))}</small>')
+            k = conf["niveaux"].index(niv[nom][0]) + 1 if nom in niv else 0
+            puces += (f'<span data-n="{k}" data-f="{e(nom)}" title="{e(niv[nom][0])} : taux d’accès {niv[nom][1]} %, mention très bien {niv[nom][2]} %"><i aria-hidden="true"></i>{e(nom)}{detail}'
+                      f'<em class="cache"> ({e(niv[nom][0].lower())})</em></span>' if k else f"<span>{e(nom)}{detail}</span>")
         quand = ", ".join("{} {}".format(*jour(x["date"])) for x in l.get("jpo", []))
         lignes.append(f'<li data-f="{e(" ".join(noms))}" data-p="{int(l["lieu"].startswith("Paris"))}"><div><b>{e(l["nom"])}</b> <small>{e(l["lieu"])}</small></div>'
                       f'<div class="puces">{puces}</div><div class="po">{"<small>JPO</small> " + quand if quand else ""}</div></li>')
     boutons = "".join(f'<button class="b" type="button" aria-pressed="false" data-f="{e(f)}">{e(f)}</button>' for f in conf["filtres"])
+    niveaux = "".join(f'<button class="b" type="button" aria-pressed="false" data-n="{k}"><i aria-hidden="true"></i>{e(x)}</button>' for k, x in enumerate(conf["niveaux"], 1))
 
     act, avis = conf["activites"], conf["temoignage"]
     parties = "".join(f'<div class="bloc"><h4>{e(x["titre"])}</h4><ul>{"".join(f"<li>{e(y)}</li>" for y in x["points"])}</ul></div>' for x in act["parties"])
@@ -532,9 +538,15 @@ def parcoursup(dossier):
     <details class="encart rub"><summary><h3>{e(sc["titre"])}</h3></summary>{sciences}</details>
     <details class="encart rub"><summary><h3>CPGE</h3></summary><div class="contenu">
       {bloc("Les filières et les lycées", f'''<div class="filtres" role="group" aria-label="Filtrer les lycées">{boutons}<button class="b lieu" type="button" aria-pressed="false">Paris seulement</button></div>
+        <div class="filtres niveaux" role="group" aria-label="Filtrer par sélectivité">{niveaux}</div>
         <p class="note compte" aria-live="polite"></p>
         <ul class="lycees">{"".join(lignes)}</ul>
-        <p class="note">Première année, session 2027 de Parcoursup. TSI, TB et ECT : après un bac technologique.</p>''', True)}
+        <details class="autres"><summary class="b">Comment la sélectivité est-elle calculée ?</summary>
+          <p>Filière par filière, avec les <a href="https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-parcoursup/" rel="noreferrer">données officielles de Parcoursup 2025</a>.</p>
+          <ul><li><b>Ultra sélectif</b> : taux d’accès de 10 % ou moins, ou au moins un tiers des admis avec les félicitations du jury au bac.</li>
+          <li><b>Très sélectif</b> : au moins 75 % des admis ont une mention très bien.</li>
+          <li><b>Sélectif</b> : entre 40 % et 75 %.</li><li><b>Moins sélectif</b> : moins de 40 %.</li></ul>
+          <p>C’est un repère, pas un classement : la qualité d’une prépa ne se résume pas à sa sélectivité.</p></details>''', True)}
       {bloc("Journées portes ouvertes 2027", f'''<ol class="jpo">{"".join(jpo)}</ol>
         <p class="note">Lycées à classes scientifiques, d’après <a href="https://prepas.org/index.php?rubrique=16" rel="noreferrer">prepas.org</a>. Vérifiez la date sur le site du lycée avant de vous déplacer.</p>''')}
       {bloc("Présentations de lycées", f'<div class="cartes">{"".join(cartes)}</div>')}
@@ -832,8 +844,15 @@ MODELE = """<!DOCTYPE html>
   .zones {{ display:grid; grid-template-columns:1fr 1fr; gap:.6rem 1.5rem; }} .zones h5 {{ margin:0 0 .2rem; font-size:.85rem; font-weight:600; color:var(--doux); }}
   .zones li {{ margin:.1rem 0; }} .zones small, .lycees small {{ color:var(--doux); font-size:.86em; }}
   .filtres {{ display:flex; flex-wrap:wrap; gap:.4rem; }} .filtres .b {{ padding:.35rem .75rem; }} .filtres .lieu {{ margin-left:auto; }}
-  .encart .filtres.filtres.filtres .b[aria-pressed=true] {{ background:var(--accent); color:var(--carte); }}
+  .encart .filtres .b[aria-pressed=true] {{ background:var(--accent) !important; border-color:var(--accent) !important; color:var(--carte) !important; }}
   .encart .filtres.filtres.filtres .b[aria-pressed=false]:not(:hover) {{ border-color:var(--c-trait); }}
+  .niveaux {{ margin-top:.5rem; }} .niveaux [hidden] {{ display:none; }}
+  .niveaux i, .puces i {{ display:inline-block; width:.6rem; height:.6rem; margin-right:.4rem; border-radius:50%; background:var(--n); }}
+  .niveaux [aria-pressed=true] i {{ box-shadow:0 0 0 2px var(--carte); }}
+  [data-n="1"] {{ --n:light-dark(#b3261e, #ff8a80); }} [data-n="2"] {{ --n:light-dark(#d9730d, #ffb066); }} [data-n="3"] {{ --n:light-dark(#c9a400, #f2d14b); }} [data-n="4"] {{ --n:light-dark(#2e8b57, #7fd3a1); }}
+  .puces span {{ transition:opacity .15s; }} .puces .pale {{ opacity:.35; }}
+  .cache {{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }}
+  .dedans .autres {{ margin-top:.8rem; font-size:.95rem; }} .dedans .autres p {{ margin:.6rem 0 0; }}
   .note.compte {{ margin:.7rem 0 .3rem; }}
   .lycees li {{ display:grid; grid-template-columns:17rem 1fr 7.5rem; gap:.3rem 1rem; align-items:center; margin:0; padding:.5rem 0; border-top:1px solid var(--c-trait); }}
   .lycees li[hidden] {{ display:none; }}
@@ -1046,20 +1065,33 @@ MODELE = """<!DOCTYPE html>
     var tous = function (q) {{ return [].slice.call(document.querySelectorAll(q)); }};
     var d = new Date(), auj = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
     tous("[data-date]").forEach(function (l) {{ if (l.dataset.date < auj) l.classList.add("passee"); }});
-    var choix = tous(".filtres [data-f]"), lieu = document.querySelector(".filtres .lieu"), lignes = tous(".lycees li"), compte = document.querySelector(".compte");
+    var choix = tous(".filtres [data-f]"), niveaux = tous(".niveaux [data-n]"), lieu = document.querySelector(".filtres .lieu"), lignes = tous(".lycees li"), compte = document.querySelector(".compte");
     if (!lieu) return;
+    function actif(l) {{ return l.filter(function (b) {{ return b.getAttribute("aria-pressed") === "true"; }})[0]; }}
     function filtrer() {{
-      var f = choix.filter(function (b) {{ return b.getAttribute("aria-pressed") === "true"; }}).map(function (b) {{ return b.dataset.f; }}), n = 0;
+      var f = actif(choix), paris = lieu.getAttribute("aria-pressed") === "true", n = 0, dispo = {{}};
+      function garde(l) {{ return !paris || l.dataset.p === "1"; }}
+      function puce(s) {{ return !f || s.dataset.f === f.dataset.f; }}
+      // seuls les niveaux qui existent pour la filière choisie sont proposés
+      lignes.filter(garde).forEach(function (l) {{ [].forEach.call(l.querySelectorAll("[data-n]"), function (s) {{ if (puce(s)) dispo[s.dataset.n] = 1; }}); }});
+      niveaux.forEach(function (b) {{ b.hidden = !dispo[b.dataset.n]; if (b.hidden) b.setAttribute("aria-pressed", false); }});
+      var k = actif(niveaux);
       lignes.forEach(function (l) {{
-        var a = l.dataset.f.split(" "), ok = (!f.length || a.indexOf(f[0]) >= 0) && (lieu.getAttribute("aria-pressed") !== "true" || l.dataset.p === "1");
+        var ok = garde(l) && (!f || l.dataset.f.split(" ").indexOf(f.dataset.f) >= 0), trouve = false;
+        [].forEach.call(l.querySelectorAll(".puces span"), function (s) {{
+          var bon = puce(s) && (!k || s.dataset.n === k.dataset.n);
+          if (bon) trouve = true;
+          s.classList.toggle("pale", !bon);
+        }});
+        if (k && !trouve) ok = false;
         l.hidden = !ok; if (ok) n++;
       }});
       compte.textContent = n + (n > 1 ? " lycées" : " lycée");
     }}
-    choix.forEach(function (b) {{ b.addEventListener("click", function () {{
+    [choix, niveaux].forEach(function (groupe) {{ groupe.forEach(function (b) {{ b.addEventListener("click", function () {{
       var oui = b.getAttribute("aria-pressed") !== "true";
-      choix.forEach(function (x) {{ x.setAttribute("aria-pressed", x === b && oui); }}); filtrer();
-    }}); }});
+      groupe.forEach(function (x) {{ x.setAttribute("aria-pressed", x === b && oui); }}); filtrer();
+    }}); }}); }});
     lieu.addEventListener("click", function () {{ lieu.setAttribute("aria-pressed", lieu.getAttribute("aria-pressed") !== "true"); filtrer(); }});
     filtrer();
     var film = document.querySelector(".film"), vue = film.querySelector(".vi");
