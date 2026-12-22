@@ -412,7 +412,8 @@ def grand_oral(dossier):
              + (f'<p class="note">Pour aller plus loin : {" · ".join(lien(y) for y in x["liens"])}</p>' if x["liens"] else ""))
         for x in conf["exemples"])
 
-    return (tete + '<div class="rubs">' + rubrique("Déroulement de l’épreuve", deroulement)
+    travaux = f'<p class="travaux">{e(conf["travaux"])}</p>' if conf.get("travaux") else ""
+    return (travaux + tete + '<div class="rubs">' + rubrique("Déroulement de l’épreuve", deroulement)
             + rubrique("Rôle des examinateurs et grille de notation", jury)
             + rubrique("Des pistes pour trouver une question", pistes)
             + rubrique("Exemples de sujets", exemples) + "</div>")
@@ -913,6 +914,7 @@ MODELE = """<!DOCTYPE html>
   .cor a:hover, .cor a:focus-visible {{ border-color:var(--accent); }}
   footer {{ margin-top:3rem; color:var(--doux); font-size:.8rem; }}
   /* Grand Oral */
+  .travaux {{ margin:0 0 1rem; padding:.7rem 1.1rem; border-left:4px solid light-dark(#d98a00, #f0b84a); border-radius:0 8px 8px 0; background:light-dark(#fff6e0, #33290f); font-weight:600; }}
   .frise .temps {{ grid-template-columns:repeat(3, 1fr); gap:.75rem; margin-bottom:1rem; }}
   .temps li {{ padding:.9rem 1.1rem 1rem; border-radius:10px; background:var(--c-encart); }} .temps b {{ font-size:1.5rem; line-height:1.1; color:var(--accent); }}
   .temps h4 {{ margin:.35rem 0 .2rem; }}
