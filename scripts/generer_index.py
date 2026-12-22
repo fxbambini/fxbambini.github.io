@@ -548,6 +548,12 @@ def parcoursup(dossier):
     buts = (f'<div class="contenu"><div class="bloc"><p class="source">{e(but["resume"])}</p><h4>{e(but["suite"]["titre"])}</h4>{points(but["suite"]["points"])}</div>'
             f'<div class="bloc"><h4>{e(but["titre_liste"])}</h4>{voies(but["voies"])}<p class="note">{e(but["note"])}</p></div></div>')
 
+    def onglets(cle, legende, *parties):
+        """Des boutons qui montrent une partie à la fois, comme les types de prépa."""
+        return (f'<div class="familles pages" role="group" aria-label="{e(legende)}">'
+                + "".join(f'<button type="button" aria-pressed="{"false" if i else "true"}" aria-controls="{cle}-{i}">{e(n)}</button>' for i, (n, _) in enumerate(parties)) + "</div>"
+                + "".join(f'<div id="{cle}-{i}"{" hidden" if i else ""}>{c}</div>' for i, (_, c) in enumerate(parties)))
+
     # sous la frise : des boutons, et le contenu du bouton choisi en dessous
     volets = [("dates", "Autres dates", f"<ul class=\"liste-dates\">{autres}</ul>"),
               ("activites", e(act["titre"]), f"""<p>{e(act["intro"])}</p>
@@ -573,11 +579,9 @@ def parcoursup(dossier):
       {bloc("Présentations de lycées", f'<div class="cartes">{"".join(cartes)}</div>')}
       {bloc(e(avis["titre"]), f'<p class="source">{e(avis["source"])}</p><dl>{propos}</dl>')}
     </div></details>
-    <details class="encart rub"><summary><h3>Écoles d’ingénieurs</h3></summary>{ingenieurs}</details>
-    <details class="encart rub"><summary><h3>{e(lic["titre"])}</h3></summary>{licence(lic)}</details>
+    <details class="encart rub"><summary><h3>Écoles post-bac</h3></summary>{onglets("ecoles", "Type d’école", ("Scientifiques", ingenieurs), ("Commerciales", commerce))}</details>
+    <details class="encart rub"><summary><h3>Licences</h3></summary>{onglets("licences", "Type de licence", ("Scientifiques", licence(lic)), ("Économie et gestion", licence(eco)))}</details>
     <details class="encart rub"><summary><h3>{e(but["titre"])}</h3></summary>{buts}</details>
-    <details class="encart rub"><summary><h3>Écoles de commerce</h3></summary>{commerce}</details>
-    <details class="encart rub"><summary><h3>{e(eco["titre"])}</h3></summary>{licence(eco)}</details>
     </div>
     <dialog class="visionneuse film" aria-label="Vidéo"><button class="vf" aria-label="Fermer">✕</button><div class="vi"></div></dialog>""")
 
@@ -883,8 +887,9 @@ MODELE = """<!DOCTYPE html>
   .familles {{ display:flex; gap:.2rem; padding:.25rem; border-radius:10px; background:var(--c-encart); }}
   .familles button {{ padding:.45rem 1.1rem; border:0; border-radius:7px; background:none; font:inherit; font-weight:600; color:var(--c-texte, inherit); cursor:pointer; }}
   .familles button:hover {{ background:var(--c-accent-fond); }} .familles button[aria-pressed=true] {{ background:var(--accent); color:var(--carte); }}
+  .familles.pages {{ width:max-content; margin:.2rem 1.1rem .8rem; background:var(--carte); }}
   .familles button:focus-visible {{ outline:2px solid var(--accent); outline-offset:2px; }}
-  @media (max-width:560px) {{ .familles {{ width:100%; }} .familles button {{ flex:1; padding:.45rem .2rem; font-size:.88rem; }} }}
+  @media (max-width:560px) {{ .familles {{ width:100%; }} .familles.pages {{ width:auto; margin:.2rem .7rem .6rem; }} .familles.pages button {{ white-space:nowrap; }} .familles button {{ flex:1; padding:.45rem .2rem; font-size:.88rem; }} }}
   .niveaux i, .puces i {{ display:inline-block; width:.7rem; height:.7rem; margin-right:.4rem; border-radius:50%; background:var(--n); }}
   .niveaux [aria-pressed=true] i {{ box-shadow:0 0 0 2px var(--carte); }}
   [data-n="1"] {{ --n:light-dark(#7a1fc2, #c58cff); }} [data-n="2"] {{ --n:light-dark(#dc2626, #ff6b6b); }} [data-n="3"] {{ --n:light-dark(#f5b400, #ffd23f); }} [data-n="4"] {{ --n:light-dark(#16935a, #4cd694); }}
@@ -1142,6 +1147,9 @@ MODELE = """<!DOCTYPE html>
       var oui = b.getAttribute("aria-pressed") !== "true";
       groupe.forEach(function (x) {{ x.setAttribute("aria-pressed", x === b && oui); }}); filtrer();
     }}); }}); }});
+    tous(".familles.pages button").forEach(function (b) {{ b.addEventListener("click", function () {{
+      [].forEach.call(b.parentNode.children, function (x) {{ x.setAttribute("aria-pressed", x === b); document.getElementById(x.getAttribute("aria-controls")).hidden = x !== b; }});
+    }}); }});
     familles.forEach(function (b) {{ b.addEventListener("click", function () {{ familles.forEach(function (x) {{ x.setAttribute("aria-pressed", x === b); }}); filtrer(); }}); }});
     lieu.addEventListener("click", function () {{ lieu.setAttribute("aria-pressed", lieu.getAttribute("aria-pressed") !== "true"); filtrer(); }});
     filtrer();

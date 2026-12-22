@@ -158,7 +158,6 @@
     "titre": "Programme Grande École (PGE)",
     "resume": "5 ans après le bac, diplôme de niveau bac + 5 (grade de master). On y entre directement après le bac, ou après une prépa ECG (2 ans de prépa, puis 3 ans d’école). C’est le parcours le plus complet.",
     "ecoles": [
-     { "nom": "NEOMA", "info": "Reims, Rouen. Pas d’entrée juste après le bac : après une prépa ou un bac + 2", "url": "https://neoma-bs.fr/formations/programme-grande-ecole" },
      { "nom": "NEOMA : TEMA", "info": "Management et numérique, 5 ans dès le bac. Concours SESAME", "url": "https://neoma-bs.fr/formations/tema" },
      { "nom": "ESSCA", "info": "5 ans dès le bac. Concours ACCÈS", "url": "https://www.essca.fr/programmes/programme-grande-ecole" },
      { "nom": "EM Normandie", "info": "5 ans dès le bac. Concours SESAME", "url": "https://www.em-normandie.com/programmes/programme-grande-ecole/programme-grande-ecole-en-5-ans" },
@@ -824,6 +823,6 @@
     ]
    }
   ],
-  "note": "Fiches Parcoursup 2027. Si vous aimez les maths, regardez aussi la licence MIASHS, dans « Licences scientifiques »."
+  "note": "Fiches Parcoursup 2027. Si vous aimez les maths, regardez aussi la licence MIASHS, dans l’onglet « Scientifiques »."
  }
 }
