@@ -6,7 +6,7 @@
         "titre": "DST 1",
         "fichier": "communs/dst-1",
         "date": "6 novembre",
-        "duree": "2 h",
+        "duree": "2\u00a0h",
         "note": "commun à tous",
         "themes": "Suites, Python"
       },
@@ -22,7 +22,6 @@
   },
   "interrogations": {
     "titre": "Interrogations",
-    "duree": "1 h chacune",
     "groupes": {
       "MATHS2": "lundi matin",
       "MATHS4": "lundi après-midi"
@@ -31,6 +30,7 @@
       {
         "titre": "Interrogation 1",
         "themes": "Récurrence, suites",
+        "duree": "1\u00a0h",
         "groupes": {
           "MATHS2": {
             "date": "15 septembre",
@@ -45,6 +45,7 @@
       {
         "titre": "Interrogation 2",
         "themes": "Limites de suites",
+        "duree": "1\u00a0h",
         "groupes": {
           "MATHS2": {
             "date": "2 octobre",
@@ -59,6 +60,7 @@
       {
         "titre": "Interrogation 3",
         "themes": "Limites de suites, Python",
+        "duree": "1\u00a0h",
         "groupes": {
           "MATHS2": {
             "date": "13 octobre",
@@ -73,6 +75,7 @@
       {
         "titre": "Interrogation 4",
         "themes": "Limites de fonctions, dérivation",
+        "duree": "1\u00a0h",
         "groupes": {
           "MATHS2": {
             "date": "20 novembre",
@@ -87,6 +90,7 @@
       {
         "titre": "Interrogation 5",
         "themes": "Fonctions, géométrie dans l’espace",
+        "duree": "1\u00a0h",
         "groupes": {
           "MATHS2": {
             "date": "11 décembre",
