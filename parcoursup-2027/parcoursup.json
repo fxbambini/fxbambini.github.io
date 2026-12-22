@@ -764,5 +764,66 @@
    }
   ],
   "note": "Fiches Parcoursup 2027. À la Sorbonne, on s’inscrit d’abord dans un portail de plusieurs disciplines, puis on choisit sa mention."
+ },
+ "licence_eco": {
+  "titre": "Licences d’économie et de gestion",
+  "resume": "Trois ans à l’université pour étudier l’économie et l’entreprise. C’est public, donc bien moins cher qu’une école de commerce, et cela laisse ouvertes plusieurs suites.",
+  "titre_suite": "Et après ?",
+  "points": [ "En master à l’université, notamment dans les IAE, les écoles de gestion des universités.", "En école de commerce, par admission parallèle après une L2 ou une L3 : dossier, tests et entretien. Il existe des concours communs, comme Passerelle et Ecricome Tremplin.", "Il faut être à l’aise en maths : statistiques, fonctions et modèles reviennent souvent, surtout en économie.", "L’université demande beaucoup d’autonomie : le travail y est moins encadré qu’en prépa ou en école." ],
+  "liens": [
+   [ "Entrer en école de commerce après une licence", "https://www.letudiant.fr/etudes/ecole-de-commerce/quelles-sont-les-meilleures-formations-pour-integrer-une-ecole-de-commerce-en-admissions-paralleles.html" ]
+  ],
+  "titre_liste": "Les mentions à Paris",
+  "voies": [
+   {
+    "nom": "Économie et gestion",
+    "niveau": "",
+    "texte": "La plus générale : les deux disciplines, puis on se spécialise.",
+    "exemples": [
+     [ "Panthéon-Assas", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9219&typeBac=0&originePc=0" ],
+     [ "Paris Cité", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9323&typeBac=0&originePc=0" ]
+    ]
+   },
+   {
+    "nom": "Économie",
+    "niveau": "",
+    "texte": "Comprendre les marchés, le chômage, les politiques publiques. La plus mathématique des trois.",
+    "exemples": [
+     [ "Panthéon-Sorbonne", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9216&typeBac=0&originePc=0" ],
+     [ "Panthéon-Sorbonne, International Track", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47418&typeBac=0&originePc=0" ],
+     [ "Paris Cité", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9352&typeBac=0&originePc=0" ]
+    ]
+   },
+   {
+    "nom": "Gestion",
+    "niveau": "",
+    "texte": "La vie de l’entreprise : comptabilité, finance, marketing, management.",
+    "exemples": [
+     [ "Panthéon-Sorbonne", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9214&typeBac=0&originePc=0" ],
+     [ "Panthéon-Sorbonne, International Track", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=48000&typeBac=0&originePc=0" ]
+    ]
+   },
+   {
+    "nom": "Sciences des organisations",
+    "niveau": "Très sélectif",
+    "texte": "À Dauphine : économie, gestion, droit et mathématiques. Un diplôme de niveau licence.",
+    "exemples": [
+     [ "Paris-Dauphine", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=25813&typeBac=0&originePc=0" ]
+    ]
+   },
+   {
+    "nom": "Doubles licences et parcours renforcés",
+    "niveau": "Très sélectif",
+    "texte": "Une charge de travail plus lourde, pour les dossiers solides.",
+    "exemples": [
+     [ "Droit et économie, Panthéon-Sorbonne", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9205&typeBac=0&originePc=0" ],
+     [ "Droit et gestion, Panthéon-Sorbonne", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9215&typeBac=0&originePc=0" ],
+     [ "Droit et éco-gestion, Panthéon-Assas", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23907&typeBac=0&originePc=0" ],
+     [ "Collège d’économie, Panthéon-Assas", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=39331&typeBac=0&originePc=0" ],
+     [ "Collège de management, Panthéon-Sorbonne", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=48160&typeBac=0&originePc=0" ]
+    ]
+   }
+  ],
+  "note": "Fiches Parcoursup 2027. Si vous aimez les maths, regardez aussi la licence MIASHS, dans « Licences scientifiques »."
  }
 }

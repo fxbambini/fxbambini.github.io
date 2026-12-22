@@ -535,14 +535,16 @@ def parcoursup(dossier):
                                                   for x in blocs) + fin + "</div>")
 
     commerce = pages(com["programmes"], f'<div class="bloc"><h4>Les concours communs</h4>{liens(com["concours"])}<p class="note">{e(com["note"])}</p></div>')
-    lic = conf["licence"]
+    lic, eco = conf["licence"], conf["licence_eco"]
     ingenieurs = (f'<div class="contenu"><p class="note rappel">{e(ing["resume"])}</p>'
                   + "".join(f'<div class="bloc"><h4>{e(x["titre"])}</h4>' + (f'<p class="note rappel">{e(x["resume"])}</p>' if x.get("resume") else "") + voies(x["voies"]) + "</div>" for x in ing["groupes"])
                   + bloc(e(ing["titre_ingenieur"]["titre"]), points(ing["titre_ingenieur"]["points"]))
                   + f'<p class="note rappel">{e(ing["note"])}</p></div>')
-    licences = (f'<div class="contenu"><div class="bloc"><p class="source">{e(lic["resume"])}</p><h4>{e(lic["titre_suite"])}</h4>{points(lic["points"])}'
+    def licence(lic):
+        return (f'<div class="contenu"><div class="bloc"><p class="source">{e(lic["resume"])}</p><h4>{e(lic["titre_suite"])}</h4>{points(lic["points"])}'
                 f'<p class="ex">En savoir plus : {fiches(lic["liens"])}</p></div>'
                 f'<div class="bloc"><h4>{e(lic["titre_liste"])}</h4>{voies(lic["voies"])}<p class="note">{e(lic["note"])}</p></div></div>')
+
     buts = (f'<div class="contenu"><div class="bloc"><p class="source">{e(but["resume"])}</p><h4>{e(but["suite"]["titre"])}</h4>{points(but["suite"]["points"])}</div>'
             f'<div class="bloc"><h4>{e(but["titre_liste"])}</h4>{voies(but["voies"])}<p class="note">{e(but["note"])}</p></div></div>')
 
@@ -573,8 +575,9 @@ def parcoursup(dossier):
     </div></details>
     <details class="encart rub"><summary><h3>Écoles d’ingénieurs</h3></summary>{ingenieurs}</details>
     <details class="encart rub"><summary><h3>{e(but["titre"])}</h3></summary>{buts}</details>
-    <details class="encart rub"><summary><h3>{e(lic["titre"])}</h3></summary>{licences}</details>
+    <details class="encart rub"><summary><h3>{e(lic["titre"])}</h3></summary>{licence(lic)}</details>
     <details class="encart rub"><summary><h3>Écoles de commerce</h3></summary>{commerce}</details>
+    <details class="encart rub"><summary><h3>{e(eco["titre"])}</h3></summary>{licence(eco)}</details>
     </div>
     <dialog class="visionneuse film" aria-label="Vidéo"><button class="vf" aria-label="Fermer">✕</button><div class="vi"></div></dialog>""")
 
