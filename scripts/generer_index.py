@@ -510,15 +510,19 @@ def parcoursup(dossier):
         return (f'<details class="bloc rub"{" open" if ouvert else ""}><summary><h3>{titre}</h3></summary>'
                 f'<div class="dedans">{contenu}</div></details>')
 
-    sc = conf["sciences"]
-    voies = "".join(
-        f'<li><div><b>{e(x["nom"])}</b><div class="puces"><span>{e(x["niveau"])}</span></div></div><div><p>{e(x["texte"])}</p>'
-        + ("<p class=\"ex\">Sur Parcoursup : " + ", ".join(f'<a href="{e(u)}" rel="noreferrer">{e(n)}</a>' for n, u in x["exemples"]) + "</p>" if x["exemples"] else "")
-        + "</div></li>" for x in sc["voies"])
-    sciences = (f'<div class="contenu"><div class="bloc"><h4>{e(sc["titre_ingenieur"]["titre"])}</h4><ul>'
-                + "".join(f"<li>{e(x)}</li>" for x in sc["titre_ingenieur"]["points"])
-                + f'</ul></div><div class="bloc"><h4>Toutes les voies pour devenir ingénieur</h4><ul class="voies">{voies}</ul><p class="note">{e(sc["note"])}</p></div>'
-                + '<div class="bloc"><h4>Choisir sa filière en prépa</h4><dl>' + "".join(f"<dt>{e(a)}</dt><dd>{e(b)}</dd>" for a, b in sc["filieres"]) + "</dl></div></div>")
+    ing, but = conf["ingenieurs"], conf["but"]
+
+    def points(liste):
+        return "<ul>" + "".join(f"<li>{e(x)}</li>" for x in liste) + "</ul>"
+
+    def fiches(liste):
+        return " · ".join(f'<a href="{e(u)}" rel="noreferrer">{e(n)}</a>' for n, u in liste)
+
+    def voies(liste):
+        return '<ul class="voies">' + "".join(
+            f'<li><div><b>{e(x["nom"])}</b><div class="puces"><span>{e(x["niveau"])}</span></div></div><div><p>{e(x["texte"])}</p>'
+            + (f'<p class="ex">Sur Parcoursup : {fiches(x["exemples"])}</p>' if x["exemples"] else "") + "</div></li>" for x in liste) + "</ul>"
+
     com = conf["commerce"]
 
     def liens(liste):
@@ -529,7 +533,15 @@ def parcoursup(dossier):
                                                   for x in blocs) + fin + "</div>")
 
     commerce = pages(com["programmes"], f'<div class="bloc"><h4>Les concours communs</h4>{liens(com["concours"])}<p class="note">{e(com["note"])}</p></div>')
-    ingenieurs = pages(conf["ingenieurs"]["blocs"], f'<p class="note rappel">{e(conf["ingenieurs"]["note"])}</p>')
+    lic = ing["licence"]
+    ingenieurs = ('<div class="contenu">' + bloc("Toutes les voies", voies(ing["voies"]) + f'<p class="note">{e(ing["note_voies"])}</p>', True)
+                  + "".join(bloc(e(x["titre"]), f'<p class="source">{e(x["resume"])}</p>{liens(x["ecoles"])}') for x in ing["blocs"])
+                  + bloc(e(lic["titre"]), f'<p class="source">{e(lic["resume"])}</p>{points(lic["points"])}'
+                         f'<p class="ex">Licences sur Parcoursup : {fiches(lic["exemples"])}</p><p class="ex">Pour candidater ensuite : {fiches(lic["liens"])}</p>')
+                  + bloc(e(ing["titre_ingenieur"]["titre"]), points(ing["titre_ingenieur"]["points"]))
+                  + f'<p class="note rappel">{e(ing["note"])}</p></div>')
+    buts = (f'<div class="contenu"><div class="bloc"><p class="source">{e(but["resume"])}</p><h4>{e(but["suite"]["titre"])}</h4>{points(but["suite"]["points"])}</div>'
+            f'<div class="bloc"><h4>{e(but["titre_liste"])}</h4>{voies(but["voies"])}<p class="note">{e(but["note"])}</p></div></div>')
 
     # sous la frise : des boutons, et le contenu du bouton choisi en dessous
     volets = [("dates", "Autres dates", f"<ul class=\"liste-dates\">{autres}</ul>"),
@@ -543,7 +555,6 @@ def parcoursup(dossier):
 
     return (f"""{frise}
     <div class="rubs">
-    <details class="encart rub"><summary><h3>{e(sc["titre"])}</h3></summary>{sciences}</details>
     <details class="encart rub"><summary><h3>CPGE</h3></summary><div class="contenu">
       {bloc("Les filières et les lycées", f'''<div class="filtres tete"><div class="familles" role="group" aria-label="Type de prépa">{familles}</div><button class="b lieu" type="button" aria-pressed="false">Paris seulement</button></div>
         <div class="filtres filieres" role="group" aria-label="Filtrer par filière">{boutons}</div>
@@ -551,12 +562,14 @@ def parcoursup(dossier):
         <p class="note">Le pourcentage est le taux de mentions très bien au bac parmi les admis, avec ou sans les félicitations du jury (Parcoursup 2025).</p>
         <p class="note compte" aria-live="polite"></p>
         <ul class="lycees">{"".join(lignes)}</ul>''', True)}
+      {bloc("Choisir sa filière", "<dl>" + "".join(f"<dt>{e(a)}</dt><dd>{e(b)}</dd>" for a, b in conf["filieres_prepa"]) + "</dl>")}
       {bloc("Journées portes ouvertes 2027", f'''<ol class="jpo">{"".join(jpo)}</ol>
         <p class="note">Lycées à classes scientifiques, d’après <a href="https://prepas.org/index.php?rubrique=16" rel="noreferrer">prepas.org</a>. Vérifiez la date sur le site du lycée avant de vous déplacer.</p>''')}
       {bloc("Présentations de lycées", f'<div class="cartes">{"".join(cartes)}</div>')}
       {bloc(e(avis["titre"]), f'<p class="source">{e(avis["source"])}</p><dl>{propos}</dl>')}
     </div></details>
     <details class="encart rub"><summary><h3>Écoles d’ingénieurs</h3></summary>{ingenieurs}</details>
+    <details class="encart rub"><summary><h3>{e(but["titre"])}</h3></summary>{buts}</details>
     <details class="encart rub"><summary><h3>Écoles de commerce</h3></summary>{commerce}</details>
     </div>
     <dialog class="visionneuse film" aria-label="Vidéo"><button class="vf" aria-label="Fermer">✕</button><div class="vi"></div></dialog>""")
@@ -830,7 +843,7 @@ MODELE = """<!DOCTYPE html>
   .contenu {{ padding:.1rem 1.1rem 1.1rem; }} .contenu > p {{ margin:0; }}
   .bloc {{ padding:1.1rem 1.25rem 1.2rem; border-radius:10px; background:var(--carte); }} .contenu > .bloc + .bloc, .parties + .bloc {{ margin-top:.75rem; }}
   .bloc.rub {{ padding:0; }} .bloc.rub > summary {{ padding:.9rem 1.25rem; }} .bloc.rub > summary h3 {{ font-size:1.05rem; }} .dedans {{ padding:.2rem 1.25rem 1.2rem; }}
-  .contenu .bloc > .voies {{ list-style:none; padding:0; }} .voies > li {{ display:grid; grid-template-columns:13rem 1fr; gap:.4rem 1rem; margin:0; padding:.85rem 0; border-top:1px solid var(--c-trait); }}
+  .contenu .voies.voies {{ list-style:none; margin:0; padding:0; }} .dedans > .ex {{ margin:.7rem 0 0; font-size:.95rem; }} .bloc .source + h4 {{ margin-top:0; }} .voies > li {{ display:grid; grid-template-columns:13rem 1fr; gap:.4rem 1rem; margin:0; padding:.85rem 0; border-top:1px solid var(--c-trait); }}
   .voies > li:first-child {{ border-top:0; padding-top:0; }} .voies .puces {{ margin-top:.3rem; }} .voies p {{ margin:0; }} .voies .ex {{ margin-top:.3rem; font-size:.92rem; color:var(--doux); }}
   .contenu .bloc > ul {{ margin:0; padding-left:1.1rem; font-size:.95rem; }}
   .parties {{ display:grid; grid-template-columns:1fr 1fr; gap:.75rem; margin-top:.9rem; }}

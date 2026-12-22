@@ -40,78 +40,6 @@
   "fin": "À compléter avant le 1er avril 2027, comme le reste du dossier.",
   "lien": [ "Fiche officielle de Parcoursup (décembre 2025)", "https://www.parcoursup.gouv.fr/sites/default/files/database/documents/2025-12/fiche-l-ve---activit-s-et-centres-d-int-r-t-856.pdf" ]
  },
- "sciences": {
-  "titre": "Les études scientifiques en France",
-  "titre_ingenieur": {
-   "titre": "Le titre d’ingénieur",
-   "points": [ "En France, le titre d’« ingénieur diplômé » est protégé par la loi. Seules les écoles accréditées après évaluation de la CTI (Commission des titres d’ingénieur) peuvent le délivrer.", "Il confère le grade de master. À l’étranger, on parle le plus souvent de master en ingénierie.", "Un bachelor, même dans une école d’ingénieurs, ne donne pas ce titre. Si une formation n’est pas accréditée par la CTI, examinez-la avec prudence." ]
-  },
-  "voies": [
-   {
-    "nom": "INSA",
-    "niveau": "Très sélectif",
-    "texte": "Réseau public. Excellente formation. Sélection sur dossier et entretien, souvent plus exigeante que celle de nombreuses prépas : le taux d’accès était de 12 % à Lyon et de 13 % à Toulouse en 2025.",
-    "exemples": [
-     [ "INSA Toulouse", "https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=59" ]
-    ]
-   },
-   {
-    "nom": "Réseau Polytech",
-    "niveau": "Sélectif",
-    "texte": "Écoles publiques, au sein des universités, sur concours (Geipi Polytech). Formation sérieuse et très bonne insertion, mais un cadre universitaire qui demande de l’autonomie.",
-    "exemples": [
-     [ "Polytech Sorbonne", "https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=31" ]
-    ]
-   },
-   {
-    "nom": "Universités de technologie",
-    "niveau": "Sélectif",
-    "texte": "Il faut un bon niveau, sans que ce soit élitiste. Dossier puis entretien. L’UTC est la plus difficile à obtenir (22 % de taux d’accès en 2025), puis viennent l’UTT (43 %) et l’UTBM (67 %).",
-    "exemples": [
-     [ "UTC", "https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=55" ]
-    ]
-   },
-   {
-    "nom": "Écoles privées sur concours",
-    "niveau": "Variable",
-    "texte": "Avenir (8 écoles), Puissance Alpha (17) et Advance (4), avec des épreuves en avril ou mai. Stages longs, alternance, intervenants venus de l’industrie et très bonne insertion. Le niveau demandé change beaucoup d’une école à l’autre.",
-    "exemples": [
-     [ "ESTACA", "https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=105" ]
-    ]
-   },
-   {
-    "nom": "CPGE",
-    "niveau": "Selon le lycée",
-    "texte": "Deux ans de prépa, puis des concours. Les lycées sont plus ou moins sélectifs : parlez-en avec vos professeurs de mathématiques et de physique-chimie pour viser juste. Les notes de français comptent aussi.",
-    "exemples": []
-   },
-   {
-    "nom": "BUT",
-    "niveau": "Plus accessible",
-    "texte": "Diplôme en 3 ans, puis entrée possible en école d’ingénieurs sur dossier et entretien. Mesures physiques est le plus recommandé pour cela. Rythme progressif, beaucoup de TP, un encadrement proche du lycée. Avec un dossier un peu juste, on a souvent plus de chances d’y réussir. On peut aussi s’arrêter au BUT, sans être ingénieur.",
-    "exemples": [
-     [ "BUT Mesures physiques, Orsay", "https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10903" ]
-    ]
-   },
-   {
-    "nom": "Licence scientifique",
-    "niveau": "Non sélectif",
-    "texte": "Après une L2 ou une L3, certaines écoles recrutent sur dossier. Quinze grandes écoles, dont Télécom Paris et Polytechnique, passent par la procédure commune GEI-UNIV après la L3. Attention : une double licence est très sélective, et une licence demandée peut manquer de places.",
-    "exemples": [
-     [ "Maths, informatique, Sorbonne", "https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47331" ],
-     [ "Maths, physique, mécanique, Sorbonne", "https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47334" ]
-    ]
-   }
-  ],
-  "note": "Taux d’accès : part des candidats qui pouvaient recevoir une proposition d’admission, d’après les données officielles de Parcoursup 2025 (bac général).",
-  "filieres": [
-   [ "MPSI et PCSI", "Très proches, et très théoriques. Un peu plus de mathématiques en MPSI, un peu plus de chimie en PCSI. Si vous demandez MPSI, ajoutez aussi des vœux en PCSI : certains lycées n’ont que cette filière." ],
-   [ "MP2I", "Pour ceux qui aiment l’informatique autant que les mathématiques. La spécialité NSI est conseillée, mais pas obligatoire." ],
-   [ "PTSI", "Plus concrète, avec un peu moins de théorie, au même rythme exigeant. Un seul jeu d’épreuves, la Banque PT, ouvre aux élèves de PT des places dans tous les grands concours, dont celui des Arts et Métiers." ],
-   [ "BCPST", "Très polyvalente et très exigeante, avec beaucoup de biologie. Les mathématiques y sont importantes sans être au centre. Elle mène aux écoles d’agronomie et vétérinaires, de géologie, et aux ENS." ],
-   [ "Les concours", "Après MP, MPI, PC ou PSI, on en présente plusieurs, et le rang obtenu décide de l’école : X-ENS (le plus sélectif), Mines-Ponts, Centrale-Supélec, CCINP (plus accessible, beaucoup d’écoles) et e3a-Polytech." ]
-  ]
- },
  "presentations": [
   { "lycee": "Buffon", "filieres": "MPSI, PCSI", "annee": 2021, "fichier": "lycees/buffon-mpsi-pcsi.pdf" },
   { "lycee": "Cachan", "filieres": "PTSI", "fichier": "lycees/cachan-ptsi.mp4" },
@@ -169,7 +97,80 @@
     ]
    }
   ],
-  "note": "Un concours ou une candidature commune compte pour un seul vœu sur Parcoursup, à formuler avant le 11 mars. Vérifiez que l’école est habilitée par la Commission des titres d’ingénieur (CTI)."
+  "note": "Un concours ou une candidature commune compte pour un seul vœu sur Parcoursup, à formuler avant le 11 mars. Vérifiez que l’école est habilitée par la Commission des titres d’ingénieur (CTI).",
+  "voies": [
+   {
+    "nom": "INSA",
+    "niveau": "Très sélectif",
+    "texte": "Réseau public. Excellente formation. Sélection sur dossier et entretien, souvent plus exigeante que celle de nombreuses prépas : le taux d’accès était de 12 % à Lyon et de 13 % à Toulouse en 2025.",
+    "exemples": [
+     [ "INSA Toulouse", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=59&typeBac=0&originePc=0" ]
+    ]
+   },
+   {
+    "nom": "Réseau Polytech",
+    "niveau": "Sélectif",
+    "texte": "Écoles publiques, au sein des universités, sur concours (Geipi Polytech). Formation sérieuse et très bonne insertion, mais un cadre universitaire qui demande de l’autonomie.",
+    "exemples": [
+     [ "Polytech Sorbonne", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=31&typeBac=0&originePc=0" ]
+    ]
+   },
+   {
+    "nom": "Universités de technologie",
+    "niveau": "Sélectif",
+    "texte": "Il faut un bon niveau, sans que ce soit élitiste. Dossier puis entretien. L’UTC est la plus difficile à obtenir (22 % de taux d’accès en 2025), puis viennent l’UTT (43 %) et l’UTBM (67 %).",
+    "exemples": [
+     [ "UTC", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=55&typeBac=0&originePc=0" ]
+    ]
+   },
+   {
+    "nom": "Écoles privées sur concours",
+    "niveau": "Variable",
+    "texte": "Avenir (8 écoles), Puissance Alpha (17) et Advance (4), avec des épreuves en avril ou mai. Stages longs, alternance, intervenants venus de l’industrie et très bonne insertion. Le niveau demandé change beaucoup d’une école à l’autre.",
+    "exemples": [
+     [ "ESTACA", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=105&typeBac=0&originePc=0" ]
+    ]
+   },
+   {
+    "nom": "CPGE",
+    "niveau": "Selon le lycée",
+    "texte": "Deux ans de prépa, puis des concours. Les lycées sont plus ou moins sélectifs : parlez-en avec vos professeurs de mathématiques et de physique-chimie pour viser juste. Les notes de français comptent aussi. Voir la rubrique « CPGE ».",
+    "exemples": []
+   },
+   {
+    "nom": "BUT",
+    "niveau": "Plus accessible",
+    "texte": "Diplôme en 3 ans, puis entrée en école d’ingénieurs par admission sur titre. Voir la rubrique « BUT scientifiques ».",
+    "exemples": []
+   },
+   {
+    "nom": "Licence scientifique",
+    "niveau": "Non sélectif",
+    "texte": "Après une L2 ou une L3, on peut entrer en école d’ingénieurs par admission sur titre. Voir plus bas.",
+    "exemples": []
+   }
+  ],
+  "note_voies": "Taux d’accès : part des candidats qui pouvaient recevoir une proposition d’admission, d’après les données officielles de Parcoursup 2025.",
+  "titre_ingenieur": {
+   "titre": "Le titre d’ingénieur",
+   "points": [ "En France, le titre d’« ingénieur diplômé » est protégé par la loi. Seules les écoles accréditées après évaluation de la CTI (Commission des titres d’ingénieur) peuvent le délivrer.", "Il confère le grade de master. À l’étranger, on parle le plus souvent de master en ingénierie.", "Un bachelor, même dans une école d’ingénieurs, ne donne pas ce titre. Si une formation n’est pas accréditée par la CTI, examinez-la avec prudence." ]
+  },
+  "licence": {
+   "titre": "Après une licence : l’admission sur titre",
+   "resume": "On peut entrer en école d’ingénieurs sans prépa ni concours post-bac : c’est l’admission sur titre. L’école recrute après une L2 ou une L3, sur dossier et le plus souvent avec un entretien.",
+   "points": [ "Il faut de très bons résultats à l’université, dans les matières de l’école visée : mathématiques, physique, informatique, chimie…", "Après une L3, quinze grandes écoles, dont Polytechnique et Télécom Paris, recrutent par une procédure commune : GEI-UNIV.", "D’autres écoles passent par le concours Pass’Ingénieur, ou recrutent directement, comme le réseau Polytech.", "La licence n’est pas sélective, mais une licence très demandée peut manquer de places. Une double licence, elle, est très sélective.", "L’université demande beaucoup d’autonomie : le travail personnel y est moins encadré qu’en prépa ou en BUT." ],
+   "exemples": [
+    [ "Maths, informatique, Sorbonne", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47331&typeBac=0&originePc=0" ],
+    [ "Maths, physique, mécanique, Sorbonne", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47334&typeBac=0&originePc=0" ],
+    [ "Mathématiques, Paris Cité", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47262&typeBac=0&originePc=0" ],
+    [ "Maths et physique (double licence), Paris Cité", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35853&typeBac=0&originePc=0" ],
+    [ "Informatique et maths (double licence), Paris Cité", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47242&typeBac=0&originePc=0" ]
+   ],
+   "liens": [
+    [ "GEI-UNIV", "https://www.geiuniv.com/" ],
+    [ "Pass’Ingénieur, mode d’emploi", "https://www.letudiant.fr/etudes/ecole-ingenieur/ecoles-d-ingenieurs-le-concours-pass-ingenieur-mode-d-emploi.html" ]
+   ]
+  }
  },
  "commerce": {
   "programmes": [
@@ -201,9 +202,18 @@
   "note": "Un concours correspond à un seul vœu sur Parcoursup, à formuler avant le 11 mars. Les frais d’inscription et de scolarité sont à vérifier sur le site de chaque école."
  },
  "familles": [
-  [ "Scientifiques", [ "MPSI", "MP2I", "PCSI", "PTSI", "BCPST" ] ],
-  [ "Commerciales", [ "ECG" ] ],
-  [ "Littéraires", [ "B/L" ] ]
+  [
+   "Scientifiques",
+   [ "MPSI", "MP2I", "PCSI", "PTSI", "BCPST" ]
+  ],
+  [
+   "Commerciales",
+   [ "ECG" ]
+  ],
+  [
+   "Littéraires",
+   [ "B/L" ]
+  ]
  ],
  "lycees": [
   {
@@ -636,5 +646,134 @@
    }
   }
  ],
- "niveaux": [ "Ultra sélectif", "Très sélectif", "Sélectif", "Moins sélectif" ]
+ "niveaux": [ "Ultra sélectif", "Très sélectif", "Sélectif", "Moins sélectif" ],
+ "filieres_prepa": [
+  [ "MPSI et PCSI", "Très proches, et très théoriques. Un peu plus de mathématiques en MPSI, un peu plus de chimie en PCSI. Si vous demandez MPSI, ajoutez aussi des vœux en PCSI : certains lycées n’ont que cette filière." ],
+  [ "MP2I", "Pour ceux qui aiment l’informatique autant que les mathématiques. La spécialité NSI est conseillée, mais pas obligatoire." ],
+  [ "PTSI", "Plus concrète, avec un peu moins de théorie, au même rythme exigeant. Un seul jeu d’épreuves, la Banque PT, ouvre aux élèves de PT des places dans tous les grands concours, dont celui des Arts et Métiers." ],
+  [ "BCPST", "Très polyvalente et très exigeante, avec beaucoup de biologie. Les mathématiques y sont importantes sans être au centre. Elle mène aux écoles d’agronomie et vétérinaires, de géologie, et aux ENS." ],
+  [ "Les concours", "Après MP, MPI, PC ou PSI, on en présente plusieurs, et le rang obtenu décide de l’école : X-ENS (le plus sélectif), Mines-Ponts, Centrale-Supélec, CCINP (plus accessible, beaucoup d’écoles) et e3a-Polytech." ]
+ ],
+ "but": {
+  "titre": "BUT scientifiques",
+  "resume": "Le BUT se prépare en 3 ans dans un IUT : beaucoup de TP, des projets, des stages, un encadrement proche du lycée. Avec un dossier un peu juste pour une prépa, c’est souvent là qu’on réussit le mieux.",
+  "suite": {
+   "titre": "Du BUT à l’école d’ingénieurs",
+   "points": [ "Après les 3 ans, on candidate en école d’ingénieurs par admission sur titre : dossier et souvent entretien. Il reste alors 3 ans d’études.", "Quelques écoles recrutent dès la fin de la 2e année.", "Rien n’est automatique : il faut être parmi les meilleurs de sa promotion, surtout en mathématiques et en physique.", "On peut aussi s’arrêter au BUT et travailler, ou continuer en master. On n’est alors pas ingénieur diplômé.", "Une partie des places est réservée aux bacs technologiques." ]
+  },
+  "titre_liste": "Les BUT qui mènent le mieux en école d’ingénieurs",
+  "voies": [
+   {
+    "nom": "Mesures physiques",
+    "niveau": "Le plus recommandé",
+    "texte": "Le plus proche de la spécialité physique-chimie : physique, mathématiques, chimie, électronique, matériaux. Le plus polyvalent, donc celui qui ouvre le plus d’écoles.",
+    "exemples": [
+     [ "Paris (Pajol)", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9544&typeBac=0&originePc=0" ],
+     [ "Créteil", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=11509&typeBac=0&originePc=0" ],
+     [ "Saint-Denis", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=11224&typeBac=0&originePc=0" ],
+     [ "Orsay", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10903&typeBac=0&originePc=0" ]
+    ]
+   },
+   {
+    "nom": "Génie électrique et informatique industrielle (GEII)",
+    "niveau": "Très adapté",
+    "texte": "Électronique, automatisme, robotique, énergie. Vers les écoles d’électronique, d’énergie et de systèmes embarqués.",
+    "exemples": [
+     [ "Cachan", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=11440&typeBac=0&originePc=0" ],
+     [ "Ville-d’Avray", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=11058&typeBac=0&originePc=0" ],
+     [ "Créteil", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=11508&typeBac=0&originePc=0" ],
+     [ "Villetaneuse", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=11235&typeBac=0&originePc=0" ]
+    ]
+   },
+   {
+    "nom": "Génie mécanique et productique (GMP)",
+    "niveau": "Très adapté",
+    "texte": "Conception, fabrication, mécanique. Vers les Arts et Métiers et les écoles de mécanique, d’aéronautique ou d’automobile.",
+    "exemples": [
+     [ "Cachan", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=11441&typeBac=0&originePc=0" ],
+     [ "Ville-d’Avray", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=11059&typeBac=0&originePc=0" ],
+     [ "Saint-Denis", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=11222&typeBac=0&originePc=0" ]
+    ]
+   },
+   {
+    "nom": "Informatique",
+    "niveau": "Très adapté",
+    "texte": "Programmation, bases de données, réseaux, IA. Très demandé. Vers les écoles d’informatique et du numérique.",
+    "exemples": [
+     [ "Paris (Rives de Seine)", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9515&typeBac=0&originePc=0" ],
+     [ "Montreuil", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=11349&typeBac=0&originePc=0" ],
+     [ "Vitry", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=36066&typeBac=0&originePc=0" ],
+     [ "Villetaneuse", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=11236&typeBac=0&originePc=0" ],
+     [ "Orsay", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10902&typeBac=0&originePc=0" ]
+    ]
+   },
+   {
+    "nom": "Réseaux et télécommunications",
+    "niveau": "Selon l’école",
+    "texte": "Réseaux, télécoms, cybersécurité.",
+    "exemples": [
+     [ "Vitry", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=11544&typeBac=0&originePc=0" ],
+     [ "Villetaneuse", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=11237&typeBac=0&originePc=0" ],
+     [ "Vélizy", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9994&typeBac=0&originePc=0" ]
+    ]
+   },
+   {
+    "nom": "Science des données",
+    "niveau": "Selon l’école",
+    "texte": "Statistiques, programmation, intelligence artificielle. Beaucoup de mathématiques appliquées, pas de physique.",
+    "exemples": [
+     [ "Paris (Rives de Seine)", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9516&typeBac=0&originePc=0" ],
+     [ "Villetaneuse", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=24848&typeBac=0&originePc=0" ]
+    ]
+   },
+   {
+    "nom": "Chimie, génie chimique",
+    "niveau": "Selon l’école",
+    "texte": "Vers les écoles de chimie et de génie des procédés.",
+    "exemples": [
+     [ "Chimie, Vitry", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=11543&typeBac=0&originePc=0" ],
+     [ "Chimie, Orsay", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10901&typeBac=0&originePc=0" ],
+     [ "Génie chimique, Rambouillet", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10016&typeBac=0&originePc=0" ]
+    ]
+   },
+   {
+    "nom": "Science et génie des matériaux",
+    "niveau": "Selon l’école",
+    "texte": "Métaux, plastiques, composites. Vers les écoles de matériaux et de mécanique.",
+    "exemples": [
+     [ "La Plaine Saint-Denis", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=11360&typeBac=0&originePc=0" ],
+     [ "Évry", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10960&typeBac=0&originePc=0" ]
+    ]
+   },
+   {
+    "nom": "Transition et efficacité énergétiques",
+    "niveau": "Selon l’école",
+    "texte": "Thermique, énergies renouvelables. Vers les écoles de l’énergie.",
+    "exemples": [
+     [ "Ville-d’Avray", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=11060&typeBac=0&originePc=0" ],
+     [ "Champs-sur-Marne", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9906&typeBac=0&originePc=0" ]
+    ]
+   },
+   {
+    "nom": "Génie civil",
+    "niveau": "Selon l’école",
+    "texte": "Bâtiment et travaux publics. Vers les écoles du BTP.",
+    "exemples": [
+     [ "Champs-sur-Marne", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9905&typeBac=0&originePc=0" ],
+     [ "Cergy (Neuville)", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=11618&typeBac=0&originePc=0" ]
+    ]
+   },
+   {
+    "nom": "Génie biologique",
+    "niveau": "Selon l’école",
+    "texte": "Biotechnologies, agroalimentaire, environnement. Vers les écoles d’agronomie et de biologie.",
+    "exemples": [
+     [ "Biotechnologies, Créteil", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=11512&typeBac=0&originePc=0" ],
+     [ "Aliments, Créteil", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=11511&typeBac=0&originePc=0" ],
+     [ "Bobigny", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=24404&typeBac=0&originePc=0" ]
+    ]
+   }
+  ],
+  "note": "Fiches Parcoursup 2027, en Île-de-France. Aucun BUT ne donne accès à toutes les écoles : avant de choisir, regardez les conditions d’admission de celles qui vous plaisent."
+ }
 }
