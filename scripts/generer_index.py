@@ -58,6 +58,13 @@ NIVEAUX = {
 DOSSIERS = {"Terminale": Path("terminale"), "Troisième": Path("troisieme")}
 # sujets d'examen : onglet affiché juste après celui du niveau (voir <dossier>/centres.json)
 EXAMENS = {"Terminale": Path("bac-2027"), "Troisième": Path("brevet-2027")}
+# page « Évaluations » de chaque niveau : texte affiché tant qu'elle est en construction
+EVALUATIONS = {
+    "Terminale": "Les interrogations, les DST et les bacs blancs seront publiés ici, "
+                 "dans l’ordre où ils ont été donnés.",
+    "Troisième": "Les interrogations, les DST et les brevets blancs seront publiés ici, "
+                 "dans l’ordre où ils ont été donnés.",
+}
 AUTRES = "Autres"
 MASQUER = "masquer"
 
@@ -313,20 +320,29 @@ def main():
             f'  <section>\n    <h2>{html.escape(niveau)}</h2>\n'
             f'    <ul>\n{cartes}\n    </ul>\n  </section>')
 
-    onglets = []
+    # navigation : les niveaux, puis les rubriques de chaque niveau (Cours, Évaluations, examen)
+    rubriques = {}
     for niveau, dossier in DOSSIERS.items():
-        onglets.append((niveau, dossier))
+        ident = f"{dossier}-evaluations"
+        rubriques[niveau] = [("Cours", str(dossier)), ("Évaluations", ident)]
+        blocs.append(f'  <section id="{ident}">\n    <h2>{html.escape(niveau)} : évaluations</h2>\n'
+                     f'    <div class="encart chantier"><h3>En construction</h3>'
+                     f'<p>{html.escape(EVALUATIONS[niveau])}</p></div>\n  </section>')
         examen = EXAMENS.get(niveau)
         if examen and (examen / "centres.json").exists():
             conf = json.loads((examen / "centres.json").read_text(encoding="utf-8"))
             blocs.append(sujets_examen(examen, conf))
-            onglets.append((conf["titre"], examen))
+            rubriques[niveau].append((conf["titre"], str(examen)))
 
     total = sum(len(v) for v in sections.values())
     page = MODELE.format(
         titre=html.escape(TITRE_PAGE),
-        onglets="".join(f'<a href="#{dossier}">{html.escape(niveau)}</a>'
-                        for niveau, dossier in onglets),
+        niveaux="".join(f'<a href="#{r[0][1]}">{html.escape(niveau)}</a>'
+                        for niveau, r in rubriques.items()),
+        rubriques="\n  ".join(
+            f'<nav class="rubriques" aria-label="{html.escape(niveau)}">'
+            + "".join(f'<a href="#{i}">{html.escape(t)}</a>' for t, i in r) + "</nav>"
+            for niveau, r in rubriques.items()),
         sections="\n".join(blocs) or "  <p>Aucune page pour l'instant.</p>",
         maj=date_fr(datetime.now(timezone.utc).isoformat()),
     )
@@ -355,18 +371,39 @@ MODELE = """<!DOCTYPE html>
   :root {{ color-scheme:light dark; --fond:var(--c-fond); --carte:var(--c-carte); --texte:var(--c-texte);
           --doux:var(--c-doux); --accent:var(--c-accent); --bord:var(--c-bord); }}
   * {{ box-sizing:border-box; }}
+  html {{ scrollbar-gutter:stable; }}
   body {{ margin:0; background:var(--fond); color:var(--texte);
          font:17px/1.45 var(--c-police); }}
   main {{ max-width:980px; margin:0 auto; padding:.25rem 1.25rem 4rem; }}
   .bandeau {{ background:linear-gradient(100deg, var(--c-bandeau) 35%, var(--c-bandeau-clair)); color:#fff; }}
-  .bandeau > div {{ max-width:980px; margin:0 auto; padding:2.4rem 1.25rem 1.6rem; }}
+  .bandeau > div {{ max-width:980px; margin:0 auto; padding:2.4rem 1.25rem 0; }}
   h1 {{ font-size:2.4rem; line-height:1.15; margin:0; }}
   .bandeau p {{ margin:.35rem 0 1.3rem; font-size:1.05rem; opacity:.85; }}
-  .onglets {{ display:inline-flex; gap:.25rem; padding:.25rem; border-radius:10px; background:rgba(255,255,255,.14); }}
-  .onglets a {{ padding:.5rem 1.15rem; border-radius:7px; font-weight:600; color:#fff; text-decoration:none; }}
-  .onglets a:hover {{ background:rgba(255,255,255,.14); }}
-  .onglets a[aria-current] {{ background:#fff; color:var(--c-bandeau); }}
-  .onglets a:focus-visible {{ outline:3px solid #fff; outline-offset:2px; }}
+  .onglets, .rubriques {{ position:relative; display:flex; width:fit-content; }}
+  .onglets a, .rubriques a {{ position:relative; font-weight:600; color:#fff; text-decoration:none; white-space:nowrap; transition:color .25s; }}
+  .onglets {{ gap:.25rem; padding:.25rem; border-radius:10px; background:rgba(255,255,255,.14); }}
+  .onglets a {{ padding:.5rem 1.15rem; border-radius:7px; }}
+  .onglets a[aria-current] {{ color:var(--c-bandeau); }}
+  /* rubriques du niveau : des onglets posés sur la page, celui qui est ouvert en a la couleur */
+  .rubriques {{ margin-top:1.4rem; }}
+  .rubriques[hidden] {{ display:none; }}
+  .rubriques a {{ padding:.7rem 1.3rem .75rem; border-radius:10px 10px 0 0; }}
+  .rubriques a:not([aria-current]) {{ color:rgba(255,255,255,.82); }}
+  .rubriques a[aria-current] {{ color:var(--texte); }}
+  .onglets a:not([aria-current]):hover, .rubriques a:not([aria-current]):hover {{ color:#fff; background:rgba(255,255,255,.12); }}
+  .onglets a:focus-visible, .rubriques a:focus-visible {{ outline:3px solid #fff; outline-offset:-3px; }}
+  .rubriques a[aria-current]:focus-visible {{ outline-color:var(--accent); }}
+  /* fond de l'onglet actif : une seule pièce, qui glisse d'un onglet à l'autre */
+  .glisse {{ position:absolute; left:0; background:#fff; border-radius:7px; transition:transform .32s cubic-bezier(.3,.8,.3,1), width .32s cubic-bezier(.3,.8,.3,1); }}
+  .onglets .glisse {{ top:.25rem; bottom:.25rem; }}
+  .rubriques .glisse {{ top:0; bottom:0; background:var(--fond); border-radius:10px 10px 0 0; }}
+  .fixe .glisse {{ transition:none; }}
+  @keyframes arrivee {{ from {{ opacity:0; transform:translateY(10px); }} }}
+  .anime .rubriques:not([hidden]).entre a {{ animation:arrivee .3s both cubic-bezier(.2,.7,.3,1); }}
+  .anime .rubriques.entre a:nth-of-type(2) {{ animation-delay:.05s; }}
+  .anime .rubriques.entre a:nth-of-type(3) {{ animation-delay:.1s; }}
+  .anime section.entre {{ animation:arrivee .35s both cubic-bezier(.2,.7,.3,1); }}
+  @media (prefers-reduced-motion:reduce) {{ .glisse {{ transition:none; }} .anime .entre, .anime .entre a {{ animation:none !important; }} }}
   .js section[hidden] {{ display:none; }}
   /* l'onglet indique déjà le niveau : le titre reste pour les lecteurs d'écran */
   .js section[id] > h2 {{ position:absolute; width:1px; height:1px; margin:0; padding:0; border:0; overflow:hidden; clip-path:inset(50%); }}
@@ -394,9 +431,10 @@ MODELE = """<!DOCTYPE html>
   p.encart {{ margin:0 0 .75rem; }}
   .bs.sujets {{ gap:.5rem 1.5rem; }}
   .paire {{ display:flex; gap:.5rem; }}
-  .onglets a {{ white-space:nowrap; }}
-  /* téléphone : deux par ligne, chaque niveau à côté de son examen */
-  @media (max-width:520px) {{ .onglets {{ display:grid; grid-template-columns:1fr 1fr; }} .onglets a {{ text-align:center; padding:.5rem .6rem; }} }}
+  .chantier h3 {{ margin:0 0 .25rem; }}
+  .chantier p {{ margin:0; }}
+  @media (max-width:420px) {{ .rubriques {{ width:100%; }} .rubriques a {{ flex:1 1 auto; text-align:center; padding-inline:.6rem; }} }}
+  @media (max-width:350px) {{ .rubriques a {{ padding-inline:.45rem; font-size:.94rem; }} }}
   .n {{ flex:none; width:1.6rem; font-size:1.25rem; line-height:1.3; font-weight:700;
        text-align:right; color:var(--accent); font-variant-numeric:tabular-nums; }}
   h3 {{ font-size:1.1rem; line-height:1.45; margin:0 0 .6rem; }}
@@ -427,24 +465,54 @@ MODELE = """<!DOCTYPE html>
 <header class="bandeau"><div>
   <h1>Mathématiques</h1>
   <p>Cours, exercices, QCM et animations</p>
-  <nav class="onglets" aria-label="Niveau">{onglets}</nav>
+  <nav class="onglets" aria-label="Niveau">{niveaux}</nav>
+  {rubriques}
 </div></header>
 <main>
 {sections}
   <footer>Index mis à jour le {maj}</footer>
 </main>
 <script>
-  /* Un seul niveau à la fois. L'adresse …/#troisieme ouvre directement la Troisième ;
-     sinon, on reprend le dernier niveau choisi sur cet appareil. */
+  /* Un niveau, puis une rubrique de ce niveau. L'adresse …/#bac-2027 ouvre directement la bonne page ;
+     sinon, on reprend la dernière page ouverte sur cet appareil. */
   (function () {{
-    var liens = [].slice.call(document.querySelectorAll(".onglets a"));
-    var ids = liens.map(function (a) {{ return a.hash.slice(1); }});
-    function montrer(id) {{
-      ids.forEach(function (x, i) {{
-        var s = document.getElementById(x);
-        if (s) s.hidden = x !== id;
-        if (x === id) liens[i].setAttribute("aria-current", "true"); else liens[i].removeAttribute("aria-current");
+    var tous = function (q, r) {{ return [].slice.call((r || document).querySelectorAll(q)); }};
+    var niveaux = document.querySelector(".onglets"), navs = tous(".rubriques"), actuel = null;
+    var ids = tous(".rubriques a").map(function (a) {{ return a.hash.slice(1); }});
+    [niveaux].concat(navs).forEach(function (n) {{
+      var g = document.createElement("span"); g.className = "glisse"; n.insertBefore(g, n.firstChild);
+    }});
+    function marquer(nav, rang) {{
+      tous("a", nav).forEach(function (a, i) {{
+        if (i === rang) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
       }});
+    }}
+    function placer() {{
+      [niveaux].concat(navs).forEach(function (n) {{
+        var a = n.querySelector("a[aria-current]"), g = n.querySelector(".glisse");
+        if (a && a.offsetWidth) {{ g.style.width = a.offsetWidth + "px"; g.style.transform = "translateX(" + a.offsetLeft + "px)"; }}
+      }});
+    }}
+    function sansGlisser(f) {{
+      var c = document.documentElement.classList;
+      c.add("fixe"); f(); void document.body.offsetWidth; c.remove("fixe");
+    }}
+    function rejouer(e) {{ e.classList.remove("entre"); void e.offsetWidth; e.classList.add("entre"); }}
+    function montrer(id) {{
+      if (id === actuel) return;
+      navs.forEach(function (n, k) {{
+        var rang = tous("a", n).map(function (a) {{ return a.hash.slice(1); }}).indexOf(id), change = n.hidden;
+        n.hidden = rang < 0;
+        if (rang < 0) return;
+        marquer(niveaux, k); marquer(n, rang);
+        /* un autre niveau : ses rubriques arrivent déjà en place */
+        if (change || !actuel) {{ var g = n.querySelector(".glisse"); g.style.transition = "none"; placer(); void g.offsetWidth; g.style.transition = ""; rejouer(n); }}
+      }});
+      ids.forEach(function (x) {{
+        var s = document.getElementById(x);
+        if (s) {{ s.hidden = x !== id; if (x === id) rejouer(s); }}
+      }});
+      placer(); actuel = id;
       try {{ localStorage.setItem("niveau", id); }} catch (e) {{}}
     }}
     function choix() {{
@@ -452,11 +520,16 @@ MODELE = """<!DOCTYPE html>
       try {{ m = localStorage.getItem("niveau"); }} catch (e) {{}}
       return ids.indexOf(h) >= 0 ? h : ids.indexOf(m) >= 0 ? m : ids[0];
     }}
-    liens.forEach(function (a, i) {{
-      a.addEventListener("click", function (e) {{ e.preventDefault(); history.replaceState(null, "", a.hash); montrer(ids[i]); }});
+    tous(".onglets a, .rubriques a").forEach(function (a) {{
+      a.addEventListener("click", function (e) {{
+        e.preventDefault(); document.documentElement.classList.add("anime");
+        history.replaceState(null, "", a.hash); montrer(a.hash.slice(1));
+      }});
     }});
     window.addEventListener("hashchange", function () {{ montrer(choix()); }});
-    montrer(choix());
+    window.addEventListener("resize", function () {{ sansGlisser(placer); }});
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {{ sansGlisser(placer); }});
+    sansGlisser(function () {{ montrer(choix()); }});
   }})();
   document.querySelectorAll(".bcor").forEach(function (b) {{
     b.addEventListener("click", function () {{
