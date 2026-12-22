@@ -569,6 +569,8 @@ def versionner_style(sortie):
     for page in sortie.rglob("*.html"):
         texte = page.read_bytes().decode("utf-8")
         nouveau = motif.sub(lien, texte)
+        if "noindex" not in nouveau:  # toutes les pages restent hors des moteurs de recherche
+            nouveau = re.sub(r"<head[^>]*>", r'\g<0>\n<meta name="robots" content="noindex, nofollow, noarchive">', nouveau, count=1)
         if nouveau != texte:
             page.write_bytes(nouveau.encode("utf-8"))
 
