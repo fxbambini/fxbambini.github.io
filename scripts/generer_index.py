@@ -133,8 +133,9 @@ def fichiers(racine, dossier, motif, noms={}):
 
 def corrections(racine, dossier):
     """(bouton « Corrections », panneau) : une pastille par fichier, avec les numéros d'exercice."""
-    pastilles = []
+    pastilles, protege = [], False
     for f in sorted((racine / dossier).glob("corrections/*.pdf")):
+        protege = protege or b"/Encrypt" in f.read_bytes()
         n = [int(x) for x in re.findall(r"\d+", f.stem)]
         nom = f"{n[0]} à {n[-1]}" if len(n) > 2 else " et ".join(map(str, n)) or joli_nom(f.stem)
         pastilles.append(f'<a href="{html.escape(urllib.parse.quote(f.as_posix()))}" '
@@ -142,9 +143,10 @@ def corrections(racine, dossier):
     if not pastilles:
         return "", ""  # rien à montrer : pas de bouton, pour ne pas surcharger
     ident = f"cor-{dossier}"
+    note = '<p>Mot de passe donné en classe.</p>' if protege else ""
     return (f'<button class="b bcor" type="button" aria-expanded="false" '
             f'aria-controls="{ident}">Corrections</button>',
-            f'<div class="cor" id="{ident}"><span>Exercice</span>{"".join(pastilles)}</div>')
+            f'<div class="cor" id="{ident}"><span>Exercice</span>{"".join(pastilles)}{note}</div>')
 
 
 def deroule(niveau, racine, depots):
@@ -297,6 +299,7 @@ MODELE = """<!DOCTYPE html>
   .js .cor:not(.ouvert) {{ display:none; }}
   .cor {{ display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; margin-top:.6rem; }}
   .cor span {{ color:var(--doux); font-size:.92rem; margin-right:.2rem; }}
+  .cor p {{ flex-basis:100%; margin:.1rem 0 0; color:var(--doux); font-size:.85rem; }}
   .cor a {{ color:var(--accent); min-width:2.4rem; padding:.3rem .6rem; text-align:center; text-decoration:none; font-size:.92rem;
            border:1px solid var(--bord); border-radius:8px; font-variant-numeric:tabular-nums; }}
   .cor a:hover, .cor a:focus-visible {{ border-color:var(--accent); }}
