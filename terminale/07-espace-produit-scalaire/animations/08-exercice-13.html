@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pyramide FBGI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400;1,7..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a Terminale exercise projected in class, calm and exact
+   IDEA a scientific plate: the cube of exercise 13 drawn large, its construction revealed question by question
+   PICTURE the live 3D cube with plane (BGI), normal vector, line d, point L and the pyramid FBGI lifted out
+   COLOUR white ground, ink #10131a, prussian for the pyramid, carmine for the plane, ochre for the other base
+   TYPE Literata display + Literata text, mathematics in italic
+   LAYOUT laptop: stage two-thirds left, question column right; phone: title, stage, controls, text */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e9ebf0);--mut:light-dark(#5b6270,#9ba2ae);--pan:light-dark(#f3f5f8,#171b22);--rule:light-dark(#dde2e9,#2b313c);--c1:light-dark(#0b4f8a,#66aaf0);--c2:light-dark(#c1121f,#f2646f);--c3:light-dark(#b37900,#e9b63f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px;padding:22px max(3vw,16px) 6px;max-width:1440px;margin:0 auto}
+h1{font-size:clamp(30px,3.4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:600}
+.sub{margin:0;color:var(--mut)}
+.app{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:22px;padding:12px max(3vw,16px) 36px;max-width:1440px;margin:0 auto;background:var(--bg)}
+.stage{display:flex;flex-direction:column;gap:10px}
+.fig{position:relative;height:clamp(380px,66vh,700px);border:1px solid var(--rule);border-radius:12px;touch-action:none;cursor:grab;overflow:hidden}
+.fig:active{cursor:grabbing}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.hint{position:absolute;left:14px;bottom:10px;font-size:13px;color:var(--mut);pointer-events:none}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+button{font:inherit;font-size:16px;color:var(--ink);background:var(--pan);border:1px solid var(--rule);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover{border-color:var(--mut)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+#play{background:var(--ink);color:var(--bg);border-color:var(--ink);min-width:110px;font-weight:600}
+.dots{display:flex;flex-wrap:wrap;flex:1 1 200px}
+.dots button{background:none;border:0;min-width:28px;min-height:44px;padding:0;display:grid;place-items:center}
+.dots button::before{content:"";width:11px;height:11px;border-radius:50%;border:2px solid var(--mut)}
+.dots button.on::before{background:var(--ink);border-color:var(--ink)}
+.dots button.done::before{background:var(--mut)}
+.chk{display:flex;align-items:center;gap:6px;font-size:15px;color:var(--mut);min-height:44px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--c1)}
+aside{display:flex;flex-direction:column;gap:16px}
+.cap{border-left:3px solid var(--ink);padding:2px 0 2px 16px;min-height:250px}
+.cnt{font-size:14px;color:var(--mut);margin:0}
+.cap h2{font-size:26px;line-height:1.15;letter-spacing:-.01em;margin:2px 0 8px;font-weight:600}
+.cap p{margin:0;font-size:18px}
+.q{display:inline-block;font-size:14px;font-weight:600;border:1.5px solid var(--ink);border-radius:5px;padding:0 6px;margin-right:6px;font-style:normal;line-height:1.5}
+.ans{display:block;margin-top:12px;padding:10px 12px;background:var(--pan);border-radius:8px;border:1px solid var(--rule)}
+body:not(.show) .ans{display:none}
+.k1,.k2,.k3{font-weight:600;font-style:normal}
+.k1{color:var(--c1)}.k2{color:var(--c2)}.k3{color:var(--c3)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.8em;line-height:1.05;margin:0 .1em}
+.fr span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
+.vec{position:relative;display:inline-block;font-style:italic}
+.vec::before{content:"";position:absolute;left:.05em;right:.05em;top:.05em;border-top:1.4px solid currentColor}
+.vec::after{content:"";position:absolute;right:0;top:-.17em;border:.2em solid transparent;border-left:.38em solid currentColor;border-right:0}
+.panel{background:var(--pan);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.panel h3{font-size:17px;margin:0 0 6px;font-weight:600}
+.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:2px 14px;font-size:16px}
+.pts span{white-space:nowrap;font-variant-numeric:tabular-nums}
+body:not(.show) .pts .hid{color:var(--mut)}
+.app:fullscreen{max-width:none;height:100%;align-content:center;padding:16px}
+.app:fullscreen .fig{height:calc(100vh - 90px)}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.fig{height:clamp(330px,60vh,540px)}.cap{min-height:0}}
+@media(max-width:520px){.cap h2{font-size:22px}.cap p{font-size:17px}#fs{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>La pyramide <i>FBGI</i></h1>
+  <p class="sub">Exercice 13 : un cube, un plan, une droite orthogonale et un volume.</p>
+</header>
+<main class="app" id="app">
+  <section class="stage">
+    <div class="fig" id="fig"><canvas id="cv" aria-label="Cube ABCDEFGH en 3D avec le plan BGI et la pyramide FBGI"></canvas><span class="hint">Glisser pour faire tourner</span></div>
+    <div class="bar">
+      <button id="prev" aria-label="Étape précédente">◀</button>
+      <button id="play">Pause</button>
+      <button id="next" aria-label="Étape suivante">▶</button>
+      <div class="dots" id="dots"></div>
+      <label class="chk"><input type="checkbox" id="rot"> Rotation</label>
+      <button id="fs">Plein écran</button>
+    </div>
+  </section>
+  <aside>
+    <div class="cap" aria-live="polite">
+      <p class="cnt" id="cnt"></p>
+      <h2 id="ttl"></h2>
+      <p id="txt"></p>
+    </div>
+    <label class="chk"><input type="checkbox" id="show"> Afficher les réponses</label>
+    <div class="panel">
+      <h3>Coordonnées dans le repère (<i>A</i> ; <span class=vec>AB</span>, <span class=vec>AD</span>, <span class=vec>AE</span>)</h3>
+      <div class="pts" id="pts"></div>
+    </div>
+  </aside>
+</main>
+<div hidden id="pal"><i style="color:var(--ink)"></i><i style="color:var(--bg)"></i><i style="color:var(--mut)"></i><i style="color:var(--rule)"></i><i style="color:var(--c1)"></i><i style="color:var(--c2)"></i><i style="color:var(--c3)"></i></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k];
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],len=a=>Math.hypot(a[0],a[1],a[2]);
+const nz=a=>mul(a,1/(len(a)||1)),avg=ps=>mul(ps.reduce(add,[0,0,0]),1/ps.length);
+const F=(a,b)=>`<span class=fr><span>${a}</span><span>${b}</span></span>`,V=s=>`<span class=vec>${s}</span>`,Q=s=>`<span class=q>${s}</span>`;
+
+/* palette */
+let C={};
+function readPal(){const n=[...document.querySelectorAll('#pal i')].map(e=>{const s=getComputedStyle(e).color,m=(s.match(/[\d.]+/g)||[0,0,0]).map(Number);return s.startsWith('color(')?m.slice(0,3).map(v=>Math.round(v*255)):m.slice(0,3)});[C.ink,C.bg,C.mut,C.rule,C.c1,C.c2,C.c3]=n}
+const rgba=(c,a)=>`rgba(${c[0]},${c[1]},${c[2]},${Math.max(0,Math.min(1,a))})`;
+readPal();
+const mo=new MutationObserver(readPal);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',readPal);
+
+/* geometry */
+const P={A:[0,0,0],B:[1,0,0],C:[1,1,0],D:[0,1,0],E:[0,0,1],F:[1,0,1],G:[1,1,1],H:[0,1,1],I:[.5,0,1],J:[2,0,1],L:[2/3,1/6,5/6]};
+const CUBE=['A','B','C','D','E','F','G','H'],CF=[[0,1,2,3],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]];
+const PYR=['F','B','G','I'],TF=[[0,1,2],[0,1,3],[0,2,3],[1,2,3]];
+const DJ=sub(P.J,P.D),nDJ=nz(DJ),BG=nz(sub(P.G,P.B)),BI=nz(sub(P.I,P.B));
+const K=avg([P.B,P.G,P.I]),pw=nz(cross(nDJ,BG));
+const OUT=[1.35,.75,0];
+
+/* steps: k = opacity of each layer; cam = yaw, pitch, centre, radius */
+const D0={ax:0,ij:0,pl:0,nv:0,sl:0,d:0,L:0,pyr:0,out:0,bF:0,bB:0,fade:0};
+const ST=[
+{ax:1,cam:[-.38,.32,[.5,.5,.5],1.1],t:'Le cube et son repère',x:`Le cube <i>ABCDEFGH</i> a pour côté 1. L'espace est rapporté au repère (<i>A</i> ; ${V('AB')}, ${V('AD')}, ${V('AE')}) : l'axe des abscisses suit [<i>AB</i>], celui des ordonnées [<i>AD</i>] et celui des cotes [<i>AE</i>].`},
+{ij:1,cam:[-.38,.32,[.85,.45,.55],1.4],t:'Les points I et J',x:`${Q('1.a')}<i>I</i> est le milieu de [<i>EF</i>]. <i>J</i> est le symétrique de <i>E</i> par rapport à <i>F</i> : <i>F</i> est donc le milieu de [<i>EJ</i>].<span class=ans><i>I</i>(${F(1,2)} ; 0 ; 1) et <i>J</i>(2 ; 0 ; 1).</span>`},
+{ij:1,pl:1,cam:[-.62,.36,[.85,.45,.55],1.4],t:'Le plan (BGI)',x:`Le plan (<i>BGI</i>) coupe le cube selon le triangle <i>BGI</i> : [<i>BG</i>] est une diagonale de la face <i>BCGF</i> et <i>I</i> est sur l'arête [<i>EF</i>].`},
+{ij:1,pl:1,nv:1,cam:[-.62,.3,[1.05,.35,.75],1.9],t:'Le vecteur DJ',x:`${Q('1.b')}On trace le vecteur ${V('DJ')}, qui part du sommet <i>D</i> et traverse le cube jusqu'au point <i>J</i>.<span class=ans>${V('DJ')}(2 ; −1 ; 1).</span>`},
+{ij:1,pl:1,nv:1,sl:1,cam:[3.1,.76,[1.35,.15,1.1],1.7],t:'Un vecteur normal',x:`${Q('1.b')}On fait glisser ${V('DJ')} sur le plan : il est orthogonal à ${V('BG')} et à ${V('BI')}, deux vecteurs non colinéaires du plan (<i>BGI</i>). C'est donc un vecteur normal au plan.<span class=ans>${V('DJ')}·${V('BG')} = 2×0 + (−1)×1 + 1×1 = 0<br>${V('DJ')}·${V('BI')} = 2×(−${F(1,2)}) + (−1)×0 + 1×1 = 0<br>${Q('1.c')}On en déduit 2<i>x</i> − <i>y</i> + <i>z</i> + <i>d</i> = 0, et <i>B</i>(1 ; 0 ; 0) donne <i>d</i> = −2.</span>`},
+{ij:.35,pl:1,d:1,cam:[-.75,.28,[.8,.35,.7],1.3],t:'La droite d',x:`${Q('2')}${Q('3.a')}La droite <i>d</i> passe par <i>F</i> et elle est orthogonale au plan (<i>BGI</i>) : ${V('DJ')} en est un vecteur directeur.<span class=ans><i>x</i> = 1 + 2<i>t</i>, <i>y</i> = −<i>t</i>, <i>z</i> = 1 + <i>t</i>, avec <i>t</i> ∈ ℝ.</span>`},
+{ij:.35,pl:1,d:1,L:1,cam:[-1.2,.18,[.8,.3,.7],1.2],t:'Le point L',x:`${Q('3.b')}La droite <i>d</i> traverse le plan (<i>BGI</i>) au point <i>L</i>(${F(2,3)} ; ${F(1,6)} ; ${F(5,6)}). C'est le projeté orthogonal de <i>F</i> sur le plan : <i>FL</i> est la distance de <i>F</i> au plan.<span class=ans>2×${F(2,3)} − ${F(1,6)} + ${F(5,6)} − 2 = 0 : <i>L</i> est dans le plan. Il est sur <i>d</i> pour <i>t</i> = −${F(1,6)}.<br><i>FL</i> = ${F('√6','6')}.</span>`},
+{ij:.3,pl:.35,d:.25,L:.3,pyr:1,fade:.6,cam:[-.5,.34,[.75,.4,.6],1.15],t:'La pyramide FBGI',x:`${Q('4')}Ses sommets : <i>F</i>, <i>B</i> et <i>G</i> sont des sommets de la face <i>BCGF</i>, et <i>I</i> est le milieu de [<i>EF</i>]. Sa face <i>BGI</i> est dans le plan (<i>BGI</i>).`},
+{pyr:1,out:1,bF:1,fade:.75,cam:[-.75,.3,[1.6,.8,.6],1.4],t:'Base FBG, hauteur IF',x:`${Q('4.a')}Prenons pour base le triangle rectangle <i>FBG</i>, d'aire ${F(1,2)}. La droite (<i>IF</i>) est orthogonale à la face <i>BCGF</i> : la hauteur est <i>IF</i> = ${F(1,2)}.<span class=ans><i>V</i> = ${F(1,3)} × ${F(1,2)} × ${F(1,2)} = ${F(1,12)}.</span>`},
+{pyr:1,out:1,bB:1,fade:.85,cam:[2.85,.68,[1.75,.85,.65],1.3],t:'Base BGI, hauteur FL',x:`${Q('4.b')}La même pyramide, vue autrement : sa base est le triangle <i>BGI</i> et sa hauteur est <i>FL</i>, la distance de <i>F</i> au plan (<i>BGI</i>).<span class=ans>${F(1,12)} = ${F(1,3)} × aire(<i>BGI</i>) × ${F('√6','6')}, donc aire(<i>BGI</i>) = ${F('√6','4')}.</span>`}
+].map(s=>Object.assign({},D0,s));
+const N=ST.length,TR=1500,LAY=Object.keys(D0);
+const dur=i=>3500+24*ST[i].x.replace(/<span class=ans>.*?<\/span>$/,'').replace(/<[^>]+>/g,'').length;
+
+/* canvas & camera */
+const cv=$('#cv'),fig=$('#fig'),ctx=cv.getContext('2d');let W=0,H=0;
+function size(){const r=window.devicePixelRatio||1;W=fig.clientWidth;H=fig.clientHeight;cv.width=W*r;cv.height=H*r;ctx.setTransform(r,0,0,r,0,0)}
+const ro=new ResizeObserver(size);ro.observe(fig);size();
+const cam={yaw:-.38,pitch:.32,c:[.5,.5,.5],R:1.1};let camFrom={...cam},drag=null;
+fig.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};fig.setPointerCapture(e.pointerId)});
+fig.addEventListener('pointermove',e=>{if(!drag)return;cam.yaw+=(e.clientX-drag.x)*.01;cam.pitch=Math.max(-.6,Math.min(1.45,cam.pitch+(e.clientY-drag.y)*.01));drag={x:e.clientX,y:e.clientY};camFrom={...cam,lock:1}});
+const endDrag=()=>{drag=null};fig.addEventListener('pointerup',endDrag);fig.addEventListener('pointercancel',endDrag);
+const DC=12;
+let vw,pr,P2,Sc;
+function setView(){
+  Sc=Math.min(W,H)/(2.3*cam.R);
+  const cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw),cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch),c=cam.c;
+  vw=p=>{const x=p[0]-c[0],y=p[1]-c[1],z=p[2]-c[2],x1=x*cy-y*sy,y1=x*sy+y*cy;return [x1,z*cp+y1*sp,-y1*cp+z*sp]};
+  pr=v=>{const f=DC/(DC-v[2]);return [W/2+v[0]*Sc*f,H/2-v[1]*Sc*f]};
+  P2=p=>pr(vw(p));
+}
+
+/* drawing helpers */
+function solids(list){
+  const faces=[],eh=[],ev=[];
+  for(const s of list){
+    if(s.a<=.003)continue;
+    const v=s.pts.map(vw),q=v.map(pr),cen=avg(v);
+    const fr=s.faces.map(f=>{const fv=f.map(i=>v[i]);let n=[0,0,0];
+      for(let j=0;j<fv.length;j++){const a=fv[j],b=fv[(j+1)%fv.length];n[0]+=(a[1]-b[1])*(a[2]+b[2]);n[1]+=(a[2]-b[2])*(a[0]+b[0]);n[2]+=(a[0]-b[0])*(a[1]+b[1])}
+      const fc=avg(fv);if(dot(n,sub(fc,cen))<0)n=mul(n,-1);const front=dot(n,sub([0,0,DC],fc))>0;
+      faces.push({d:fc[2],q:f.map(i=>q[i]),col:s.col,a:s.fa*s.a*(front?1:.7)});return front});
+    const em=new Map();
+    s.faces.forEach((f,fi)=>f.forEach((i,j)=>{const k=f[(j+1)%f.length],key=i<k?i+'-'+k:k+'-'+i;em.set(key,!!em.get(key)||fr[fi])}));
+    for(const [key,vis] of em){const [i,k]=key.split('-').map(Number);(vis?ev:eh).push({a:q[i],b:q[k],col:s.col,al:s.a,w:s.w})}
+  }
+  faces.sort((a,b)=>a.d-b.d);
+  for(const f of faces){poly2(f.q);ctx.fillStyle=rgba(f.col,f.a);ctx.fill()}
+  ctx.lineCap='round';ctx.lineJoin='round';
+  ctx.setLineDash([6,5]);ctx.lineWidth=1.3;
+  for(const e of eh){ctx.strokeStyle=rgba(e.col,.7*e.al);line2(e.a,e.b)}
+  ctx.setLineDash([]);
+  for(const e of ev){ctx.lineWidth=e.w;ctx.strokeStyle=rgba(e.col,e.al);line2(e.a,e.b)}
+}
+function poly2(q){ctx.beginPath();q.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath()}
+function line2(a,b){ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}
+function face(pts,col,a,fa=.3,w=2.5){if(a<=.003)return;poly2(pts.map(P2));ctx.fillStyle=rgba(col,fa*a);ctx.fill();if(w){ctx.lineWidth=w;ctx.strokeStyle=rgba(col,a);ctx.stroke()}}
+function seg(p,q,col,a,w=2,dash){if(a<=.003)return;ctx.setLineDash(dash||[]);ctx.lineWidth=w;ctx.strokeStyle=rgba(col,a);line2(P2(p),P2(q));ctx.setLineDash([])}
+function arrow(p,q,col,a,w=2.6){if(a<=.003)return;const s=P2(p),e=P2(q),ang=Math.atan2(e[1]-s[1],e[0]-s[0]),h=13;
+  ctx.lineWidth=w;ctx.strokeStyle=rgba(col,a);line2(s,[e[0]-Math.cos(ang)*h*.7,e[1]-Math.sin(ang)*h*.7]);
+  ctx.beginPath();ctx.moveTo(e[0],e[1]);ctx.lineTo(e[0]-h*Math.cos(ang-.38),e[1]-h*Math.sin(ang-.38));ctx.lineTo(e[0]-h*Math.cos(ang+.38),e[1]-h*Math.sin(ang+.38));ctx.closePath();ctx.fillStyle=rgba(col,a);ctx.fill()}
+function ra(p,u,v,col,a,s=.08){if(a<=.003)return;const q=[p,add(p,mul(u,s)),add(add(p,mul(u,s)),mul(v,s)),add(p,mul(v,s))].map(P2);ctx.lineWidth=1.5;ctx.strokeStyle=rgba(col,a);ctx.beginPath();ctx.moveTo(...q[1]);ctx.lineTo(...q[2]);ctx.lineTo(...q[3]);ctx.stroke()}
+function mark(p,col,a,kind){if(a<=.003)return;const q=P2(p);ctx.strokeStyle=rgba(col,a);ctx.fillStyle=rgba(col,a);ctx.lineWidth=2;
+  if(kind==='x'){const r=5;ctx.beginPath();ctx.moveTo(q[0]-r,q[1]-r);ctx.lineTo(q[0]+r,q[1]+r);ctx.moveTo(q[0]+r,q[1]-r);ctx.lineTo(q[0]-r,q[1]+r);ctx.stroke()}
+  else{ctx.beginPath();ctx.arc(q[0],q[1],4,0,7);ctx.fill()}}
+function lab(p,s,a,col=C.ink,dir=null,sz=18){if(a<=.01)return;const q=P2(p);let dx,dy;
+  if(dir){dx=dir[0];dy=dir[1]}else{const c=P2([.5,.5,.5]);dx=q[0]-c[0];dy=q[1]-c[1]}
+  const m=Math.hypot(dx,dy)||1,x=q[0]+dx/m*17,y=q[1]+dy/m*17;
+  ctx.font=`italic 600 ${sz}px Literata, Georgia, serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=4;ctx.strokeStyle=rgba(C.bg,a);ctx.strokeText(s,x,y);ctx.fillStyle=rgba(col,a);ctx.fillText(s,x,y)}
+function labMid(p,q,s,a,col,off=[14,0]){if(a<=.01)return;const m=P2(mul(add(p,q),.5));ctx.font='italic 600 16px Literata, Georgia, serif';ctx.textAlign='left';ctx.textBaseline='middle';ctx.lineWidth=4;ctx.strokeStyle=rgba(C.bg,a);ctx.strokeText(s,m[0]+off[0],m[1]+off[1]);ctx.fillStyle=rgba(col,a);ctx.fillText(s,m[0]+off[0],m[1]+off[1])}
+
+function render(k){
+  ctx.clearRect(0,0,W,H);setView();
+  const cubeA=1-k.fade,O=mul(OUT,k.out),PP=n=>add(P[n],O);
+  /* extended plane, faint */
+  if(k.pl>0){const s=1.05,c=[add(add(K,mul(BG,s)),mul(pw,s)),add(sub(K,mul(BG,s)),mul(pw,s)),sub(sub(K,mul(BG,s)),mul(pw,s)),sub(add(K,mul(BG,s)),mul(pw,s))];face(c,C.c2,k.pl,.06,0)}
+  solids([{pts:CUBE.map(n=>P[n]),faces:CF,col:C.ink,fa:.025,a:cubeA*.9+.1,w:1.8},{pts:PYR.map(PP),faces:TF,col:C.c1,fa:.22,a:k.pyr,w:2.6}]);
+  /* axes */
+  if(k.ax>0){arrow(P.A,P.B,C.c1,k.ax,3);arrow(P.A,P.D,C.c1,k.ax,3);arrow(P.A,P.E,C.c1,k.ax,3);
+    labMid(P.A,P.B,'x',k.ax,C.c1,[-4,18]);labMid(P.A,P.D,'y',k.ax,C.c1,[8,10]);labMid(P.A,P.E,'z',k.ax,C.c1,[-24,0])}
+  /* plane section BGI */
+  face([P.B,P.G,P.I],C.c2,k.pl,.22,2.2);
+  /* line (EJ), I, J */
+  seg(P.F,P.J,C.ink,k.ij,1.6);mark(P.I,C.ink,k.ij,'x');mark(P.J,C.ink,k.ij,'x');
+  /* vector DJ sliding onto L */
+  if(k.nv>0){const s=ease(k.sl),st=add(mul(P.D,1-s),mul(P.L,s));arrow(st,add(st,DJ),C.c3,k.nv,3);labMid(st,add(st,DJ),'',0,C.c3);
+    const lp=P2(add(st,mul(DJ,.55)));ctx.font='italic 600 17px Literata, Georgia, serif';ctx.textAlign='left';ctx.lineWidth=4;ctx.strokeStyle=rgba(C.bg,k.nv);ctx.strokeText('DJ',lp[0]+10,lp[1]-14);ctx.fillStyle=rgba(C.c3,k.nv);ctx.fillText('DJ',lp[0]+10,lp[1]-14);
+    const tw=ctx.measureText('DJ').width;ctx.strokeStyle=rgba(C.c3,k.nv);ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(lp[0]+10,lp[1]-27);ctx.lineTo(lp[0]+12+tw,lp[1]-27);ctx.lineTo(lp[0]+8+tw,lp[1]-30);ctx.stroke();
+    const sa=k.nv*Math.max(0,s*2-1);
+    seg(sub(P.L,mul(BG,.32)),add(P.L,mul(BG,.32)),C.c2,sa,2,[5,4]);seg(sub(P.L,mul(BI,.3)),add(P.L,mul(BI,.3)),C.c2,sa,2,[5,4]);
+    ra(P.L,nDJ,BG,C.ink,sa);ra(P.L,nDJ,BI,C.ink,sa)}
+  /* line d and L */
+  if(k.d>0){seg(add(P.F,mul(DJ,-.62)),add(P.F,mul(DJ,.32)),C.c3,k.d,2.4);labMid(P.F,add(P.F,mul(DJ,.32)),'d',k.d,C.c3,[30,-6]);mark(P.F,C.c3,k.d)}
+  if(k.L>0){seg(P.F,P.L,C.c3,k.L,4);ra(P.L,nDJ,BG,C.ink,k.L,.07);mark(P.L,C.ink,k.L)}
+  /* base FBG + height IF */
+  if(k.bF>0){face([PP('F'),PP('B'),PP('G')],C.c3,k.bF,.35,2.6);seg(PP('I'),PP('F'),C.c2,k.bF,4);ra(PP('F'),[-1,0,0],[0,0,-1],C.c2,k.bF,.07);ra(PP('F'),[-1,0,0],[0,1,0],C.c2,k.bF,.07);labMid(PP('I'),PP('F'),'½',k.bF,C.c2,[-22,-16])}
+  /* base BGI + height FL */
+  if(k.bB>0){face([PP('B'),PP('G'),PP('I')],C.c2,k.bB,.3,2.6);seg(PP('F'),PP('L'),C.c3,k.bB,4);mark(PP('L'),C.ink,k.bB);ra(PP('L'),nDJ,BG,C.ink,k.bB,.07);lab(PP('L'),'L',k.bB,C.ink,[-1,.6])}
+  /* labels */
+  const la=Math.max(.25,1-k.fade*.9);
+  CUBE.forEach(n=>lab(P[n],n,la));
+  lab(P.I,'I',k.ij,C.ink,[0,-1]);lab(P.J,'J',k.ij,C.ink,[0,-1]);
+  lab(P.L,'L',k.L,C.ink,[-1,.5]);
+  if(k.out>0)PYR.forEach(n=>{const c=P2(avg(PYR.map(PP))),q=P2(PP(n));lab(PP(n),n,Math.min(1,k.out*1.5),C.c1,[q[0]-c[0],q[1]-c[1]+.01],19)});
+}
+
+/* points panel */
+const PTS=[['A','0 ; 0 ; 0'],['B','1 ; 0 ; 0'],['C','1 ; 1 ; 0'],['D','0 ; 1 ; 0'],['E','0 ; 0 ; 1'],['F','1 ; 0 ; 1'],['G','1 ; 1 ; 1'],['H','0 ; 1 ; 1'],['I',`${F(1,2)} ; 0 ; 1`,1],['J','2 ; 0 ; 1',1],['L',`${F(2,3)} ; ${F(1,6)} ; ${F(5,6)}`]];
+function pts(){const sh=document.body.classList.contains('show');$('#pts').innerHTML=PTS.map(([n,c,h])=>`<span class="${h?'hid':''}"><i>${n}</i>(${h&&!sh?'? ; ? ; ?':c})</span>`).join('')}
+$('#show').addEventListener('change',e=>{document.body.classList.toggle('show',e.target.checked);pts()});pts();
+
+/* steps & controls */
+let cur=0,prev=0,tStart=performance.now(),playing=!reduce;
+const dots=$('#dots');dots.innerHTML=ST.map((s,i)=>`<button aria-label="Étape ${i+1} : ${s.t}" data-i=${i}></button>`).join('');
+dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b){playing=false;go(+b.dataset.i)}});
+function go(i){if(i<0||i>=N)return;prev=cur;cur=i;tStart=performance.now();camFrom={...cam};caption()}
+function caption(){const s=ST[cur];$('#cnt').textContent=`Étape ${cur+1} sur ${N}`;$('#ttl').textContent=s.t;$('#txt').innerHTML=s.x;
+  [...dots.children].forEach((b,i)=>{b.classList.toggle('on',i===cur);b.classList.toggle('done',i<cur);b.toggleAttribute('aria-current',i===cur)});btn()}
+function btn(){$('#play').textContent=playing?'Pause':(cur===N-1?'Rejouer':'Lecture')}
+$('#play').addEventListener('click',()=>{if(!playing&&cur===N-1){playing=true;go(0);return}playing=!playing;if(playing)tStart=performance.now()-TR;btn()});
+$('#prev').addEventListener('click',()=>{playing=false;go(cur-1);btn()});
+$('#next').addEventListener('click',()=>{playing=false;go(cur+1);btn()});
+document.addEventListener('keydown',e=>{if(e.target.matches('input,button'))return;if(e.key==='ArrowRight'){playing=false;go(cur+1);btn()}else if(e.key==='ArrowLeft'){playing=false;go(cur-1);btn()}else if(e.key===' '){e.preventDefault();$('#play').click()}});
+$('#fs').addEventListener('click',()=>{try{const p=document.fullscreenElement?document.exitFullscreen():$('#app').requestFullscreen();p&&p.catch&&p.catch(()=>{})}catch(err){}});
+caption();
+
+/* loop */
+function ease(p){p=Math.max(0,Math.min(1,p));return .5-.5*Math.cos(Math.PI*p)}
+const lerp=(a,b,e)=>a+(b-a)*e;
+let last=performance.now();
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(playing&&now-tStart>TR+dur(cur)){if(cur<N-1)go(cur+1);else{playing=false;btn()}}
+  const p=(now-tStart)/TR,e=ease(p),A=ST[prev],B=ST[cur],k={};
+  for(const n of LAY)k[n]=lerp(A[n],B[n],e);
+  /* slide happens after the vector has appeared */
+  if(B.sl>A.sl)k.sl=ease((now-tStart)/(TR*1.6)-.15);
+  const tc=B.cam;
+  if(!drag&&!camFrom.lock&&p<1.6){const ec=ease(p/1.4);cam.yaw=lerp(camFrom.yaw,tc[0],ec);cam.pitch=lerp(camFrom.pitch,tc[1],ec)}
+  if(p<1.6){const ec=ease(p/1.4);cam.c=camFrom.c.map((v,i)=>lerp(v,tc[2][i],ec));cam.R=lerp(camFrom.R,tc[3],ec)}
+  if($('#rot').checked&&!drag)cam.yaw+=dt*.25;
+  render(k);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

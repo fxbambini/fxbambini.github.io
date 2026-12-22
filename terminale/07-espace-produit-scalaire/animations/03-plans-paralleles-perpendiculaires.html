@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plans parallèles, perpendiculaires</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&family=Figtree:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sobre et précis, comme une page de cours projetée en classe
+   IDEA: la figure de géométrie dans l'espace du manuel, mais qui bouge et se manipule
+   PICTURE: la figure 3D en perspective, grande, objets colorés, vecteurs qui glissent
+   COLOUR and TYPE: fond blanc, encre noire, rouge/bleu/vert/violet pour les objets ; STIX Two pour les maths, Figtree pour les commandes
+   LAYOUT: figure à gauche, panneau d'étapes à droite ; empilé sous 860px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15181d);--ink:light-dark(#1b1f24,#e8e6e1);--mute:light-dark(#6b7178,#9aa1a9);--line:light-dark(#dde0e4,#2c3138);--panel:light-dark(#f5f5f3,#1c2027);--red:light-dark(#c0392b,#ff6b5b);--blue:light-dark(#1f5fbf,#6aa8ff);--green:light-dark(#1e8a4a,#4fd38a);--violet:light-dark(#7b3fb0,#c79bff);--gold:light-dark(#b06a00,#f0b84a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "STIX Two Text","STIX Two Math","Cambria Math",Georgia,serif;overflow-x:clip}
+header{padding:18px max(3vw,16px) 6px}
+h1{font-size:clamp(26px,3.2vw,36px);line-height:1.05;margin:0;font-weight:600;text-wrap:balance}
+main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:18px;padding:12px max(3vw,16px) 24px;align-items:start}
+.fig{position:relative;height:min(80vh,780px);min-height:380px;border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+.fig>canvas.drag{cursor:grabbing}
+.panel{background:var(--panel);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.prop{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;font-size:16px}
+.prop b{display:block;font-weight:600;margin-bottom:2px}
+.tabs{display:grid;gap:6px}
+button{font:500 15px/1.2 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;min-height:44px;padding:8px 12px;cursor:pointer}
+button:hover{border-color:var(--mute)}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.tabs button{text-align:start}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stepbar{display:flex;align-items:center;justify-content:space-between;gap:10px;font:500 14px Figtree,system-ui,sans-serif;color:var(--mute)}
+#dots{display:flex;gap:4px;flex-wrap:wrap}
+#dots button{min-height:0;width:24px;height:24px;padding:0;border-radius:50%;font-size:11px}
+#dots button[aria-current=step]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#cap{margin:0;min-height:9em;font-size:18px;line-height:1.55}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nav .pri{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{flex:1 1 auto;font-size:14px}
+.opts button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.hint{margin:0;font:14px/1.4 Figtree,system-ui,sans-serif;color:var(--mute)}
+.r{color:var(--red)}.b{color:var(--blue)}.g{color:var(--green)}.vi{color:var(--violet)}.o{color:var(--gold)}
+#cap b{font-weight:600}
+sub{font-size:.68em;line-height:0}
+.v{position:relative;display:inline-block;font-style:italic;padding-top:.2em;line-height:1}
+.v::before{content:"";position:absolute;left:4%;right:12%;top:.06em;border-top:1.5px solid currentColor}
+.v::after{content:"";position:absolute;right:2%;top:-.11em;border-left:.34em solid currentColor;border-top:.18em solid transparent;border-bottom:.18em solid transparent}
+@media(max-width:860px){main{grid-template-columns:1fr}.fig{height:62vh;min-height:320px}#cap{min-height:6em}}
+@media(max-width:600px){#cap{font-size:17px}}
+</style>
+</head>
+<body>
+<header><h1>Plans parallèles, plans perpendiculaires</h1></header>
+<main>
+  <div class="fig" id="fig"><canvas id="cv" aria-label="Plans de l’espace en perspective, manipulables à la souris"></canvas></div>
+  <aside class="panel">
+    <div class="prop"><b>Proposition (plans parallèles / perpendiculaires)</b>Deux plans sont parallèles si et seulement si leurs vecteurs normaux sont colinéaires. Deux plans sont perpendiculaires si et seulement si un vecteur normal de l’un est orthogonal à un vecteur normal de l’autre.</div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="stepbar"><span id="count"></span><div id="dots"></div></div>
+    <p id="cap" aria-live="polite"></p>
+    <div class="nav"><button id="prev">← Précédent</button><button id="next" class="pri">Suivant →</button></div>
+    <div class="opts">
+      <button id="play" aria-pressed="false">Lecture auto</button>
+      <button id="rot" aria-pressed="true">Rotation auto</button>
+      <button id="reset">Recentrer</button>
+      <button id="fs">Plein écran</button>
+    </div>
+    <p class="hint">Faites glisser la figure pour la tourner. Au clavier : ← et → pour changer d’étape.</p>
+  </aside>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const cv=$('#cv'),ctx=cv.getContext('2d'),fig=$('#fig');
+let W=1,H=1,dpr=1;
+function resize(){dpr=window.devicePixelRatio||1;W=fig.clientWidth;H=fig.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
+const ro=new ResizeObserver(resize);ro.observe(fig);resize();
+
+/* ---------- géométrie ---------- */
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k];
+const lerp=(a,b,k)=>add(a,mul(sub(b,a),k)),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],len=a=>Math.hypot(a[0],a[1],a[2]),unit=a=>mul(a,1/(len(a)||1));
+const X=[1,0,0],Y=[0,1,0],Z=[0,0,1];
+const DIST=4.5,FONT='"STIX Two Text","STIX Two Math","Cambria Math",serif';
+let yaw=.5,pitch=.38,CEN=[.5,.5,.5],ZOOM=1;
+function rot(p){const c=Math.cos(yaw),s=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);const x1=p[0]*c-p[1]*s,y1=p[0]*s+p[1]*c;return[x1,y1*cp-p[2]*sp,y1*sp+p[2]*cp];}
+const view=p=>rot(sub(p,CEN));
+function proj(p){const v=view(p),f=DIST/(DIST+v[1]),S=Math.min(W*.3,H*.34)*ZOOM;return[W/2+S*v[0]*f,H/2-S*v[2]*f];}
+
+/* ---------- couleurs ---------- */
+const mq=matchMedia('(prefers-color-scheme: dark)');
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t==='dark'||(t!=='light'&&mq.matches);};
+const LIGHT={bg:'#ffffff',ink:'#1b1f24',mute:'#a3a8ae',gray:'#6b7178',red:'#c0392b',blue:'#1f5fbf',green:'#1e8a4a',violet:'#7b3fb0',gold:'#c27c0e'};
+const DARK={bg:'#15181d',ink:'#e8e6e1',mute:'#5f666f',gray:'#9aa1a9',red:'#ff6b5b',blue:'#6aa8ff',green:'#4fd38a',violet:'#c79bff',gold:'#f0b84a'};
+let pal=LIGHT,FS=18;
+
+/* ---------- primitives de dessin ---------- */
+const ez=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+const ap=(t,d=1,delay=0)=>ez((t-delay)/d);
+const fr=(x,n=2)=>x.toFixed(n).replace('.',',');
+function path(pts){ctx.beginPath();pts.forEach((p,i)=>{const q=proj(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});}
+function stroke(pts,col,w,dash,alpha=1){if(alpha<=0)return;ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineCap='round';ctx.lineJoin='round';ctx.setLineDash(dash||[]);path(pts);ctx.stroke();ctx.restore();}
+function fill(pts,col,alpha){if(alpha<=0)return;ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle=col;path(pts);ctx.closePath();ctx.fill();ctx.restore();}
+function lab(s,x,y,col,o={}){const al=o.alpha??1;if(al<=0)return;const fs=FS*(o.size||1.1);const f=`${o.italic?'italic ':''}${o.w||600} ${fs}px ${FONT}`;
+  ctx.save();ctx.globalAlpha=al;ctx.font=f;ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=6;ctx.strokeStyle=pal.bg;ctx.strokeText(s,x,y);ctx.fillStyle=col;ctx.fillText(s,x,y);
+  if(o.vec){const tw=ctx.measureText(s).width,w=Math.max(ctx.measureText(s.replace(/[₀-₉]/g,'')).width,fs*.5),yy=y-fs*.62,x0=x-tw/2,x1=x0+w;
+    ctx.strokeStyle=col;ctx.lineWidth=1.7;ctx.beginPath();ctx.moveTo(x0,yy);ctx.lineTo(x1-3,yy);ctx.stroke();ctx.beginPath();ctx.moveTo(x1+1,yy);ctx.lineTo(x1-6,yy-3.4);ctx.lineTo(x1-6,yy+3.4);ctx.closePath();ctx.fill();}
+  ctx.restore();}
+const ctr=()=>proj(CEN);
+function outward(q,d){const c=ctr();const dx=q[0]-c[0],dy=q[1]-c[1],n=Math.hypot(dx,dy)||1;return[q[0]+dx/n*d,q[1]+dy/n*d];}
+function droite(a,b,col,name,k=1,alpha=1,w=3,ext=.55){if(k<=0||alpha<=0)return;const d=sub(b,a),m=lerp(a,b,.5),h=(.5+ext)*k;const p1=add(m,mul(d,-h)),p2=add(m,mul(d,h));stroke([p1,p2],col,w,null,alpha);
+  if(name&&k>.95){const q=proj(p2),r=proj(p1),dx=q[0]-r[0],dy=q[1]-r[1],n=Math.hypot(dx,dy)||1;lab(name,q[0]+dx/n*FS*1.5,q[1]+dy/n*FS*1.5,col,{italic:/^[a-z]$/.test(name),alpha});}}
+function arrow(a,b,col,name,alpha=1,w=3.4){if(alpha<=0)return;const p=proj(a),q=proj(b);const dx=q[0]-p[0],dy=q[1]-p[1],n=Math.hypot(dx,dy)||1,ux=dx/n,uy=dy/n,hl=Math.min(17,n*.4);
+  ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=w;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0]-ux*hl*.8,q[1]-uy*hl*.8);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.lineTo(q[0]-ux*hl-uy*hl*.45,q[1]-uy*hl+ux*hl*.45);ctx.lineTo(q[0]-ux*hl+uy*hl*.45,q[1]-uy*hl-ux*hl*.45);ctx.closePath();ctx.fill();ctx.restore();
+  if(name){const m=[(p[0]+q[0])/2,(p[1]+q[1])/2],c=ctr();let nx=-uy,ny=ux;if((m[0]-c[0])*nx+(m[1]-c[1])*ny<0){nx=-nx;ny=-ny;}lab(name,m[0]+nx*FS*1.2,m[1]+ny*FS*1.2,col,{italic:true,vec:true,size:1.15,alpha});}}
+function rightAngle(o,u,v,col,alpha=1,sz=.14){if(alpha<=0)return;const a=add(o,mul(u,sz)),c=add(o,mul(v,sz)),b=add(a,mul(v,sz));fill([o,a,b,c],col,.2*alpha);stroke([a,b,c],col,2.2,null,alpha);}
+function pt(p,col,name,alpha=1,dx=1.1,dy=-.7){if(alpha<=0)return;const q=proj(p);ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle=col;ctx.beginPath();ctx.arc(q[0],q[1],4.5,0,7);ctx.fill();ctx.restore();if(name)lab(name,q[0]+dx*FS,q[1]+dy*FS,col,{italic:true,alpha});}
+const quad=(c,e1,e2,a,b)=>[add(c,add(mul(e1,-a),mul(e2,-b))),add(c,add(mul(e1,a),mul(e2,-b))),add(c,add(mul(e1,a),mul(e2,b))),add(c,add(mul(e1,-a),mul(e2,b)))];
+function plane(cs,col,alpha=1,name,i=0){if(alpha<=0)return;fill(cs,col,.13*alpha);stroke([...cs,cs[0]],col,1.8,null,alpha);
+  if(name){const ps=cs.map(proj),cx=ps.reduce((s,p)=>s+p[0],0)/4,cy=ps.reduce((s,p)=>s+p[1],0)/4,q=ps[i],dx=q[0]-cx,dy=q[1]-cy,n=Math.hypot(dx,dy)||1;lab(name,q[0]+dx/n*FS*1.6,q[1]+dy/n*FS*1.6,col,{alpha});}}
+function readout(s,col,alpha=1){lab(s,W/2,FS*1.6,col,{size:1,alpha});}
+
+/* ---------- cube ABCDEFGH ---------- */
+const P={A:[0,0,0],B:[1,0,0],C:[1,1,0],D:[0,1,0],E:[0,0,1],F:[1,0,1],G:[1,1,1],H:[0,1,1]};
+const EDGES=['AB','BC','CD','DA','EF','FG','GH','HE','AE','BF','CG','DH'];
+const FACES=[['ABCD',[0,0,-1]],['EFGH',[0,0,1]],['ABFE',[0,-1,0]],['DCGH',[0,1,0]],['ADHE',[-1,0,0]],['BCGF',[1,0,0]]];
+function faceVis(f){const c=mul([...f[0]].map(k=>P[k]).reduce(add),.25);return dot(rot(f[1]),sub([0,-DIST,0],view(c)))>0;}
+function edgeHidden(e){return FACES.filter(f=>f[0].includes(e[0])&&f[0].includes(e[1])).every(f=>!faceVis(f));}
+function cube(){EDGES.forEach(e=>{const h=edgeHidden(e);stroke([P[e[0]],P[e[1]]],h?pal.mute:pal.ink,h?1.4:2,h?[6,6]:null);});}
+function names(hl={}){const c=proj([.5,.5,.5]);for(const k in P){const q=proj(P[k]),dx=q[0]-c[0],dy=q[1]-c[1],n=Math.hypot(dx,dy)||1;lab(k,q[0]+dx/n*FS,q[1]+dy/n*FS,hl[k]||pal.ink,{w:hl[k]?600:400});}}
+
+/* ---------- scènes : plans parallèles / perpendiculaires ---------- */
+const n1='<span class="v b">n<sub>1</sub></span>',n2='<span class="v r">n<sub>2</sub></span>',P1='<b class="b">𝒫<sub>1</sub></b>',P2='<b class="r">𝒫<sub>2</sub></b>';
+const SCENES=[
+{title:'Plans parallèles',cen:[0,0,.1],zoom:.85,yaw:.45,pitch:.42,steps:[
+ `Le plan ${P1} et un vecteur normal ${n1} à ce plan.`,
+ `Le plan ${P2}, parallèle à ${P1}, et un vecteur normal ${n2} à ${P2}.`,
+ `Faisons glisser ${n2} au pied de ${n1} : ils sont colinéaires.<br>${P1} ∥ ${P2} ⟺ ${n1} et ${n2} sont colinéaires.`,
+ `Inclinons ${P2} : ${n2} n’est plus colinéaire à ${n1}, et les plans ne sont plus parallèles (ils deviennent sécants).`
+],
+draw(s,t){
+ const c1=[-.35,-.25,-.45],c2=[.4,.3,.4];
+ const phi=s===3?.5*Math.sin(t*.6)**2:0,e1=[Math.cos(phi),0,Math.sin(phi)],nd=[-Math.sin(phi),0,Math.cos(phi)];
+ const b1=add(c1,[-.5,-.1,0]),b2=add(c2,add(mul(e1,.45),mul(Y,.15)));
+ plane(quad(c1,X,Y,.95,.6),pal.blue,s===0?ap(t,.6):1,'(𝒫₁)',0);
+ if(s>=1)plane(quad(c2,e1,Y,.95,.6),pal.red,s===1?ap(t,.7):1,'(𝒫₂)',3);
+ if(s===2){const k=ap(t,1.6,.4),o=lerp(b2,b1,k);stroke([b2,o],pal.red,1.6,[3,6],.5);arrow(o,add(o,mul(Z,.7)),pal.red,null,.75);}
+ arrow(b1,add(b1,mul(Z,.55)),pal.blue,'n₁',s===0?ap(t,.6,.5):1);
+ if(s>=1)arrow(b2,add(b2,mul(nd,.7)),pal.red,'n₂',s===1?ap(t,.6,.7):1);
+ if(s===3){const a=Math.round(phi*180/Math.PI);readout(a<1?'n₁ et n₂ colinéaires : 𝒫₁ ∥ 𝒫₂':`angle entre n₁ et n₂ : ${a}°  →  𝒫₁ et 𝒫₂ sécants`,a<1?pal.green:pal.ink);}
+}},
+{title:'Plans perpendiculaires',cen:[0,0,.15],zoom:.95,yaw:.55,pitch:.4,steps:[
+ `Le plan ${P1} et un vecteur normal ${n1}.`,
+ `Le plan ${P2} coupe ${P1} selon la droite Δ ; ${n2} est un vecteur normal à ${P2}.`,
+ `Faisons glisser ${n2} au pied de ${n1} : ils sont orthogonaux.<br>${P1} ⊥ ${P2} ⟺ ${n1} et ${n2} sont orthogonaux.`,
+ `Faisons tourner ${P2} autour de Δ : ${n2} tourne avec lui. Les plans ne sont perpendiculaires que lorsque ${n1} et ${n2} sont orthogonaux.`
+],
+draw(s,t){
+ const th=s===3?Math.PI/2+1.0*Math.sin(t*.55):Math.PI/2,w=[Math.cos(th),0,Math.sin(th)],nd=[Math.sin(th),0,-Math.cos(th)];
+ const b1=[.65,.4,0],b2=add(mul(Y,.35),mul(w,.55));
+ plane(quad([0,0,0],X,Y,1.15,.85),pal.blue,s===0?ap(t,.6):1,'(𝒫₁)',0);
+ if(s>=1){plane(quad([0,0,0],Y,w,.85,.9),pal.red,s===1?ap(t,.7):1,'(𝒫₂)',3);droite([0,-.85,0],[0,.85,0],pal.gray,'Δ',s===1?ap(t,1,.3):1,1,2,.12);}
+ arrow(b1,add(b1,mul(Z,.55)),pal.blue,'n₁',s===0?ap(t,.6,.5):1);
+ if(s>=1)arrow(b2,add(b2,mul(nd,.55)),pal.red,'n₂',s===1?ap(t,.6,.7):1);
+ if(s>=2){const k=s===2?ap(t,1.6,.4):1,o=lerp(b2,b1,k);if(s===2)stroke([b2,o],pal.red,1.6,[3,6],.5);arrow(o,add(o,mul(nd,.55)),pal.red,null,.75);
+  const ang=Math.acos(Math.max(-1,Math.min(1,dot(Z,nd))))*180/Math.PI,ok=Math.abs(ang-90)<2.5;
+  if(k>.98&&ok)rightAngle(b1,Z,nd,pal.green,1,.12);
+  if(s===3)readout(`angle entre n₁ et n₂ : ${Math.round(ang)}°`+(ok?'  →  𝒫₁ ⊥ 𝒫₂':''),ok?pal.green:pal.ink);}
+}},
+{title:'Attention : plans perpendiculaires et droites parallèles',cen:[0,0,.15],zoom:.95,yaw:.55,pitch:.4,steps:[
+ `${P1} et ${P2} sont perpendiculaires, sécants selon la droite Δ.`,
+ `<b class="g">(<i>d</i><sub>1</sub>)</b> est une droite de ${P1} parallèle à Δ, et <b class="vi">(<i>d</i><sub>2</sub>)</b> une droite de ${P2} parallèle à Δ.`,
+ `Donc <b class="g">(<i>d</i><sub>1</sub>)</b> ∥ <b class="vi">(<i>d</i><sub>2</sub>)</b> : <strong>deux plans perpendiculaires peuvent contenir des droites parallèles</strong>. Même en les déplaçant dans leurs plans, elles restent parallèles.`
+],
+draw(s,t){
+ plane(quad([0,0,0],X,Y,1.15,.85),pal.blue,1,'(𝒫₁)',0);plane(quad([0,0,0],Y,Z,.85,.9),pal.red,1,'(𝒫₂)',3);
+ droite([0,-.85,0],[0,.85,0],pal.gray,'Δ',1,1,2,.12);
+ if(s>=1){const a=s===2?1:0,x1=.65+.3*a*Math.sin(t*.8),z2=.5+.3*a*Math.sin(t*.8+1.3);
+  droite([x1,.85,0],[x1,-.85,0],pal.green,'(d₁)',s===1?ap(t,1):1,1,3,.08);
+  droite([0,-.85,z2],[0,.85,z2],pal.violet,'(d₂)',s===1?ap(t,1,.4):1,1,3,.08);
+  if(s===2){arrow([x1,-.3,0],[x1,.3,0],pal.green,null);arrow([0,-.3,z2],[0,.3,z2],pal.violet,null);}}
+}},
+{title:'Attention : perpendiculaires à un même plan',steps:[
+ 'Dans le cube <i>ABCDEFGH</i>, considérons le plan <b class="o">(ABC)</b>. Le vecteur <span class="v o">AE</span> lui est normal.',
+ 'Le plan <b class="b">(ABF)</b> est perpendiculaire à <b class="o">(ABC)</b> : son vecteur normal <span class="v b">AD</span> est orthogonal à <span class="v o">AE</span>.',
+ 'Le plan <b class="r">(BCG)</b> est lui aussi perpendiculaire à <b class="o">(ABC)</b> : son vecteur normal <span class="v r">AB</span> est orthogonal à <span class="v o">AE</span>.',
+ 'Pourtant <b class="b">(ABF)</b> et <b class="r">(BCG)</b> ne sont <strong>pas parallèles</strong> : ils sont sécants selon la droite <b class="vi">(BF)</b> (et même perpendiculaires !).',
+ 'Plus généralement, <strong>tout plan contenant <b class="vi">(BF)</b></strong> est perpendiculaire à <b class="o">(ABC)</b> : il y en a une infinité, deux à deux sécants.'
+],
+draw(s,t){const{A,B,C,D,E,F,G}=P;
+ const fo=s===4?1-.8*ap(t,.6):1;
+ fill([A,B,C,D],pal.gold,.2*(s===0?ap(t,.7):1));
+ if(s>=1)fill([A,B,F,E],pal.blue,.17*(s===1?ap(t,.7):1)*fo);
+ if(s>=2)fill([B,C,G,F],pal.red,.17*(s===2?ap(t,.7):1)*fo);
+ if(s===4){const ph=t*.5,h=[Math.cos(ph),Math.sin(ph),0];plane(quad(add(B,[0,0,.5]),h,Z,.85,.7),pal.violet,ap(t,.6));}
+ cube();
+ if(s<=2){arrow(A,E,pal.gold,null,s===0?ap(t,.5,.5):1,4);
+  if(s===1){arrow(A,D,pal.blue,null,ap(t,.5,.6),4);rightAngle(A,Z,Y,pal.blue,ap(t,.5,1.1));}
+  if(s===2){arrow(A,B,pal.red,null,ap(t,.5,.6),4);rightAngle(A,Z,X,pal.red,ap(t,.5,1.1));}}
+ if(s===3){const pu=.5+.5*Math.sin(t*4);droite(B,F,pal.violet,'(BF)',ap(t,1),1,3+2*pu,.45);}
+ if(s===4)droite(B,F,pal.violet,'(BF)',1,1,3.4,.45);
+ names(s>=3?{B:pal.violet,F:pal.violet}:{});
+}}
+];
+
+/* ---------- état et interface ---------- */
+let sc=0,st=0,t0=performance.now(),last=t0,playing=false,drag=null,rotT=0;
+let autoRot=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cap=$('#cap'),dots=$('#dots'),tabsEl=$('#tabs');
+tabsEl.innerHTML=SCENES.map((s,i)=>`<button role="tab" data-s="${i}">${i+1}. ${s.title}</button>`).join('');
+const tabs=[...tabsEl.children];
+function setView(){const S=SCENES[sc];yaw=S.yaw??.5;pitch=S.pitch??.38;rotT=0;}
+function ui(){const n=SCENES[sc].steps.length;cap.innerHTML=SCENES[sc].steps[st];$('#count').textContent=`Étape ${st+1} / ${n}`;
+ dots.innerHTML=SCENES[sc].steps.map((_,i)=>`<button data-i="${i}" aria-label="Étape ${i+1}"${i===st?' aria-current="step"':''}>${i+1}</button>`).join('');
+ tabs.forEach((b,i)=>b.setAttribute('aria-selected',i===sc));
+ $('#prev').disabled=sc===0&&st===0;$('#next').disabled=sc===SCENES.length-1&&st===n-1&&!playing;
+ $('#play').setAttribute('aria-pressed',playing);$('#play').textContent=playing?'Pause':'Lecture auto';$('#rot').setAttribute('aria-pressed',autoRot);}
+function go(s,i){if(s!==sc){sc=s;setView();}st=i;t0=performance.now();ui();}
+function next(auto){const n=SCENES[sc].steps.length;if(st<n-1)go(sc,st+1);else if(auto)go((sc+1)%SCENES.length,0);else if(sc<SCENES.length-1)go(sc+1,0);}
+function prev(){if(st>0)go(sc,st-1);else if(sc>0)go(sc-1,SCENES[sc-1].steps.length-1);}
+$('#next').addEventListener('click',()=>next(false));
+$('#prev').addEventListener('click',prev);
+dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(sc,+b.dataset.i);});
+tabs.forEach((b,i)=>b.addEventListener('click',()=>go(i,0)));
+$('#play').addEventListener('click',()=>{playing=!playing;t0=performance.now();ui();});
+$('#rot').addEventListener('click',()=>{autoRot=!autoRot;ui();});
+$('#reset').addEventListener('click',setView);
+$('#fs').addEventListener('click',()=>{try{const d=document;if(d.fullscreenElement)d.exitFullscreen();else{const r=d.documentElement.requestFullscreen();if(r&&r.catch)r.catch(()=>{});}}catch(e){}});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();next(false);}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev();}});
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId);cv.classList.add('drag');if(autoRot){autoRot=false;ui();}});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const S=SCENES[sc];yaw+=(e.clientX-drag.x)*.008;pitch=Math.max(S.pmin??-1.3,Math.min(1.3,pitch+(e.clientY-drag.y)*.008));drag={x:e.clientX,y:e.clientY};});
+const release=()=>{drag=null;cv.classList.remove('drag');};
+cv.addEventListener('pointerup',release);cv.addEventListener('pointercancel',release);
+
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(autoRot&&!drag){rotT+=dt;yaw+=.17*Math.cos(rotT*.32)*dt;}
+ if(playing&&(now-t0)/1000>(SCENES[sc].dur||8))next(true);
+ const S=SCENES[sc];CEN=S.cen||[.5,.5,.5];ZOOM=S.zoom||1;
+ pal=isDark()?DARK:LIGHT;FS=Math.max(15,Math.min(24,Math.min(W,H)/28));
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ S.draw(st,(performance.now()-t0)/1000);
+ requestAnimationFrame(frame);}
+setView();ui();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

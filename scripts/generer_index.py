@@ -114,12 +114,14 @@ def bouton(libelle, liens, direct=True):
             f'<ul>{items}</ul></details>')
 
 
-def fichiers(racine, dossier, motif):
-    """[(titre, adresse relative)] des fichiers déposés dans un chapitre."""
+def fichiers(racine, dossier, motif, noms={}):
+    """[(titre, adresse relative)] des fichiers déposés dans un chapitre.
+
+    noms : {nom de fichier: titre affiché}, sinon la balise <title> est utilisée."""
     liens = []
     for f in sorted((racine / dossier).glob(motif)):
-        titre = None
-        if f.suffix == ".html":
+        titre = noms.get(f.name)
+        if not titre and f.suffix == ".html":
             m = re.search(r"<title[^>]*>(.*?)</title>",
                           f.read_text(encoding="utf-8", errors="replace"), re.I | re.S)
             titre = m and " ".join(html.unescape(m.group(1)).split())
@@ -144,7 +146,7 @@ def deroule(niveau, racine, depots):
             ("Exercices", fichiers(racine, d, "exercices.pdf")),
             ("QCM", [(q.get("nom") or par_nom[q["depot"]]["titre"], par_nom[q["depot"]]["url"])
                      for q in qcm if q["depot"] in par_nom], False),
-            ("Animations du cours", fichiers(racine, d, "animations/*.html")),
+            ("Animations du cours", fichiers(racine, d, "animations/*.html", c.get("noms", {}))),
         ]
         suite = ' class="suite"' if numero > VISIBLES else ""
         blocs.append(

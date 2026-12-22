@@ -50,7 +50,12 @@
           "depot": "qcm-espace",
           "nom": "QCM interrogation 5 (géométrie)"
         }
-      ]
+      ],
+      "noms": {
+        "06-exercice-1.html": "Exercice 1 : produits scalaires dans le cube",
+        "07-exercice-5.html": "Exercice 5 : le cube animé",
+        "08-exercice-13.html": "Exercice 13 : la pyramide FBGI"
+      }
     },
     {
       "dossier": "08-logarithme",

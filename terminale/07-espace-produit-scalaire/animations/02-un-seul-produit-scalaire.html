@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Un seul produit scalaire ne suffit pas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calme, précis, une planche de cours projetée au tableau
+   IDEA: une planche de géométrie dans l'espace, comme dans le poly
+   PICTURE: la scène 3D animée (plan, u, v, n qui tourne autour de u), grande
+   COLOUR and TYPE: blanc, encre, bordeaux pour u et v, bleu de Prusse pour le cercle ; Literata
+   LAYOUT: titre, figure large à gauche, lecture des produits scalaires à droite ; empilé sur mobile */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e9ebf1);--mute:light-dark(#5b6170,#9aa1b2);
+--line:light-dark(#d9dce3,#2a303b);--plane:light-dark(rgba(16,19,26,.05),rgba(233,235,241,.06));
+--bord:light-dark(#8b1a3a,#ec6a8c);--pru:light-dark(#0b4f8a,#79b8ff);--ok:light-dark(#1f7a3a,#5fd38a);
+--panel:light-dark(#f6f7f9,#161a22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Literata,Georgia,serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1280px;margin:auto}
+h1{font-size:clamp(28px,3.6vw,44px);line-height:1.08;font-weight:600;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start}
+.fig{position:relative;height:min(64vh,620px);min-height:340px;border:1px solid var(--line);border-radius:10px;background:var(--bg);touch-action:none;cursor:grab}
+.fig:active{cursor:grabbing}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.hint{position:absolute;left:12px;bottom:8px;font-size:13px;color:var(--mute);pointer-events:none}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.row:last-of-type{border-bottom:0}
+.big{font-size:24px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.calc{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.vec{position:relative;font-style:italic;display:inline-block;padding:0 .05em}
+.vec::after{content:"";position:absolute;left:10%;right:0;top:-.08em;height:.32em;
+background:linear-gradient(currentColor,currentColor) 0 50%/88% 1.3px no-repeat}
+.vec::before{content:"";position:absolute;right:-.06em;top:-.08em;border-left:.28em solid currentColor;border-top:.16em solid transparent;border-bottom:.16em solid transparent}
+.u{color:var(--bord)}.n{color:var(--ink)}
+.good{color:var(--ok)}.bad{color:var(--bord)}
+.verdict{margin-top:14px;padding:12px 14px;border-radius:8px;font-weight:600;line-height:1.35;border:1.5px solid currentColor}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+button{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--pru);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--bord);height:44px}
+label.chk{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px;cursor:pointer}
+label.chk input{width:20px;height:20px;accent-color:var(--pru)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:10px}
+.sw{display:inline-block;width:26px;height:0;border-top:2px dashed var(--pru);vertical-align:middle;margin-right:6px}
+.expl{max-width:72ch;margin-top:22px}
+.expl p{margin:.5em 0}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.fig{height:58vh}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>Un seul produit scalaire nul ne suffit pas</h1>
+  <p class="sub">Le vecteur <span class="vec n">n</span> vérifie en permanence <span class="vec n">n</span>&#8202;·&#8202;<span class="vec u">u</span>&nbsp;=&nbsp;0, et pourtant il n’est presque jamais orthogonal au plan&nbsp;𝒫.</p>
+
+  <div class="grid">
+    <div>
+      <div class="fig" id="fig"><svg id="s" role="img" aria-label="Plan, vecteurs u et v, et vecteur n tournant autour de u"></svg>
+        <div class="hint">Faire glisser pour tourner la vue</div></div>
+    </div>
+
+    <div class="panel" aria-live="polite">
+      <div class="row"><span><span class="vec n">n</span>&#8202;·&#8202;<span class="vec u">u</span></span><span class="big good" id="nu">0</span></div>
+      <div class="calc" id="nuCalc"></div>
+      <div class="row"><span><span class="vec n">n</span>&#8202;·&#8202;<span class="vec u">v</span></span><span class="big" id="nv">0</span></div>
+      <div class="calc" id="nvCalc"></div>
+      <div class="row"><span>Angle entre <span class="vec n">n</span> et 𝒫</span><span class="big" id="ang">90°</span></div>
+      <div class="verdict" id="verdict"></div>
+
+      <input type="range" id="th" min="0" max="359" step="1" value="40" aria-label="Position de n autour de u">
+      <div class="ctrl">
+        <button class="main" id="play">Pause</button>
+        <button id="goN"><span class="vec n">n</span> normal</button>
+        <button id="goIn"><span class="vec n">n</span> couché dans 𝒫</button>
+        <button id="fs">Plein écran</button>
+      </div>
+      <label class="chk"><input type="checkbox" id="slow" checked> Marquer une pause quand <span class="vec n">n</span>&nbsp;est normal</label>
+    </div>
+  </div>
+
+  <div class="expl">
+    <p>Les vecteurs orthogonaux à <span class="vec u">u</span> ne forment pas une seule direction mais tout un plan. La condition <span class="vec n">n</span>&#8202;·&#8202;<span class="vec u">u</span>&nbsp;=&nbsp;0 laisse donc <span class="vec n">n</span> tourner librement autour de <span class="vec u">u</span>&nbsp;: il peut pencher, et même se coucher dans le plan&nbsp;𝒫.</p>
+    <p>C’est la seconde condition <span class="vec n">n</span>&#8202;·&#8202;<span class="vec u">v</span>&nbsp;=&nbsp;0 qui bloque la rotation&nbsp;: elle n’est réalisée que lorsque <span class="vec n">n</span> est perpendiculaire à 𝒫.</p>
+  </div>
+</div>
+
+<script>
+{
+const s=document.getElementById('s'),fig=document.getElementById('fig');
+const $=id=>document.getElementById(id);
+const r5=Math.sqrt(5);
+const U=[2,1,0],V=[1.4,-1.2,0],K=[0,0,1],E2=[1/r5,-2/r5,0],L=2;
+let th=40,az=-0.1,el=0.5,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,hold=0,last=0;
+const fmt=x=>{let t=(Math.abs(x)<0.005?0:x).toFixed(2).replace('.',',');return t.replace('-','−')};
+const pf=x=>{const t=fmt(x);return t[0]==='−'?'('+t+')':t};
+const nVec=d=>{const t=d*Math.PI/180,c=Math.cos(t),si=Math.sin(t);return[L*(c*K[0]+si*E2[0]),L*(c*K[1]+si*E2[1]),L*(c*K[2]+si*E2[2])]};
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+function proj(p,W,H,sc){
+  const ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);
+  const px=p[0]*ca-p[1]*sa, py=p[0]*sa+p[1]*ca;
+  return[W/2+sc*px, H*0.55-sc*(p[2]*ce+py*se)];
+}
+function arrow(a,b,col,w,dash){
+  const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l,h=Math.min(14,l*0.35);
+  const bx=b[0]-ux*h*0.8,by=b[1]-uy*h*0.8;
+  const p1=[b[0]-ux*h-uy*h*0.42,b[1]-uy*h+ux*h*0.42],p2=[b[0]-ux*h+uy*h*0.42,b[1]-uy*h-ux*h*0.42];
+  return `<line x1="${a[0]}" y1="${a[1]}" x2="${bx}" y2="${by}" stroke="${col}" stroke-width="${w}" ${dash?'stroke-dasharray="6 5"':''} stroke-linecap="round"/>`+
+  `<path d="M${b[0]},${b[1]}L${p1[0]},${p1[1]}L${p2[0]},${p2[1]}Z" fill="${col}"/>`;
+}
+function lab(p,txt,col){
+  const [x,y]=p;
+  return `<g fill="${col}" stroke="none"><text x="${x}" y="${y}" font-family="Literata,Georgia,serif" font-style="italic" font-size="22" text-anchor="middle">${txt}</text>`+
+  `<line x1="${x-6}" y1="${y-19}" x2="${x+6}" y2="${y-19}" stroke="${col}" stroke-width="1.4"/><path d="M${x+8},${y-19}l-5,-3v6z"/></g>`;
+}
+const offP=(a,b)=>{let dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;let px=-dy/l,py=dx/l;if(px<0){px=-px;py=-py}return[b[0]+px*20-dx/l*6,b[1]+py*20+8]};
+const off=(a,b,k)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return[b[0]+dx/l*k,b[1]+dy/l*k+7]};
+
+function draw(){
+  const W=s.clientWidth,H=s.clientHeight; if(!W||!H)return;
+  const sc=Math.min(W*0.8,H)/6.4, P=p=>proj(p,W,H,sc);
+  const ink=css('--ink'),bord=css('--bord'),pru=css('--pru'),plane=css('--plane'),mute=css('--mute'),ok=css('--ok');
+  const n=nVec(th), O=P([0,0,0]);
+  const nv=dot(n,V), normal=Math.abs(nv)<0.02;
+  let g='';
+  // plan P
+  const c=[[-3,-2.6,0],[3,-2.6,0],[3,2.6,0],[-3,2.6,0]].map(P);
+  g+=`<path d="M${c.map(q=>q.join(',')).join('L')}Z" fill="${plane}" stroke="${ink}" stroke-width="1.6"/>`;
+  g+=`<text x="${c[2][0]-10}" y="${c[2][1]+24}" font-family="Literata,serif" font-size="20" fill="${mute}" text-anchor="end">𝒫</text>`;
+  // projeté du bout de n sur P
+  const T=P(n),F=P([n[0],n[1],0]);
+  if(!normal){g+=`<line x1="${T[0]}" y1="${T[1]}" x2="${F[0]}" y2="${F[1]}" stroke="${mute}" stroke-width="1.2" stroke-dasharray="2 4"/><line x1="${O[0]}" y1="${O[1]}" x2="${F[0]}" y2="${F[1]}" stroke="${mute}" stroke-width="1.2" stroke-dasharray="2 4"/>`}
+  // u et v
+  const Uu=P(U),Vv=P(V);
+  g+=arrow(O,Uu,bord,2.6)+arrow(O,Vv,bord,2.6);
+  // angle droit entre n et u (toujours)
+  const k=0.28,un=U.map(x=>x/r5),nn=n.map(x=>x/L);
+  const a1=P(un.map(x=>x*k)),a2=P(un.map((x,i)=>(x+nn[i])*k)),a3=P(nn.map(x=>x*k));
+  g+=`<path d="M${a1}L${a2}L${a3}" fill="none" stroke="${ok}" stroke-width="1.8"/>`;
+  if(normal){const vn=V.map(x=>x/Math.hypot(...V));const b1=P(vn.map(x=>x*k)),b2=P(vn.map((x,i)=>(x+nn[i])*k));g+=`<path d="M${b1}L${b2}L${a3}" fill="none" stroke="${ok}" stroke-width="1.8"/>`}
+  // direction de n (droite en pointillés)
+  const D1=P(n.map(x=>x*1.7)),D2=P(n.map(x=>-x*1.7));
+  g+=`<line x1="${D2[0]}" y1="${D2[1]}" x2="${D1[0]}" y2="${D1[1]}" stroke="${normal?ok:ink}" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="7 6"/>`;
+  // n
+  g+=arrow(O,T,normal?ok:ink,3.2,n[2]<-0.01);
+  g+=lab(off(O,Uu,18),'u',bord)+lab(off(O,Vv,18),'v',bord)+lab(offP(O,T),'n',normal?ok:ink);
+  g+=`<circle cx="${O[0]}" cy="${O[1]}" r="3.2" fill="${ink}"/>`;
+  s.innerHTML=g;
+  // panneau
+  const nu=dot(n,U);
+  $('nu').textContent=fmt(nu);
+  $('nuCalc').textContent=`2 × ${pf(n[0])} + 1 × ${pf(n[1])} + 0 × ${pf(n[2])}`;
+  $('nv').textContent=fmt(nv);$('nv').className='big '+(normal?'good':'bad');
+  $('nvCalc').textContent=`1,4 × ${pf(n[0])} + (−1,2) × ${pf(n[1])} + 0 × ${pf(n[2])}`;
+  const ang=Math.asin(Math.min(1,Math.abs(n[2])/L))*180/Math.PI;
+  $('ang').textContent=Math.round(ang)+'°';
+  const vd=$('verdict');
+  if(normal){vd.className='verdict good';vd.innerHTML='<span class="vec n">n</span>&#8202;·&#8202;<span class="vec u">u</span> = 0 et <span class="vec n">n</span>&#8202;·&#8202;<span class="vec u">v</span> = 0 : <span class="vec n">n</span> est orthogonal au plan 𝒫.'}
+  else{vd.className='verdict bad';vd.innerHTML='<span class="vec n">n</span>&#8202;·&#8202;<span class="vec u">u</span> = 0 mais <span class="vec n">n</span>&#8202;·&#8202;<span class="vec u">v</span> ≠ 0 : <span class="vec n">n</span> n’est pas orthogonal au plan 𝒫'+(ang<1.5?' — il est même dans le plan !':'.')}
+}
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+function tick(t){
+  const dt=Math.min(0.05,(t-(last||t))/1000);last=t;
+  if(playing){
+    if(hold>0){hold-=dt}else{
+      const prev=th;th=(th+dt*32)%360;
+      if($('slow').checked&&(Math.floor(prev/180)!==Math.floor(th/180)||th<prev)){th=Math.round(th/180)*180%360;hold=1.6}
+    }
+    $('th').value=Math.round(th);draw();
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+const setPlay=p=>{playing=p;$('play').textContent=p?'Pause':'Lecture'};
+setPlay(playing);
+$('play').onclick=()=>setPlay(!playing);
+$('th').oninput=e=>{setPlay(false);th=+e.target.value;draw()};
+$('goN').onclick=()=>{setPlay(false);th=0;$('th').value=0;draw()};
+$('goIn').onclick=()=>{setPlay(false);th=90;$('th').value=90;draw()};
+$('fs').onclick=()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p&&p.catch&&p.catch(()=>{})}catch(e){}};
+
+let drag=null;
+fig.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];fig.setPointerCapture(e.pointerId)});
+fig.addEventListener('pointermove',e=>{if(!drag)return;az-=(e.clientX-drag[0])*0.008;el=Math.max(-0.2,Math.min(1.35,el+(e.clientY-drag[1])*0.006));drag=[e.clientX,e.clientY];draw()});
+fig.addEventListener('pointerup',()=>drag=null);fig.addEventListener('pointercancel',()=>drag=null);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+draw();
+}
+</script>
+</body>
+</html>

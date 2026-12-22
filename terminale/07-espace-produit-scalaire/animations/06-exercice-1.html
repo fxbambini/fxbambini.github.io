@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produits scalaires dans le cube</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a lesson projected in class: calm, legible, exact
+   IDEA the figure of the exercise sheet, drawn with coloured felt pens on the board
+   PICTURE the cube in cavalier view, vectors growing, sliding and projecting step by step
+   COLOUR white ground, black ink, red = 1st vector, blue = 2nd vector, green = projections, yellow tint for planes
+   TYPE Atkinson Hyperlegible for text, MathJax for formulas
+   LAYOUT laptop: cube left (wide), calculation and commentary right; phone: tabs, cube, controls, calculation */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#16181d,#eceef2);--muted:light-dark(#5b616d,#a3aab8);--rule:light-dark(#dfe2e8,#2a2f39);--edge:light-dark(#2a2d33,#c9ced8);--red:light-dark(#d63a22,#ff6b52);--blue:light-dark(#1f4fd8,#7d9eff);--green:light-dark(#0c8a50,#3bd18c);--yel:light-dark(#f2b400,#f5c542);--soft:light-dark(#fff6d6,#2a2410)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1280px;margin:0 auto;padding:clamp(16px,3vw,36px) max(4vw,16px) 40px}
+h1{font-size:clamp(28px,3.6vw,42px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.lead{margin:0 0 18px;color:var(--muted);max-width:70ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.tabs button{font:inherit;font-size:16px;min-height:46px;padding:6px 14px;border:1.5px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:8px}
+.tabs button b{font-size:15px}
+.tabs button:hover{border-color:var(--muted)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.main{display:grid;gap:clamp(18px,3vw,40px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.fig{position:relative;min-height:clamp(340px,52vw,560px);border:1px solid var(--rule);border-radius:14px;touch-action:none;cursor:grab}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{font:italic 19px "Times New Roman",Times,serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.reset{position:absolute;right:10px;top:10px;font:inherit;font-size:14px;min-height:40px;padding:4px 12px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.reset[hidden]{display:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 2px 0;font-size:14px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:22px;height:4px;border-radius:2px;display:inline-block}
+.panel{display:flex;flex-direction:column;gap:16px}
+.chainbox{overflow-x:auto;padding:4px 2px}
+.chain{display:grid;grid-template-columns:max-content max-content;column-gap:.3em;row-gap:10px;font-size:clamp(16px,1.7vw,20px);align-items:center}
+.chain .l{justify-self:end}
+.chain .rr{padding:3px 8px;border-radius:8px;transition:opacity .45s,background .45s}
+.chain .rr.off{opacity:0;visibility:hidden}
+.chain .rr.cur{background:var(--soft)}
+.chain .r,.legend .r{color:var(--red)}
+.chain .b{color:var(--blue)}
+.chain .g{color:var(--green)}
+.chain g.r,.chain g.b,.chain g.g{fill:currentColor;stroke:currentColor}
+.chain g.t1,.chain g.t2,.chain g.t3,.chain g.t4{transition:opacity .4s}
+.focus g.t1,.focus g.t2,.focus g.t3,.focus g.t4{opacity:.25}
+.focus g.hl{opacity:1}
+.note{border-top:1px solid var(--rule);padding-top:14px;min-height:7.5em}
+.note p{margin:0;max-width:62ch}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.ctrl button{font:inherit;font-size:16px;min-height:46px;min-width:46px;padding:6px 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.ctrl button.pri{background:var(--ink);color:var(--bg)}
+.ctrl button:disabled{opacity:.35;cursor:default}
+.count{font-size:15px;color:var(--muted);white-space:nowrap;margin-left:auto}
+.dots{display:flex;flex-wrap:wrap;gap:6px}
+.dots button{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--muted);background:transparent;padding:0;cursor:pointer;font-size:12px;color:var(--muted);font-family:inherit}
+.dots button.done{background:var(--muted);color:var(--bg)}
+.dots button.now{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.foot{margin-top:28px;font-size:14px;color:var(--muted)}
+mjx-container{margin:0!important}
+@media(max-width:600px){.ctrl{position:sticky;bottom:0;background:var(--bg);padding:8px 0;border-top:1px solid var(--rule);z-index:2}.panel{gap:12px}}
+</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],macros:{vv:['\\overrightarrow{#1}',1]}},svg:{fontCache:'none'},startup:{typeset:false,ready:()=>{MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>window.__mjok&&window.__mjok())}}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js" async></script>
+</head>
+<body>
+<div class="wrap">
+<h1>Produits scalaires dans le cube</h1>
+<p class="lead" id="lead">Cube d'arête \(a>0\) ; \(I\) est le milieu de \([EH]\) et \(J\) le centre de la face \(CDHG\). Chaque produit scalaire est calculé pas à pas en décomposant sur les arêtes du cube.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="main">
+<div>
+<div class="fig" id="fig"><svg id="svg" aria-label="Cube ABCDEFGH en perspective cavalière"></svg><button class="reset" id="reset" hidden>Vue de l'énoncé</button></div>
+<div class="legend"><span><i style="background:var(--red)"></i>premier vecteur et ses morceaux</span><span><i style="background:var(--blue)"></i>second vecteur et ses morceaux</span><span><i style="background:var(--green)"></i>projections, translations</span><span>Faire glisser pour tourner le cube</span></div>
+</div>
+<div class="panel">
+<div class="chainbox"><div class="chain" id="chain"></div></div>
+<div class="note" id="note"></div>
+<div class="dots" id="dots"></div>
+<div class="ctrl">
+<button id="prev" aria-label="Étape précédente">←</button>
+<button id="next" class="pri">Étape suivante →</button>
+<button id="play">Lecture auto</button>
+<span class="count" id="count"></span>
+</div>
+</div>
+</div>
+<p class="foot">Flèches du clavier : étape précédente / suivante. Touches 1 à 5 : changer de question.</p>
+</div>
+<script>
+{
+const X=String.raw;
+const P={A:[0,1,0],B:[0,0,0],C:[1,0,0],D:[1,1,0],E:[0,1,1],F:[0,0,1],G:[1,0,1],H:[1,1,1],I:[.5,1,1],J:[1,.5,.5],K:[1,.5,1],L:[1,0,.5]};
+const R=v=>X`\class{r}{\vv{${v}}}`,B=v=>X`\class{b}{\vv{${v}}}`,G=v=>X`\class{g}{\vv{${v}}}`;
+const T=(n,t)=>X`\class{t${n}}{${t}}`,D=(a,b)=>a+X`\cdot `+b;
+const V=(id,a,b,c,o={})=>({t:'v',id,p:[a,b],c,...o});
+const S=(id,a,b,c)=>({t:'s',id,p:[a,b],c});
+const F=(id,pts)=>({t:'f',id,p:pts});
+const RA=(id,at,u,v)=>({t:'ra',id,at,u,v});
+const Pt=n=>({t:'p',id:'pt'+n,p:[n],label:n});
+const dim=o=>({...o,dim:1});
+
+const Q=[];
+{ // Question 1
+const u=V('u','F','I','r'),v=V('v','F','H','b'),r1=V('r1','F','E','r',{off:-4}),r2=V('r2','E','I','r',{off:-4,d:450}),b1=V('b1','F','E','b',{off:4}),b2=V('b2','E','H','b',{off:4,d:450}),ra=RA('ra','E','F','H');
+Q.push({tab:X`\vv{FI}\cdot\vv{FH}`,lhs:D(R('FI'),B('FH')),lines:[
+X`=\left(${R('FE')}+${R('EI')}\right)\cdot\left(${B('FE')}+${B('EH')}\right)`,
+X`=${T(1,D(R('FE'),B('FE')))}+${T(2,D(R('FE'),B('EH')))}+${T(3,D(R('EI'),B('FE')))}+${T(4,D(R('EI'),B('EH')))}`,
+X`=${T(1,'a^2')}+${T(2,'0')}+${T(3,'0')}+${T(4,X`\frac12a^2`)}`,
+X`=\boxed{\frac32a^2}`],steps:[
+{f:0,n:X`On cherche \(\vv{FI}\cdot\vv{FH}\). Aucun de ces deux vecteurs n'est porté par une arête du cube : on va les décomposer sur les arêtes avec la relation de Chasles.`,s:[u,v]},
+{f:0,n:X`Relation de Chasles en passant par \(E\) : \(\vv{FI}=\vv{FE}+\vv{EI}\). Le vecteur \(\vv{EI}\) est porté par l'arête \([EH]\).`,s:[dim(u),dim(v),r1,r2]},
+{f:1,n:X`De même, en passant par \(E\) : \(\vv{FH}=\vv{FE}+\vv{EH}\).`,s:[dim(u),dim(v),r1,r2,b1,b2]},
+{f:2,n:X`On développe : on obtient quatre produits scalaires, chacun entre deux vecteurs portés par des arêtes. On les calcule un par un.`,s:[r1,r2,b1,b2]},
+{f:2,hl:{l:[1],t:[1]},n:X`\(\vv{FE}\cdot\vv{FE}=FE^2=a^2\).`,s:[r1,b1,dim(r2),dim(b2)]},
+{f:2,hl:{l:[1],t:[2]},n:X`\((FE)\perp(EH)\) car \(EFGH\) est un carré, donc \(\vv{FE}\cdot\vv{EH}=0\).`,s:[r1,b2,dim(r2),dim(b1),ra]},
+{f:2,hl:{l:[1],t:[3]},n:X`\(I\in[EH]\), donc \((EI)\perp(FE)\) pour la même raison : \(\vv{EI}\cdot\vv{FE}=0\).`,s:[r2,b1,dim(r1),dim(b2),ra]},
+{f:2,hl:{l:[1],t:[4]},n:X`\(\vv{EI}\) et \(\vv{EH}\) sont colinéaires et de même sens, donc \(\vv{EI}\cdot\vv{EH}=EI\times EH=\frac a2\times a=\frac12a^2\).`,s:[r2,b2,dim(r1),dim(b1)]},
+{f:3,n:X`On remplace chaque produit scalaire par sa valeur.`,s:[r1,r2,b1,b2]},
+{f:4,n:X`Conclusion : \(\vv{FI}\cdot\vv{FH}=\frac32a^2\).`,s:[u,v]}]});
+}
+{ // Question 2
+const u=V('u','I','G','r'),v=V('v','I','H','b',{off:4}),pl=S('pl','G','H','g'),ra=RA('ra','H','G','I'),p=V('p','I','H','g',{start:['I','G'],off:-4});
+Q.push({tab:X`\vv{IG}\cdot\vv{IH}`,lhs:D(R('IG'),B('IH')),lines:[
+X`=${D(G('IH'),B('IH'))}`,X`=IH^2=\left(\frac a2\right)^2`,X`=\boxed{\frac{a^2}4}`],steps:[
+{f:0,n:X`On cherche \(\vv{IG}\cdot\vv{IH}\). Ici, plutôt que de décomposer, on projette orthogonalement \(G\) sur la droite \((IH)\).`,s:[u,v]},
+{f:0,n:X`\((GH)\perp(EH)\) car \(EFGH\) est un carré : \(H\) est donc le projeté orthogonal de \(G\) sur \((IH)\).`,s:[u,v,pl,ra]},
+{f:1,n:X`On remplace \(\vv{IG}\) par son projeté \(\vv{IH}\) : \(\vv{IG}\cdot\vv{IH}=\vv{IH}\cdot\vv{IH}\). C'est aussi la décomposition \(\vv{IG}=\vv{IH}+\vv{HG}\) avec \(\vv{HG}\cdot\vv{IH}=0\).`,s:[dim(u),v,pl,ra,p]},
+{f:2,n:X`\(I\) est le milieu de \([EH]\), donc \(IH=\frac a2\).`,s:[v,p]},
+{f:3,n:X`Conclusion : \(\vv{IG}\cdot\vv{IH}=\frac{a^2}4\).`,s:[u,v]}]});
+}
+{ // Question 3
+const u=V('u','B','J','r'),v=V('v','E','J','b'),fc=F('fc',['C','D','H','G']),r1=V('r1','B','C','r'),r2=V('r2','C','J','r',{d:450,off:-4}),b1=V('b1','E','H','b'),b2=V('b2','H','J','b',{d:450,off:4});
+Q.push({tab:X`\vv{BJ}\cdot\vv{EJ}`,lhs:D(R('BJ'),B('EJ')),lines:[
+X`=\left(${R('BC')}+${R('CJ')}\right)\cdot\left(${B('EH')}+${B('HJ')}\right)`,
+X`=${T(1,D(R('BC'),B('EH')))}+${T(2,D(R('BC'),B('HJ')))}+${T(3,D(R('CJ'),B('EH')))}+${T(4,D(R('CJ'),B('HJ')))}`,
+X`=${T(1,'a^2')}+${T(2,'0')}+${T(3,'0')}${T(4,X`-\frac{a\sqrt2}2\times\frac{a\sqrt2}2`)}`,
+X`=a^2-\frac12a^2`,X`=\boxed{\frac12a^2}`],steps:[
+{f:0,n:X`On cherche \(\vv{BJ}\cdot\vv{EJ}\). \(J\), centre du carré \(CDHG\), est le milieu de ses diagonales \([CH]\) et \([DG]\).`,s:[u,v,fc]},
+{f:0,n:X`Chasles en passant par \(C\) : \(\vv{BJ}=\vv{BC}+\vv{CJ}\), avec \(\vv{CJ}\) porté par la diagonale \([CH]\).`,s:[dim(u),dim(v),r1,r2]},
+{f:1,n:X`Chasles en passant par \(H\) : \(\vv{EJ}=\vv{EH}+\vv{HJ}\).`,s:[dim(u),dim(v),r1,r2,b1,b2]},
+{f:2,n:X`On développe : quatre produits scalaires à calculer.`,s:[r1,r2,b1,b2]},
+{f:2,hl:{l:[1],t:[1]},n:X`\(\vv{EH}=\vv{BC}\) (\(BCHE\) est un rectangle) : on fait glisser \(\vv{EH}\) sur \(\vv{BC}\). Donc \(\vv{BC}\cdot\vv{EH}=BC^2=a^2\).`,s:[r1,b1,dim(r2),dim(b2),V('gh','B','C','g',{start:['E','H'],off:5})]},
+{f:2,hl:{l:[1],t:[2]},n:X`\((BC)\) est perpendiculaire à \((CD)\) et à \((CG)\), deux droites sécantes du plan \((CDH)\) : elle est orthogonale à ce plan, donc à toute droite de ce plan, en particulier à \((HJ)\). Donc \(\vv{BC}\cdot\vv{HJ}=0\).`,s:[fc,r1,b2,dim(r2),dim(b1),RA('ra1','C','B','D'),RA('ra2','C','B','G')]},
+{f:2,hl:{l:[1],t:[3]},n:X`\((EH)\) est parallèle à \((BC)\), donc elle aussi orthogonale au plan \((CDH)\), qui contient \((CJ)\). Donc \(\vv{CJ}\cdot\vv{EH}=0\).`,s:[fc,r2,b1,dim(r1),dim(b2),RA('ra3','H','E','C'),RA('ra4','H','E','G')]},
+{f:2,hl:{l:[1],t:[4]},n:X`\(J\) est le milieu de \([CH]\) : \(\vv{CJ}\) et \(\vv{HJ}\) sont colinéaires de sens contraires, donc \(\vv{CJ}\cdot\vv{HJ}=-CJ\times HJ\). Or \(CH=a\sqrt2\) (diagonale d'un carré de côté \(a\)), donc \(CJ=HJ=\frac{a\sqrt2}2\).`,s:[r2,b2,dim(r1),dim(b1)]},
+{f:3,n:X`On remplace chaque produit par sa valeur, sans oublier le signe moins du dernier.`,s:[r1,r2,b1,b2]},
+{f:5,n:X`\(\frac{a\sqrt2}2\times\frac{a\sqrt2}2=\frac{2a^2}4=\frac12a^2\). Conclusion : \(\vv{BJ}\cdot\vv{EJ}=\frac12a^2\).`,s:[u,v]}]});
+}
+{ // Question 4
+const u=V('u','B','I','r'),v=V('v','B','A','b',{off:4}),fc=F('fa',['A','D','H','E']),ai=S('ai','A','I','g'),ra3=RA('ra3','A','B','I');
+Q.push({tab:X`\vv{BI}\cdot\vv{BA}`,lhs:D(R('BI'),B('BA')),lines:[
+X`=${D(G('BA'),B('BA'))}`,X`=BA^2`,X`=\boxed{a^2}`],steps:[
+{f:0,n:X`On cherche \(\vv{BI}\cdot\vv{BA}\). On va projeter orthogonalement \(I\) sur la droite \((AB)\).`,s:[u,v]},
+{f:0,n:X`\((AB)\perp(AD)\) et \((AB)\perp(AE)\) : \((AB)\) est perpendiculaire à deux droites sécantes du plan \((AED)\), elle est donc perpendiculaire à ce plan.`,s:[u,v,fc,RA('ra1','A','B','D'),RA('ra2','A','B','E')]},
+{f:0,n:X`\(I\in[EH]\), donc \(I\) appartient au plan \((AED)\) : \((AB)\perp(AI)\). Ainsi \(A\) est le projeté orthogonal de \(I\) sur \((AB)\).`,s:[u,v,fc,ai,ra3]},
+{f:1,n:X`On remplace \(\vv{BI}\) par son projeté \(\vv{BA}\) : \(\vv{BI}\cdot\vv{BA}=\vv{BA}\cdot\vv{BA}\). C'est la décomposition \(\vv{BI}=\vv{BA}+\vv{AI}\) avec \(\vv{AI}\cdot\vv{BA}=0\).`,s:[dim(u),v,fc,ai,ra3,V('p','B','A','g',{start:['B','I'],off:-4})]},
+{f:3,n:X`Conclusion : \(\vv{BI}\cdot\vv{BA}=a^2\).`,s:[u,v]}]});
+}
+{ // Question 5
+const u=V('u','F','J','r'),v=V('v','C','H','b'),r1=V('r1','F','G','r'),r2=V('r2','G','J','r',{d:450,off:-4}),b1=V('b1','C','G','b',{off:4}),b2=V('b2','G','H','b',{d:450});
+Q.push({tab:X`\vv{FJ}\cdot\vv{CH}`,lhs:D(R('FJ'),B('CH')),lines:[
+X`=\left(${R('FG')}+${R('GJ')}\right)\cdot\left(${B('CG')}+${B('GH')}\right)`,
+X`=${T(1,D(R('FG'),B('CG')))}+${T(2,D(R('FG'),B('GH')))}+${T(3,D(R('GJ'),B('CG')))}+${T(4,D(R('GJ'),B('GH')))}`,
+X`=${T(1,'0')}+${T(2,'0')}+${T(3,D(G('GL'),B('CG')))}+${T(4,D(G('GK'),B('GH')))}`,
+X`=${T(3,X`-\frac12a^2`)}+${T(4,X`\frac12a^2`)}`,X`=\boxed{0}`],steps:[
+{f:0,n:X`On cherche \(\vv{FJ}\cdot\vv{CH}\). On décompose les deux vecteurs en passant par \(G\).`,s:[u,v]},
+{f:0,n:X`Chasles : \(\vv{FJ}=\vv{FG}+\vv{GJ}\).`,s:[dim(u),dim(v),r1,r2]},
+{f:1,n:X`Chasles : \(\vv{CH}=\vv{CG}+\vv{GH}\).`,s:[dim(u),dim(v),r1,r2,b1,b2]},
+{f:2,n:X`On développe : quatre produits scalaires à calculer.`,s:[r1,r2,b1,b2]},
+{f:2,hl:{l:[1],t:[1]},n:X`\((FG)\perp(GC)\) car \(BCGF\) est un carré : \(\vv{FG}\cdot\vv{CG}=0\).`,s:[r1,b1,dim(r2),dim(b2),RA('ra1','G','F','C')]},
+{f:2,hl:{l:[1],t:[2]},n:X`\((FG)\perp(GH)\) car \(EFGH\) est un carré : \(\vv{FG}\cdot\vv{GH}=0\).`,s:[r1,b2,dim(r2),dim(b1),RA('ra2','G','F','H')]},
+{f:2,hl:{l:[1],t:[3]},n:X`On projette \(J\) sur \((CG)\) : on obtient \(L\), milieu de \([GC]\). Donc \(\vv{GJ}\cdot\vv{CG}=\vv{GL}\cdot\vv{CG}\). Ces vecteurs sont colinéaires de sens contraires : \(\vv{GL}\cdot\vv{CG}=-\frac a2\times a=-\frac12a^2\).`,s:[r2,b1,dim(r1),dim(b2),Pt('L'),S('jl','J','L','g'),RA('ra3','L','J','G'),V('p','G','L','g',{start:['G','J'],off:-5})]},
+{f:2,hl:{l:[1],t:[4]},n:X`On projette \(J\) sur \((GH)\) : on obtient \(K\), milieu de \([GH]\). Donc \(\vv{GJ}\cdot\vv{GH}=\vv{GK}\cdot\vv{GH}\), vecteurs colinéaires de même sens : \(\frac a2\times a=\frac12a^2\).`,s:[r2,b2,dim(r1),dim(b1),Pt('K'),S('jk','J','K','g'),RA('ra4','K','J','G'),V('p2','G','K','g',{start:['G','J'],off:-5})]},
+{f:3,n:X`On remplace, avec \(L\) milieu de \([GC]\) et \(K\) milieu de \([GH]\).`,s:[r1,r2,b1,b2,Pt('L'),Pt('K')]},
+{f:5,n:X`Conclusion : \(\vv{FJ}\cdot\vv{CH}=0\). Les droites \((FJ)\) et \((CH)\) sont orthogonales.`,s:[u,v,RA('ra5','J','F','H')]}]});
+}
+
+/* ---------- 3D view ---------- */
+const svg=document.getElementById('svg'),fig=document.getElementById('fig'),resetB=document.getElementById('reset');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DUR=reduce?1:750;
+let yaw=0,pitch=0,viewAnim=null;
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k];
+const nrm=a=>{const l=Math.hypot(...a)||1;return mul(a,1/l)};
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const pt=x=>typeof x==='string'?P[x]:x;
+const C0=[.5,.5,.5],PX=[1,.42,0],PY=[0,.5,1],N0=[.42,-1,.5];
+function rot(p){const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const x=p[0]*cy-p[1]*sy,y=p[0]*sy+p[1]*cy,z=p[2];return [x,y*cp-z*sp,y*sp+z*cp]}
+let W=600,H=500,sc=200;
+function proj(p){const q=rot(sub(p,C0));return [W/2+sc*dot(PX,q),H/2-sc*dot(PY,q)]}
+const depth=p=>dot(rot(sub(p,C0)),N0);
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const live=new Map();
+
+function curVals(a,now){const e=ease(Math.min(1,Math.max(0,(now-a.t0)/DUR)));
+ return {e,geo:a.to.map((q,i)=>{const f=a.from[i]||q;return [f[0]+(q[0]-f[0])*e,f[1]+(q[1]-f[1])*e,f[2]+(q[2]-f[2])*e]}),op:a.opF+(a.opT-a.opF)*e,g:a.gF+(a.gT-a.gF)*e}}
+function geoOf(s){if(s.t==='ra'){const o=P[s.at],u=mul(nrm(sub(P[s.u],o)),.1),v=mul(nrm(sub(P[s.v],o)),.1);return [add(o,u),add(add(o,u),v),add(o,v)]}return s.p.map(pt)}
+function setScene(list,ns){const now=performance.now(),seen=new Set();
+ list=list.map(s=>({...s,id:ns+'.'+s.id}));
+ for(const s of list){seen.add(s.id);const to=geoOf(s),opT=s.dim?.2:1,a=live.get(s.id);
+  if(a){const c=curVals(a,now);Object.assign(a,{s,from:c.geo,to,opF:c.op,opT,gF:c.g,gT:1,t0:now+(a.exit?0:0),exit:false})}
+  else{const st=s.start?s.start.map(pt):null;live.set(s.id,{s,from:st||to,to,opF:st?1:0,opT,gF:st?1:0,gT:1,t0:now+(s.d&&!reduce?s.d:0)})}}
+ for(const [id,a] of live)if(!seen.has(id)&&!a.exit){const c=curVals(a,now);Object.assign(a,{from:c.geo,to:c.geo,opF:c.op,opT:0,gF:c.g,gT:c.g,t0:now,exit:true})}
+ kick()}
+
+const EDGES=['AB','BC','CD','DA','EF','FG','GH','HE','AE','BF','CG','DH'];
+function arrow(p,q,cls,off,op,w){let [x1,y1]=p,[x2,y2]=q;const dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy);if(l<1)return'';
+ const ux=dx/l,uy=dy/l;if(off){x1-=uy*off;y1+=ux*off;x2-=uy*off;y2+=ux*off}
+ const hl=Math.min(13,l*.45),hw=hl*.42,bx=x2-ux*hl,by=y2-uy*hl;
+ return `<g class="${cls}" opacity="${op.toFixed(3)}"><line x1="${x1}" y1="${y1}" x2="${x2-ux*hl*.6}" y2="${y2-uy*hl*.6}" stroke-width="${w}" stroke-linecap="round"/><path d="M${x2},${y2}L${bx-uy*hw},${by+ux*hw}L${bx+uy*hw},${by-ux*hw}Z" stroke="none"/></g>`}
+function cross(p){const [x,y]=p;return `<path d="M${x-5},${y-5}L${x+5},${y+5}M${x-5},${y+5}L${x+5},${y-5}" class="ink" stroke-width="1.6"/>`}
+function label(n,p,op=1){const c=proj(C0),q=proj(p);let dx=q[0]-c[0],dy=q[1]-c[1];const l=Math.hypot(dx,dy)||1;
+ const k=n==='J'?[14,-14]:[dx/l*20,dy/l*20];return `<text x="${q[0]+k[0]}" y="${q[1]+k[1]}" text-anchor="middle" dominant-baseline="central" opacity="${op}">${n}</text>`}
+
+let raf=0;
+function kick(){if(!raf)raf=requestAnimationFrame(frame)}
+function frame(now){raf=0;let busy=false;
+ if(viewAnim){const e=ease(Math.min(1,(now-viewAnim.t0)/DUR));yaw=viewAnim.y*(1-e);pitch=viewAnim.p*(1-e);if(e<1)busy=true;else viewAnim=null}
+ W=svg.clientWidth;H=svg.clientHeight;sc=Math.min((W-70)/1.42,(H-70)/1.5,440);
+ const verts='ABCDEFGH'.split('');let hv='A',md=1e9;for(const v of verts){const d=depth(P[v]);if(d<md){md=d;hv=v}}
+ const faceVis=dot(rot([1,0,0]),N0)>0;
+ let out='<style>.ink{stroke:var(--edge);fill:none}.cr{stroke:var(--red);fill:var(--red)}.cb{stroke:var(--blue);fill:var(--blue)}.cg{stroke:var(--green);fill:var(--green)}</style>';
+ const items=[...live.values()],vals=new Map();
+ for(const a of items){const c=curVals(a,now);vals.set(a,c);if(c.e<1||now<a.t0)busy=true;if(a.exit&&c.e>=1)live.delete(a.s.id)}
+ const lay={f:'',e:'',s:'',ra:'',v:'',p:''};
+ for(const a of items){const c=vals.get(a),s=a.s;if(c.op<.01)continue;
+  if(s.t==='f'){lay.f+=`<path d="M${c.geo.map(q=>proj(q).join(',')).join('L')}Z" fill="var(--yel)" fill-opacity="${(.22*c.op).toFixed(3)}" stroke="none"/>`}
+  else if(s.t==='s'){const p=c.geo[0],q=add(p,mul(sub(c.geo[1],p),c.g)),A=proj(p),Bq=proj(q);lay.s+=`<line x1="${A[0]}" y1="${A[1]}" x2="${Bq[0]}" y2="${Bq[1]}" stroke="var(--green)" stroke-width="1.8" stroke-dasharray="6 5" opacity="${c.op}"/>`}
+  else if(s.t==='ra'){lay.ra+=`<path d="M${c.geo.map(q=>proj(q).join(',')).join('L')}" fill="none" stroke="var(--edge)" stroke-width="1.5" opacity="${c.op}"/>`}
+  else if(s.t==='v'){const p=c.geo[0],q=add(p,mul(sub(c.geo[1],p),c.g));lay.v+=arrow(proj(p),proj(q),'c'+s.c,s.off||0,c.op,s.dim?2.4:3.4)}
+  else if(s.t==='p'){lay.p+=`<g opacity="${c.op}">${cross(proj(c.geo[0]))}</g>`+label(s.label,c.geo[0],c.op)}}
+ for(const e of EDGES){const a=proj(P[e[0]]),b=proj(P[e[1]]),h=e.includes(hv);out+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" class="ink" stroke-width="1.6" ${h?'stroke-dasharray="7 6" opacity=".7"':''}/>`}
+ for(const e of ['CH','DG']){const a=proj(P[e[0]]),b=proj(P[e[1]]);out+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" class="ink" stroke-width="1.1" ${faceVis?'':'stroke-dasharray="7 6" opacity=".6"'}/>`}
+ out=out.replace('<line',lay.f+'<line');
+ out+=lay.s+lay.ra+lay.v+cross(proj(P.I))+lay.p;
+ for(const v of [...verts,'I','J'])out+=label(v,P[v]);
+ svg.innerHTML=out;
+ resetB.hidden=Math.abs(yaw)+Math.abs(pitch)<.01;
+ if(busy||drag)kick()}
+
+let drag=null;
+fig.addEventListener('pointerdown',e=>{if(e.target===resetB)return;drag={x:e.clientX,y:e.clientY};viewAnim=null;fig.setPointerCapture(e.pointerId);fig.style.cursor='grabbing'});
+fig.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag.x)*.008;pitch=Math.max(-1.2,Math.min(1.2,pitch+(e.clientY-drag.y)*.008));drag={x:e.clientX,y:e.clientY};kick()});
+const end=()=>{drag=null;fig.style.cursor=''};fig.addEventListener('pointerup',end);fig.addEventListener('pointercancel',end);
+resetB.addEventListener('click',()=>{viewAnim={y:yaw,p:pitch,t0:performance.now()};kick()});
+const ro=new ResizeObserver(()=>kick());ro.observe(svg);
+
+/* ---------- formulas & steps ---------- */
+const chain=document.getElementById('chain'),note=document.getElementById('note'),dots=document.getElementById('dots'),count=document.getElementById('count'),tabs=document.getElementById('tabs');
+const prevB=document.getElementById('prev'),nextB=document.getElementById('next'),playB=document.getElementById('play');
+let qi=0,si=0,timer=null,MJ=false;
+function tex(t){if(MJ){try{return MathJax.tex2svg('\\displaystyle '+t,{display:false})}catch(e){}}const s=document.createElement('code');s.textContent=t;return s}
+function typeset(el){if(MJ&&MathJax.typesetPromise){MathJax.typesetClear&&MathJax.typesetClear([el]);MathJax.typesetPromise([el]).catch(()=>{})}}
+function buildTabs(){tabs.innerHTML=Q.map((q,i)=>`<button role="tab" id="tab${i+1}" aria-selected="${i===qi}"><b>${i+1}.</b><span>\\(${q.tab}\\)</span></button>`).join('');
+ [...tabs.children].forEach((b,i)=>b.addEventListener('click',()=>go(i,0)));typeset(tabs)}
+function buildChain(){const q=Q[qi];chain.innerHTML='';
+ q.lines.forEach((ln,i)=>{const l=document.createElement('div');l.className='l';if(i===0)l.appendChild(tex(q.lhs));
+  const r=document.createElement('div');r.className='rr';r.dataset.i=i;r.appendChild(tex(ln));chain.append(l,r)});
+ dots.innerHTML=q.steps.map((_,i)=>`<button aria-label="Étape ${i+1}">${i+1}</button>`).join('');
+ [...dots.children].forEach((b,i)=>b.addEventListener('click',()=>{stop();show(i)}));fit()}
+const box=chain.parentElement;
+function fit(){chain.style.fontSize='';const w=chain.scrollWidth,a=box.clientWidth-6;if(w>a){const f=parseFloat(getComputedStyle(chain).fontSize);chain.style.fontSize=Math.max(11,f*a/w)+'px'}}
+const ro2=new ResizeObserver(()=>fit());ro2.observe(box);
+function show(i){const q=Q[qi];si=Math.max(0,Math.min(q.steps.length-1,i));const st=q.steps[si];
+ const prevF=si>0?q.steps[si-1].f:0;
+ chain.querySelectorAll('.rr').forEach(r=>{const k=+r.dataset.i;r.classList.toggle('off',k>=st.f);
+  r.classList.toggle('cur',st.hl?st.hl.l.includes(k):(k===st.f-1&&st.f>prevF)||(k===st.f-1&&si===q.steps.length-1));
+  const foc=st.hl&&st.hl.l.includes(k);r.classList.toggle('focus',!!foc);
+  r.querySelectorAll('g.hl').forEach(g=>g.classList.remove('hl'));
+  if(foc)for(const t of st.hl.t)r.querySelectorAll('g.t'+t).forEach(g=>g.classList.add('hl'))});
+ note.innerHTML=`<p>${st.n}</p>`;typeset(note);
+ [...dots.children].forEach((b,k)=>{b.className=k<si?'done':k===si?'now':''});
+ count.textContent=`Étape ${si+1} / ${q.steps.length}`;
+ prevB.disabled=si===0&&qi===0;
+ nextB.textContent=si<q.steps.length-1?'Étape suivante →':qi<Q.length-1?'Question suivante →':'Terminé';
+ nextB.disabled=si===q.steps.length-1&&qi===Q.length-1;
+ setScene(st.s,qi)}
+function go(q,s){qi=q;stop();[...tabs.children].forEach((b,i)=>b.setAttribute('aria-selected',i===qi));
+ try{history.replaceState(null,'','#q'+(qi+1))}catch(e){}
+ buildChain();show(s==='last'?Q[qi].steps.length-1:s)}
+function next(){if(si<Q[qi].steps.length-1)show(si+1);else if(qi<Q.length-1)go(qi+1,0);else stop()}
+function prev(){if(si>0)show(si-1);else if(qi>0)go(qi-1,'last')}
+function stop(){if(timer){clearInterval(timer);timer=null;playB.textContent='Lecture auto'}}
+nextB.addEventListener('click',()=>{stop();next()});
+prevB.addEventListener('click',()=>{stop();prev()});
+playB.addEventListener('click',()=>{if(timer)return stop();playB.textContent='Pause';timer=setInterval(()=>{const q=Q[qi];if(si>=q.steps.length-1){stop();return}show(si+1)},4500)});
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;
+ if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();stop();next()}else if(e.key==='ArrowLeft'){e.preventDefault();stop();prev()}else if(/^[1-5]$/.test(e.key))go(+e.key-1,0)});
+const fromHash=()=>{const m=/^#q([1-5])$/.exec(location.hash);return m?+m[1]-1:0};
+window.addEventListener('hashchange',()=>{const k=fromHash();if(k!==qi)go(k,0)});
+let started=false;
+function start(){if(started)return;started=true;MJ=!!(window.MathJax&&MathJax.tex2svg);qi=fromHash();buildTabs();go(qi,0);typeset(document.getElementById('lead'))}
+window.__mjok=start;
+if(window.MathJax&&MathJax.tex2svg&&MathJax.startup&&MathJax.startup.document)start();
+setTimeout(start,6000);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exercice 5 — le cube animé</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<script>window.MathJax={tex:{inlineMath:[['$','$']]},svg:{fontCache:'global'},startup:{typeset:true}};</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<style>
+/* VOICE: planche de correction projetée au tableau, calme et précise
+   IDEA: la figure du poly qui prend vie, question par question
+   PICTURE: le cube 3D tournable, plans de section et vecteurs qui se construisent
+   COLOUR and TYPE: blanc, encre ; bleu de Prusse, bordeaux, vert, orange brûlé pour les objets ; Literata + MathJax
+   LAYOUT: étapes en haut, figure large à gauche, rédaction à droite ; empilé sur mobile */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e9ebf1);--mute:light-dark(#5b6170,#9aa1b2);
+--line:light-dark(#d9dce3,#2a303b);--panel:light-dark(#f6f7f9,#161a22);
+--rep:light-dark(#0b4f8a,#79b8ff);--ijk:light-dark(#8b1a3a,#ec6a8c);--ce:light-dark(#1f7a3a,#5fd38a);--cfl:light-dark(#b45309,#f5a65b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px);max-width:1320px;margin:auto}
+h1{font-size:clamp(26px,3.2vw,40px);line-height:1.08;font-weight:600;margin:0 0 14px;text-wrap:balance}
+.steps{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px}
+.steps button{flex:none}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+button[aria-current=step]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--rep);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px;align-items:start}
+.fig{position:relative;height:min(70vh,640px);min-height:360px;border:1px solid var(--line);border-radius:10px;touch-action:none;cursor:grab}
+.fig:active{cursor:grabbing}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.hint{position:absolute;left:12px;bottom:8px;font-size:13px;color:var(--mute);pointer-events:none}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.panel h2{font-size:22px;line-height:1.2;margin:0 0 10px;font-weight:600}
+.st{display:none}.st.on{display:block}
+.st p{margin:.55em 0}
+.concl{border-left:3px solid var(--ce);padding:4px 0 4px 12px;margin-top:12px}
+.concl.no{border-color:var(--cfl)}
+.note{font-size:14px;color:var(--mute)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.ctrl .main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+label.chk{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px;cursor:pointer}
+label.chk input{width:20px;height:20px;accent-color:var(--rep)}
+mjx-container{font-size:105%!important}.st mjx-container[display]{overflow-x:auto}.st{overflow-wrap:anywhere}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.fig{height:56vh}}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>Exercice 5 — le cube <span style="font-style:italic">ABCDEFGH</span></h1>
+  <nav class="steps" id="steps" aria-label="Étapes"></nav>
+  <div class="grid">
+    <div class="fig" id="fig"><svg id="s" role="img" aria-label="Cube ABCDEFGH en perspective"></svg><div class="hint">Faire glisser pour tourner le cube</div></div>
+    <div>
+      <div class="panel" id="panel">
+        <div class="st"><h2>Le cube dans le repère</h2>
+          <p>Dans le repère orthonormé $(A;\overrightarrow{AB},\overrightarrow{AD},\overrightarrow{AE})$, les sommets du cube ont pour coordonnées :</p>
+          <p>$A(0;0;0)$, $B(1;0;0)$, $C(1;1;0)$, $D(0;1;0)$,<br>$E(0;0;1)$, $F(1;0;1)$, $G(1;1;1)$, $H(0;1;1)$.</p></div>
+        <div class="st"><h2>Les points <i>I</i>, <i>J</i> et <i>K</i></h2>
+          <p>$I$ est le milieu de $[AB]$ : $I(0{,}5\,;0\,;0)$.</p>
+          <p>$J$ est le milieu de $[DH]$ : $J(0\,;1\,;0{,}5)$.</p>
+          <p>$K$ est le milieu de $[HG]$ : $K(0{,}5\,;1\,;1)$.</p></div>
+        <div class="st"><h2>1. Deux vecteurs du plan (<i>IJK</i>)</h2>
+          <p>$\overrightarrow{IJ}\begin{pmatrix}-0{,}5\\1\\0{,}5\end{pmatrix}$ et $\overrightarrow{IK}\begin{pmatrix}0\\1\\1\end{pmatrix}$.</p>
+          <p>Leurs coordonnées ne sont pas proportionnelles (les deuxièmes sont égales mais pas les premières), donc $\overrightarrow{IJ}$ et $\overrightarrow{IK}$ ne sont pas colinéaires : ils dirigent le plan $(IJK)$.</p>
+          <p class="note">Le plan $(IJK)$ coupe le cube selon un hexagone.</p></div>
+        <div class="st"><h2>1. $\overrightarrow{CE}$ est normal au plan (<i>IJK</i>)</h2>
+          <p>$\overrightarrow{CE}\begin{pmatrix}-1\\-1\\1\end{pmatrix}$</p>
+          <p>$\overrightarrow{CE}\cdot\overrightarrow{IJ}=(-1)\times(-0{,}5)+(-1)\times1+1\times0{,}5=0$</p>
+          <p>$\overrightarrow{CE}\cdot\overrightarrow{IK}=(-1)\times0+(-1)\times1+1\times1=0$</p>
+          <p class="concl">$\overrightarrow{CE}$ est orthogonal à deux vecteurs non colinéaires du plan $(IJK)$, donc $\overrightarrow{CE}$ est un vecteur normal du plan $(IJK)$.</p>
+          <p class="note">La diagonale $[CE]$ traverse l’hexagone en son centre, perpendiculairement.</p></div>
+        <div class="st"><h2>2. (<i>BD</i>) est parallèle au plan (<i>IJK</i>)</h2>
+          <p>$\overrightarrow{BD}\begin{pmatrix}-1\\1\\0\end{pmatrix}$</p>
+          <p>$\overrightarrow{CE}\cdot\overrightarrow{BD}=(-1)\times(-1)+(-1)\times1+1\times0=0$</p>
+          <p class="concl">$\overrightarrow{BD}$ est orthogonal au vecteur normal $\overrightarrow{CE}$ du plan $(IJK)$, donc la droite $(BD)$ est parallèle au plan $(IJK)$.</p>
+          <p class="note">Sur la figure, $(BD)$ glisse sur une droite contenue dans le plan $(IJK)$ : un côté de l’hexagone.</p></div>
+        <div class="st"><h2>3. Les plans (<i>IJK</i>) et (<i>CFL</i>)</h2>
+          <p>$\overrightarrow{KB}\begin{pmatrix}0{,}5\\-1\\-1\end{pmatrix}$ est un vecteur normal de $(CFL)$ et $\overrightarrow{CE}$ un vecteur normal de $(IJK)$.</p>
+          <p>$\overrightarrow{CE}\cdot\overrightarrow{KB}=(-1)\times0{,}5+(-1)\times(-1)+1\times(-1)$<br>$\phantom{\overrightarrow{CE}\cdot\overrightarrow{KB}}=-0{,}5$, donc $\overrightarrow{CE}\cdot\overrightarrow{KB}\neq0$.</p>
+          <p class="concl no">Les vecteurs normaux $\overrightarrow{CE}$ et $\overrightarrow{KB}$ ne sont pas orthogonaux, donc les plans $(IJK)$ et $(CFL)$ ne sont pas perpendiculaires.</p>
+          <p class="note">Sur la figure, les deux normales forment un angle d’environ 101°, et non 90°. $L$ est le milieu de $[AE]$.</p></div>
+      </div>
+      <div class="ctrl">
+        <button id="prev">← Précédent</button>
+        <button class="main" id="next">Suivant →</button>
+        <button id="replay">Rejouer</button>
+        <button id="fs">Plein écran</button>
+        <label class="chk"><input type="checkbox" id="rot"> Rotation lente</label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id), s=$('s'), fig=$('fig');
+const NAMES=['Le cube','I, J, K','Q1 · plan (IJK)','Q1 · vecteur CE','Q2 · droite (BD)','Q3 · plan (CFL)'];
+const V={A:[0,0,0],B:[1,0,0],C:[1,1,0],D:[0,1,0],E:[0,0,1],F:[1,0,1],G:[1,1,1],H:[0,1,1]};
+const I=[.5,0,0],J=[0,1,.5],K=[.5,1,1],L=[0,0,.5],O=[.5,.5,.5];
+const HEX=[I,[1,0,.5],[1,.5,1],K,J,[0,.5,0]];
+const CFL=[V.C,V.F,L,[0,.5,0]];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let step=0,p=reduce?1:0,az=-0.5,el=0.38,last=0;
+const add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,k)=>a.map(x=>x*k);
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=a=>mul(a,1/Math.hypot(...a)),lerp=(a,b,t)=>add(a,mul(sub(b,a),t));
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const seg=(t,a,b)=>ease(Math.max(0,Math.min(1,(t-a)/(b-a))));
+
+// étapes
+$('steps').innerHTML=NAMES.map((n,i)=>`<button data-i="${i}">${i+1}. ${n}</button>`).join('');
+function go(i){step=Math.max(0,Math.min(5,i));p=reduce?1:0;
+  document.querySelectorAll('#steps button').forEach((b,j)=>{if(j===step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+  document.querySelectorAll('.st').forEach((e,j)=>e.classList.toggle('on',j===step));
+  $('prev').disabled=step===0;$('next').disabled=step===5;draw()}
+$('steps').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+$('prev').onclick=()=>go(step-1);$('next').onclick=()=>go(step+1);
+$('replay').onclick=()=>{p=0};
+$('fs').onclick=()=>{try{const r=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();r&&r.catch&&r.catch(()=>{})}catch(e){}};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(step+1);if(e.key==='ArrowLeft')go(step-1)});
+
+function draw(){
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const sc=Math.min(W,H)/2.35,ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);
+  const P=q=>{const x=q[0]-.5,y=q[1]-.5,z=q[2]-.5;return[W/2+sc*(x*ca-y*sa),H/2-sc*(z*ce+(x*sa+y*ca)*se)]};
+  const T=[-sa*ce,-ca*ce,se];
+  const C={ink:css('--ink'),mute:css('--mute'),rep:css('--rep'),ijk:css('--ijk'),ce:css('--ce'),cfl:css('--cfl'),bg:css('--bg')};
+  const pt=q=>P(q).map(v=>v.toFixed(1)).join(',');
+  let back='',mid='',front='',labs='';
+  const line=(a,b,col,w,dash,op=1)=>`<line x1="${P(a)[0]}" y1="${P(a)[1]}" x2="${P(b)[0]}" y2="${P(b)[1]}" stroke="${col}" stroke-width="${w}" stroke-opacity="${op}" ${dash?'stroke-dasharray="6 5"':''} stroke-linecap="round"/>`;
+  const arrow=(a,b,col,w,op=1)=>{if(Math.hypot(...sub(b,a))<1e-3)return'';const A=P(a),B=P(b),dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l,h=Math.min(13,l*.4);
+    return `<g opacity="${op}"><line x1="${A[0]}" y1="${A[1]}" x2="${B[0]-ux*h*.8}" y2="${B[1]-uy*h*.8}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/><path d="M${B[0]},${B[1]}L${B[0]-ux*h-uy*h*.42},${B[1]-uy*h+ux*h*.42}L${B[0]-ux*h+uy*h*.42},${B[1]-uy*h-ux*h*.42}Z" fill="${col}"/></g>`};
+  const poly=(pts,col,op,sop=1)=>`<path d="M${pts.map(pt).join('L')}Z" fill="${col}" fill-opacity="${op}" stroke="${col}" stroke-opacity="${sop}" stroke-width="1.6"/>`;
+  const text=(xy,t,col,size=20,arr=false)=>{const[x,y]=xy;let g=`<text x="${x}" y="${y}" font-family="Literata,Georgia,serif" font-style="italic" font-size="${size}" text-anchor="middle" fill="${col}" paint-order="stroke" stroke="${C.bg}" stroke-width="4">${t}</text>`;
+    if(arr){const w=t.length*6.5+2;g+=`<line x1="${x-w}" y1="${y-size+1}" x2="${x+w-2}" y2="${y-size+1}" stroke="${col}" stroke-width="1.3"/><path d="M${x+w+2},${y-size+1}l-6,-3.2v6.4z" fill="${col}"/>`}return g};
+  const nameAt=(q,t,col,k=22)=>{const c=P(O),a=P(q);let dx=a[0]-c[0],dy=a[1]-c[1],l=Math.hypot(dx,dy)||1;return text([a[0]+dx/l*k,a[1]+dy/l*k+7],t,col)};
+  const vlab=(a,b,t,col,side=1,f=.5)=>{const A=P(a),B=P(b),mx=A[0]+(B[0]-A[0])*f,my=A[1]+(B[1]-A[1])*f;let dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy)||1;return text([mx-dy/l*22*side,my+dx/l*22*side+7],t,col,19,true)};
+  const dotp=(q,col,r=4)=>{const[x,y]=P(q);return`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`};
+  const ra=(at,d1,d2,col,k=.09)=>{const u=nrm(d1),v=nrm(d2);return`<path d="M${pt(add(at,mul(u,k)))}L${pt(add(at,mul(add(u,v),k)))}L${pt(add(at,mul(v,k)))}" fill="none" stroke="${col}" stroke-width="1.6"/>`};
+
+  // arêtes du cube, cachées en pointillés
+  const keys=Object.keys(V);
+  for(let i=0;i<8;i++)for(let j=i+1;j<8;j++){const a=V[keys[i]],b=V[keys[j]],d=sub(b,a);if(d.filter(x=>x!==0).length!==1||Math.abs(d.reduce((x,y)=>x+y))!==1)continue;
+    const ax=d.findIndex(x=>x!==0),fixed=[0,1,2].filter(k=>k!==ax);
+    const vis=fixed.some(k=>(a[k]?1:-1)*T[k]>1e-6);
+    if(vis)front+=line(a,b,C.ink,1.7);else back+=line(a,b,C.mute,1.3,true)}
+  for(const k of keys)labs+=nameAt(V[k],k,C.ink);
+
+  const t=p;
+  if(step===0){
+    const e=seg(t,0,1);
+    mid+=arrow(V.A,lerp(V.A,V.B,e),C.rep,3.2)+arrow(V.A,lerp(V.A,V.D,e),C.rep,3.2)+arrow(V.A,lerp(V.A,V.E,e),C.rep,3.2);
+  }
+  if(step>=1){
+    const e1=step===1?seg(t,0,.33):1,e2=step===1?seg(t,.33,.66):1,e3=step===1?seg(t,.66,1):1;
+    const pI=lerp(V.A,I,e1),pJ=lerp(V.D,J,e2),pK=lerp(V.H,K,e3);
+    if(e1>0){front+=dotp(pI,C.ijk);labs+=text([P(pI)[0],P(pI)[1]+26],'I',C.ijk)}
+    if(e2>0){front+=dotp(pJ,C.ijk);labs+=text([P(pJ)[0]-18,P(pJ)[1]+6],'J',C.ijk)}
+    if(e3>0){front+=dotp(pK,C.ijk);labs+=text([P(pK)[0],P(pK)[1]-14],'K',C.ijk)}
+  }
+  if(step===2||step===3){
+    const op=step===3?.35:1,e=step===2?seg(t,0,.5):1,h=step===2?seg(t,.5,1):1;
+    mid+=arrow(I,lerp(I,J,e),C.ijk,2.6,op)+arrow(I,lerp(I,K,e),C.ijk,2.6,op);
+    if(step===2&&e>.9)labs+=vlab(I,J,'IJ',C.ijk,1)+vlab(I,K,'IK',C.ijk,-1);
+    back=poly(HEX,C.ijk,.16*h,h)+back;
+  }
+  if(step>=4)back=poly(HEX,C.ijk,step===5?.1:.16,step===5?.5:1)+back;
+  if(step>=3){
+    const e=step===3?seg(t,0,.6):1,op=step===4?.45:1;
+    mid+=arrow(V.C,lerp(V.C,V.E,e),C.ce,3.4,op);
+    if(e>.9)labs+=vlab(V.C,V.E,'CE',C.ce,-1,.8);
+    if(step===3){const r=seg(t,.6,1);if(r>0)front+=`<g opacity="${r}">${dotp(O,C.ce,3.5)}${ra(O,sub(V.E,V.C),sub(J,I),C.ce)}${ra(O,sub(V.E,V.C),sub(K,I),C.ce)}${line(O,add(O,mul(sub(J,I),.6)),C.ijk,1.5,true)}${line(O,add(O,mul(sub(K,I),.5)),C.ijk,1.5,true)}</g>`}
+  }
+  if(step===4){
+    const e=seg(t,0,.35),m=seg(t,.45,1),ext=.35;
+    const d=nrm(sub(V.D,V.B)),a=add(V.B,mul(d,-ext)),b=add(V.D,mul(d,ext));
+    mid+=line(a,lerp(a,b,e),C.rep,2,true);
+    mid+=arrow(V.B,lerp(V.B,V.D,e),C.rep,3.2);
+    if(e>.9)labs+=vlab(V.B,V.D,'BD',C.rep,1,.3);
+    if(m>0){const sh=mul([-.25,-.25,0],m);mid+=line(add(a,sh),add(b,sh),C.rep,2.4,false,.9);
+      if(m>.95)front+=ra(add(O,[0,0,0]),sub(V.E,V.C),sub(V.D,V.B),C.ce)}
+  }
+  if(step===5){
+    const h=seg(t,0,.35),e=seg(t,.3,.65),g=seg(t,.7,1);
+    back=poly(CFL,C.cfl,.16*h,h)+back;
+    if(h>0){front+=dotp(L,C.cfl);labs+=text([P(L)[0]-20,P(L)[1]+6],'L',C.cfl)}
+    mid+=arrow(K,lerp(K,V.B,e),C.cfl,3.4);
+    if(e>.9)labs+=vlab(K,V.B,'KB',C.cfl,-1,.78);
+    if(g>0){
+      const kb=sub(V.B,K),u=nrm(sub(V.E,V.C)),w0=nrm(kb),w=nrm(sub(w0,mul(u,dot(w0,u)))),ang=Math.acos(dot(u,w0));
+      front+=`<g opacity="${g}">${arrow(O,add(O,mul(w0,.55)),C.cfl,2,1)}${dotp(O,C.ink,3)}`;
+      let d='';for(let i=0;i<=30;i++){const a=ang*i/30;const q=add(O,mul(add(mul(u,Math.cos(a)),mul(w,Math.sin(a))),.2));d+=(i?'L':'M')+pt(q)}
+      const mq=add(O,mul(add(mul(u,Math.cos(ang/2)),mul(w,Math.sin(ang/2))),.3));
+      front+=`<path d="${d}" fill="none" stroke="${C.ink}" stroke-width="1.6"/>${text([P(mq)[0],P(mq)[1]+6],'≈ 101°',C.ink,17).replace('font-style="italic"','')}</g>`;
+    }
+  }
+  s.innerHTML=back+mid+front+labs;
+}
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+function tick(ts){
+  const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;let ch=false;
+  if(p<1){p=Math.min(1,p+dt/2.6);ch=true}
+  if($('rot').checked&&!drag){az+=dt*.18;ch=true}
+  if(ch)draw();requestAnimationFrame(tick);
+}
+let drag=null;
+fig.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];fig.setPointerCapture(e.pointerId)});
+fig.addEventListener('pointermove',e=>{if(!drag)return;az-=(e.clientX-drag[0])*.008;el=Math.max(-.3,Math.min(1.3,el+(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY];draw()});
+fig.addEventListener('pointerup',()=>drag=null);fig.addEventListener('pointercancel',()=>drag=null);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+go(0);requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
