@@ -850,7 +850,7 @@ MODELE = """<!DOCTYPE html>
   .niveaux i, .puces i {{ display:inline-block; width:.6rem; height:.6rem; margin-right:.4rem; border-radius:50%; background:var(--n); }}
   .niveaux [aria-pressed=true] i {{ box-shadow:0 0 0 2px var(--carte); }}
   [data-n="1"] {{ --n:light-dark(#b3261e, #ff8a80); }} [data-n="2"] {{ --n:light-dark(#d9730d, #ffb066); }} [data-n="3"] {{ --n:light-dark(#c9a400, #f2d14b); }} [data-n="4"] {{ --n:light-dark(#2e8b57, #7fd3a1); }}
-  .puces span {{ transition:opacity .15s; }} .puces .pale {{ opacity:.35; }}
+  .puces [hidden] {{ display:none; }}
   .cache {{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }}
   .dedans .autres {{ margin-top:.8rem; font-size:.95rem; }} .dedans .autres p {{ margin:.6rem 0 0; }}
   .note.compte {{ margin:.7rem 0 .3rem; }}
@@ -1081,7 +1081,7 @@ MODELE = """<!DOCTYPE html>
         [].forEach.call(l.querySelectorAll(".puces span"), function (s) {{
           var bon = puce(s) && (!k || s.dataset.n === k.dataset.n);
           if (bon) trouve = true;
-          s.classList.toggle("pale", !bon);
+          s.hidden = !bon;
         }});
         if (k && !trouve) ok = false;
         l.hidden = !ok; if (ok) n++;
