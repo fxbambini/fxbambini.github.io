@@ -537,7 +537,7 @@
     "MP2I": [ "Très sélectif", 11, 92 ],
     "PCSI": [ "Très sélectif", 16, 90 ],
     "BCPST": [ "Sélectif", 41, 53 ],
-    "ECG": [ "Sélectif", 19, 75 ]
+    "ECG": [ "Très sélectif", 19, 75 ]
    }
   },
   {
