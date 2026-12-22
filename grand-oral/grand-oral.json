@@ -1,0 +1,477 @@
+{
+ "temps": [
+  [ "20 min", "Préparation", "Le jury choisit l’une de vos deux questions. Vous organisez vos idées et, si vous le souhaitez, un support." ],
+  [ "10 min", "Exposé, debout", "Vous expliquez pourquoi vous avez choisi cette question, puis vous la développez et vous y répondez." ],
+  [ "10 min", "Échange, assis ou debout", "Le jury vous fait préciser et approfondir. Les questions partent de votre exposé." ]
+ ],
+ "infos": [ "Du 21 juin au 2 juillet 2027", "Coefficient 8", "Noté sur 20" ],
+ "bo": [ "Texte officiel (BO du 17 septembre 2026)", "https://www.education.gouv.fr/bo/2026/Special4/MENE2622694N" ],
+ "deroulement": [
+  [ "Les deux questions", "Elles s’appuient sur vos deux spécialités : chaque question porte sur une spécialité, ou croise les deux. Elles figurent sur une feuille signée par vos professeurs de spécialité, avec le cachet du lycée." ],
+  [ "Sans feuille conforme", "Pas d’épreuve en juin : vous êtes convoqué à la session de remplacement. Si les questions ne sont toujours pas conformes, c’est 0." ],
+  [ "Le jury", "Deux professeurs de disciplines différentes, dont un enseigne l’une de vos spécialités." ],
+  [ "Matériel", "De quoi écrire, rien d’autre : ni notes, ni objet, ni schéma préparé à la maison." ],
+  [ "Le support", "Notes, plan, mots-clés, courbe, schéma, formule : ce que vous préparez pendant les 20 minutes. Vous pouvez le montrer et vous en servir pour répondre. Vous ne le donnez pas au jury, et il n’est pas évalué." ],
+  [ "Le tableau", "Vous pouvez l’utiliser. En revanche, le jury ne peut pas vous demander d’écrire, ni de résoudre un exercice." ],
+  [ "L’échange", "C’est un entretien, pas une interrogation. Les questions portent sur le programme de première et de terminale, en lien avec votre exposé." ],
+  [ "Aménagements", "Des adaptations existent pour les candidats en situation de handicap." ]
+ ],
+ "annexe2": [ "Aménagements (PDF)", "https://www.education.gouv.fr/sites/default/files/document/annexe-2-amenagements-de-l-epreuve-orale-520744.pdf" ],
+ "jury": [
+  {
+   "titre": "Le professeur de la spécialité",
+   "points": [ "Il juge la qualité de l’exposé et le contenu mathématique.", "Il demande des éclaircissements, des exemples, des approfondissements." ]
+  },
+  {
+   "titre": "L’autre professeur",
+   "points": [ "Il juge la clarté : a-t-il compris sans être spécialiste ?", "Il vous interroge sur le choix de la question et sur les passages restés flous." ]
+  }
+ ],
+ "jury_note": "Le jury cherche à vous faire argumenter, pas à contrôler vos connaissances pour elles-mêmes. Mais vous devez savoir définir chaque mot que vous employez.",
+ "grille": [
+  [ "Voix et présence", "La voix varie, porte le discours et retient l’attention", "Voix monocorde ou difficile à entendre" ],
+  [ "Prise de parole en continu", "Discours fluide, qui utilise bien le temps, vocabulaire précis", "Phrases courtes, pauses, vocabulaire limité" ],
+  [ "Connaissances", "Maîtrisées, mobilisées sans aide", "Imprécises, difficiles à mobiliser même avec des relances" ],
+  [ "Échange", "Vous répondez, vous vous reprenez, vous prenez l’initiative", "Réponses courtes ou rares" ],
+  [ "Argumentation", "Raisonnement construit et personnel", "Propos décousu, raisonnement avec des trous" ]
+ ],
+ "notes": [
+  [ "16 à 20", "très satisfaisant (18 et plus : dans les cinq domaines)" ],
+  [ "12 à 16", "satisfaisant" ],
+  [ "8 à 12", "moyen ou insuffisant" ],
+  [ "moins de 8", "très insuffisant" ]
+ ],
+ "grille_note": "Repères donnés aux jurys de l’académie de Paris en 2023. La grille est indicative : le jury garde une appréciation globale.",
+ "annexe1": [ "Grille officielle (PDF)", "https://www.education.gouv.fr/sites/default/files/document/annexe-1-grille-d-evaluation-indicative-de-l-epreuve-orale-terminale-520741.pdf" ],
+ "bonne": [ "Elle contient une vraie démonstration, de niveau Terminale, que vous avez refaite vous-même.", "Elle est précise : un objet, un problème, une réponse.", "Elle surprend ou raconte quelque chose : le jury écoute des candidats toute la journée.", "Elle tient 10 minutes et laisse de quoi discuter 10 minutes de plus.", "Vous connaissez le chapitre du cours qui va avec." ],
+ "pieges": [ "Un catalogue d’exemples, ou un exercice déguisé.", "Un récit historique sans mathématiques.", "Une démonstration lue ligne à ligne : donnez l’idée, gardez les calculs pour les questions.", "Un texte appris par cœur ou écrit par une IA : la première question du jury le révèle.", "Le même sujet que votre voisin : mettez-vous d’accord dans la classe." ],
+ "alerte": {
+  "titre": "Attention aux probabilités",
+  "texte": [ "Ce sont les questions les plus proposées. Un jury peut entendre plusieurs fois la même dans la journée : vous êtes comparé aux autres, l’échange tourne court, et la note risque d’être plus basse, même si la prestation est bonne.", "Choisissez plutôt un autre thème. Si vous y tenez, il vous faut un angle vraiment original et une démonstration solide." ]
+ },
+ "themes": [
+  {
+   "titre": "Suites et limites",
+   "questions": [
+    {
+     "question": "Une somme infinie peut-elle être finie ?",
+     "avis": "Recommandé",
+     "texte": "Zénon, Achille et la tortue, somme des termes d’une suite géométrique. Se croise bien avec HLP.",
+     "liens": [
+      [ "Achille et la tortue (PDF)", "https://bibnum.publimath.fr/AAA/AAA06024.pdf" ]
+     ]
+    },
+    {
+     "question": "Comment calculait-on les racines carrées avant la calculatrice ?",
+     "avis": "Recommandé",
+     "texte": "Méthode de Héron : une suite récurrente, sa convergence, et une comparaison avec la dichotomie.",
+     "liens": [
+      [ "Calcul de racines, D. Perrin (PDF)", "https://www.imo.universite-paris-saclay.fr/~perrin/CAPES/analyse/Suites/calcul-de-racine%282%29.pdf" ]
+     ]
+    },
+    {
+     "question": "Pourquoi la longueur d’un littoral n’a-t-elle pas de sens ?",
+     "avis": "Recommandé",
+     "texte": "Flocon de Koch : périmètre infini, aire finie. Plan détaillé dans « Exemples de sujets ».",
+     "liens": []
+    },
+    {
+     "question": "Peut-on prouver que π = 2 ?",
+     "avis": "Recommandé",
+     "texte": "Des demi-cercles de plus en plus petits s’écrasent sur un segment. La limite des longueurs n’est pas la longueur de la limite.",
+     "liens": [
+      [ "Le raisonnement", "https://automathssite.wordpress.com/2017/06/24/pi-vaut-deux/" ]
+     ]
+    },
+    {
+     "question": "Pourquoi un piano est-il toujours un peu faux ?",
+     "avis": "Recommandé",
+     "texte": "Gammes et suites géométriques : le demi-ton tempéré est de raison 2^(1/12). Le logarithme explique ce que l’oreille perçoit.",
+     "liens": []
+    },
+    {
+     "question": "Acheter ou louer : que disent les mathématiques ?",
+     "avis": "Recommandé",
+     "texte": "Le capital restant dû est une suite arithmético-géométrique. Se croise avec SES.",
+     "liens": [
+      [ "Les clés du crédit", "https://culturemath.ens.fr/thematiques/concours-d-enseignement/les-cles-du-credit" ]
+     ]
+    },
+    {
+     "question": "Pourquoi sous-estime-t-on la croissance exponentielle ?",
+     "avis": "À creuser",
+     "texte": "L’échiquier de Sissa est un bon départ, trop court à lui seul : il faut aller vers les limites et le logarithme.",
+     "liens": []
+    },
+    {
+     "question": "Pourquoi personne ne sait démontrer la conjecture de Syracuse ?",
+     "avis": "À creuser",
+     "texte": "Facile à énoncer, non résolue : choisissez un résultat partiel que vous savez démontrer.",
+     "liens": [
+      [ "Le problème 3n + 1", "https://images.math.cnrs.fr/freeze/Le-probleme-3n-1-elementaire-mais-redoutable-I.html" ]
+     ]
+    },
+    {
+     "question": "Comment calculer π avec des polygones, ou des carrés ?",
+     "avis": "À creuser",
+     "texte": "Encadrement d’Archimède, ou somme des inverses des carrés. Prenez une seule méthode et démontrez-la.",
+     "liens": []
+    },
+    {
+     "question": "Peut-on démontrer une infinité d’énoncés en deux étapes ?",
+     "avis": "À creuser",
+     "texte": "Le raisonnement par récurrence et son histoire. À appuyer sur un exemple surprenant.",
+     "liens": [
+      [ "Histoire de la récurrence (PDF)", "https://bibnum.publimath.fr/AAA/AAA13070.pdf" ]
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Fonctions, logarithme, équations différentielles",
+   "questions": [
+    {
+     "question": "Peut-on retrouver l’heure d’un décès ?",
+     "avis": "Recommandé",
+     "texte": "Loi de refroidissement de Newton. Plan détaillé dans « Exemples de sujets ».",
+     "liens": []
+    },
+    {
+     "question": "Pourquoi une échelle linéaire ne suffit-elle pas toujours ?",
+     "avis": "Recommandé",
+     "texte": "Décibels, séismes, pH. Plan détaillé dans « Exemples de sujets ».",
+     "liens": [
+      [ "Le logarithme (vidéo)", "https://www.youtube.com/watch?v=x6RAXP6EcPQ" ]
+     ]
+    },
+    {
+     "question": "Une population peut-elle croître indéfiniment ?",
+     "avis": "Recommandé",
+     "texte": "Modèle de Malthus, puis de Verhulst : deux équations différentielles. Se croise avec SVT ou SES.",
+     "liens": []
+    },
+    {
+     "question": "Quelle courbe dessine une chaîne suspendue ?",
+     "avis": "Recommandé",
+     "texte": "Pas une parabole : f(x) = (a/2)(e^(x/a) + e^(−x/a)). On vérifie que f″ = f/a², puis on regarde les ponts et les arches.",
+     "liens": []
+    },
+    {
+     "question": "Un parachutiste accélère-t-il jusqu’au sol ?",
+     "avis": "Recommandé",
+     "texte": "Chute avec frottements : y′ = ay + b et vitesse limite. Se croise avec la physique.",
+     "liens": [
+      [ "La chute des corps", "https://accromath.uqam.ca/2016/10/la-chute-des-corps/" ]
+     ]
+    },
+    {
+     "question": "Comment prévoir le pic d’une épidémie ?",
+     "avis": "À creuser",
+     "texte": "Modèle SIR. Limitez-vous à ce que vous savez démontrer, par exemple le seuil d’immunité.",
+     "liens": [
+      [ "Modélisation (I)", "https://images.math.cnrs.fr/modelisation-dune-epidemie-i/" ],
+      [ "Modélisation (II)", "https://images.math.cnrs.fr/modelisation-dune-epidemie-ii/" ]
+     ]
+    },
+    {
+     "question": "Peut-on perdre de l’argent en changeant de tranche d’impôt ?",
+     "avis": "À creuser",
+     "texte": "L’impôt est une fonction continue, affine par morceaux ; c’est sa dérivée qui saute. Se croise avec SES.",
+     "liens": [
+      [ "J’ai sauté une tranche", "https://images.math.cnrs.fr/billets/jai-saute-une-tranche/" ]
+     ]
+    },
+    {
+     "question": "Peut-on être sûr qu’une solution existe sans la calculer ?",
+     "avis": "À creuser",
+     "texte": "Théorème des valeurs intermédiaires, dichotomie. Trouvez une situation concrète frappante.",
+     "liens": []
+    },
+    {
+     "question": "Pourquoi a-t-on inventé les logarithmes ?",
+     "avis": "À creuser",
+     "texte": "Napier voulait simplifier les calculs des astronomes. Risque de pur récit : démontrez la propriété fondamentale.",
+     "liens": [
+      [ "L’invention de Napier", "https://accromath.uqam.ca/2019/10/emergence-logarithmique-la-mirifique-invention-de-napier/" ],
+      [ "Histoire des logarithmes (PDF)", "https://bibnum.publimath.fr/AAA/AAA17039.pdf" ]
+     ]
+    },
+    {
+     "question": "Comment un condensateur se charge-t-il ?",
+     "avis": "À creuser",
+     "texte": "Circuit RC et équation y′ = ay + b. Il faut dépasser le cours de physique.",
+     "liens": []
+    },
+    {
+     "question": "À quelle vitesse un planeur va-t-il le plus loin ?",
+     "avis": "À creuser",
+     "texte": "Optimisation avec une dérivée, ou une tangente bien choisie.",
+     "liens": []
+    },
+    {
+     "question": "Pourquoi ne peut-on pas diviser par zéro ?",
+     "avis": "À creuser",
+     "texte": "Court : à relier aux limites et aux asymptotes.",
+     "liens": []
+    }
+   ]
+  },
+  {
+   "titre": "Intégrales et géométrie",
+   "questions": [
+    {
+     "question": "Peut-on remplir un objet qu’on ne pourrait jamais peindre ?",
+     "avis": "Recommandé",
+     "texte": "La trompette de Torricelli : volume fini, surface infinie. Intégrales et limites de ln.",
+     "liens": []
+    },
+    {
+     "question": "Comment Archimède a-t-il calculé une aire sans intégrale ?",
+     "avis": "Recommandé",
+     "texte": "Quadrature de la parabole : une somme géométrique de raison 1/4, à comparer avec l’intégrale.",
+     "liens": []
+    },
+    {
+     "question": "Comment connaître le contenu d’un tonneau sans l’ouvrir ?",
+     "avis": "Recommandé",
+     "texte": "Volume par une intégrale, et précision des anciennes règles de jauge.",
+     "liens": []
+    },
+    {
+     "question": "Pourquoi une feuille A4 et une canette ont-elles cette forme ?",
+     "avis": "Recommandé",
+     "texte": "Le format A4 et √2 ; la canette qui utilise le moins de métal, avec une dérivée. Un seul des deux suffit.",
+     "liens": []
+    },
+    {
+     "question": "Comment un jeu vidéo affiche-t-il la 3D sur un écran plat ?",
+     "avis": "Recommandé",
+     "texte": "Droites et plans de l’espace : l’image d’un point est l’intersection d’une droite et d’un plan. Se croise avec NSI.",
+     "liens": []
+    },
+    {
+     "question": "Comment mesurer la Terre avec un bâton ?",
+     "avis": "À creuser",
+     "texte": "Ératosthène reste du niveau collège : il faut y ajouter une étude de la précision, ou une autre méthode.",
+     "liens": []
+    },
+    {
+     "question": "Comment calculer une intégrale qu’on ne sait pas calculer ?",
+     "avis": "À creuser",
+     "texte": "Pour e^(−x²), pas de primitive simple : rectangles, trapèzes, Monte-Carlo.",
+     "liens": []
+    }
+   ]
+  },
+  {
+   "titre": "Infini, histoire, société",
+   "questions": [
+    {
+     "question": "Y a-t-il plus de nombres réels que d’entiers ?",
+     "avis": "Recommandé",
+     "texte": "Cantor et l’argument de la diagonale : une démonstration courte et spectaculaire. Se croise avec HLP.",
+     "liens": []
+    },
+    {
+     "question": "Comment une femme effacée de la pierre peut-elle être présente dans la structure de la tour Eiffel ?",
+     "avis": "Recommandé",
+     "texte": "Sophie Germain. Plan détaillé dans « Exemples de sujets ».",
+     "liens": []
+    },
+    {
+     "question": "Existe-t-il un mode de scrutin parfait ?",
+     "avis": "À creuser",
+     "texte": "Le paradoxe de Condorcet se démontre ; le théorème d’Arrow est difficile. Se croise avec SES ou HGGSP.",
+     "liens": []
+    },
+    {
+     "question": "Ramanujan : peut-on avoir raison sans démontrer ?",
+     "avis": "À creuser",
+     "texte": "Choisissez une seule formule, et sachez la justifier au moins en partie.",
+     "liens": []
+    }
+   ]
+  },
+  {
+   "titre": "Probabilités : à vos risques",
+   "proba": true,
+   "questions": [
+    {
+     "question": "Les mathématiques rendent-elles la justice plus juste ?",
+     "avis": "Très vu",
+     "texte": "Dreyfus, Sally Clark, Collins. Plan détaillé dans « Exemples de sujets ».",
+     "liens": [
+      [ "L’affaire Dreyfus", "https://images.math.cnrs.fr/des-mathematiciens-dans-laffaire-dreyfus/" ],
+      [ "Sally Clark", "https://www.slate.fr/societe/crimes-et-mathematiques/episode-1-erreur-judiciaire-sally-clark-infanticide-biais-probabilites-independantes-syndrome-munchhausen-par-procuration-roy-meadow" ],
+      [ "Bayes et la justice (PDF)", "https://bibnum.publimath.fr/AVM/AVM16084.pdf" ]
+     ]
+    },
+    {
+     "question": "Un test positif veut-il dire qu’on est malade ?",
+     "avis": "Très vu",
+     "texte": "Formule de Bayes, entendue partout. Un angle un peu plus neuf : le sportif accusé à tort de dopage.",
+     "liens": []
+    },
+    {
+     "question": "Peut-on repérer une fraude grâce au premier chiffre ?",
+     "avis": "Très vu",
+     "texte": "Loi de Benford. Son intérêt : elle fait intervenir le logarithme.",
+     "liens": [
+      [ "Apprendre à frauder ou à détecter les fraudes ?", "https://accromath.uqam.ca/2010/06/apprendre-a-frauder-ou-a-detecter-les-fraudes/" ]
+     ]
+    },
+    {
+     "question": "Combien miser à un jeu dont le gain moyen est infini ?",
+     "avis": "À creuser",
+     "texte": "Paradoxe de Saint-Pétersbourg.",
+     "liens": [
+      [ "Accromath", "https://accromath.uqam.ca/2022/02/le-paradoxe-de-saint-petersbourg/" ]
+     ]
+    },
+    {
+     "question": "Peut-on calculer π en lançant des aiguilles ?",
+     "avis": "À creuser",
+     "texte": "L’aiguille de Buffon : le calcul repose sur une intégrale.",
+     "liens": [
+      [ "Buffon", "https://sorciersdesalem.math.cnrs.fr/Pi_par_hasard/buffon_plus.html" ]
+     ]
+    },
+    {
+     "question": "Que mesure le classement Elo ?",
+     "avis": "À creuser",
+     "texte": "Échecs, jeux en ligne : une fonction exponentielle derrière une probabilité.",
+     "liens": [
+      [ "Accromath", "https://accromath.uqam.ca/2022/02/le-systeme-de-notation-elo/" ]
+     ]
+    },
+    {
+     "question": "Comment Enigma a-t-elle été vaincue ?",
+     "avis": "À creuser",
+     "texte": "Dénombrement des réglages. Le récit prend vite toute la place.",
+     "liens": [
+      [ "La machine Enigma", "https://images.math.cnrs.fr/freeze/La-machine-Enigma.html" ]
+     ]
+    },
+    {
+     "question": "Comment compter des animaux qu’on ne voit pas tous ?",
+     "avis": "À creuser",
+     "texte": "Capture et recapture, échantillonnage. Se croise avec SVT.",
+     "liens": []
+    }
+   ]
+  }
+ ],
+ "eviter": [
+  [ "Trop entendus", "Surréservation des avions, loto et casino, Monty Hall, anniversaires, penaltys et statistiques sportives, Monopoly." ],
+  [ "Mythes ou numérologie", "Nombre d’or en architecture, pyramides." ],
+  [ "Trop vastes ou hors programme", "IA, réseaux de neurones et algorithmes de recommandation, cryptomonnaies, loi normale, géométrie projective." ],
+  [ "Trop peu de mathématiques", "Technologies de guerre, Rubik’s Cube, trajectoires en sport automobile, transformation au rugby (c’est un exercice)." ]
+ ],
+ "ressources": [
+  {
+   "nom": "Images des mathématiques",
+   "info": "Articles du CNRS, classés par difficulté",
+   "url": "https://images.math.cnrs.fr/"
+  },
+  {
+   "nom": "Accromath",
+   "info": "Revue québécoise, très accessible",
+   "url": "https://accromath.uqam.ca/"
+  },
+  {
+   "nom": "5 minutes Lebesgue",
+   "info": "Un résultat, un chercheur, cinq minutes",
+   "url": "https://www.lebesgue.fr/en/5min"
+  },
+  {
+   "nom": "Voyages au pays des maths",
+   "info": "Série animée d’Arte",
+   "url": "https://www.youtube.com/playlist?list=PLCwXWOyIR22veT31gK5JwmqxuVc0Uoy8a"
+  },
+  {
+   "nom": "El Jj",
+   "info": "Vidéos",
+   "url": "https://www.youtube.com/channel/UCgkhWgBGRp0sdFy2MHDWfSg"
+  },
+  {
+   "nom": "Science4All",
+   "info": "Vidéos",
+   "url": "https://www.youtube.com/channel/UC0NCbj8CxzeCGIF6sODJ-7A"
+  },
+  {
+   "nom": "Société mathématique de France",
+   "info": "Conférences filmées",
+   "url": "https://www.youtube.com/channel/UCtQfQ9La8-NgpW0eJaHSbBg"
+  }
+ ],
+ "exemples_intro": "Cinq sujets travaillés avec des élèves. Ils montrent comment passer d’une idée à un exposé. Ne les recopiez pas : inspirez-vous de la construction.",
+ "exemples": [
+  {
+   "titre": "Sophie Germain et la tour Eiffel",
+   "question": "Comment une femme effacée de la pierre peut-elle être présente dans la structure même de la tour Eiffel ?",
+   "etapes": [
+    [ "Accroche", "72 noms de savants sont inscrits sur la tour, tous des hommes. Sophie Germain n’y est pas, alors que ses travaux portent sur l’élasticité des surfaces." ],
+    [ "Histoire", "Elle écrit à Lagrange et à Gauss sous le nom de M. Le Blanc, étudie les nombres premiers qui portent son nom, et reçoit en 1816 le grand prix de l’Académie des sciences pour ses travaux sur les plaques vibrantes." ],
+    [ "Mathématiques", "On suppose que chaque section S(z) supporte la même pression. On obtient S′ = −aS, donc S est une exponentielle : S(z) = 15 625 e^(−0,021z), avec les dimensions de la base et du 2e étage." ],
+    [ "Vérification", "Au 1er étage (57 m), le modèle donne environ 4 720 m², contre 4 415 m² en réalité : 7 % d’écart." ],
+    [ "Regard critique", "Le vent est négligé, et le modèle ne s’annule jamais au sommet." ],
+    [ "Conclusion", "En janvier 2026, une liste de 72 femmes scientifiques à inscrire sur la tour a été présentée. Sophie Germain y figure." ]
+   ],
+   "jury": [ "D’où vient l’équation différentielle ?", "Que devient S(z) quand z tend vers +∞ ?", "Qu’est-ce qu’un nombre premier de Sophie Germain ?" ],
+   "liens": [
+    [ "France Culture", "https://www.radiofrance.fr/franceculture/sophie-germain-genie-oubliee-des-mathematiques-5064684" ],
+    [ "Les 72 noms (Ville de Paris)", "https://www.paris.fr/pages/bientot-des-noms-de-femmes-scientifiques-sur-la-tour-eiffel-30620" ]
+   ]
+  },
+  {
+   "titre": "Les mathématiques au tribunal",
+   "proba": "Sujet de probabilités, donc risqué. Il tient grâce à l’histoire et à une vraie démonstration.",
+   "question": "Les mathématiques rendent-elles la justice plus juste, ou lui donnent-elles seulement une apparence d’objectivité ?",
+   "etapes": [
+    [ "Accroche", "Aux États-Unis, des algorithmes évaluent le risque de récidive. L’idée est ancienne : Condorcet, Laplace et Poisson y pensaient déjà." ],
+    [ "Première erreur", "Affaire Sally Clark : on multiplie 1/8 543 par lui-même pour obtenir 1 sur 73 millions, comme si deux décès dans une même famille étaient indépendants." ],
+    [ "Deuxième erreur", "Confondre la probabilité de l’indice sachant l’innocence et celle de l’innocence sachant l’indice." ],
+    [ "Mathématiques", "Un indice partagé par une personne sur un million, dans un pays de 60 millions d’habitants : environ 60 personnes le portent. À lui seul, il ne désigne pas un coupable. La formule de Bayes le montre." ],
+    [ "Conclusion", "Le calcul est juste ; ce sont ses hypothèses qu’il faut juger." ]
+   ],
+   "jury": [ "Quelle différence entre indépendants et incompatibles ?", "Démontrez la formule de Bayes à l’oral.", "Que dit la loi des grands nombres ?" ],
+   "liens": []
+  },
+  {
+   "titre": "L’heure du décès",
+   "question": "Comment une équation différentielle peut-elle donner l’heure d’un décès ?",
+   "etapes": [
+    [ "Accroche", "22 h, un corps est à 30 °C dans une pièce à 20 °C. Une heure plus tard, il est à 28,5 °C." ],
+    [ "Mathématiques", "La vitesse de refroidissement est proportionnelle à l’écart avec la pièce : T′ = −k(T − 20). Avec 37 °C au départ, T(t) = 20 + 17e^(−kt)." ],
+    [ "Calcul", "Les deux mesures donnent k = −ln(0,85) ≈ 0,163. Le décès remonte à environ 3 h 16 avant 22 h, soit vers 18 h 45." ],
+    [ "Regard critique", "En réalité, la température commence par rester presque stable. Les médecins légistes utilisent un modèle plus fin, celui de Henssge." ]
+   ],
+   "jury": [ "Démontrez la forme des solutions de y′ = ay + b.", "Et si la pièce se refroidit aussi ?", "Quelle est la limite de T(t) ?" ],
+   "liens": []
+  },
+  {
+   "titre": "Les échelles logarithmiques",
+   "question": "Pourquoi une échelle linéaire ne suffit-elle pas toujours à décrire le monde réel ?",
+   "etapes": [
+    [ "Accroche", "Du son à peine audible au seuil de douleur, l’intensité est multipliée par mille milliards. Impossible à placer sur une règle." ],
+    [ "Mathématiques", "Avec le logarithme décimal, on passe de 0 à 120 dB. Doubler l’intensité n’ajoute que 3 dB, car 10 log 2 ≈ 3." ],
+    [ "Autre exemple", "Séismes : une unité de magnitude en plus, c’est une amplitude 10 fois plus grande et une énergie environ 32 fois plus grande." ],
+    [ "Regard critique", "Un graphique logarithmique se lit mal si on ne prévient pas, et il faut toujours une valeur de référence." ]
+   ],
+   "jury": [ "Démontrez que ln(ab) = ln a + ln b.", "Peut-on placer 0 sur une échelle logarithmique ?", "Quel lien entre log et ln ?" ],
+   "liens": []
+  },
+  {
+   "titre": "La longueur d’un littoral",
+   "question": "Pourquoi la longueur d’un littoral n’a-t-elle pas de sens, et que mesure-t-on à la place ?",
+   "etapes": [
+    [ "Accroche", "Selon les sources, la longueur des côtes d’un même pays change beaucoup. Personne ne s’est trompé : la règle n’est pas la même." ],
+    [ "Mathématiques", "Flocon de Koch : à chaque étape, le périmètre est multiplié par 4/3, donc il tend vers +∞. L’aire, elle, reste finie (somme géométrique)." ],
+    [ "À la place", "On mesure la dimension fractale : ln 4 / ln 3 ≈ 1,26 pour Koch. Plus elle est grande, plus la côte est découpée." ],
+    [ "Regard critique", "Une vraie côte n’est pas infinie. Mais plus la règle est petite, plus on voit de détails, et plus la longueur mesurée augmente." ]
+   ],
+   "jury": [ "Démontrez la limite de (4/3)^n.", "Calculez l’aire du flocon.", "Que vaut la dimension d’un segment ? D’un carré ?" ],
+   "liens": []
+  }
+ ]
+}

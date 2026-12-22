@@ -351,6 +351,73 @@ def galerie(dossier):
             '<div class="vi"></div><button class="vs" aria-label="Image suivante">›</button><p class="vn"></p></dialog>')
 
 
+def grand_oral(dossier):
+    """Page Grand Oral décrite par grand-oral.json : épreuve, jury et grille, idées de questions, exemples."""
+    source = dossier / "grand-oral.json"
+    if not source.exists():
+        return ""
+    conf = json.loads(source.read_text(encoding="utf-8"))
+
+    def e(texte):  # 2^(1/12) devient un exposant
+        return re.sub(r"\^\(([^()]*)\)|\^(\w)", lambda m: f"<sup>{m[1] or m[2]}</sup>", html.escape(texte))
+
+    def lien(x, classe=""):
+        return f'<a{classe} href="{html.escape(x[1])}" rel="noreferrer">{e(x[0])}</a>'
+
+    def bloc(titre, contenu, ouvert=False, classe=""):
+        return (f'<details class="bloc rub{classe}"{" open" if ouvert else ""}><summary><h3>{e(titre)}</h3></summary>'
+                f'<div class="dedans">{contenu}</div></details>')
+
+    def rubrique(titre, contenu):
+        return f'<details class="encart rub"><summary><h3>{titre}</h3></summary><div class="contenu">{contenu}</div></details>'
+
+    def puces(points):
+        return "<ul>" + "".join(f"<li>{e(x)}</li>" for x in points) + "</ul>"
+
+    def paires(liste):
+        return "<dl>" + "".join(f"<dt>{e(a)}</dt><dd>{e(b)}</dd>" for a, b in liste) + "</dl>"
+
+    bouton = ' class="b"'
+    temps = "".join(f"<li><b>{e(a)}</b><h4>{e(b)}</h4><p>{e(c)}</p></li>" for a, b, c in conf["temps"])
+    tete = (f'<div class="frise oral"><h3>L’épreuve en bref</h3><ol class="temps">{temps}</ol>'
+            f'<div class="puces">{"".join(f"<span>{e(x)}</span>" for x in conf["infos"])}</div></div>')
+
+    deroulement = f'<div class="bloc">{paires(conf["deroulement"])}<div class="bs">{lien(conf["bo"], bouton)}{lien(conf["annexe2"], bouton)}</div></div>'
+
+    jury = ('<div class="parties">' + "".join(f'<div class="bloc"><h4>{e(x["titre"])}</h4>{puces(x["points"])}</div>' for x in conf["jury"])
+            + f'</div><div class="bloc"><p class="source">{e(conf["jury_note"])}</p><h4>Les cinq critères</h4>'
+            '<table class="grille"><thead><tr><th>Critère</th><th>Ce qui est attendu</th><th>Ce qui pénalise</th></tr></thead><tbody>'
+            + "".join(f'<tr><th>{e(a)}</th><td class="plus">{e(b)}</td><td class="moins">{e(c)}</td></tr>' for a, b, c in conf["grille"])
+            + f'</tbody></table><h4>Repères de notation</h4>{paires(conf["notes"])}<p class="note">{e(conf["grille_note"])}</p>'
+            f'<div class="bs">{lien(conf["annexe1"], bouton)}</div></div>')
+
+    classes = {"Recommandé": "oui", "Très vu": "non"}
+    alerte = (f'<div class="alerte" role="note"><h4>{e(conf["alerte"]["titre"])}</h4>'
+              + "".join(f"<p>{e(x)}</p>" for x in conf["alerte"]["texte"]) + "</div>")
+    themes = ""
+    for t in conf["themes"]:
+        items = "".join(
+            f'<li><h4>{e(x["question"])} <span class="avis {classes.get(x["avis"], "")}">{e(x["avis"])}</span></h4><p>{e(x["texte"])}</p>'
+            + ('<p class="ex">' + " · ".join(lien(y) for y in x["liens"]) + "</p>" if x["liens"] else "") + "</li>" for x in t["questions"])
+        themes += bloc(t["titre"], f'<ul class="idees">{items}</ul>', classe=" risque" if t.get("proba") else "")
+    ressources = '<div class="ecoles">' + "".join(
+        f'<a href="{html.escape(x["url"])}" rel="noreferrer"><b>{e(x["nom"])}</b><small>{e(x["info"])}</small></a>' for x in conf["ressources"]) + "</div>"
+    pistes = (f'<div class="parties"><div class="bloc"><h4>Une bonne question</h4>{puces(conf["bonne"])}</div>'
+              f'<div class="bloc"><h4>Les pièges</h4>{puces(conf["pieges"])}</div></div>{alerte}{themes}'
+              + bloc("Sujets à éviter", paires(conf["eviter"])) + bloc("Où chercher des idées", ressources))
+
+    exemples = f'<p>{e(conf["exemples_intro"])}</p>' + "".join(
+        bloc(x["titre"], f'<p class="source">{e(x["question"])}</p>' + (f'<p class="alerte">{e(x["proba"])}</p>' if x.get("proba") else "")
+             + paires(x["etapes"]) + f'<h4>Le jury peut demander</h4>{puces(x["jury"])}'
+             + (f'<p class="note">Pour aller plus loin : {" · ".join(lien(y) for y in x["liens"])}</p>' if x["liens"] else ""))
+        for x in conf["exemples"])
+
+    return (tete + '<div class="rubs">' + rubrique("Déroulement de l’épreuve", deroulement)
+            + rubrique("Rôle des examinateurs et grille de notation", jury)
+            + rubrique("Des pistes pour trouver une question", pistes)
+            + rubrique("Exemples de sujets", exemples) + "</div>")
+
+
 def parcoursup(dossier):
     """Page Parcoursup décrite par parcoursup.json : frise des dates, présentations de lycées,
     journées portes ouvertes (regroupées par date) et filières de chaque lycée."""
@@ -464,13 +531,13 @@ def parcoursup(dossier):
     </div></details>
     <details class="encart rub"><summary><h3>{e(sc["titre"])}</h3></summary>{sciences}</details>
     <details class="encart rub"><summary><h3>CPGE</h3></summary><div class="contenu">
-      {bloc("Présentations de lycées", f'<div class="cartes">{"".join(cartes)}</div>', True)}
-      {bloc("Journées portes ouvertes 2027", f'''<ol class="jpo">{"".join(jpo)}</ol>
-        <p class="note">Lycées à classes scientifiques, d’après <a href="https://prepas.org/index.php?rubrique=16" rel="noreferrer">prepas.org</a>. Vérifiez la date sur le site du lycée avant de vous déplacer.</p>''')}
-      {bloc("Quelles filières dans quel lycée ?", f'''<div class="filtres" role="group" aria-label="Filtrer les lycées">{boutons}<button class="b lieu" type="button" aria-pressed="false">Paris seulement</button></div>
+      {bloc("Les filières et les lycées", f'''<div class="filtres" role="group" aria-label="Filtrer les lycées">{boutons}<button class="b lieu" type="button" aria-pressed="false">Paris seulement</button></div>
         <p class="note compte" aria-live="polite"></p>
         <ul class="lycees">{"".join(lignes)}</ul>
-        <p class="note">Première année, session 2027 de Parcoursup. TSI, TB et ECT : après un bac technologique.</p>''')}
+        <p class="note">Première année, session 2027 de Parcoursup. TSI, TB et ECT : après un bac technologique.</p>''', True)}
+      {bloc("Journées portes ouvertes 2027", f'''<ol class="jpo">{"".join(jpo)}</ol>
+        <p class="note">Lycées à classes scientifiques, d’après <a href="https://prepas.org/index.php?rubrique=16" rel="noreferrer">prepas.org</a>. Vérifiez la date sur le site du lycée avant de vous déplacer.</p>''')}
+      {bloc("Présentations de lycées", f'<div class="cartes">{"".join(cartes)}</div>')}
       {bloc(e(avis["titre"]), f'<p class="source">{e(avis["source"])}</p><dl>{propos}</dl>')}
     </div></details>
     <details class="encart rub"><summary><h3>Écoles d’ingénieurs</h3></summary>{ingenieurs}</details>
@@ -549,7 +616,7 @@ def main():
             blocs.append(sujets_examen(examen, conf))
             rubriques[niveau].append((conf["titre"], str(examen)))
         for titre, ident in A_VENIR.get(niveau, []):
-            contenu = parcoursup(Path(ident)) or galerie(Path(ident)) or '<div class="encart chantier"><h3>Page en cours de construction</h3></div>'
+            contenu = grand_oral(Path(ident)) or parcoursup(Path(ident)) or galerie(Path(ident)) or '<div class="encart chantier"><h3>Page en cours de construction</h3></div>'
             blocs.append(f'  <section id="{ident}">\n    <h2>{html.escape(titre)}</h2>\n    {contenu}\n  </section>')
             rubriques[niveau].append((titre, ident))
 
@@ -822,6 +889,29 @@ MODELE = """<!DOCTYPE html>
            border:1px solid var(--bord); border-radius:8px; font-variant-numeric:tabular-nums; }}
   .cor a:hover, .cor a:focus-visible {{ border-color:var(--accent); }}
   footer {{ margin-top:3rem; color:var(--doux); font-size:.8rem; }}
+  /* Grand Oral */
+  .frise .temps {{ grid-template-columns:repeat(3, 1fr); gap:.75rem; margin-bottom:1rem; }}
+  .temps li {{ padding:.9rem 1.1rem 1rem; border-radius:10px; background:var(--c-encart); }} .temps b {{ font-size:1.5rem; line-height:1.1; color:var(--accent); }}
+  .temps h4 {{ margin:.35rem 0 .2rem; }}
+  .bloc .bs {{ margin-top:1.1rem; }} .bloc .bs .b {{ border:1px solid var(--bord); }}
+  .grille {{ width:100%; margin:0 0 1.2rem; border-collapse:collapse; font-size:.95rem; }} .grille th {{ text-align:left; font-weight:600; }}
+  .grille th, .grille td {{ padding:.6rem .7rem; vertical-align:top; border-top:1px solid var(--c-trait); }} .grille thead th {{ border:0; font-size:.88rem; color:var(--doux); }}
+  .grille tbody th {{ width:12rem; padding-left:0; }} .grille thead th:first-child {{ padding-left:0; }} .grille .plus {{ color:var(--c-juste); }} .grille .moins {{ color:var(--c-faux); }}
+  .alerte {{ margin:.75rem 0; padding:1rem 1.25rem; border:2px solid var(--c-faux); border-radius:10px; background:var(--c-faux-fond); }}
+  .alerte h4 {{ margin:0 0 .3rem; font-size:1.15rem; color:var(--c-faux); }} .alerte p {{ margin:.35rem 0 0; }}
+  .dedans p.alerte {{ margin:0 0 1rem; padding:.6rem 1rem; border-width:1px; font-size:.95rem; }}
+  .contenu > .bloc.rub + .bloc.rub {{ margin-top:.5rem; }} .contenu > p + .bloc {{ margin-top:.9rem; }} .risque > summary h3 {{ color:var(--c-faux); }}
+  .dedans .idees {{ list-style:none; margin:0; padding:0; }} .idees li {{ margin:0; padding:.8rem 0; border-top:1px solid var(--c-trait); }} .idees li:first-child {{ border:0; padding-top:.2rem; }}
+  .idees h4 {{ margin:0 0 .15rem; font-size:1rem; line-height:1.4; }} .idees p {{ margin:0; font-size:.95rem; }} .idees .ex {{ margin-top:.2rem; font-size:.9rem; }}
+  .avis {{ display:inline-block; margin-left:.35rem; padding:.05rem .5rem; border-radius:6px; background:var(--c-encart); font-size:.8rem; font-weight:500; white-space:nowrap; }}
+  .avis.oui {{ background:var(--c-juste-fond); color:var(--c-juste); }} .avis.non {{ background:var(--c-faux-fond); color:var(--c-faux); }}
+  .dedans dl + h4 {{ margin:1.2rem 0 .3rem; }} .contenu sup {{ font-size:.7em; line-height:0; }}
+  @media (max-width:700px) {{
+    .frise .temps {{ display:grid; grid-template-columns:1fr; gap:.5rem; }}
+    .grille thead {{ display:none; }} .grille, .grille tbody, .grille tr, .grille th, .grille td {{ display:block; width:auto; }}
+    .grille tr {{ padding:.7rem 0; border-top:1px solid var(--c-trait); }} .grille tr:first-child {{ border:0; }} .grille tbody th, .grille td {{ padding:.1rem 0; border:0; }}
+    .grille .plus::before {{ content:"+ "; font-weight:700; }} .grille .moins::before {{ content:"− "; font-weight:700; }}
+  }}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
