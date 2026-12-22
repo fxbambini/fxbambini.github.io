@@ -73,7 +73,7 @@
     {
      "question": "Pourquoi la longueur d’un littoral n’a-t-elle pas de sens ?",
      "avis": "",
-     "texte": "Flocon de Koch : périmètre infini, aire finie. Plan détaillé dans « Exemples de sujets ».",
+     "texte": "Flocon de Koch : périmètre infini, aire finie.",
      "liens": []
     },
     {
@@ -134,13 +134,13 @@
     {
      "question": "Peut-on retrouver l’heure d’un décès ?",
      "avis": "",
-     "texte": "Loi de refroidissement de Newton. Plan détaillé dans « Exemples de sujets ».",
+     "texte": "Loi de refroidissement de Newton.",
      "liens": []
     },
     {
      "question": "Pourquoi une échelle linéaire ne suffit-elle pas toujours ?",
      "avis": "",
-     "texte": "Décibels, séismes, pH. Plan détaillé dans « Exemples de sujets ».",
+     "texte": "Décibels, séismes, pH.",
      "liens": [
       [ "Le logarithme (vidéo)", "https://www.youtube.com/watch?v=x6RAXP6EcPQ" ]
      ]
@@ -276,7 +276,7 @@
     {
      "question": "Comment Sophie Germain a-t-elle contribué à la conception de la tour Eiffel, alors même qu’elle n’y est pas reconnue ?",
      "avis": "",
-     "texte": "Une équation différentielle et une exponentielle pour décrire la forme de la tour. Plan détaillé dans « Exemples de sujets ».",
+     "texte": "Une équation différentielle et une exponentielle pour décrire la forme de la tour.",
      "liens": []
     },
     {
@@ -300,7 +300,7 @@
     {
      "question": "Les mathématiques rendent-elles la justice plus juste ?",
      "avis": "Très vu",
-     "texte": "Dreyfus, Sally Clark, Collins. Plan détaillé dans « Exemples de sujets ».",
+     "texte": "Dreyfus, Sally Clark, Collins.",
      "liens": [
       [ "L’affaire Dreyfus", "https://images.math.cnrs.fr/des-mathematiciens-dans-laffaire-dreyfus/" ],
       [ "Sally Clark", "https://www.slate.fr/societe/crimes-et-mathematiques/episode-1-erreur-judiciaire-sally-clark-infanticide-biais-probabilites-independantes-syndrome-munchhausen-par-procuration-roy-meadow" ],
@@ -403,76 +403,6 @@
    "nom": "Société mathématique de France",
    "info": "Conférences filmées",
    "url": "https://www.youtube.com/channel/UCtQfQ9La8-NgpW0eJaHSbBg"
-  }
- ],
- "exemples_intro": "Cinq sujets travaillés avec des élèves. Ils montrent comment passer d’une idée à un exposé. Ne les recopiez pas : inspirez-vous de la construction.",
- "exemples": [
-  {
-   "titre": "Sophie Germain et la tour Eiffel",
-   "question": "Comment cette femme a-t-elle contribué à la conception de la tour Eiffel, alors même qu’elle n’y est pas reconnue ?",
-   "etapes": [
-    [ "Accroche", "72 noms de savants sont inscrits sur la tour, tous des hommes. Sophie Germain n’y est pas, alors que ses travaux portent sur l’élasticité des surfaces." ],
-    [ "Histoire", "Elle écrit à Lagrange et à Gauss sous le nom de M. Le Blanc, étudie les nombres premiers qui portent son nom, et reçoit en 1816 le grand prix de l’Académie des sciences pour ses travaux sur les plaques vibrantes." ],
-    [ "Mathématiques", "On suppose que chaque section S(z) supporte la même pression. On obtient S′ = −aS, donc S est une exponentielle : S(z) = 15 625 e^(−0,021z), avec les dimensions de la base et du 2e étage." ],
-    [ "Vérification", "Au 1er étage (57 m), le modèle donne environ 4 720 m², contre 4 415 m² en réalité : 7 % d’écart." ],
-    [ "Regard critique", "Le vent est négligé, et le modèle ne s’annule jamais au sommet." ],
-    [ "Conclusion", "En janvier 2026, une liste de 72 femmes scientifiques à inscrire sur la tour a été présentée. Sophie Germain y figure." ]
-   ],
-   "jury": [ "D’où vient l’équation différentielle ?", "Que devient S(z) quand z tend vers +∞ ?", "Qu’est-ce qu’un nombre premier de Sophie Germain ?" ],
-   "liens": [
-    [ "France Culture", "https://www.radiofrance.fr/franceculture/sophie-germain-genie-oubliee-des-mathematiques-5064684" ],
-    [ "Les 72 noms (Ville de Paris)", "https://www.paris.fr/pages/bientot-des-noms-de-femmes-scientifiques-sur-la-tour-eiffel-30620" ]
-   ]
-  },
-  {
-   "titre": "Les mathématiques au tribunal",
-   "proba": "Sujet de probabilités, donc risqué. Il tient grâce à l’histoire et à une vraie démonstration.",
-   "question": "Les mathématiques rendent-elles la justice plus juste ?",
-   "etapes": [
-    [ "Accroche", "Aux États-Unis, des algorithmes évaluent le risque de récidive. L’idée est ancienne : Condorcet, Laplace et Poisson y pensaient déjà." ],
-    [ "Première erreur", "Affaire Sally Clark : on multiplie 1/8 543 par lui-même pour obtenir 1 sur 73 millions, comme si deux décès dans une même famille étaient indépendants." ],
-    [ "Deuxième erreur", "Confondre la probabilité de l’indice sachant l’innocence et celle de l’innocence sachant l’indice." ],
-    [ "Mathématiques", "Un indice partagé par une personne sur un million, dans un pays de 60 millions d’habitants : environ 60 personnes le portent. À lui seul, il ne désigne pas un coupable. La formule de Bayes le montre." ],
-    [ "Conclusion", "Le calcul est juste ; ce sont ses hypothèses qu’il faut juger." ]
-   ],
-   "jury": [ "Quelle différence entre indépendants et incompatibles ?", "Démontrez la formule de Bayes à l’oral.", "Que dit la loi des grands nombres ?" ],
-   "liens": []
-  },
-  {
-   "titre": "L’heure du décès",
-   "question": "Comment une équation différentielle peut-elle donner l’heure d’un décès ?",
-   "etapes": [
-    [ "Accroche", "22 h, un corps est à 30 °C dans une pièce à 20 °C. Une heure plus tard, il est à 28,5 °C." ],
-    [ "Mathématiques", "La vitesse de refroidissement est proportionnelle à l’écart avec la pièce : T′ = −k(T − 20). Avec 37 °C au départ, T(t) = 20 + 17e^(−kt)." ],
-    [ "Calcul", "Les deux mesures donnent k = −ln(0,85) ≈ 0,163. Le décès remonte à environ 3 h 16 avant 22 h, soit vers 18 h 45." ],
-    [ "Regard critique", "En réalité, la température commence par rester presque stable. Les médecins légistes utilisent un modèle plus fin, celui de Henssge." ]
-   ],
-   "jury": [ "Démontrez la forme des solutions de y′ = ay + b.", "Et si la pièce se refroidit aussi ?", "Quelle est la limite de T(t) ?" ],
-   "liens": []
-  },
-  {
-   "titre": "Les échelles logarithmiques",
-   "question": "Pourquoi une échelle linéaire ne suffit-elle pas toujours à décrire le monde réel ?",
-   "etapes": [
-    [ "Accroche", "Du son à peine audible au seuil de douleur, l’intensité est multipliée par mille milliards. Impossible à placer sur une règle." ],
-    [ "Mathématiques", "Avec le logarithme décimal, on passe de 0 à 120 dB. Doubler l’intensité n’ajoute que 3 dB, car 10 log 2 ≈ 3." ],
-    [ "Autre exemple", "Séismes : une unité de magnitude en plus, c’est une amplitude 10 fois plus grande et une énergie environ 32 fois plus grande." ],
-    [ "Regard critique", "Un graphique logarithmique se lit mal si on ne prévient pas, et il faut toujours une valeur de référence." ]
-   ],
-   "jury": [ "Démontrez que ln(ab) = ln a + ln b.", "Peut-on placer 0 sur une échelle logarithmique ?", "Quel lien entre log et ln ?" ],
-   "liens": []
-  },
-  {
-   "titre": "La longueur d’un littoral",
-   "question": "Pourquoi la longueur d’un littoral n’a-t-elle pas de sens, et que mesure-t-on à la place ?",
-   "etapes": [
-    [ "Accroche", "Selon les sources, la longueur des côtes d’un même pays change beaucoup. Personne ne s’est trompé : la règle n’est pas la même." ],
-    [ "Mathématiques", "Flocon de Koch : à chaque étape, le périmètre est multiplié par 4/3, donc il tend vers +∞. L’aire, elle, reste finie (somme géométrique)." ],
-    [ "À la place", "On mesure la dimension fractale : ln 4 / ln 3 ≈ 1,26 pour Koch. Plus elle est grande, plus la côte est découpée." ],
-    [ "Regard critique", "Une vraie côte n’est pas infinie. Mais plus la règle est petite, plus on voit de détails, et plus la longueur mesurée augmente." ]
-   ],
-   "jury": [ "Démontrez la limite de (4/3)^n.", "Calculez l’aire du flocon.", "Que vaut la dimension d’un segment ? D’un carré ?" ],
-   "liens": []
   }
  ]
 }

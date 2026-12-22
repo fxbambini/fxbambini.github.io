@@ -352,7 +352,7 @@ def galerie(dossier):
 
 
 def grand_oral(dossier):
-    """Page Grand Oral décrite par grand-oral.json : épreuve, jury et grille, idées de questions, exemples."""
+    """Page Grand Oral décrite par grand-oral.json : épreuve, jury et grille, idées de questions."""
     source = dossier / "grand-oral.json"
     if not source.exists():
         return ""
@@ -408,17 +408,10 @@ def grand_oral(dossier):
               f'<div class="bloc"><h4>Les pièges</h4>{puces(conf["pieges"])}</div></div>{alerte}{themes}'
               + bloc("Sujets à éviter", paires(conf["eviter"])) + bloc("Où chercher des idées", ressources))
 
-    exemples = f'<p>{e(conf["exemples_intro"])}</p>' + "".join(
-        bloc(x["titre"], f'<p class="source">{e(x["question"])}</p>' + (f'<p class="alerte">{e(x["proba"])}</p>' if x.get("proba") else "")
-             + paires(x["etapes"]) + f'<h4>Le jury peut demander</h4>{puces(x["jury"])}'
-             + (f'<p class="note">Pour aller plus loin : {" · ".join(lien(y) for y in x["liens"])}</p>' if x["liens"] else ""))
-        for x in conf["exemples"])
-
     travaux = f'<p class="travaux">{e(conf["travaux"])}</p>' if conf.get("travaux") else ""
     return (travaux + tete + '<div class="rubs">' + rubrique("Déroulement de l’épreuve", deroulement)
             + rubrique("Rôle des examinateurs et grille de notation", jury)
-            + rubrique("Des pistes pour trouver une question", pistes)
-            + rubrique("Exemples de sujets", exemples) + "</div>")
+            + rubrique("Des pistes pour trouver une question", pistes) + "</div>")
 
 
 def parcoursup(dossier):
