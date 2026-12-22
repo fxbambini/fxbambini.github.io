@@ -1,0 +1,568 @@
+{
+ "calendrier": {
+  "pdf": "calendrier-parcoursup-2027.pdf",
+  "dates": [
+   { "date": "2027-01-18", "phase": "Je formule mes vœux", "titre": "Ouverture des vœux", "texte": "Inscription et début de la saisie" },
+   { "date": "2027-03-11", "phase": "Je formule mes vœux", "titre": "Fin des vœux", "texte": "Dernier jour pour les formuler" },
+   { "date": "2027-04-01", "phase": "Je formule mes vœux", "titre": "Dossier complet", "texte": "Dernier jour pour le compléter et confirmer ses vœux" },
+   { "date": "2027-06-01", "phase": "Je reçois les réponses", "titre": "Premières réponses", "texte": "Début de la phase d’admission principale" },
+   { "date": "2027-06-10", "phase": "Je reçois les réponses", "titre": "Phase complémentaire", "texte": "Jusqu’à 10 nouveaux vœux" }
+  ],
+  "autres": [
+   [ "17 décembre", "ouverture de la carte des formations 2027" ],
+   [ "Du 4 au 7 juin", "classement des vœux en attente" ],
+   [ "10 juillet", "fin de la phase d’admission principale" ],
+   [ "9 septembre", "fin de la phase complémentaire" ]
+  ]
+ },
+ "activites": {
+  "titre": "Activités et centres d’intérêt",
+  "intro": "Cette rubrique du dossier est facultative, mais elle vous permet de montrer qui vous êtes au-delà des notes. Elle comporte quatre parties, de 1 500 caractères maximum chacune (une quinzaine de lignes).",
+  "parties": [
+   {
+    "titre": "Encadrement et animation",
+    "points": [ "BAFA, centre de loisirs", "Aide aux devoirs, soutien à d’autres élèves", "Animation dans un club sportif" ]
+   },
+   {
+    "titre": "Engagement citoyen",
+    "points": [ "Délégué, éco-délégué, conseil de la vie lycéenne", "Bénévolat dans une association", "Formation aux premiers secours (niveau et date)" ]
+   },
+   {
+    "titre": "Expérience professionnelle",
+    "points": [ "Stages depuis la 3e, jobs d’été", "Forums des métiers, conférences, portes ouvertes", "Rencontres avec des professionnels" ]
+   },
+   {
+    "titre": "Ouverture au monde",
+    "points": [ "Sport, musique, théâtre… en club, au conservatoire ou au lycée", "Séjours à l’étranger, langue non étudiée au lycée", "Concours, projets culturels, cordées de la réussite" ]
+   }
+  ],
+  "conseils": [ "Soyez précis : depuis combien d’années, à quelle fréquence, avec quels résultats ou quelles compétitions.", "Expliquez vos motivations et les qualités que l’activité vous a apportées.", "Une activité sans lien avec la formation visée compte aussi.", "Ne citez un diplôme ou une certification que si vous pouvez le justifier.", "Faites relire votre texte par un proche ou par votre professeur principal." ],
+  "fin": "À compléter avant le 1er avril 2027, comme le reste du dossier.",
+  "lien": [ "Fiche officielle de Parcoursup (décembre 2025)", "https://www.parcoursup.gouv.fr/sites/default/files/database/documents/2025-12/fiche-l-ve---activit-s-et-centres-d-int-r-t-856.pdf" ]
+ },
+ "presentations": [
+  { "lycee": "Buffon", "filieres": "MPSI, PCSI", "annee": 2021, "fichier": "lycees/buffon-mpsi-pcsi.pdf" },
+  { "lycee": "Cachan", "filieres": "PTSI", "fichier": "lycees/cachan-ptsi.mp4" },
+  { "lycee": "Chaptal", "filieres": "MPSI, PCSI, PTSI", "annee": 2020, "fichier": "lycees/chaptal-mpsi-pcsi-ptsi.pdf" },
+  { "lycee": "Charlemagne", "filieres": "MPSI", "annee": 2022, "fichier": "lycees/charlemagne-mpsi.pdf" },
+  { "lycee": "Claude Bernard", "filieres": "ECG, maths appliquées HGG", "annee": 2022, "fichier": "lycees/claude-bernard-ecg.pdf" },
+  { "lycee": "Condorcet", "filieres": "MPSI, PCSI", "annee": 2021, "fichier": "lycees/condorcet-mpsi-pcsi.pdf" },
+  { "lycee": "Dorian", "filieres": "PTSI", "annee": 2021, "fichier": "lycees/dorian-ptsi.pdf" },
+  { "lycee": "Jean-Baptiste Say", "filieres": "PCSI", "annee": 2022, "fichier": "lycees/jean-baptiste-say-pcsi.pdf" },
+  { "lycee": "Lavoisier", "filieres": "ECG, maths approfondies HGG", "type": "Emploi du temps", "fichier": "lycees/lavoisier-ecg-emploi-du-temps.png" },
+  { "lycee": "Saint-Louis", "filieres": "MPSI, PCSI", "fichier": "lycees/saint-louis-mpsi-pcsi.mp4" }
+ ],
+ "temoignage": {
+  "titre": "Comment les dossiers sont-ils lus ? L’avis d’un professeur",
+  "source": "Résumé des propos de Roger Mansuy, professeur de mathématiques en PSI* au lycée Saint-Louis, publiés sur Twitter le 17 mai 2019. Il décrit la pratique de son lycée cette année-là : ce n’est pas une règle officielle.",
+  "points": [
+   [ "Qui lit les dossiers ?", "Les professeurs de la filière. Chaque dossier est lu par deux d’entre eux, puis les classements sont discutés et fusionnés ; aucune formule ne fait le travail à leur place." ],
+   [ "Les notes", "Une note seule ne dit rien : il la compare à la moyenne de la classe et regarde le rang. Un 15 dans une classe à 7 de moyenne lui en apprend plus qu’un 18,1 dans une classe à 18." ],
+   [ "Le niveau de la classe", "Il est connu, et il nuance le rang : être deuxième dans une classe forte n’est pas un handicap." ],
+   [ "Les appréciations", "Elles comptent beaucoup. « Sérieux et ponctuel » convainc peu ; une appréciation qui décrit le talent de l’élève est bien plus utile." ],
+   [ "Les autres matières", "Les notes du bac de français sont regardées. Ni les lettres ni l’EPS ne sont à négliger." ],
+   [ "La lettre de motivation", "Elle est lue. Les lettres copiées sur internet lassent, les lettres sincères servent. C’est aussi l’endroit où expliquer un redoublement ou un accident de parcours." ],
+   [ "Les activités", "Un club scientifique ou le concours Kangourou valorisent un dossier ; d’autres activités sont intéressantes sans être décisives." ],
+   [ "L’origine", "Il ne tient compte ni du lieu d’habitation, ni du caractère public ou privé du lycée." ],
+   [ "La liste d’attente", "Il y a bien plus d’excellents dossiers que de places : la plupart des admis sont d’abord passés par la liste d’attente." ]
+  ]
+ },
+ "ingenieurs": {
+  "blocs": [
+   {
+    "titre": "Écoles en 5 ans, sur dossier et entretien",
+    "resume": "On entre directement après le bac, pour 5 ans, avec une prépa intégrée les deux premières années. Attention : les INSA sont très difficiles à obtenir sans un excellent dossier.",
+    "ecoles": [
+     { "nom": "Groupe INSA", "info": "7 INSA et 6 écoles partenaires, publiques. Une seule candidature commune", "url": "https://www.groupe-insa.fr/" },
+     { "nom": "ECAM LaSalle", "info": "Lyon. École privée du réseau La Salle. Dossier et entretien", "url": "https://www.ecam.fr/formation-ingenieur-lyon/" }
+    ]
+   },
+   {
+    "titre": "Les concours",
+    "resume": "Un concours ouvre plusieurs écoles d’un coup, avec étude du dossier puis épreuves. Le concours Avenir est souvent considéré comme le plus sélectif.",
+    "ecoles": [
+     { "nom": "Concours Avenir", "info": "8 écoles privées : Builders, EBI, ECE, EIGSI, EPF, ESIGELEC, ESILV, ESTACA", "url": "https://www.concoursavenir.fr/" },
+     { "nom": "Concours Geipi Polytech", "info": "35 écoles publiques, dont le réseau Polytech. Écrit le 28 avril 2027", "url": "https://www.geipi-polytech.org/" },
+     { "nom": "Concours Advance", "info": "4 écoles privées : EPITA, ESME, IPSA, SupBiotech", "url": "https://www.concours-advance.com/" },
+     { "nom": "Concours Puissance Alpha", "info": "17 écoles privées non lucratives, dont EFREI, ESIEA et Isep. Écrit le 24 avril 2027", "url": "https://www.puissance-alpha.fr/" }
+    ]
+   },
+   {
+    "titre": "Les universités de technologie (UT)",
+    "resume": "Ce sont des écoles d’ingénieurs publiques, à mi-chemin entre l’université et la grande école. Deux ans de tronc commun, puis trois ans de spécialité : chacun choisit ses cours et construit son parcours à la carte, ce qui demande de l’autonomie. La candidature est commune aux trois UT, sur dossier puis entretien. C’est sélectif sans être élitiste : il faut un bon niveau.",
+    "ecoles": [
+     { "nom": "UTC", "info": "Compiègne", "url": "https://www.utc.fr/formations/diplome-dingenieur/" },
+     { "nom": "UTT", "info": "Troyes", "url": "https://www.utt.fr/formations" },
+     { "nom": "UTBM", "info": "Belfort-Montbéliard", "url": "https://www.utbm.fr/formation/cursus-ingenieur/" }
+    ]
+   }
+  ],
+  "note": "Un concours ou une candidature commune compte pour un seul vœu sur Parcoursup, à formuler avant le 11 mars. Vérifiez que l’école est habilitée par la Commission des titres d’ingénieur (CTI)."
+ },
+ "commerce": {
+  "programmes": [
+   {
+    "titre": "Programme Grande École (PGE)",
+    "resume": "5 ans après le bac, diplôme de niveau bac + 5 (grade de master). On y entre directement après le bac, ou après une prépa ECG (2 ans de prépa, puis 3 ans d’école). C’est le parcours le plus complet.",
+    "ecoles": [
+     { "nom": "NEOMA", "info": "Reims, Rouen. Pas d’entrée juste après le bac : après une prépa ou un bac + 2", "url": "https://neoma-bs.fr/formations/programme-grande-ecole" },
+     { "nom": "NEOMA : TEMA", "info": "Management et numérique, 5 ans dès le bac. Concours SESAME", "url": "https://neoma-bs.fr/formations/tema" },
+     { "nom": "ESSCA", "info": "5 ans dès le bac. Concours ACCÈS", "url": "https://www.essca.fr/programmes/programme-grande-ecole" },
+     { "nom": "EM Normandie", "info": "5 ans dès le bac. Concours SESAME", "url": "https://www.em-normandie.com/programmes/programme-grande-ecole/programme-grande-ecole-en-5-ans" },
+     { "nom": "IÉSEG", "info": "Lille, Paris. 5 ans dès le bac. Concours ACCÈS", "url": "https://www.ieseg.fr/programmes/programme-grande-ecole/admissions/" }
+    ]
+   },
+   {
+    "titre": "Bachelor",
+    "resume": "3 ou 4 ans après le bac (4 ans pour un BBA), diplôme de niveau bac + 3 ou bac + 4. Plus court, souvent très international, il permet de travailler ensuite ou de poursuivre en master. Vérifiez qu’il confère le grade de licence.",
+    "ecoles": [
+     { "nom": "ESCP : Bachelor in Management", "info": "3 ans dans 3 pays. Dossier et entretien", "url": "https://escp.eu/fr/programmes/bachelor-in-management-BSc" },
+     { "nom": "emlyon : Global BBA", "info": "Lyon, 4 ans. Concours SESAME", "url": "https://em-lyon.com/fr/etudiant/bachelor/global-bba" },
+     { "nom": "EDHEC : International BBA", "info": "Lille, Nice, 4 ans. Dossier sur Parcoursup", "url": "https://www.edhec.edu/fr/programmes/bba" }
+    ]
+   }
+  ],
+  "concours": [
+   { "nom": "Concours SESAME", "info": "13 écoles, 15 programmes en 4 ou 5 ans. Écrits le 7 avril 2027", "url": "https://www.concours-sesame.net/" },
+   { "nom": "Concours ACCÈS", "info": "ESDES, ESSCA et IÉSEG, en 5 ans", "url": "https://www.concours-acces.com/" }
+  ],
+  "note": "Un concours correspond à un seul vœu sur Parcoursup, à formuler avant le 11 mars. Les frais d’inscription et de scolarité sont à vérifier sur le site de chaque école."
+ },
+ "filtres": [ "MPSI", "MP2I", "PCSI", "PTSI", "BCPST", "ECG", "Lettres", "B/L" ],
+ "lycees": [
+  {
+   "nom": "Turgot", "lieu": "Paris 3e", "filieres": [ "PCSI", "ECT" ], "jpo": [
+    { "date": "2027-01-23" }
+   ]
+  },
+  {
+   "nom": "Charlemagne", "lieu": "Paris 4e", "filieres": [ "MPSI", "PCSI" ], "jpo": [
+    { "date": "2027-01-23", "heure": "matin" }
+   ]
+  },
+  {
+   "nom": "Henri-IV", "lieu": "Paris 5e", "filieres": [
+    "MPSI",
+    "PCSI",
+    "BCPST",
+    [ "ECG", "approfondies et appliquées; ESH/HGG" ],
+    "Lettres",
+    "B/L"
+   ], "jpo": [
+    { "date": "2027-01-30" }
+   ]
+  },
+  {
+   "nom": "Louis-le-Grand", "lieu": "Paris 5e", "filieres": [
+    "MPSI",
+    "MP2I",
+    "PCSI",
+    [ "ECG", "approfondies; HGG" ],
+    "Lettres"
+   ]
+  },
+  {
+   "nom": "Lavoisier", "lieu": "Paris 5e", "filieres": [
+    "PCSI",
+    [ "ECG", "approfondies; HGG" ]
+   ], "jpo": [
+    { "date": "2027-01-30" }
+   ]
+  },
+  {
+   "nom": "Fénelon", "lieu": "Paris 6e", "filieres": [ "PCSI", "BCPST", "Lettres" ], "jpo": [
+    { "date": "2027-01-30" }
+   ]
+  },
+  {
+   "nom": "Saint-Louis", "lieu": "Paris 6e", "filieres": [
+    "MPSI",
+    "MP2I",
+    "PCSI",
+    "BCPST",
+    [ "ECG", "approfondies; HGG" ]
+   ], "jpo": [
+    { "date": "2027-01-30", "heure": "12h – 17h" }
+   ]
+  },
+  {
+   "nom": "Stanislas (privé)", "lieu": "Paris 6e", "filieres": [
+    "MPSI",
+    "PCSI",
+    [ "ECG", "approfondies; ESH/HGG" ],
+    "B/L"
+   ], "jpo": [
+    { "date": "2027-01-23" }
+   ]
+  },
+  {
+   "nom": "Montaigne", "lieu": "Paris 6e", "filieres": [
+    [ "ECG", "approfondies et appliquées; ESH/HGG" ]
+   ]
+  },
+  {
+   "nom": "Saint-Nicolas (privé)", "lieu": "Paris 6e", "filieres": [ "TSI" ], "jpo": [
+    { "date": "2027-01-23" }
+   ]
+  },
+  {
+   "nom": "Victor Duruy", "lieu": "Paris 7e", "filieres": [ "Lettres" ]
+  },
+  {
+   "nom": "Chaptal", "lieu": "Paris 8e", "filieres": [
+    "MPSI",
+    "PCSI",
+    "BCPST",
+    "PTSI",
+    "TSI",
+    [ "ECG", "approfondies; HGG" ],
+    "Lettres"
+   ], "jpo": [
+    { "date": "2027-01-23", "heure": "9h – 15h" }
+   ]
+  },
+  {
+   "nom": "Fénelon Sainte-Marie (privé)", "lieu": "Paris 8e", "filieres": [ "MPSI", "MP2I", "PCSI" ]
+  },
+  {
+   "nom": "Jacques Decour", "lieu": "Paris 9e", "filieres": [
+    "MPSI",
+    "PCSI",
+    [ "ECG", "appliquées; HGG" ]
+   ], "jpo": [
+    { "date": "2027-01-30" }
+   ]
+  },
+  {
+   "nom": "Condorcet", "lieu": "Paris 9e", "filieres": [ "MPSI", "PCSI", "Lettres" ], "jpo": [
+    { "date": "2027-02-27" }
+   ]
+  },
+  {
+   "nom": "Lamartine", "lieu": "Paris 9e", "filieres": [ "Lettres" ]
+  },
+  {
+   "nom": "Jules Ferry", "lieu": "Paris 9e", "filieres": [ "Lettres" ]
+  },
+  {
+   "nom": "Dorian", "lieu": "Paris 11e", "filieres": [ "PTSI" ], "jpo": [
+    { "date": "2027-02-27" }
+   ]
+  },
+  {
+   "nom": "Voltaire", "lieu": "Paris 11e", "filieres": [ "PTSI", "B/L" ], "jpo": [
+    { "date": "2027-01-30" }
+   ]
+  },
+  {
+   "nom": "Paul Valéry", "lieu": "Paris 12e", "filieres": [ "MPSI", "MP2I", "PCSI", "Lettres" ], "jpo": [
+    { "date": "2027-01-23", "heure": "9h – 15h" }
+   ]
+  },
+  {
+   "nom": "Saint-Michel-de-Picpus (privé)", "lieu": "Paris 12e", "filieres": [
+    [ "ECG", "approfondies et appliquées; ESH/HGG" ]
+   ]
+  },
+  {
+   "nom": "Claude Monet", "lieu": "Paris 13e", "filieres": [
+    [ "ECG", "appliquées; ESH" ],
+    "Lettres"
+   ]
+  },
+  {
+   "nom": "Pierre-Gilles de Gennes – ENCPB", "lieu": "Paris 13e", "filieres": [ "MPSI", "PCSI", "BCPST", "TB" ], "jpo": [
+    { "date": "2027-01-23" }
+   ]
+  },
+  {
+   "nom": "Raspail", "lieu": "Paris 14e", "filieres": [ "PCSI", "PTSI", "TSI" ], "jpo": [
+    { "date": "2027-01-30" },
+    { "date": "2027-03-20" }
+   ]
+  },
+  {
+   "nom": "Buffon", "lieu": "Paris 15e", "filieres": [ "MPSI", "PCSI" ], "jpo": [
+    { "date": "2027-01-30" }
+   ]
+  },
+  {
+   "nom": "Blomet (privé)", "lieu": "Paris 15e", "filieres": [ "Lettres" ]
+  },
+  {
+   "nom": "Claude Bernard", "lieu": "Paris 16e", "filieres": [
+    "MP2I",
+    "PCSI",
+    [ "ECG", "appliquées; HGG" ]
+   ], "jpo": [
+    { "date": "2027-01-30", "heure": "matin" }
+   ]
+  },
+  {
+   "nom": "Janson de Sailly", "lieu": "Paris 16e", "filieres": [
+    "MPSI",
+    "MP2I",
+    "PCSI",
+    "BCPST",
+    [ "ECG", "approfondies et appliquées; ESH/HGG" ],
+    "Lettres",
+    "B/L"
+   ], "jpo": [
+    { "date": "2027-01-30", "heure": "9h – 16h" }
+   ]
+  },
+  {
+   "nom": "Molière", "lieu": "Paris 16e", "filieres": [ "Lettres" ]
+  },
+  {
+   "nom": "Jean-Baptiste Say", "lieu": "Paris 16e", "filieres": [ "PCSI", "BCPST", "PTSI" ], "jpo": [
+    { "date": "2027-01-23" }
+   ]
+  },
+  {
+   "nom": "Saint-Jean-de-Passy (privé)", "lieu": "Paris 16e", "filieres": [
+    [ "ECG", "approfondies et appliquées; HGG" ]
+   ]
+  },
+  {
+   "nom": "Saint-Louis-de-Gonzague (privé)", "lieu": "Paris 16e", "filieres": [
+    [ "ECG", "approfondies et appliquées; ESH" ]
+   ]
+  },
+  {
+   "nom": "Carnot", "lieu": "Paris 17e", "filieres": [
+    "PCSI",
+    [ "ECG", "approfondies et appliquées; ESH/HGG" ]
+   ], "jpo": [
+    { "date": "2027-01-16" }
+   ]
+  },
+  {
+   "nom": "Honoré de Balzac", "lieu": "Paris 17e", "filieres": [ "PCSI", "Lettres" ]
+  },
+  {
+   "nom": "École nationale de commerce", "lieu": "Paris 17e", "filieres": [
+    [ "ECG", "appliquées; ESH" ],
+    "ECT"
+   ]
+  },
+  {
+   "nom": "Hélène Boucher", "lieu": "Paris 20e", "filieres": [
+    [ "ECG", "approfondies; HGG" ],
+    "Lettres"
+   ]
+  },
+  {
+   "nom": "Sainte-Geneviève (privé)", "lieu": "Versailles (78)", "filieres": [
+    "MPSI",
+    "PCSI",
+    "BCPST",
+    "PTSI",
+    [ "ECG", "approfondies; HGG" ]
+   ]
+  },
+  {
+   "nom": "Hoche", "lieu": "Versailles (78)", "filieres": [
+    "MPSI",
+    "MP2I",
+    "PCSI",
+    "BCPST",
+    [ "ECG", "approfondies et appliquées; ESH/HGG" ]
+   ], "jpo": [
+    { "date": "2027-01-23" }
+   ]
+  },
+  {
+   "nom": "Jules Ferry", "lieu": "Versailles (78)", "filieres": [ "PTSI", "TSI" ], "jpo": [
+    { "date": "2027-01-23" }
+   ]
+  },
+  {
+   "nom": "Descartes", "lieu": "Montigny-le-Bretonneux (78)", "filieres": [ "PCSI" ], "jpo": [
+    { "date": "2027-01-30" }
+   ]
+  },
+  {
+   "nom": "Jeanne d’Albret", "lieu": "Saint-Germain-en-Laye (78)", "filieres": [
+    "MPSI",
+    "PCSI",
+    [ "ECG", "appliquées; HGG" ],
+    "Lettres"
+   ], "jpo": [
+    { "date": "2027-01-30" }
+   ]
+  },
+  {
+   "nom": "La Fayette", "lieu": "Champagne-sur-Seine (77)", "filieres": [ "PTSI" ], "jpo": [
+    { "date": "2027-02-27" }
+   ]
+  },
+  {
+   "nom": "François-Ier", "lieu": "Fontainebleau (77)", "filieres": [ "MPSI", "PCSI", "BCPST" ], "jpo": [
+    { "date": "2027-01-30", "heure": "9h – 16h" }
+   ]
+  },
+  {
+   "nom": "Henri Moissan", "lieu": "Meaux (77)", "filieres": [
+    "PCSI",
+    [ "ECG", "appliquées; ESH" ],
+    "ECT"
+   ], "jpo": [
+    { "date": "2027-01-30", "heure": "9h – 12h" }
+   ]
+  },
+  {
+   "nom": "Pierre de Coubertin", "lieu": "Meaux (77)", "filieres": [ "PTSI", "TSI" ], "jpo": [
+    { "date": "2027-01-30" }
+   ]
+  },
+  {
+   "nom": "Jacques Amyot", "lieu": "Melun (77)", "filieres": [
+    "MPSI",
+    "PCSI",
+    [ "ECG", "approfondies; HGG" ],
+    "B/L"
+   ], "jpo": [
+    { "date": "2027-01-23" }
+   ]
+  },
+  {
+   "nom": "Parc des Loges", "lieu": "Évry (91)", "filieres": [ "MPSI", "PCSI" ], "jpo": [
+    { "date": "2027-01-30" }
+   ]
+  },
+  {
+   "nom": "Parc de Vilgénis", "lieu": "Massy (91)", "filieres": [
+    "PTSI",
+    [ "ECG", "appliquées; HGG" ],
+    "ECT"
+   ], "jpo": [
+    { "date": "2027-01-30" }
+   ]
+  },
+  {
+   "nom": "Blaise Pascal", "lieu": "Orsay (91)", "filieres": [ "MPSI", "PCSI" ], "jpo": [
+    { "date": "2027-01-16" }
+   ]
+  },
+  {
+   "nom": "Jean-Baptiste Corot", "lieu": "Savigny-sur-Orge (91)", "filieres": [
+    "MPSI",
+    "PCSI",
+    [ "ECG", "appliquées; ESH" ],
+    "Lettres"
+   ], "jpo": [
+    { "date": "2027-01-23" }
+   ]
+  },
+  {
+   "nom": "Sainte-Marie (privé)", "lieu": "Antony (92)", "filieres": [ "MPSI", "PCSI" ], "jpo": [
+    { "date": "2027-02-03" },
+    { "date": "2027-02-27" }
+   ]
+  },
+  {
+   "nom": "Newton-ENREA", "lieu": "Clichy (92)", "filieres": [ "PTSI" ], "jpo": [
+    { "date": "2027-01-30" }
+   ]
+  },
+  {
+   "nom": "Pasteur", "lieu": "Neuilly-sur-Seine (92)", "filieres": [ "MPSI", "PCSI" ], "jpo": [
+    { "date": "2027-01-23" }
+   ]
+  },
+  {
+   "nom": "Daniélou (privé)", "lieu": "Rueil-Malmaison (92)", "filieres": [
+    [ "ECG", "appliquées; ESH" ],
+    "Lettres"
+   ]
+  },
+  {
+   "nom": "Passy-Buzenval (privé)", "lieu": "Rueil-Malmaison (92)", "filieres": [ "PTSI" ], "jpo": [
+    { "date": "2027-01-23" }
+   ]
+  },
+  {
+   "nom": "Richelieu", "lieu": "Rueil-Malmaison (92)", "filieres": [ "TSI" ], "jpo": [
+    { "date": "2027-01-23" }
+   ]
+  },
+  {
+   "nom": "Lakanal", "lieu": "Sceaux (92)", "filieres": [
+    "MPSI",
+    "PCSI",
+    "BCPST",
+    [ "ECG", "approfondies; HGG" ],
+    "Lettres",
+    "B/L"
+   ], "jpo": [
+    { "date": "2027-01-23" }
+   ]
+  },
+  {
+   "nom": "Michelet", "lieu": "Vanves (92)", "filieres": [
+    "MPSI",
+    "PCSI",
+    [ "ECG", "appliquées; HGG" ],
+    "ECT",
+    "Lettres"
+   ], "jpo": [
+    { "date": "2027-01-23" }
+   ]
+  },
+  {
+   "nom": "Le Corbusier", "lieu": "Aubervilliers (93)", "filieres": [ "PTSI", "TSI" ]
+  },
+  {
+   "nom": "Albert Schweitzer", "lieu": "Le Raincy (93)", "filieres": [
+    "MPSI",
+    "PCSI",
+    "BCPST",
+    [ "ECG", "approfondies; HGG" ],
+    "Lettres"
+   ], "jpo": [
+    { "date": "2027-01-30" }
+   ]
+  },
+  {
+   "nom": "Cachan (lycée polyvalent)", "lieu": "Cachan (94)", "filieres": [ "PTSI", "TSI" ], "jpo": [
+    { "date": "2027-01-23" },
+    { "date": "2027-01-27" }
+   ]
+  },
+  {
+   "nom": "Langevin-Wallon", "lieu": "Champigny-sur-Marne (94)", "filieres": [ "PTSI" ], "jpo": [
+    { "date": "2027-01-16" }
+   ]
+  },
+  {
+   "nom": "D’Arsonval", "lieu": "Saint-Maur-des-Fossés (94)", "filieres": [ "PCSI", "TPC" ], "jpo": [
+    { "date": "2027-01-23" }
+   ]
+  },
+  {
+   "nom": "Marcelin Berthelot", "lieu": "Saint-Maur-des-Fossés (94)", "filieres": [
+    "MPSI",
+    "PCSI",
+    "BCPST",
+    [ "ECG", "approfondies et appliquées; ESH/HGG" ],
+    "Lettres"
+   ], "jpo": [
+    { "date": "2027-01-23" }
+   ]
+  },
+  {
+   "nom": "Gustave Monod", "lieu": "Enghien-les-Bains (95)", "filieres": [ "MPSI", "PCSI", "Lettres" ], "jpo": [
+    { "date": "2027-01-23" }
+   ]
+  },
+  {
+   "nom": "Camille Pissarro", "lieu": "Pontoise (95)", "filieres": [ "MPSI" ], "jpo": [
+    { "date": "2027-01-30" }
+   ]
+  },
+  {
+   "nom": "Aux Lazaristes (privé)", "lieu": "Lyon 5e", "filieres": [ "MPSI", "MP2I", "PCSI", "PTSI", "TSI" ]
+  }
+ ]
+}

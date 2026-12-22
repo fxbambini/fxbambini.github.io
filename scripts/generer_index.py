@@ -351,6 +351,124 @@ def galerie(dossier):
             '<div class="vi"></div><button class="vs" aria-label="Image suivante">›</button><p class="vn"></p></dialog>')
 
 
+def parcoursup(dossier):
+    """Page Parcoursup décrite par parcoursup.json : frise des dates, présentations de lycées,
+    journées portes ouvertes (regroupées par date) et filières de chaque lycée."""
+    source = dossier / "parcoursup.json"
+    if not source.exists():
+        return ""
+    conf = json.loads(source.read_text(encoding="utf-8"))
+    shutil.copytree(dossier, Path("_site") / dossier, dirs_exist_ok=True,
+                    ignore=shutil.ignore_patterns("*.json", ".*"))
+    e = html.escape
+    mois = ["", "janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+    jours = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+
+    def lien(chemin):
+        if not (dossier / chemin).exists():
+            print(f"  ! {dossier / chemin} : fichier introuvable", file=sys.stderr)
+        return e(urllib.parse.quote((dossier / chemin).as_posix()))
+
+    def jour(iso):
+        d = datetime.fromisoformat(iso)
+        return ("1<sup>er</sup>" if d.day == 1 else str(d.day)), mois[d.month], jours[d.weekday()]
+
+    # frise : les phases au-dessus, une étape par date
+    cal, etapes, phases = conf["calendrier"], [], []
+    for d in cal["dates"]:
+        if not phases or phases[-1][0] != d["phase"]:
+            phases.append([d["phase"], 0])
+        phases[-1][1] += 1
+        n, m, j = jour(d["date"])
+        etapes.append(f'<li data-date="{d["date"]}"><time datetime="{d["date"]}"><small>{j}</small> <b>{n}</b> {m}</time>'
+                      f'<div><h4>{e(d["titre"])}</h4><p>{e(d["texte"])}</p></div></li>')
+    autres = "".join(f"<li><b>{e(a)}</b> : {e(b)}</li>" for a, b in cal["autres"])
+    frise = ('<div class="frise"><h3>Calendrier 2027</h3>\n      <div class="phases" aria-hidden="true">'
+             + "".join(f'<span style="grid-column:span {n}">{e(t)}</span>' for t, n in phases) + "</div>\n"
+             f'      <ol>{"".join(etapes)}</ol>\n      <div class="bs"><details class="autres"><summary class="b">Autres dates</summary><ul>{autres}</ul></details>'
+             f'<a class="b" href="{lien(cal["pdf"])}">Calendrier officiel (PDF)</a></div></div>')
+
+    # présentations : une vignette par lycée (l'image a le même nom que le document)
+    cartes = []
+    for c in conf["presentations"]:
+        video = c["fichier"].endswith(".mp4")
+        cartes.append(f'<a href="{lien(c["fichier"])}"{" class=video" if video else ""}>'
+                      f'<span class="img"><img src="{lien(str(Path(c["fichier"]).with_suffix(".jpg")))}" alt="" loading="lazy" width="640" height="360"></span>'
+                      f'<b>{e(c["lycee"])}</b><span>{e(c["filieres"])}</span>'
+                      f'<small>{e(c.get("type") or ("Vidéo" if video else "PDF"))}{" · " + str(c["annee"]) if c.get("annee") else ""}</small></a>')
+
+    # journées portes ouvertes, par date
+    dates = {}
+    for l in conf["lycees"]:
+        for x in l.get("jpo", []):
+            dates.setdefault(x["date"], []).append((l, x.get("heure")))
+    jpo = []
+    for iso in sorted(dates):
+        n, m, j = jour(iso)
+        colonnes = ""
+        for zone, ici in (("Paris", True), ("Île-de-France", False)):
+            noms = [f'<li>{e(l["nom"])}' + ("" if ici else f' <small>{e(l["lieu"].split(" (")[0])}</small>')
+                    + (f' <small>{e(h)}</small>' if h else "") + "</li>"
+                    for l, h in sorted(dates[iso], key=lambda z: z[0]["nom"]) if l["lieu"].startswith("Paris") == ici]
+            if noms:
+                colonnes += f'<div><h5>{zone}</h5><ul>{"".join(noms)}</ul></div>'
+        jpo.append(f'<li data-date="{iso}"><time datetime="{iso}"><small>{j}</small> <b>{n}</b> {m}</time><div class="zones">{colonnes}</div></li>')
+
+    # filières de chaque lycée, avec un filtre
+    lignes = []
+    for l in conf["lycees"]:
+        noms = [f if isinstance(f, str) else f[0] for f in l["filieres"]]
+        puces = "".join(f"<span>{e(f)}</span>" if isinstance(f, str) else
+                        f'<span>{e(f[0])} <small>maths {e(f[1].replace("; ", " · "))}</small></span>' for f in l["filieres"])
+        quand = ", ".join("{} {}".format(*jour(x["date"])) for x in l.get("jpo", []))
+        lignes.append(f'<li data-f="{e(" ".join(noms))}" data-p="{int(l["lieu"].startswith("Paris"))}"><div><b>{e(l["nom"])}</b> <small>{e(l["lieu"])}</small></div>'
+                      f'<div class="puces">{puces}</div><div class="po">{"<small>JPO</small> " + quand if quand else ""}</div></li>')
+    boutons = "".join(f'<button class="b" type="button" aria-pressed="false" data-f="{e(f)}">{e(f)}</button>' for f in conf["filtres"])
+
+    act, avis = conf["activites"], conf["temoignage"]
+    parties = "".join(f'<div class="bloc"><h4>{e(x["titre"])}</h4><ul>{"".join(f"<li>{e(y)}</li>" for y in x["points"])}</ul></div>' for x in act["parties"])
+    propos = "".join(f"<dt>{e(a)}</dt><dd>{e(b)}</dd>" for a, b in avis["points"])
+
+    def bloc(titre, contenu, ouvert=False):
+        return (f'<details class="bloc rub"{" open" if ouvert else ""}><summary><h3>{titre}</h3></summary>'
+                f'<div class="dedans">{contenu}</div></details>')
+
+    com = conf["commerce"]
+
+    def liens(liste):
+        return '<div class="ecoles">' + "".join(f'<a href="{e(x["url"])}" rel="noreferrer"><b>{e(x["nom"])}</b><small>{e(x["info"])}</small></a>' for x in liste) + "</div>"
+
+    def pages(blocs, fin=""):
+        return ('<div class="contenu">' + "".join(f'<div class="bloc"><h4>{e(x["titre"])}</h4><p class="source">{e(x["resume"])}</p>{liens(x["ecoles"])}</div>'
+                                                  for x in blocs) + fin + "</div>")
+
+    commerce = pages(com["programmes"], f'<div class="bloc"><h4>Les concours communs</h4>{liens(com["concours"])}<p class="note">{e(com["note"])}</p></div>')
+    ingenieurs = pages(conf["ingenieurs"]["blocs"], f'<p class="note rappel">{e(conf["ingenieurs"]["note"])}</p>')
+
+    return (f"""{frise}
+    <div class="rubs">
+    <details class="encart rub"><summary><h3>{e(act["titre"])}</h3></summary><div class="contenu">
+      <p>{e(act["intro"])}</p>
+      <div class="parties">{parties}</div>
+      <div class="bloc"><h4>Conseils</h4><ul>{"".join(f"<li>{e(x)}</li>" for x in act["conseils"])}</ul>
+        <p class="note">{e(act["fin"])} <a href="{e(act["lien"][1])}" rel="noreferrer">{e(act["lien"][0])}</a></p></div>
+    </div></details>
+    <details class="encart rub"><summary><h3>CPGE</h3></summary><div class="contenu">
+      {bloc("Présentations de lycées", f'<div class="cartes">{"".join(cartes)}</div>', True)}
+      {bloc("Journées portes ouvertes 2027", f'''<ol class="jpo">{"".join(jpo)}</ol>
+        <p class="note">Lycées à classes scientifiques, d’après <a href="https://prepas.org/index.php?rubrique=16" rel="noreferrer">prepas.org</a>. Vérifiez la date sur le site du lycée avant de vous déplacer.</p>''')}
+      {bloc("Quelles filières dans quel lycée ?", f'''<div class="filtres" role="group" aria-label="Filtrer les lycées">{boutons}<button class="b lieu" type="button" aria-pressed="false">Paris seulement</button></div>
+        <p class="note compte" aria-live="polite"></p>
+        <ul class="lycees">{"".join(lignes)}</ul>
+        <p class="note">Première année, session 2027 de Parcoursup. TSI, TPC, TB et ECT : après un bac technologique.</p>''')}
+      {bloc(e(avis["titre"]), f'<p class="source">{e(avis["source"])}</p><dl>{propos}</dl>')}
+    </div></details>
+    <details class="encart rub"><summary><h3>Écoles d’ingénieurs</h3></summary>{ingenieurs}</details>
+    <details class="encart rub"><summary><h3>Écoles de commerce</h3></summary>{commerce}</details>
+    </div>
+    <dialog class="visionneuse film" aria-label="Vidéo"><button class="vf" aria-label="Fermer">✕</button><div class="vi"></div></dialog>""")
+
+
 def versionner_style(sortie):
     """Ajoute ?v=<empreinte> aux liens vers style/ : quand un fichier commun change,
     son adresse change aussi et le navigateur ne peut pas garder l'ancienne version."""
@@ -421,7 +539,7 @@ def main():
             blocs.append(sujets_examen(examen, conf))
             rubriques[niveau].append((conf["titre"], str(examen)))
         for titre, ident in A_VENIR.get(niveau, []):
-            contenu = galerie(Path(ident)) or '<div class="encart chantier"><h3>Page en cours de construction</h3></div>'
+            contenu = parcoursup(Path(ident)) or galerie(Path(ident)) or '<div class="encart chantier"><h3>Page en cours de construction</h3></div>'
             blocs.append(f'  <section id="{ident}">\n    <h2>{html.escape(titre)}</h2>\n    {contenu}\n  </section>')
             rubriques[niveau].append((titre, ident))
 
@@ -591,6 +709,70 @@ MODELE = """<!DOCTYPE html>
   .vp {{ left:.7rem; top:calc(50% - 1.5rem); }} .vs {{ right:.7rem; top:calc(50% - 1.5rem); }}
   .vn {{ position:absolute; bottom:.7rem; left:0; right:0; margin:0; text-align:center; font-size:.9rem; color:rgba(255,255,255,.75); }}
   @media (max-width:560px) {{ .galerie {{ --h:150px; gap:.4rem; }} .vi {{ inset:3.6rem .5rem 4.4rem; }} .vp, .vs {{ top:auto; bottom:.6rem; }} .vn {{ bottom:1.4rem; }} }}
+  /* Parcoursup : frise (horizontale sur ordinateur, verticale sur téléphone), puis les rubriques */
+  .frise {{ padding:1.3rem 1.5rem 1.3rem; border-radius:12px; background:var(--carte); border:1px solid var(--bord); }}
+  .frise h3 {{ font-size:1.25rem; margin:0 0 .9rem; }}
+  .phases, .frise ol {{ display:grid; grid-template-columns:repeat(5, 1fr); gap:0 .5rem; }}
+  .phases span {{ padding:.35rem .8rem; border-radius:8px; background:var(--c-encart); font-size:.92rem; font-weight:600; text-align:center; }}
+  .frise ol {{ list-style:none; margin:0 0 1.2rem; padding:0; }}
+  .frise li[data-date] {{ position:relative; padding:2.7rem .4rem 0; text-align:center; }}
+  .frise li[data-date]::before {{ content:""; position:absolute; top:1.6rem; left:-.5rem; right:0; height:3px; background:var(--c-trait); }}
+  .frise li[data-date]:first-child::before {{ left:50%; }} .frise li[data-date]:last-child::before {{ right:50%; }}
+  .frise li[data-date]::after {{ content:""; position:absolute; top:calc(1.6rem - .5rem + 1.5px); left:calc(50% - .5rem); width:1rem; height:1rem; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px var(--carte); }}
+  .frise .passee {{ opacity:.6; }} .frise .passee::after {{ background:var(--c-trait); }}
+  .frise time {{ display:block; line-height:1.25; font-weight:600; color:var(--accent); }}
+  .frise time small {{ display:block; font-weight:400; color:var(--doux); }} .frise time b {{ font-size:1.7rem; line-height:1.1; }}
+  .frise h4 {{ margin:.5rem 0 .15rem; font-size:1rem; }} .frise li p {{ margin:0; font-size:.88rem; line-height:1.35; color:var(--doux); }}
+  .frise sup, .jpo sup, .po sup {{ font-size:.6em; line-height:0; }}
+  .rubs {{ display:grid; gap:.75rem; margin-top:.9rem; }}
+  .contenu {{ padding:.1rem 1.1rem 1.1rem; }} .contenu > p {{ margin:0; }}
+  .bloc {{ padding:1.1rem 1.25rem 1.2rem; border-radius:10px; background:var(--carte); }} .contenu > .bloc + .bloc, .parties + .bloc {{ margin-top:.75rem; }}
+  .bloc.rub {{ padding:0; }} .bloc.rub > summary {{ padding:.9rem 1.25rem; }} .bloc.rub > summary h3 {{ font-size:1.05rem; }} .dedans {{ padding:.2rem 1.25rem 1.2rem; }}
+  .contenu .bloc > ul {{ margin:0; padding-left:1.1rem; font-size:.95rem; }}
+  .parties {{ display:grid; grid-template-columns:1fr 1fr; gap:.75rem; margin-top:.9rem; }}
+  .contenu > .rappel {{ margin:.8rem .15rem 0; color:inherit; opacity:.85; }}
+  .source {{ margin:0 0 1rem; padding:.7rem 1rem; border-left:3px solid var(--accent); border-radius:0 8px 8px 0; background:var(--c-accent-fond); font-size:.95rem; }}
+  .bloc dl {{ display:grid; grid-template-columns:13rem 1fr; gap:.7rem 1rem; margin:0; }} .bloc dt {{ font-weight:600; }} .bloc dd {{ margin:0; }}
+  .bloc h4 {{ margin:0 0 .8rem; font-size:1.1rem; }}
+  .note {{ margin:.9rem 0 0; font-size:.87rem; color:var(--doux); }}
+  .cartes {{ display:grid; grid-template-columns:repeat(5, 1fr); gap:1.2rem .9rem; }}
+  .cartes a {{ display:flex; flex-direction:column; line-height:1.35; color:var(--texte); text-decoration:none; }}
+  .cartes .img {{ position:relative; margin-bottom:.5rem; border-radius:8px; overflow:hidden; border:1px solid var(--bord); }}
+  .cartes img {{ display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; }}
+  .cartes .video .img::after {{ content:"▶"; position:absolute; inset:0; margin:auto; width:2.6rem; height:2.6rem; display:grid; place-items:center; padding-left:.2rem;
+    border-radius:50%; background:rgba(0,0,0,.65); color:#fff; font-size:1.1rem; }}
+  .cartes a:hover b, .cartes a:focus-visible b {{ color:var(--accent); }} .cartes small {{ color:var(--doux); font-size:.85rem; }}
+  .ecoles {{ display:grid; grid-template-columns:repeat(auto-fill, minmax(270px, 1fr)); gap:.6rem; }}
+  .ecoles a {{ padding:.7rem .9rem; border:1px solid var(--bord); border-radius:8px; text-decoration:none; transition:border-color .15s; }}
+  .ecoles a:hover, .ecoles a:focus-visible {{ border-color:var(--accent); }} .ecoles b {{ display:block; }} .ecoles small {{ display:block; margin-top:.15rem; line-height:1.35; font-size:.87rem; color:var(--doux); }}
+  .jpo, .lycees, .zones ul {{ list-style:none; margin:0; padding:0; }}
+  .jpo > li {{ display:grid; grid-template-columns:8.5rem 1fr; gap:.4rem 1rem; margin:0; padding:.85rem 0; border-top:1px solid var(--c-trait); }}
+  .jpo > li:first-child {{ border-top:0; padding-top:0; }}
+  .jpo time {{ font-weight:600; color:var(--accent); line-height:1.3; }} .jpo time small {{ display:block; font-weight:400; color:var(--doux); }} .jpo time b {{ font-size:1.35rem; }}
+  .jpo .passee {{ opacity:.55; }}
+  .zones {{ display:grid; grid-template-columns:1fr 1fr; gap:.6rem 1.5rem; }} .zones h5 {{ margin:0 0 .2rem; font-size:.85rem; font-weight:600; color:var(--doux); }}
+  .zones li {{ margin:.1rem 0; }} .zones small, .lycees small {{ color:var(--doux); font-size:.86em; }}
+  .filtres {{ display:flex; flex-wrap:wrap; gap:.4rem; }} .filtres .b {{ padding:.35rem .75rem; }} .filtres .lieu {{ margin-left:auto; }}
+  .encart .filtres.filtres.filtres .b[aria-pressed=true] {{ background:var(--accent); color:var(--carte); }}
+  .encart .filtres.filtres.filtres .b[aria-pressed=false]:not(:hover) {{ border-color:var(--c-trait); }}
+  .note.compte {{ margin:.7rem 0 .3rem; }}
+  .lycees li {{ display:grid; grid-template-columns:17rem 1fr 7.5rem; gap:.3rem 1rem; align-items:center; margin:0; padding:.5rem 0; border-top:1px solid var(--c-trait); }}
+  .lycees li[hidden] {{ display:none; }}
+  .lycees li > div:first-child small {{ display:block; line-height:1.25; }}
+  .puces {{ display:flex; flex-wrap:wrap; gap:.3rem; }} .puces span {{ padding:.12rem .5rem; border-radius:6px; background:var(--c-accent-fond); font-size:.86rem; }} .puces small {{ font-size:.93em; color:inherit; opacity:.8; }}
+  .po {{ font-size:.92rem; text-align:right; }}
+  .film .vi {{ inset:3.6rem 1rem 1.5rem; }}
+  @media (max-width:820px) {{
+    .phases {{ display:none; }} .frise {{ padding-inline:1.1rem; }} .frise ol {{ display:block; margin-bottom:.6rem; }}
+    .frise li[data-date] {{ display:grid; grid-template-columns:6.2rem 1fr; gap:.8rem; padding:0 0 1.3rem 1.8rem; text-align:left; }}
+    .frise li[data-date]::before, .frise li[data-date]:first-child::before, .frise li[data-date]:last-child::before {{ top:.6rem; bottom:-.6rem; left:.45rem; right:auto; width:3px; height:auto; }}
+    .frise li[data-date]:last-child::before {{ display:none; }} .frise li[data-date]::after {{ top:.55rem; left:0; }}
+    .frise h4 {{ margin-top:0; }} .frise time b {{ font-size:1.4rem; }}
+    .cartes {{ grid-template-columns:1fr 1fr; }} .contenu {{ padding-inline:.6rem; }} .bloc:not(.rub), .bloc.rub > summary, .dedans {{ padding-inline:.9rem; }}
+    .parties, .bloc dl {{ grid-template-columns:1fr; }} .bloc dl {{ gap:.1rem; }} .bloc dd {{ margin-bottom:.7rem; }}
+    .jpo > li {{ grid-template-columns:1fr; }} .jpo time small {{ display:inline; }}
+    .lycees li {{ grid-template-columns:1fr auto; padding:.7rem 0; }} .puces {{ grid-area:2/1/3/3; }} .filtres .lieu {{ margin-left:0; }}
+  }}
   /* onglets trop nombreux pour l'écran (téléphone) : une seule ligne qui défile, avec une flèche */
   .defile {{ position:relative; }}
   .nombreux {{ max-width:100%; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none; }}
@@ -755,6 +937,41 @@ MODELE = """<!DOCTYPE html>
     v.addEventListener("touchstart", function (ev) {{ x0 = ev.touches.length === 1 && ev.target.tagName !== "VIDEO" ? ev.touches[0].clientX : null; }}, {{ passive:true }});
     v.addEventListener("touchend", function (ev) {{ if (x0 === null) return; var d = ev.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) montre(k + (d < 0 ? 1 : -1)); x0 = null; }});
   }});
+</script>
+<script>
+  /* Parcoursup : dates passées, filtre des lycées, vidéos en grand */
+  (function () {{
+    var tous = function (q) {{ return [].slice.call(document.querySelectorAll(q)); }};
+    var d = new Date(), auj = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+    tous("[data-date]").forEach(function (l) {{ if (l.dataset.date < auj) l.classList.add("passee"); }});
+    var choix = tous(".filtres [data-f]"), lieu = document.querySelector(".filtres .lieu"), lignes = tous(".lycees li"), compte = document.querySelector(".compte");
+    if (!lieu) return;
+    function filtrer() {{
+      var f = choix.filter(function (b) {{ return b.getAttribute("aria-pressed") === "true"; }}).map(function (b) {{ return b.dataset.f; }}), n = 0;
+      lignes.forEach(function (l) {{
+        var a = l.dataset.f.split(" "), ok = (!f.length || a.indexOf(f[0]) >= 0) && (lieu.getAttribute("aria-pressed") !== "true" || l.dataset.p === "1");
+        l.hidden = !ok; if (ok) n++;
+      }});
+      compte.textContent = n + (n > 1 ? " lycées" : " lycée");
+    }}
+    choix.forEach(function (b) {{ b.addEventListener("click", function () {{
+      var oui = b.getAttribute("aria-pressed") !== "true";
+      choix.forEach(function (x) {{ x.setAttribute("aria-pressed", x === b && oui); }}); filtrer();
+    }}); }});
+    lieu.addEventListener("click", function () {{ lieu.setAttribute("aria-pressed", lieu.getAttribute("aria-pressed") !== "true"); filtrer(); }});
+    filtrer();
+    var film = document.querySelector(".film"), vue = film.querySelector(".vi");
+    if (!film.showModal) return;
+    tous(".cartes .video").forEach(function (a) {{ a.addEventListener("click", function (ev) {{
+      if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+      ev.preventDefault();
+      var v = document.createElement("video"); v.controls = true; v.playsInline = true; v.autoplay = true; v.poster = a.querySelector("img").src; v.src = a.href;
+      vue.replaceChildren(v); film.showModal(); document.documentElement.style.overflow = "hidden";
+    }}); }});
+    film.querySelector(".vf").onclick = function () {{ film.close(); }};
+    film.addEventListener("click", function (ev) {{ if (ev.target === film || ev.target === vue) film.close(); }});
+    film.addEventListener("close", function () {{ vue.replaceChildren(); document.documentElement.style.overflow = ""; }});
+  }})();
 </script>
 </body>
 </html>
