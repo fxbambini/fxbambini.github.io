@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="qcm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Continuité et théorème des valeurs intermédiaires</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/qcm.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Continuité et théorème des valeurs intermédiaires</h1>
+<span class="sub">Terminale spécialité · continuité</span>
+</header>
+<div class="serie"><span id="serie"></span><button class="btn" data-new>Nouvelle série</button><span>Les questions changent à chaque série.</span></div>
+<nav class="nav" id="nav" aria-label="Questions"></nav>
+<main id="main"><p>Chargement des questions…</p></main>
+</div>
+<script src="../../../style/qcm.js"></script>
+<script>
+QCM({chap:'(chapitre 5)',serie(){
+return [
+['Continuité',2,[{ti:'Fonction définie par morceaux',
+ s:R`Soit $a$ un réel et $g$ la fonction définie sur $\R$ par $g(x)=\left\{\begin{array}{ll}\e^{x-1}&\text{si }x\leqslant1\\ ax+3&\text{si }x>1\end{array}\right.$<br>La fonction $g$ est continue en $1$ si, et seulement si :`,
+ o:[R`$a=-2$`,R`$a=2$`,R`$a=1$`,R`aucune valeur de $a$ ne convient`],
+ c:R`<p>J'étudie les limites à gauche et à droite de $1$, et l'image de $1$.</p>
+<p>• Limite à gauche : $\displaystyle\lim_{\substack{x\to1\\\phantom{x}<\phantom{1}}}g(x)=\lim_{\substack{x\to1\\\phantom{x}<\phantom{1}}}\e^{x-1}=\e^0=1$</p>
+<p>• Limite à droite : $\displaystyle\lim_{\substack{x\to1\\\phantom{x}>\phantom{1}}}g(x)=\lim_{\substack{x\to1\\\phantom{x}>\phantom{1}}}ax+3=a+3$</p>
+<p>• Image de $1$ : $g(1)=\e^0=1$</p>
+<p>$g$ est continue en $1$ si, et seulement si, les deux limites sont égales à $g(1)$ : $a+3=1\iff\boxed{a=-2}$.</p>`},{ti:'Continuité et dérivabilité',
+ s:R`Laquelle de ces affirmations est vraie ?`,
+ o:[R`Toute fonction dérivable sur un intervalle $I$ est continue sur $I$.`,R`Toute fonction continue sur un intervalle $I$ est dérivable sur $I$.`,R`La fonction racine carrée n'est pas continue en $0$.`,R`Une fonction continue en $a$ admet une tangente non verticale au point d'abscisse $a$.`],
+ c:R`<p>C'est le théorème du cours : <b>dérivabilité implique continuité</b>.</p>
+<p>La réciproque est fausse : la fonction racine carrée est continue en $0$ (car $\displaystyle\lim_{x\to0}\sqrt x=0=\sqrt0$), mais elle n'est pas dérivable en $0$. Sa courbe admet une tangente <b>verticale</b> au point d'abscisse $0$.</p>
+<p>De même, $x\longmapsto|x|$ est continue en $0$ mais pas dérivable en $0$ (point anguleux).</p>`},{ti:'Lecture graphique',f:'saut',
+ s:R`La courbe ci-contre représente une fonction $f$ définie sur $\left[-1\,;3\strut\right]$. Le point plein appartient à la courbe, le point creux n'y appartient pas. La fonction $f$ est-elle continue en $1$ ?`,
+ o:[R`Non : la limite à droite en $1$ vaut $2$, alors que $f(1)=1$`,R`Oui, car $f(1)$ existe`,R`Oui, car la limite à gauche en $1$ est égale à $f(1)$`,R`Non, car $f(1)=2$ et la limite à gauche vaut $1$`],
+ c:R`<p>Je lis sur le graphique :</p>
+<p>• $f(1)=1$ (point plein) ;<br>• $\displaystyle\lim_{\substack{x\to1\\\phantom{x}<\phantom{1}}}f(x)=1$ ;<br>• $\displaystyle\lim_{\substack{x\to1\\\phantom{x}>\phantom{1}}}f(x)=2$ (le point creux n'appartient pas à la courbe).</p>
+<p>La limite de $f$ en $1$ n'existe pas, car les limites à gauche et à droite sont différentes : $f$ n'est pas continue en $1$. La courbe « fait un saut » : on ne peut pas la tracer sans lever le crayon.</p>`}]],
+['Valeurs intermédiaires',3,[{ti:'Hypothèses du corollaire',
+ s:R`Pour démontrer avec le corollaire du théorème des valeurs intermédiaires que l'équation $f(x)=k$ admet une <b>unique</b> solution dans $\left[a\,;b\strut\right]$, il faut vérifier que :`,
+ o:[R`$f$ est continue et strictement monotone sur $\left[a\,;b\strut\right]$, et $k$ est compris entre $f(a)$ et $f(b)$`,R`$f$ est continue sur $\left[a\,;b\strut\right]$ et $k$ est compris entre $f(a)$ et $f(b)$`,R`$f$ est strictement monotone sur $\left[a\,;b\strut\right]$ et $k$ est compris entre $f(a)$ et $f(b)$`,R`$f$ est dérivable en $a$ et en $b$, et $f(a)\lt k\lt f(b)$`],
+ c:R`<p>Le corollaire (théorème de la bijection) demande trois hypothèses :</p>
+<p>• $f$ est <b>continue</b> sur $\left[a\,;b\strut\right]$ (on la justifie souvent par la dérivabilité) ;<br>• $f$ est <b>strictement monotone</b> sur $\left[a\,;b\strut\right]$ ;<br>• $k$ est compris entre $f(a)$ et $f(b)$.</p>
+<p>Sans la stricte monotonie, c'est le théorème des valeurs intermédiaires : il donne l'existence d'<b>au moins</b> une solution, pas l'unicité.</p>
+<p>Sans la continuité, la courbe peut « sauter » par-dessus la valeur $k$.</p>`},{ti:'Image d’un intervalle',
+ s:R`Une fonction continue $f$ a le tableau de variations ci-dessous. L'image de l'intervalle $\left[1\,;+\infty\strut\right[$ par $f$ est :`+tab({x:[R`-\infty`,'1',R`+\infty`],rows:[{l:'f',v:[['1','b'],['2','t'],['0','b']]}]}),
+ o:[R`$\left]0\,;2\strut\right]$`,R`$\left[0\,;2\strut\right]$`,R`$\left]0\,;2\strut\right[$`,R`$\left[2\,;0\strut\right[$`],
+ c:R`<p>Sur $\left[1\,;+\infty\strut\right[$, $f$ est continue et strictement décroissante, de $f(1)=2$ jusqu'à la limite $0$ en $+\infty$.</p>
+<p>• $2=f(1)$ est atteint : le crochet est <b>fermé</b> en $2$ ;<br>• $0$ est une limite, il n'est jamais atteint : le crochet est <b>ouvert</b> en $0$.</p>
+<p>L'image est donc $\boxed{\left]0\,;2\strut\right]}$, en écrivant les bornes dans l'ordre croissant.</p>
+<p>De même, l'image de $\left]-\infty\,;1\strut\right]$ est $\left]1\,;2\strut\right]$.</p>`},{ti:'Nombre de solutions',
+ s:R`Une fonction $g$, continue sur $\left[-2\,;3\strut\right]$, a le tableau de variations ci-dessous. Combien de solutions l'équation $g(x)=3$ admet-elle dans $\left[-2\,;3\strut\right]$ ?`+tab({x:['-2','0','3'],rows:[{l:'g',v:[['5','t'],['-1','b'],['2','t']]}]}),
+ o:[R`une seule`,R`deux`,R`aucune`,R`trois`],
+ c:R`<p>Je raisonne sur chaque intervalle où $g$ est strictement monotone.</p>
+<p><u>Sur $\left[-2\,;0\strut\right]$</u> : $g$ est continue et strictement décroissante, $g(-2)=5$ et $g(0)=-1$. Comme $3\in\left[-1\,;5\strut\right]$, d'après le corollaire du TVI, l'équation $g(x)=3$ admet une unique solution sur $\left[-2\,;0\strut\right]$.</p>
+<p><u>Sur $\left[0\,;3\strut\right]$</u> : le maximum de $g$ est $g(3)=2\lt 3$. L'équation $g(x)=3$ n'a pas de solution sur cet intervalle.</p>
+<p>Conclusion : l'équation $g(x)=3$ admet $\boxed{\text{une unique solution}}$ dans $\left[-2\,;3\strut\right]$.</p>
+<p>L'équation $g(x)=1$, elle, en aurait deux.</p>`},{ti:'Rédaction avec une limite',
+ s:R`Une fonction $h$, dérivable sur $\R$, a le tableau de variations ci-dessous. L'équation $h(x)=0$ :`+tab({x:[R`-\infty`,'0',R`+\infty`],rows:[{l:'h',v:[[R`-\infty`,'b'],['3','t'],['1','b']]}]}),
+ o:[R`admet une unique solution dans $\R$, située dans $\left]-\infty\,;0\strut\right]$`,R`admet deux solutions dans $\R$`,R`n'admet aucune solution, car $0$ n'est pas compris entre $3$ et $1$`,R`admet une unique solution, située dans $\left[0\,;+\infty\strut\right[$`],
+ c:R`<p><u>Sur $\left]-\infty\,;0\strut\right]$</u></p>
+<p>• $h$ est continue sur $\left]-\infty\,;0\strut\right]$ car dérivable sur cet intervalle ;<br>• $h$ est strictement croissante sur $\left]-\infty\,;0\strut\right]$ ;<br>• $\displaystyle\lim_{x\to-\infty}h(x)=-\infty$, $h(0)=3$ et $0\in\left]-\infty\,;3\strut\right]$.</p>
+<p>D'après le corollaire du TVI, l'équation $h(x)=0$ admet une unique solution sur $\left]-\infty\,;0\strut\right]$.</p>
+<p><u>Sur $\left[0\,;+\infty\strut\right[$</u></p>
+<p>$h$ est strictement décroissante de $3$ vers la limite $1$ : pour tout $x\geqslant0$, $h(x)>1$, donc $h(x)\neq0$.</p>
+<p>Conclusion : l'équation $h(x)=0$ admet $\boxed{\text{une unique solution dans }\R}$.</p>`}]],
+['Rédaction',1,[{ti:'Où est l’erreur ?',
+ s:R`On considère la fonction $f$ définie sur $\left[0\,;1\right]$ par $f(x)=x^3+x-1$. Un élève écrit :</p><blockquote>« $f$ est dérivable sur $\left[0\,;1\right]$, donc $f$ est continue sur $\left[0\,;1\right]$. De plus, $f(0)=-1$, $f(1)=1$ et $0\in\left[-1\,;1\right]$.<br>D'après le corollaire du théorème des valeurs intermédiaires, l'équation $f(x)=0$ admet une unique solution dans $\left[0\,;1\right]$. »</blockquote><p>Que manque-t-il à cette rédaction ?`,
+ o:[R`Dire que $f$ est strictement croissante sur $\left[0\,;1\right]$`,R`Donner la valeur exacte de la solution`,R`Démontrer que $f'$ est continue sur $\left[0\,;1\right]$`,R`Calculer les limites de $f$ en $-\infty$ et en $+\infty$`],
+ c:R`<p>L'élève a justifié la continuité et l'encadrement de $0$. Cela donne l'existence d'<b>au moins</b> une solution.</p>
+<p>Pour l'<b>unicité</b>, il faut la <b>stricte monotonie</b> : pour tout réel $x$ de $\left[0\,;1\right]$, $f'(x)=3x^2+1>0$, donc $f$ est strictement croissante sur $\left[0\,;1\right]$.</p>
+<p>Les trois points à écrire : $f$ est continue, $f$ est strictement monotone, et la valeur cherchée est comprise entre les images des bornes.</p>`},
+{ti:'Où est l’erreur ?',
+ s:R`On considère la fonction $f$ définie par $f(x)=x^2+1$. Un élève écrit :</p><blockquote>« $f$ est continue et strictement croissante sur $\left[1\,;3\right]$, avec $f(1)=2$ et $f(3)=10$.<br>D'après le corollaire du théorème des valeurs intermédiaires, l'équation $f(x)=1$ admet une unique solution dans $\left[1\,;3\right]$. »</blockquote><p>Où est l'erreur ?`,
+ o:[R`$1$ n'est pas compris entre $f(1)$ et $f(3)$ : le corollaire ne s'applique pas`,R`$f$ n'est pas strictement croissante sur $\left[1\,;3\right]$`,R`$f$ n'est pas continue sur $\left[1\,;3\right]$`,R`il n'y a pas d'erreur`],
+ c:R`<p>$f$ est bien continue et strictement croissante sur $\left[1\,;3\right]$, mais il manque la vérification du troisième point : $1\notin\left[2\,;10\right]$.</p>
+<p>Le corollaire ne s'applique pas. D'ailleurs, pour tout réel $x$ de $\left[1\,;3\right]$, $f(x)\geqslant2$ : l'équation $f(x)=1$ n'a <b>aucune</b> solution dans cet intervalle.</p>
+<p>À retenir : on écrit toujours « $k$ est compris entre $f(a)$ et $f(b)$ », et on le vérifie.</p>`},
+{ti:'Où est l’erreur ?',
+ s:R`On considère la fonction $f$ définie par $f(x)=\dfrac1x$. Un élève écrit :</p><blockquote>« $f(-1)=-1$ et $f(1)=1$. Comme $0$ est compris entre $-1$ et $1$, d'après le théorème des valeurs intermédiaires, l'équation $f(x)=0$ admet au moins une solution dans $\left[-1\,;1\right]$. »</blockquote><p>Où est l'erreur ?`,
+ o:[R`$f$ n'est pas définie en $0$ : elle n'est pas continue sur $\left[-1\,;1\right]$`,R`Les images $f(-1)$ et $f(1)$ sont fausses`,R`$0$ n'est pas compris entre $-1$ et $1$`,R`Il fallait écrire « une unique solution »`],
+ c:R`<p>Le théorème des valeurs intermédiaires demande que $f$ soit <b>continue sur tout l'intervalle</b> $\left[-1\,;1\right]$. Ici, $f$ n'est même pas définie en $0$.</p>
+<p>La conclusion est fausse : $\dfrac1x$ n'est jamais nul. La courbe « saute » par-dessus la valeur $0$.</p>
+<p>À retenir : la continuité est la première hypothèse à justifier.</p>`},
+{ti:'Où est l’erreur ?',
+ s:R`On considère la fonction $f$ définie par $f(x)=x^2-1$. Un élève écrit :</p><blockquote>« $f$ est continue sur $\left[-3\,;2\right]$ car dérivable. $f$ est strictement monotone sur $\left[-3\,;2\right]$. $f(-3)=8$, $f(2)=3$ et $5\in\left[3\,;8\right]$.<br>D'après le corollaire du théorème des valeurs intermédiaires, l'équation $f(x)=5$ admet une unique solution dans $\left[-3\,;2\right]$. »</blockquote><p>Où est l'erreur ?`,
+ o:[R`$f$ n'est pas strictement monotone sur $\left[-3\,;2\right]$`,R`$f$ n'est pas continue sur $\left[-3\,;2\right]$`,R`$5$ n'est pas compris entre $f(-3)$ et $f(2)$`,R`Les images $f(-3)$ et $f(2)$ sont fausses`],
+ c:R`<p>$f$ est décroissante sur $\left[-3\,;0\right]$ puis croissante sur $\left[0\,;2\right]$ : elle n'est <b>pas</b> strictement monotone sur $\left[-3\,;2\right]$.</p>
+<p>La conclusion est juste, mais la démonstration est fausse. Il faut <b>séparer les intervalles</b> :</p>
+<p>• sur $\left[-3\,;0\right]$, $f$ est continue et strictement décroissante, $f(-3)=8$, $f(0)=-1$ et $5\in\left[-1\,;8\right]$ : une unique solution ;<br>• sur $\left[0\,;2\right]$, le maximum de $f$ est $f(2)=3\lt5$ : aucune solution.</p>`}]],
+['Exploiter la solution α',1,[{ti:'Signe d’une fonction à partir de α',
+ s:R`$f$ est une fonction continue et strictement croissante sur $\R$, et $\alpha$ est l'unique réel tel que $f(\alpha)=0$. Alors :`,
+ o:[R`$f(x)<0$ pour $x<\alpha$ et $f(x)>0$ pour $x>\alpha$`,R`$f(x)>0$ pour $x<\alpha$ et $f(x)<0$ pour $x>\alpha$`,R`$f(x)>0$ pour tout réel $x\neq\alpha$`,R`on ne peut pas connaître le signe de $f$ sans connaître la valeur de $\alpha$`],
+ c:R`<p>$f$ est strictement croissante sur $\R$ et $f(\alpha)=0$ :</p>
+<p>• si $x<\alpha$, alors $f(x)\lt f(\alpha)$, c'est-à-dire $f(x)<0$ ;<br>• si $x>\alpha$, alors $f(x)>f(\alpha)$, c'est-à-dire $f(x)>0$.</p>
+`+tab({x:[R`-\infty`,R`\alpha`,R`+\infty`],rows:[{l:'f',v:[['','b'],['0','m'],['','t']]},{l:'f(x)',s:['-','0','+']}]})+R`
+<p>On n'a pas besoin de la valeur de $\alpha$ : le sens de variation et $f(\alpha)=0$ suffisent. On place $\alpha$ et le $0$ dans le tableau de variations, puis on lit le signe.</p>`},{ti:'Utiliser f′(α) = 0',
+ s:R`On considère la fonction $f$ définie sur $\R$ par $f(x)=\e^{2x}-4x$. On admet que l'équation $f'(x)=0$ admet une unique solution $\alpha$. Alors $f(\alpha)=$`,
+ o:[R`$2-4\alpha$`,R`$0$, car $\alpha$ est solution de $f'(x)=0$`,R`$1-4\alpha$`,R`$\e^{2\alpha}$`],
+ c:R`<p>J'applique la formule du cours $(\e^u)'=u'\e^u$ : pour tout réel $x$, $f'(x)=2\,\e^{2x}-4$.</p>
+<p>J'exprime d'abord $\e^{2\alpha}$ à l'aide de $f'(\alpha)=0$ :</p>
+\[f'(\alpha)=0\iff2\,\e^{2\alpha}-4=0\iff\e^{2\alpha}=2\]
+<p>Je remplace dans l'expression de $f(\alpha)$ :</p>
+\[f(\alpha)=\e^{2\alpha}-4\alpha=2-4\alpha\]
+<p>Conclusion : $\boxed{f(\alpha)=2-4\alpha}$.</p>
+<p>$\alpha$ annule $f'$, pas $f$ : $f(\alpha)$ n'a aucune raison d'être nul. C'est le minimum de $f$, puisque $f'$ s'annule en changeant de signe en $\alpha$.</p>`}]]
+];
+}});
+</script>
+</body>
+</html>

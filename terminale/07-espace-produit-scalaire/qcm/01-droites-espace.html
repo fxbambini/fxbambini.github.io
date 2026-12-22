@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="qcm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Droites de l’espace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/qcm.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Droites de l’espace</h1>
+<span class="sub">Terminale spécialité · représentations paramétriques et positions relatives</span>
+</header>
+<div class="serie"><span id="serie"></span><button class="btn" data-new>Nouvelle série</button><span>Les questions changent à chaque série.</span></div>
+<nav class="nav" id="nav" aria-label="Questions"></nav>
+<main id="main"><p>Chargement des questions…</p></main>
+</div>
+<script src="../../../style/qcm.js"></script>
+<script>
+QCM({chap:'(chapitres 6 et 7)',serie(){
+const ty=shuffle(['perp','ortho','sec']);
+return [
+['Représentation paramétrique',2,[{ti:'Représentation paramétrique',
+ s:R`Une représentation paramétrique de la droite $d$ passant par $A(2\,;-1\,;0)$ et de vecteur directeur $\vec u\,(1\,;3\,;-2)$ est :`,
+ o:['$'+sys('2+t','-1+3t','-2t')+'$','$'+sys('1+2t','3-t','-2')+'$','$'+sys('2+t','1+3t','-2t')+'$','$'+sys('2+t','-1+3t','-2')+'$'],
+ c:R`<p>$M(x\,;y\,;z)$ appartient à $d$ si, et seulement si, il existe $t\in\R$ tel que $\vect{AM}=t\,\vec u$, c'est-à-dire :</p>
+\[\left\{\begin{array}{l}x-2=1\times t\\ y-(-1)=3\times t\\ z-0=-2\times t\end{array}\right.\iff\left\{\begin{array}{l}x=2+t\\ y=-1+3t\\ z=-2t\end{array}\right.\quad t\in\R\]
+<p>Les coordonnées du <b>point</b> sont les constantes, celles du <b>vecteur directeur</b> sont les coefficients de $t$.</p>`},{ti:'Lire une représentation paramétrique',
+ s:R`On considère la droite $d$ de représentation paramétrique $`+sys('3-2k','k','-1+4k',R`k\in\R`)+R`$. Elle passe par le point $A$ et a pour vecteur directeur $\vec u$, avec :`,
+ o:[R`$A(3\,;0\,;-1)$ et $\vec u\,(-2\,;1\,;4)$`,R`$A(3\,;0\,;-1)$ et $\vec u\,(-2\,;0\,;4)$`,R`$A(-2\,;1\,;4)$ et $\vec u\,(3\,;0\,;-1)$`,R`$A(3\,;1\,;-1)$ et $\vec u\,(-2\,;1\,;4)$`],
+ c:R`<p>J'écris la représentation en faisant apparaître les constantes et les coefficients de $k$ :</p>
+\[\left\{\begin{array}{l}x=3+(-2)\times k\\ y=0+1\times k\\ z=-1+4\times k\end{array}\right.\]
+<p>Pour $k=0$, on obtient le point $\boxed{A(3\,;0\,;-1)}$, et un vecteur directeur est $\boxed{\vec u\,(-2\,;1\,;4)}$.</p>
+<p>Erreur classique : $y=k$ donne une ordonnée $0$ pour le point et un coefficient $1$ pour le vecteur.</p>`},{ti:'Un point appartient-il à une droite ?',
+ s:R`On considère la droite $d$ de représentation paramétrique $`+sys('1+2t','-t','3+t')+R`$ et le point $C(5\,;-2\,;4)$.`,
+ o:[R`$C\notin d$ : les deux premières équations donnent $t=2$, la troisième $t=1$`,R`$C\in d$, pour $t=2$`,R`$C\in d$, pour $t=1$`,R`On ne peut pas conclure sans connaître un vecteur directeur`],
+ c:R`<p>Je cherche s'il existe <b>une seule</b> valeur de $t$ vérifiant le système :</p>
+\[\left\{\begin{array}{l}5=1+2t\\ -2=-t\\ 4=3+t\end{array}\right.\iff\left\{\begin{array}{l}t=2\\ t=2\\ t=1\end{array}\right.\]
+<p>Les trois équations ne donnent pas la même valeur de $t$, donc $\boxed{C\notin d}$.</p>
+<p>Il faut toujours vérifier les <b>trois</b> équations : deux ne suffisent pas.</p>`}]],
+['Positions relatives',2,[{ti:'Droites parallèles',
+ s:R`On considère les droites $d : `+sys('1+t','2-t','t')+R`$ et $d' : `+sys('3+2k','-2k','1+2k',R`k\in\R`)+R`$. Les droites $d$ et $d'$ sont :`,
+ o:[R`strictement parallèles`,R`confondues`,R`sécantes`,R`non coplanaires`],
+ c:R`<p>$d$ est dirigée par $\vec u\,(1\,;-1\,;1)$ et $d'$ par $\vec v\,(2\,;-2\,;2)$. Comme $\vec v=2\vec u$, les vecteurs sont colinéaires : les droites sont <b>parallèles</b>.</p>
+<p>Pour savoir si elles sont confondues, je teste un point de $d'$ : $B(3\,;0\,;1)$ (obtenu pour $k=0$).</p>
+\[\left\{\begin{array}{l}3=1+t\\ 0=2-t\\ 1=t\end{array}\right.\iff\left\{\begin{array}{l}t=2\\ t=2\\ t=1\end{array}\right.\]
+<p>Donc $B\notin d$ : les droites sont <b>strictement parallèles</b>.</p>
+<p>Si les vecteurs directeurs n'étaient pas colinéaires, les droites seraient sécantes ou non coplanaires : il faudrait alors résoudre un système pour trancher.</p>`},{ti:'Droites non parallèles',
+ s:R`Deux droites $d$ et $d'$ de l'espace ont des vecteurs directeurs <b>non colinéaires</b>. On peut en conclure que :`,
+ o:[R`elles sont sécantes ou non coplanaires : il faut résoudre un système pour trancher`,R`elles sont sécantes`,R`elles sont non coplanaires`,R`elles sont orthogonales`],
+ c:R`<p>Des vecteurs directeurs non colinéaires montrent seulement que les droites ne sont <b>pas parallèles</b>. Dans l'espace, il reste deux possibilités : sécantes ou non coplanaires.</p>
+<p>Pour trancher, je cherche un point commun : j'égalise les deux représentations paramétriques (avec deux paramètres <b>différents</b>, par exemple $t$ et $k$).</p>
+<p>Je trouve $t$ et $k$ avec deux des trois équations, puis je vérifie la troisième :</p>
+<p>• si elle est vérifiée, les droites sont sécantes et je calcule les coordonnées du point d'intersection ;<br>• sinon, le système n'a pas de solution : les droites sont non coplanaires.</p>
+<p><span class="att">Attention :</span> dans un plan, deux droites non parallèles sont toujours sécantes ; ce n'est plus vrai dans l'espace.</p>`},{ti:'Positions relatives de deux droites',f:'abcg',
+ s:R`Dans le cube $ABCDEFGH$ ci-contre, les droites $(AB)$ et $(CG)$ sont :`,
+ o:[R`non coplanaires`,R`sécantes, car elles sont orthogonales`,R`parallèles`,R`sécantes en $B$`],
+ c:R`<p>$(CG)$ est dirigée par $\vect{CG}=\vect{AE}$, qui n'est pas colinéaire à $\vect{AB}$ : les droites ne sont pas parallèles.</p>
+<p>La droite $(AB)$ est incluse dans le plan $(ABC)$ et la droite $(CG)$ coupe ce plan uniquement en $C$, qui n'est pas sur $(AB)$ : les droites ne sont pas sécantes.</p>
+<p>Conclusion : $(AB)$ et $(CG)$ sont <b>non coplanaires</b>.</p>
+<p><span class="att">Attention :</span> elles sont orthogonales ($\vect{AB}\cdot\vect{AE}=0$), mais pas perpendiculaires, car elles ne se coupent pas.</p>`}]],
+['Orthogonales ou perpendiculaires ?',3,[
+ {une:[{ti:'Orthogonales ou perpendiculaires',
+ s:R`Dans l'espace, deux droites orthogonales sont perpendiculaires si, et seulement si :`,
+ o:[R`elles sont sécantes`,R`elles ne sont pas coplanaires`,R`leurs vecteurs directeurs sont colinéaires`,R`c'est toujours le cas`],
+ c:R`<p>Deux droites sont <b>orthogonales</b> lorsque leurs vecteurs directeurs sont orthogonaux. Elles peuvent n'avoir aucun point commun.</p>
+<p>Elles sont <b>perpendiculaires</b> si elles sont orthogonales <b>et sécantes</b>.</p>
+<p>Pour démontrer que deux droites sont perpendiculaires, il y a donc deux choses à vérifier : le produit scalaire des vecteurs directeurs est nul, et les droites ont un point commun.</p>`},
+ {ti:'Deux droites orthogonales à une même droite',f:'',
+ s:R`Dans l'espace, deux droites distinctes $d_1$ et $d_2$ sont orthogonales à une même droite $d_3$. On peut en déduire que :`,
+ o:[R`on ne peut pas conclure sur la position de $d_1$ et $d_2$`,R`$d_1$ et $d_2$ sont parallèles`,R`$d_1$ et $d_2$ sont orthogonales`,R`$d_1$ et $d_2$ sont sécantes`],
+ c:R`<p>Dans un cube $ABCDEFGH$, les droites $(AB)$ et $(AD)$ sont toutes les deux orthogonales à $(AE)$, et elles sont sécantes. Les droites $(AB)$ et $(DC)$ sont aussi orthogonales à $(AE)$, et elles sont parallèles.</p>
+<p><span class="att">Attention :</span> dans un <b>plan</b>, deux droites perpendiculaires à une même troisième sont parallèles. Ce n'est plus vrai dans l'espace.</p>`},
+ {ti:'Droites dans un cube',f:'acbf',
+ s:R`Dans le cube $ABCDEFGH$ ci-contre, les droites $(AC)$ et $(BF)$ sont :`,
+ o:[R`orthogonales, mais pas perpendiculaires`,R`perpendiculaires`,R`parallèles`,R`sécantes, mais pas perpendiculaires`],
+ c:R`<p>La droite $(BF)$ est orthogonale au plan $(ABC)$, donc elle est orthogonale à toutes les droites de ce plan, en particulier à $(AC)$.</p>
+<p>$(BF)$ coupe le plan $(ABC)$ uniquement en $B$, et $B$ n'appartient pas à $(AC)$ : les droites ne sont pas sécantes.</p>
+<p>Conclusion : $(AC)$ et $(BF)$ sont orthogonales, mais <b>pas perpendiculaires</b>.</p>`}]},
+ ['Position de deux droites',()=>gDroites(ty[0])],['Position de deux droites',()=>gDroites(ty[1])]]]
+];
+}});
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="qcm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Volumes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/qcm.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Volumes</h1>
+<span class="sub">Terminale spécialité · tétraèdres et pyramides</span>
+</header>
+<div class="serie"><span id="serie"></span><button class="btn" data-new>Nouvelle série</button><span>Les questions changent à chaque série.</span></div>
+<nav class="nav" id="nav" aria-label="Questions"></nav>
+<main id="main"><p>Chargement des questions…</p></main>
+</div>
+<script src="../../../style/qcm.js"></script>
+<script>
+QCM({chap:'(chapitre 7)',serie(){
+return [['Volumes',4,[{ti:'Volume d’un tétraèdre dans un cube',f:'abde',
+ s:R`On considère le cube $ABCDEFGH$ d'arête $1$ ci-contre. Le volume du tétraèdre $ABDE$ est égal à :`,
+ o:[R`$\dfrac16$`,R`$\dfrac12$`,R`$\dfrac13$`,R`$1$`],
+ c:R`<p>Le volume d'un tétraèdre est $V=\dfrac13\times\mathcal B\times h$, où $\mathcal B$ est l'aire d'une base et $h$ la hauteur relative à cette base.</p>
+<p>Je prends pour base le triangle $ABD$, rectangle en $A$ : $\mathcal B=\dfrac{AB\times AD}{2}=\dfrac{1\times1}{2}=\dfrac12$.</p>
+<p>La droite $(AE)$ est orthogonale au plan $(ABD)$, donc la hauteur relative à cette base est $AE=1$.</p>
+\[V=\frac13\times\frac12\times1=\frac16\]
+<p>Conclusion : $\boxed{V=\dfrac16}$. Les réponses $\frac12$ et $\frac13$ viennent de l'oubli du $\frac13$ ou de l'oubli du $\frac12$ dans l'aire du triangle.</p>`},['Pyramide dans un cube',gPyr],['Tétraèdre dans un repère',gVolO],['Volume et distance',gHaut]]]];
+}});
+</script>
+</body>
+</html>

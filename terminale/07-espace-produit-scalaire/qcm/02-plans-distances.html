@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="qcm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Plans et distances</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/qcm.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Plans et distances</h1>
+<span class="sub">Terminale spécialité · équations cartésiennes, projeté orthogonal</span>
+</header>
+<div class="serie"><span id="serie"></span><button class="btn" data-new>Nouvelle série</button><span>Les questions changent à chaque série.</span></div>
+<nav class="nav" id="nav" aria-label="Questions"></nav>
+<main id="main"><p>Chargement des questions…</p></main>
+</div>
+<script src="../../../style/qcm.js"></script>
+<script>
+QCM({chap:'(chapitre 7)',serie(){
+return [
+['Équation cartésienne',3,[{une:[{ti:'Définir un plan',
+ s:R`$A$, $B$ et $C$ sont trois points de l'espace. Pour démontrer qu'ils définissent un plan, je montre que :`,
+ o:[R`les vecteurs $\vect{AB}$ et $\vect{AC}$ ne sont pas colinéaires`,R`les vecteurs $\vect{AB}$ et $\vect{AC}$ sont colinéaires`,R`$\vect{AB}\cdot\vect{AC}=0$`,R`$AB=AC$`],
+ c:R`<p>Un plan est défini par trois points <b>non alignés</b>. Or $A$, $B$ et $C$ sont alignés si, et seulement si, $\vect{AB}$ et $\vect{AC}$ sont colinéaires.</p>
+<p>Je calcule donc les coordonnées de $\vect{AB}$ et $\vect{AC}$, puis je montre qu'elles ne sont pas proportionnelles.</p>
+<p>Le produit scalaire nul (triangle rectangle en $A$) ou $AB=AC$ (triangle isocèle) sont des cas particuliers : ce n'est pas ce qu'on demande.</p>`},{ti:'Vecteur normal à un plan',
+ s:R`$A$, $B$ et $C$ sont trois points non alignés. Pour démontrer qu'un vecteur $\vec n$ non nul est normal au plan $(ABC)$, je montre que :`,
+ o:[R`$\vec n\cdot\vect{AB}=0$ et $\vec n\cdot\vect{AC}=0$`,R`$\vec n\cdot\vect{AB}=0$`,R`$\vec n$ et $\vect{AB}$ sont colinéaires`,R`$\vec n\cdot\left(\vect{AB}+\vect{AC}\right)=0$`],
+ c:R`<p>Un vecteur est normal à un plan s'il est orthogonal à <b>deux vecteurs non colinéaires</b> de ce plan.</p>
+<p>$A$, $B$, $C$ n'étant pas alignés, $\vect{AB}$ et $\vect{AC}$ ne sont pas colinéaires et dirigent le plan $(ABC)$. Je calcule donc :</p>
+\[\vec n\cdot\vect{AB}=0\qquad\text{et}\qquad\vec n\cdot\vect{AC}=0\]
+<p>Conclusion : « $\vec n$ est orthogonal à deux vecteurs non colinéaires du plan $(ABC)$, donc $\vec n$ est normal au plan $(ABC)$. »</p>
+<p>Un seul produit scalaire nul ne suffit pas : $\vec n$ serait seulement orthogonal à la droite $(AB)$.</p>`}]},['Équation d’un plan',gPlan],{ti:'Lire une équation de plan',
+ s:R`L'espace est muni d'un repère orthonormé. On considère le plan $\mathcal P$ d'équation $3x-z+2=0$. Laquelle de ces affirmations est vraie ?`,
+ o:[R`Le point $M(0\,;7\,;2)$ appartient à $\mathcal P$`,R`Le vecteur $\vec n\,(3\,;-1\,;2)$ est normal à $\mathcal P$`,R`Le vecteur $\vec n\,(3\,;-1\,;0)$ est normal à $\mathcal P$`,R`Le plan $\mathcal P$ passe par l'origine $O$`],
+ c:R`<p>J'écris l'équation avec tous ses coefficients : $3x+0\,y+(-1)\,z+2=0$. Un vecteur normal est donc $\vec n\,(3\,;0\,;-1)$ ; le $2$ n'en fait pas partie.</p>
+<p>Je remplace les coordonnées de $M$ : $3\times0-2+2=0$, donc $\boxed{M\in\mathcal P}$ (son ordonnée peut prendre n'importe quelle valeur).</p>
+<p>Pour $O$ : $3\times0-0+2=2\neq0$, donc $O\notin\mathcal P$.</p>`}]],
+['Intersections et positions',2,[{ti:'Intersection d’une droite et d’un plan',
+ s:R`L'espace est muni d'un repère orthonormé. On considère la droite $d : `+sys('1+t','2t','3-t')+R`$ et le plan $\mathcal P : x+y+z-6=0$. La droite $d$ coupe le plan $\mathcal P$ :`,
+ o:[R`au point de coordonnées $(2\,;2\,;2)$`,R`au point de coordonnées $(1\,;0\,;3)$`,R`au point de coordonnées $(3\,;4\,;1)$`,R`nulle part : $d$ est parallèle à $\mathcal P$`],
+ c:R`<p>$d$ est dirigée par $\vec u\,(1\,;2\,;-1)$ et $\mathcal P$ a pour vecteur normal $\vec n\,(1\,;1\,;1)$. Comme $\vec u\cdot\vec n=1+2-1=2\neq0$, $d$ n'est pas parallèle à $\mathcal P$ : elle le coupe en un unique point.</p>
+<p>Je remplace $x$, $y$ et $z$ dans l'équation du plan :</p>
+\[(1+t)+2t+(3-t)-6=0\iff2t-2=0\iff t=1\]
+<p>Pour $t=1$ : $x=1+1=2$, $y=2\times1=2$, $z=3-1=2$.</p>
+<p>Conclusion : $d$ coupe $\mathcal P$ au point de coordonnées $\boxed{(2\,;2\,;2)}$. Vérification : $2+2+2-6=0$.</p>
+<p>$(1\,;0\,;3)$ est le point de $d$ obtenu pour $t=0$ : il n'est pas dans $\mathcal P$.</p>`},{ti:'Positions relatives de deux plans',
+ s:R`L'espace est muni d'un repère orthonormé. On considère les plans $\mathcal P_1 : x+2y-z+1=0$ et $\mathcal P_2 : 3x-y+z-4=0$. Les plans $\mathcal P_1$ et $\mathcal P_2$ sont :`,
+ o:[R`perpendiculaires`,R`strictement parallèles`,R`confondus`,R`sécants, mais pas perpendiculaires`],
+ c:R`<p>$\vec{n_1}\,(1\,;2\,;-1)$ est normal à $\mathcal P_1$ et $\vec{n_2}\,(3\,;-1\,;1)$ est normal à $\mathcal P_2$.</p>
+<p>Ces vecteurs ne sont pas colinéaires ($\frac31\neq\frac{-1}{2}$) : les plans ne sont pas parallèles, ils sont sécants.</p>
+<p>$\vec{n_1}\cdot\vec{n_2}=1\times3+2\times(-1)+(-1)\times1=3-2-1=0$ : les vecteurs normaux sont orthogonaux.</p>
+<p>Conclusion : $\boxed{\mathcal P_1\text{ et }\mathcal P_2\text{ sont perpendiculaires}}$.</p>
+<p>Rappel : plans parallèles $\iff$ vecteurs normaux colinéaires ; plans perpendiculaires $\iff$ vecteurs normaux orthogonaux.</p>`},{ti:'Projeté orthogonal sur un plan',
+ s:R`$M$ est un point de l'espace et $\mathcal P$ un plan de vecteur normal $\vec n$. Pour déterminer les coordonnées du projeté orthogonal $H$ de $M$ sur $\mathcal P$ :`,
+ o:[R`je détermine une représentation paramétrique de la droite passant par $M$ et dirigée par $\vec n$, puis je cherche son intersection avec $\mathcal P$`,R`je cherche le point $H$ de $\mathcal P$ tel que $\vect{MH}\cdot\vec n=0$`,R`je garde l'abscisse et l'ordonnée de $M$, et je cherche la cote pour que le point soit dans $\mathcal P$`,R`je cherche le point $H$ de $\mathcal P$ tel que $\vect{OH}$ soit colinéaire à $\vec n$`],
+ c:R`<p>Le projeté orthogonal $H$ de $M$ sur $\mathcal P$ est le point d'intersection de $\mathcal P$ avec <b>la perpendiculaire à $\mathcal P$ passant par $M$</b>.</p>
+<p>Cette droite est dirigée par un vecteur normal $\vec n$ : j'écris sa représentation paramétrique, puis je remplace $x$, $y$ et $z$ dans l'équation de $\mathcal P$ pour trouver $t$, et donc $H$.</p>
+<p>La distance $MH$ est alors la distance du point $M$ au plan $\mathcal P$ (comme $FL$ dans l'exercice 13).</p>
+<p><span class="att">Attention :</span> $\vect{MH}$ est <b>colinéaire</b> à $\vec n$, pas orthogonal.</p>`}]],
+['Distances',2,[['Distance d’un point à un plan',gDistPlan],{une:[{ti:'Distance entre deux points',
+ s:R`L'espace est muni d'un repère orthonormé. On considère $A(1\,;2\,;-1)$ et $B(3\,;0\,;0)$. La distance $AB$ vaut :`,
+ o:[R`$3$`,R`$9$`,R`$1$`,R`$5$`],
+ c:R`<p>$\vect{AB}`+col('3-1','0-2','0-(-1)')+'='+col('2','-2','1')+R`$ donc, le repère étant orthonormé :</p>
+\[AB=\sqrt{2^2+(-2)^2+1^2}=\sqrt{4+4+1}=\sqrt9=3\]
+<p>Conclusion : $\boxed{AB=3}$. Le résultat $9$ est $AB^2$ : il ne faut pas oublier la racine carrée.</p>`},
+ {ti:'Point le plus proche',
+ s:R`$M$ est un point qui n'appartient pas au plan $\mathcal P$, et $H$ est le projeté orthogonal de $M$ sur $\mathcal P$. Laquelle de ces affirmations est fausse ?`,
+ o:[R`$MH$ est la plus grande des distances entre $M$ et un point de $\mathcal P$`,R`$MH$ est la distance du point $M$ au plan $\mathcal P$`,R`$\vect{MH}$ est un vecteur normal au plan $\mathcal P$`,R`Pour tout point $N$ de $\mathcal P$, $MN\geqslant MH$`],
+ c:R`<p>D'après le cours, $H$ est le point de $\mathcal P$ le <b>plus proche</b> de $M$ : pour tout point $N$ de $\mathcal P$, $MN\geqslant MH$. La distance $MH$ est la plus <b>petite</b>, et c'est elle qu'on appelle la distance de $M$ à $\mathcal P$.</p>
+<p>La droite $(MH)$ est orthogonale à $\mathcal P$ et $M\neq H$, donc $\vect{MH}$ est bien un vecteur normal à $\mathcal P$.</p>`}]}]]
+];
+}});
+</script>
+</body>
+</html>

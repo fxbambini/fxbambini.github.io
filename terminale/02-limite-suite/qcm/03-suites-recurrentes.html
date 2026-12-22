@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="qcm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Limite d’une suite définie par récurrence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/qcm.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Limite d’une suite définie par récurrence</h1>
+<span class="sub">Terminale spécialité · unicité de la limite et point fixe</span>
+</header>
+<div class="serie"><span id="serie"></span><button class="btn" data-new>Nouvelle série</button><span>Les questions changent à chaque série.</span></div>
+<nav class="nav" id="nav" aria-label="Questions"></nav>
+<main id="main"><p>Chargement des questions…</p></main>
+</div>
+<script src="../../../style/qcm.js"></script>
+<script>
+QCM({chap:'(chapitre 2)',lien:'<a href="../animations/01-limite-suite-recurrente.html">l’animation « Limite d’une suite définie par récurrence »</a>.',serie(){
+const MET=[R`l'unicité de la limite et le point fixe`,R`l'unicité de la limite, mais pas le point fixe`,R`le point fixe, mais pas l'unicité de la limite`,R`aucune des deux : la suite diverge`];
+const met=k=>[MET[k],...MET.filter((_,i)=>i!==k)];
+return [
+['Justifier',2,[{ti:'Limite de uₙ₊₁',
+ s:R`On sait que $\limn u_n=\ell$, où $\ell$ est un réel. On écrit alors $\limn u_{n+1}=\ell$. Pourquoi ?`,
+ o:[R`Car $(u_{n+1})$ est la suite $(u_n)$ décalée d'un rang`,R`Car $u_{n+1}=u_n$ à partir d'un certain rang`,R`Car la suite $(u_n)$ est monotone`,R`Car la limite d'une suite est unique`],
+ c:R`<p>$(u_{n+1})$ a les mêmes termes que $(u_n)$, avec un rang d'avance : $u_1$, $u_2$, $u_3$… Si les termes de $(u_n)$ se rapprochent de $\ell$, ceux de $(u_{n+1})$ aussi.</p>
+<p>Ce résultat est vrai pour <b>toute</b> suite convergente, monotone ou non.</p>
+<p>L'unicité de la limite sert à l'étape suivante : quand on a calculé la limite de $u_{n+1}$ de <b>deux façons</b>, les deux résultats sont égaux.</p>`},{ti:'Hypothèse manquante',
+ s:R`Un élève écrit : « Pour tout entier naturel $n$, $u_{n+1}=f(u_n)$ et la suite $(u_n)$ converge vers un réel $\ell$, donc $f(\ell)=\ell$. » Quelle justification a-t-il oubliée ?`,
+ o:[R`la fonction $f$ est continue en $\ell$`,R`la fonction $f$ est croissante`,R`la suite $(u_n)$ est monotone`,R`l'équation $f(x)=x$ a une seule solution`],
+ c:R`<p>Pour utiliser la méthode du point fixe, il faut justifier <b>trois points</b> :</p>
+<p>1. pour tout entier naturel $n$, $u_{n+1}=f(u_n)$ ;<br>2. la suite $(u_n)$ converge vers un réel $\ell$ ;<br>3. la fonction $f$ est continue en $\ell$.</p>
+<p>Alors $\ell$ est solution de l'équation $f(x)=x$. La continuité permet d'écrire $\limn f(u_n)=f(\ell)$.</p>
+<p>Si l'équation $f(x)=x$ a plusieurs solutions, la méthode reste valable : on choisit ensuite $\ell$ grâce à un encadrement de $(u_n)$.</p>`},{ti:'La fonction f existe-t-elle ?',
+ s:R`Laquelle de ces relations, vraies pour tout entier naturel $n$, peut s'écrire $u_{n+1}=f(u_n)$, avec $f$ une fonction ?`,
+ o:[R`$u_{n+1}=\dfrac{u_n}{1+u_n^2}$`,R`$u_{n+1}=3u_n-2n$`,R`$u_{n+1}=u_n+\dfrac{1}{n+1}$`,R`$u_{n+1}=n\,u_n$`],
+ c:R`<p>Le terme $u_{n+1}$ doit dépendre <b>uniquement</b> de $u_n$. C'est le cas de $u_{n+1}=\dfrac{u_n}{1+u_n^2}$ : on remplace $u_n$ par $x$ et on obtient $f(x)=\dfrac{x}{1+x^2}$.</p>
+<p>Dans les trois autres relations, $u_{n+1}$ dépend aussi du rang $n$ : on ne peut pas les écrire $u_{n+1}=f(u_n)$, et la méthode du point fixe ne s'applique pas.</p>`}]],
+['Quelle méthode choisir ?',3,[{ti:'Quelle méthode choisir ?',
+ s:R`On considère la suite définie par $u_0=1$ et, pour tout entier naturel $n$, $u_{n+1}=\dfrac12u_n+3$. On a montré que $(u_n)$ converge vers un réel $\ell$. Pour trouver une équation vérifiée par $\ell$, on peut utiliser :`,
+ o:met(0),
+ c:R`<p><b>Unicité de la limite :</b> $(u_{n+1})$ est la suite $(u_n)$ décalée d'un rang, donc $\limn u_{n+1}=\ell$. D'autre part, par opérations sur les limites, $\limn u_{n+1}=\dfrac12\ell+3$. Par unicité de la limite, $\ell=\dfrac12\ell+3$.</p>
+<p><b>Point fixe :</b> $u_{n+1}=f(u_n)$ avec $f(x)=\dfrac12x+3$, la suite $(u_n)$ converge vers $\ell$ et $f$ est continue sur $\R$, donc en $\ell$. Donc $\ell$ est solution de $f(x)=x$.</p>
+<p>Les deux méthodes donnent la même équation : $\ell=\dfrac12\ell+3\iff\dfrac12\ell=3\iff\ell=6$.</p>
+<p>Conclusion : la suite $(u_n)$ converge vers $\boxed{6}$.</p>`},{ti:'Quelle méthode choisir ?',
+ s:R`On considère la suite définie par $u_0=1$ et, pour tout entier naturel $n$, $u_{n+1}=\dfrac13u_n+0{,}5^n$. On a montré que $(u_n)$ converge vers un réel $\ell$. Pour trouver une équation vérifiée par $\ell$, on peut utiliser :`,
+ o:met(1),
+ c:R`<p>Le rang $n$ intervient dans la relation : on ne peut pas écrire $u_{n+1}=f(u_n)$, donc la méthode du <b>point fixe</b> ne s'applique pas.</p>
+<p><b>L'unicité de la limite</b> convient. D'une part, par décalage, $\limn u_{n+1}=\ell$. D'autre part, $\limn0{,}5^n=0$ car $-1\lt 0{,}5\lt 1$, donc par opérations sur les limites $\limn u_{n+1}=\dfrac13\ell$.</p>
+<p>Par unicité de la limite, $\ell=\dfrac13\ell$, donc $\boxed{\ell=0}$.</p>`},{ti:'Quelle méthode choisir ?',
+ s:R`On considère la suite définie par $u_0=2$ et, pour tout entier naturel $n$, $u_{n+1}=2u_n-1$. On a montré que, pour tout entier naturel $n$, $u_n=2^n+1$. Pour déterminer sa limite, on peut utiliser :`,
+ o:met(3),
+ c:R`<p>$\limn2^n=+\infty$ car $2>1$, donc par somme $\boxed{\limn u_n=+\infty}$ : la suite diverge.</p>
+<p>Les deux méthodes demandent de savoir <b>d'abord</b> que la suite converge. Ici, aucune ne s'applique.</p>
+<p><span class="att">Attention :</span> l'équation $2x-1=x$ a pourtant une solution, $x=1$. Résoudre $f(x)=x$ sans avoir prouvé la convergence peut donc donner un résultat faux.</p>`},{ti:'Quelle méthode choisir ?',
+ s:R`On considère la fonction $f$ définie sur $\R$ par $f(x)=\dfrac13x+2$ si $x>3$ et $f(x)=x+2$ si $x\leqslant3$. La suite $(u_n)$ est définie par $u_0=9$ et, pour tout entier naturel $n$, $u_{n+1}=f(u_n)$. On a montré que tous ses termes sont strictement supérieurs à $3$ et qu'elle converge vers un réel $\ell$. Pour trouver une équation vérifiée par $\ell$, on peut utiliser :`,
+ o:met(1),
+ c:R`<p>Pour tout entier naturel $n$, $u_n>3$, donc $u_{n+1}=\dfrac13u_n+2$.</p>
+<p><b>L'unicité de la limite</b> convient : par décalage, $\limn u_{n+1}=\ell$ et, par opérations sur les limites, $\limn u_{n+1}=\dfrac13\ell+2$. Donc $\ell=\dfrac13\ell+2$, d'où $\dfrac23\ell=2$ et $\boxed{\ell=3}$.</p>
+<p>Le <b>point fixe</b> ne s'applique pas : $f$ n'est pas continue en $3$. En effet, $f(3)=5$, alors que $f(x)$ se rapproche de $3$ quand $x$ se rapproche de $3$ avec $x>3$.</p>
+<p>On a bien $f(\ell)=5\neq\ell$ : la limite n'est pas solution de $f(x)=x$.</p>`}]],
+['Trouver la limite',2,[{ti:'Choisir la bonne solution',
+ s:R`On considère la suite définie par $u_0=0{,}5$ et, pour tout entier naturel $n$, $u_{n+1}=u_n^2$. On a montré que $(u_n)$ est décroissante et que, pour tout entier naturel $n$, $0\leqslant u_n\leqslant0{,}5$. Sa limite est :`,
+ o:[R`$0$`,R`$1$`,R`$0{,}5$`,R`$0$ ou $1$ : on ne peut pas choisir`],
+ c:R`<p>La suite $(u_n)$ est décroissante et minorée par $0$, donc elle converge vers un réel $\ell$. De plus, $0\leqslant u_n\leqslant0{,}5$ pour tout $n$, donc $\ell\in\left[0\,;0{,}5\right]$.</p>
+<p>Par décalage, $\limn u_{n+1}=\ell$. Par opérations sur les limites, $\limn u_{n+1}=\ell^2$. Par unicité de la limite :</p>
+\[\begin{aligned}\ell=\ell^2&\iff\ell^2-\ell=0\\ &\iff\ell(\ell-1)=0\\ &\iff\ell=0\ \text{ ou }\ \ell=1\end{aligned}\]
+<p>Or $\ell\in\left[0\,;0{,}5\right]$, donc $\boxed{\ell=0}$.</p>
+<p>C'est l'encadrement de la suite qui permet de choisir : il faut toujours l'écrire.</p>`},{ti:'Un point fixe, mais une limite ?',
+ s:R`On considère la suite définie par $u_0=1$ et, pour tout entier naturel $n$, $u_{n+1}=4-u_n$. La suite $(u_n)$ :`,
+ o:[R`n'a pas de limite`,R`converge vers $2$, car $2$ est solution de $4-x=x$`,R`converge vers $4$`,R`a pour limite $-\infty$`],
+ c:R`<p>Je calcule les premiers termes : $u_0=1$, $u_1=4-1=3$, $u_2=4-3=1$, $u_3=4-1=3$…</p>
+<p>La suite alterne entre $1$ et $3$ : elle n'a <b>pas de limite</b>.</p>
+<p>L'équation $4-x=x$ a bien une solution, $x=2$, mais ce n'est pas la limite, car la suite ne converge pas.</p>
+<p>À retenir : on prouve <b>d'abord</b> la convergence, on cherche $\ell$ <b>ensuite</b>.</p>`},{ti:'Déterminer la limite',
+ s:R`On considère la fonction $f$ définie sur $\left]-\infty\,;5\right[$ par $f(x)=\dfrac{6}{5-x}$, et la suite définie par $u_0=2{,}5$ et, pour tout entier naturel $n$, $u_{n+1}=f(u_n)$. On a montré que, pour tout entier naturel $n$, $2\leqslant u_{n+1}\leqslant u_n\leqslant2{,}5$. La limite de $(u_n)$ est :`,
+ o:[R`$2$`,R`$3$`,R`$2{,}5$`,R`$0$`],
+ c:R`<p>$(u_n)$ est décroissante et minorée par $2$, donc elle converge vers un réel $\ell$, avec $\ell\in\left[2\,;2{,}5\right]$.</p>
+<p>De plus, $u_{n+1}=f(u_n)$ pour tout $n$, et $f$ est continue sur $\left]-\infty\,;5\right[$, donc en $\ell$. Donc $\ell$ est solution de l'équation $f(x)=x$.</p>
+<p>Pour tout réel $x\lt 5$, on a $5-x\neq0$, donc :</p>
+\[\begin{aligned}\frac{6}{5-x}=x&\iff6=x(5-x)\\ &\iff x^2-5x+6=0\end{aligned}\]
+<p>$\Delta=(-5)^2-4\times1\times6=1>0$ : les solutions sont $\dfrac{5-1}{2}=2$ et $\dfrac{5+1}{2}=3$.</p>
+<p>Or $\ell\leqslant2{,}5$, donc $\boxed{\ell=2}$.</p>`}]]
+];
+}});
+</script>
+</body>
+</html>

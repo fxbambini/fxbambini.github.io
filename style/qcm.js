@@ -1,114 +1,13 @@
-<!DOCTYPE html>
-<html lang="fr" data-s="qcm">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="QCM d’entraînement : limites de fonctions (Terminale spécialité maths).">
-<meta name="robots" content="noindex, nofollow, noarchive">
-<title>QCM limites de fonctions</title>
-<link rel="stylesheet" href="../../../style/commun.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light;--bg:#ffffff;--ink:#1a1a1a;--mut:#5f6166;--box:#f4f4f4;--line:#9d9d9d;--bul:#6b6b6b;--blue:#1730c4;--blueb:#eef1ff;--red:#b3261e;--redb:#fcecea;--ok:#1f7a45;--okb:#e8f5ed;--card:#ffffff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#16171a;--ink:#e9e9ec;--mut:#a3a6ad;--box:#202226;--line:#4a4d55;--bul:#9a9ca3;--blue:#8fa2ff;--blueb:#1c2240;--red:#ff8a80;--redb:#3a1f1e;--ok:#7fd3a1;--okb:#17311f;--card:#1b1c20}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#16171a;--ink:#e9e9ec;--mut:#a3a6ad;--box:#202226;--line:#4a4d55;--bul:#9a9ca3;--blue:#8fa2ff;--blueb:#1c2240;--red:#ff8a80;--redb:#3a1f1e;--ok:#7fd3a1;--okb:#17311f;--card:#1b1c20}
-:root{--margin:var(--red);--pen:var(--blue);--muted:var(--mut);--font-mono:"STIX Two Text",serif}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "STIX Two Text",Charter,Georgia,serif;overflow-x:clip}
-.wrap{max-width:860px;margin:0 auto;padding:clamp(18px,4vw,44px) max(4vw,14px) 60px}
-header{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:18px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px}
-h1{font-size:clamp(22px,4vw,30px);line-height:1.1;margin:0;font-variant:small-caps;letter-spacing:.02em;font-weight:600;text-wrap:balance}
-.sub{color:var(--mut);font-size:15px}
-.nav{display:flex;flex-wrap:wrap;gap:14px 22px;margin:0 0 22px}
-.grp{display:flex;flex-direction:column;gap:6px}
-.grp b{font-size:13px;color:var(--mut);font-weight:600}
-.dots{display:flex;flex-wrap:wrap;gap:6px}
-.dot{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px/1 "STIX Two Text",serif;cursor:pointer;padding:0}
-.dot.cur{outline:2px solid var(--blue);outline-offset:2px}
-.dot.ok{background:var(--ok);border-color:var(--ok);color:#fff}
-.dot.ko{background:var(--red);border-color:var(--red);color:#fff}
-.box{background:var(--box);border:1px solid var(--line);border-radius:14px;padding:16px clamp(14px,3vw,24px) 18px}
-.bt{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
-.bt .sq{width:13px;height:13px;border-radius:4px;background:var(--bul);display:inline-block;flex:none;transform:translateY(1px)}
-.bt .k{color:var(--mut);font-weight:700}
-.bt .t{font-weight:700}
-.stem{margin:4px 0 0}
-.qrow{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
-.qrow .stem{flex:1 1 300px}
-.fig{flex:0 1 250px;margin:0 auto}
-.fig svg{width:100%;height:auto;display:block}
-.opts{display:grid;gap:10px;margin:18px 0 0}
-.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;min-height:52px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;transition:border-color .15s,background .15s}
-.opt:hover:not(:disabled){border-color:var(--blue)}
-.opt:focus-visible,.btn:focus-visible,.dot:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.opt .l{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:14px}
-.opt .c{flex:1;overflow-x:auto}
-.opt:disabled{cursor:default}
-.opt.good{border-color:var(--ok);background:var(--okb)}.opt.good .l{background:var(--ok);border-color:var(--ok);color:#fff}
-.opt.bad{border-color:var(--red);background:var(--redb)}.opt.bad .l{background:var(--red);border-color:var(--red);color:#fff}
-.verdict{font-weight:700;margin:18px 0 6px;font-size:18px}
-.verdict.ok{color:var(--ok)}.verdict.ko{color:var(--red)}
-.cor{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:10px;padding:12px 16px;background:var(--blueb)}
-.cor h3{margin:0 0 4px;font-size:16px;color:var(--blue)}
-.cor p{margin:.45em 0}.cor .mjx-chtml{max-width:100%}
-.att{color:var(--red);font-weight:700}
-.bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
-.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px "STIX Two Text",serif;cursor:pointer}
-.btn.p{background:var(--blue);border-color:var(--blue);color:#fff}
-.btn[disabled]{opacity:.4;cursor:default}
-.sub button{margin-left:10px}
-.serie{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px;color:var(--mut);font-size:15px}
-.serie .btn{min-height:40px;font-size:15px}
-.stem p{margin:.4em 0}.stem svg{color:var(--ink)}
-.why{display:block;margin-top:6px;font-size:.94em;color:var(--red)}
-.aide{border:1px solid var(--line);border-left:4px solid var(--bul);border-radius:10px;padding:10px 16px;margin-top:16px;background:var(--card)}
-.sous{display:flex;gap:10px;margin-top:16px}
-.parts{margin-top:10px}.part{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 0;border-top:1px solid var(--line)}
-.part .lab{min-width:104px}
-.pch{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:6px 14px;min-height:46px;cursor:pointer}
-.pch:hover:not(:disabled),.pch.sel{border-color:var(--blue)}.pch.sel{background:var(--blueb)}
-.pch.good{border-color:var(--ok);background:var(--okb)}.pch.bad{border-color:var(--red);background:var(--redb)}
-.pch:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.hint{color:var(--mut);font-size:14px;margin-top:10px}
-.score{font-size:clamp(44px,9vw,64px);line-height:1;font-weight:700}
-.score small{font-size:.45em;color:var(--mut);font-weight:400}
-.th{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:8px 0}
-.th .m{height:10px;border-radius:6px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
-.th .m i{display:block;height:100%;background:var(--blue)}
-.th span:last-child{text-align:right;white-space:nowrap}
-.miss{margin:10px 0 0;padding-left:1.2em}
-.miss a{color:var(--blue);cursor:pointer}
-mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
-@media(max-width:600px){body{font-size:16px}.dot{width:32px;height:32px}.th{grid-template-columns:minmax(0,1fr) 3.5em}.th .m{grid-column:1/-1;order:3}}
-@media(prefers-reduced-motion:reduce){.opt{transition:none}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header>
-<h1>Limites de fonctions — QCM</h1>
-<span class="sub">Terminale spécialité · asymptotes, opérations, croissances comparées · 18 questions</span>
-</header>
-<div class="serie"><span id="serie"></span><button class="btn" data-new>Nouvelle série</button><span>Les valeurs changent à chaque série.</span></div>
-<nav class="nav" id="nav" aria-label="Questions"></nav>
-<main id="main"><p>Chargement des questions…</p></main>
-</div>
-
-<script>
+/* Moteur commun des QCM de Terminale : formules (MathJax), figures, questions tirées au sort, affichage.
+   Une page de QCM appelle QCM({chap, serie}) ; voir terminale/<chapitre>/qcm/ pour des exemples. */
 window.MathJax={
  tex:{inlineMath:[['$','$']],displayMath:[['$$','$$'],['\\[','\\]']],
-  macros:{vect:['\\overrightarrow{#1}',1],R:'\\mathbb{R}',e:'\\mathrm{e}'}},
+  macros:{vect:['\\overrightarrow{#1}',1],R:'\\mathbb{R}',e:'\\mathrm{e}',limn:'\\displaystyle\\lim_{n\\to+\\infty}'}},
  options:{skipHtmlTags:['script','noscript','style','textarea']},
  chtml:{scale:1.02},
  startup:{typeset:false,ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{window.mjReady=true;if(window.mjRetype)window.mjRetype()})}}
 };
-</script>
-<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" async id="MathJax-script"></script>
-
-<script>
-{
+document.head.append(Object.assign(document.createElement('script'),{src:'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js',async:true}));
 const R = String.raw;
 const rint = (a,b) => a + Math.floor(Math.random()*(b-a+1));
 const pick = a => a[Math.floor(Math.random()*a.length)];
@@ -731,8 +630,8 @@ function gFFF(){
 }
 
 /* C11. Une dérivée simple à calculer (une seule formule du cours) */
-function gDerSimple(){
-  const T=pick(['pow','sqrt','inv','exp','poly']);
+function gDerSimple(ts){
+  const T=pick(ts);
   const a=rint(2,5), b=nz(-6,6), co=n=>n===1?'':n===-1?'-':`${n}`, u=lin(a,b), bnd=fr(-b,a);
   const Dpos=R`\left]${bnd}\,;+\infty\right[`;
   let D, f, ok, ds, form, expl;
@@ -840,7 +739,7 @@ function gTangS(t){
 
 /* C13. Dérivée (ou dérivée seconde) de (ax+b)^n, n >= 4 */
 function gPow(){
-  const a=pick([-0.5,0.5,-1,2,-2,3,-3,4]), b=nz(-5,5), n=rint(4,7), second=Math.random()<1/3;
+  const a=pick([-0.5,0.5,-1,2,-2,3,-3,4]), b=nz(-5,5), n=(a===-0.5&&b===3)?4:rint(4,7), second=Math.random()<1/3;
   const num=v=>String(+v.toFixed(4)).replace('.','{,}'), cf=v=>v===1?'':v===-1?'-':num(v), pa=v=>v<0?R`\left(${num(v)}\right)`:num(v);
   const u=R`${cf(a)}x${sg(b)}`, pw=(c,e)=>R`${cf(c)}\left(${u}\right)^{${e}}`;
   const form=R`\left(u^n\right)'=nu'u^{n-1}`, head=R`<p>J'applique la formule du cours $${form}$.</p><p>Pour tout réel $x$ :</p>`;
@@ -873,8 +772,92 @@ function safe(gen, ctx){
   return fixQ(gen(ctx));
 }
 function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+/* ---------- tableau de signes / de variations ----------
+   x : valeurs de x ; rows : {l, s:[...2n-1]} (signes) ou {l, v:[[valeur,'t'|'b'],...]} (variations) */
+let TVID=0;
+function tab(spec){
+ const n=spec.x.length,P=i=>9+82*i/(n-1);
+ const sp=(p,y,t)=>`<span style="left:${p}%;top:${y}%">${t?'$'+t+'$':''}</span>`;
+ let h=`<div class="tv"><div class="lb">$x$</div><div class="ct">${spec.x.map((t,i)=>sp(P(i),50,t)).join('')}</div>`;
+ spec.rows.forEach(r=>{
+  h+=`<div class="lb tb">$${r.l}$</div>`;
+  if(r.s){
+   let lines='',txt='';
+   /* r.s : intervalle, valeur intérieure, intervalle, … (longueur 2n-3) */
+   r.s.forEach((t,k)=>{
+    if(k%2===1){const i=(k+1)/2;
+     lines+=t==='||'?`<line x1="${P(i)-.6}%" x2="${P(i)-.6}%" y1="0" y2="100%" stroke="currentColor"/><line x1="${P(i)+.6}%" x2="${P(i)+.6}%" y1="0" y2="100%" stroke="currentColor"/>`
+      :`<line x1="${P(i)}%" x2="${P(i)}%" y1="0" y2="100%" stroke="currentColor" stroke-dasharray="3 3"/>`;
+     if(t==='0')txt+=sp(P(i),50,'0');
+    }else{const i=k/2;txt+=sp((P(i)+P(i+1))/2,50,t)}
+   });
+   h+=`<div class="ct tb"><svg aria-hidden="true">${lines}</svg>${txt}</div>`;
+  }else{
+   const id='tv'+(TVID++);const Y=p=>p==='t'?22:p==='m'?50:78;
+   let a='';
+   for(let i=0;i<n-1;i++){a+=`<line x1="${P(i)+6}%" y1="${Y(r.v[i][1])}%" x2="${P(i+1)-6}%" y2="${Y(r.v[i+1][1])}%" stroke="currentColor" stroke-width="1.3" marker-end="url(#${id})"/>`}
+   h+=`<div class="ct v tb"><svg aria-hidden="true"><defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>${a}</svg>${r.v.map((c,i)=>sp(P(i),Y(c[1]),c[0])).join('')}</div>`;
+  }
+ });
+ return h+'</div>';
+}
 
-/* ===== Questions de ce chapitre ===== */
+/* ---------- graphiques ---------- */
+function plot(o,draw){
+ const u=o.u||46,W=(o.x1-o.x0)*u,H=(o.y1-o.y0)*u;
+ const X=x=>((x-o.x0)*u).toFixed(1),Y=y=>((o.y1-y)*u).toFixed(1);
+ let g='';
+ for(let i=Math.ceil(o.x0);i<=o.x1;i++)g+=`<line x1="${X(i)}" x2="${X(i)}" y1="0" y2="${H}" class="gr"/>`;
+ for(let j=Math.ceil(o.y0);j<=o.y1;j++)g+=`<line y1="${Y(j)}" y2="${Y(j)}" x1="0" x2="${W}" class="gr"/>`;
+ g+=`<line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" class="ax" marker-end="url(#ax)"/><line y1="${H}" y2="0" x1="${X(0)}" x2="${X(0)}" class="ax" marker-end="url(#ax)"/>`;
+ g+=`<text x="${+X(0)-12}" y="${+Y(0)+16}">O</text><text x="${+X(1)-4}" y="${+Y(0)+16}">1</text><text x="${+X(0)-12}" y="${+Y(1)+5}">1</text>`;
+ const path=(f,a,b)=>{let d='';for(let k=0;k<=60;k++){const x=a+(b-a)*k/60;d+=(k?'L':'M')+X(x)+','+Y(f(x))}return d};
+ return `<svg viewBox="-4 -4 ${W+8} ${H+8}" role="img" aria-label="${o.label}"><defs><marker id="ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><g class="pl">${g}${draw(X,Y,path)}</g></svg>`;
+}
+const FIG={
+ saut:()=>plot({x0:-1.2,x1:3.4,y0:-0.8,y1:3,label:'Courbe de f avec un saut en 1'},(X,Y,path)=>
+  `<line x1="${X(1)}" x2="${X(1)}" y1="${Y(0)}" y2="${Y(2)}" class="da"/><line x1="${X(0)}" x2="${X(1)}" y1="${Y(2)}" y2="${Y(2)}" class="da"/>`+
+  `<text x="${+X(0)-12}" y="${+Y(2)+5}">2</text>`+
+  `<path d="${path(x=>0.5+0.5*x*x,-0.9,1)}" class="cf"/><path d="${path(x=>2+0.3*(x-1)-0.25*(x-1)**2,1.06,3.3)}" class="cf"/>`+
+  `<circle cx="${X(1)}" cy="${Y(1)}" r="4.5" class="pf"/><circle cx="${X(1)}" cy="${Y(2)}" r="4.5" class="po"/>`+
+  `<text x="${+X(3)}" y="${+Y(1.2)+22}" class="lc">𝒞</text>`),
+ tangente:()=>plot({x0:-1,x1:4,y0:-4,y1:3.2,u:40,label:'Courbe de f et sa tangente en A'},(X,Y,path)=>
+  `<line x1="${X(-0.4)}" y1="${Y(-3.8)}" x2="${X(3.1)}" y2="${Y(3.2)}" class="tg"/>`+
+  `<path d="${path(x=>1+2*(x-2)-0.6*(x-2)**2,0.75,3.9)}" class="cf"/>`+
+  `<circle cx="${X(2)}" cy="${Y(1)}" r="4" class="pf"/><circle cx="${X(0)}" cy="${Y(-3)}" r="4" class="pt"/>`+
+  `<text x="${+X(2)+8}" y="${+Y(1)+18}" class="lb2">A</text><text x="${+X(0)+8}" y="${+Y(-3)+5}" class="lb2">B</text>`+
+  `<text x="${+X(2.9)+6}" y="${+Y(3)+4}" class="lt">T</text><text x="${+X(3.6)}" y="${+Y(0.4)}" class="lc">𝒞</text>`)
+};
+const cube=(()=>{
+const P={A:[150,160],D:[300,160],H:[300,42],E:[150,42],B:[78,222],C:[228,222],G:[228,104],F:[78,104]};
+const LAB={A:[-16,-6],D:[8,12],H:[8,-4],E:[-16,-4],B:[-16,14],C:[4,18],G:[7,16],F:[-18,-2]};
+return function(k){
+ const seg=(a,b,dash)=>`<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" stroke="currentColor" stroke-width="1.4" ${dash?'stroke-dasharray="5 4"':''}/>`;
+ let s='';
+ [['A','B'],['A','D'],['A','E']].forEach(e=>s+=seg(e[0],e[1],1));
+ [['B','C'],['C','D'],['D','H'],['H','E'],['E','F'],['F','B'],['F','G'],['G','C'],['G','H']].forEach(e=>s+=seg(e[0],e[1]));
+ const vec=(a,b,c)=>`<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" style="stroke:${c}" stroke-width="2.4" marker-end="url(#ar-${c.replace(/\W/g,'')})"/>`;
+ const line=(a,b,c)=>{const [x1,y1]=P[a],[x2,y2]=P[b],dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),u=34/L;
+  return `<line x1="${x1-dx*u}" y1="${y1-dy*u}" x2="${x2+dx*u}" y2="${y2+dy*u}" style="stroke:${c}" stroke-width="2.4"/>`};
+ const line2=(a,b,c,dash)=>`<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" style="stroke:${c}" stroke-width="2.2" ${dash?'stroke-dasharray="5 4"':''}/>`;
+ const red='var(--red)',blue='var(--blue)';
+ let extra='',lab='';
+ if(k==='base'){extra=vec('A','B',red)+vec('A','H',red)+vec('A','G',blue)}
+ if(k==='abcg'){extra=line('A','B',blue)+line('C','G',red)}
+ if(k==='acbf'){extra=line('A','C',blue)+line('B','F',red)}
+ if(k==='abhc'){extra=vec('A','B',blue)+vec('H','C',red)}
+ if(k==='abde'){extra=[['A','B'],['A','D'],['A','E']].map(e=>line2(e[0],e[1],'var(--red)',1)).join('')+[['B','D'],['D','E'],['E','B']].map(e=>line2(e[0],e[1],'var(--red)',1)).join('')+`<polygon points="${P.B} ${P.D} ${P.E}" style="fill:var(--red);fill-opacity:.12"/>`}
+ if(k==='milieu'){extra=`<line x1="${P.F[0]}" y1="${P.F[1]}" x2="${P.G[0]}" y2="${P.G[1]}" style="stroke:var(--red)" stroke-width="2.4"/><circle cx="153" cy="104" r="4" style="fill:var(--red)"/>`;lab=`<text x="147" y="96" style="fill:var(--red)" font-style="italic">I</text>`}
+ for(const n in P){lab+=`<text x="${P[n][0]+LAB[n][0]}" y="${P[n][1]+LAB[n][1]}" font-style="italic">${n}</text>`}
+ const mk=c=>`<marker id="ar-${c.replace(/\W/g,'')}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:${c}"/></marker>`;
+ return `<svg viewBox="40 20 290 225" role="img" aria-label="Cube ABCDEFGH"><defs>${mk(red)}${mk(blue)}</defs><g fill="currentColor" font-size="17" font-family="STIX Two Text,serif">${s}${extra}${lab}</g></svg>`;
+}
+})();
+const sys=(a,b,c,p)=>R`\left\{\begin{array}{l}x=`+a+R`\\ y=`+b+R`\\ z=`+c+R`\end{array}\right.\quad `+(p||R`t\in\R`);
+const col=(a,b,c)=>R`\begin{pmatrix}`+a+R`\\ `+b+R`\\ `+c+R`\end{pmatrix}`;
+const REP=R`Dans le cube $ABCDEFGH$ d'arête $1$, on se place dans le repère orthonormé $\left(A\,;\vect{AB},\vect{AD},\vect{AE}\right)$.`;
+
+/* ===== Limites de fonctions ===== */
 const LX=(d)=>R`\displaystyle\lim_{x\to ${d}}`, FIN='on ne peut pas conclure : c’est une forme indéterminée';
 function nDef(){ return { q:R`<p>Dire que $\displaystyle\lim_{x\to+\infty}f(x)=+\infty$ signifie que :</p>`,
   opts:[{t:R`quel que soit le réel $A>0$, il existe un réel $x_0$ tel que, pour tout $x\geqslant x_0$, $f(x)>A$`,ok:true},
@@ -947,21 +930,149 @@ function nMoins(){ const a=nz(-4,4),b=nz(-6,6),f=R`\left(${lin(a,b)}\right)\math
   opts:[{t:m('0'),ok:true},{t:m(a>0?MINF:PINF),why:R`Le facteur $${lin(a,b)}$ a bien cette limite, mais $\mathrm{e}^{x}$ tend vers $0$ et l'emporte.`},{t:m(`${b}`),why:R`$\mathrm{e}^{x}$ tend vers $0$ en $-\infty$, pas vers $1$.`},{t:FIN,why:R`Une forme indéterminée se lève : développe, puis utilise $\lim\limits_{x\to-\infty}x\,\mathrm{e}^{x}=0$.`}],
   hint:R`Développe pour faire apparaître $x\,\mathrm{e}^{x}$.`,
   expl:R`<p>On a une forme « $\infty\times0$ ». Pour tout réel $x$, je développe :</p>$$${f}=${a===1?'':a===-1?'-':a}x\,\mathrm{e}^{x}${b>0?'+':'-'}${Math.abs(b)===1?'':Math.abs(b)}\mathrm{e}^{x}$$<p>Par croissance comparée, $\lim\limits_{x\to-\infty}x\,\mathrm{e}^{x}=0$. De plus $\lim\limits_{x\to-\infty}\mathrm{e}^{x}=0$.</p><p>Par produit et somme, la limite est $\boxed{0}$ : la droite d'équation $y=0$ est asymptote horizontale à la courbe en $-\infty$.</p>`}; }
-const THEMES=['Définitions et asymptotes','Opérations et formes indéterminées','Limite en un réel','Comparaison et encadrement','Croissances comparées'];
-function buildSet(){
-  let p,q; do{p=nz(-3,3);q=nz(-2,4)}while(q<=p||p+q===0);
-  const c={p,q,s:pick([-1,1])};
-  return [[0,'Définition d’une limite',nDef],[0,'Interpréter des limites',nLire],[0,'Asymptote horizontale',nCoupe],[0,'Limite et interprétation',gAsymH],
-   [1,'Reconnaître une forme indéterminée',nFI],[1,'Polynôme',nPoly],[1,'Quotient de polynômes',nQuot],[1,'Quotient avec l’exponentielle',nQuotExp],
-   [2,'Quotient, d’un côté',gLimQuot],[2,'Asymptote verticale',gAsymV],[2,'Limite en 0',()=>gLim0({t:'B',k:rint(1,3)})],
-   [3,'Théorème de minoration',nEnc],[3,'Théorème d’encadrement',nGend],[3,'Une inégalité dans le bon sens',nIneg],
-   [4,'Quotient et exponentielle',()=>gCroiss([3,4])],[4,'Différence',nSomme],[4,'Produit en −∞',nMoins],[4,'Asymptotes d’une courbe',()=>gAsymPoly(c)]].map(mk);
-}
-const CHAP='(chapitre 3)';
+
+/* ===== Fonctions composées ===== */
+const OUT=[{X:v=>R`\sqrt{${v}}`,P:v=>R`\sqrt{${v}}`},{X:v=>R`\mathrm{e}^{${v}}`,P:v=>R`\mathrm{e}^{${v}}`},{X:v=>v==='X'?'X^3':R`\left(${v}\right)^3`,P:v=>v==='x'?'x^3':R`\left(${v}\right)^3`}];
+function nSchema(){ const o=pick(OUT),a=rint(2,5),b=rint(2,9),i=`${a}x^2+${b}`,uv=(u,v)=>R`$u(x)=${u}$ et $v(X)=${v}$`;
+  return { q:R`<p>La fonction $f:x\mapsto ${o.P(i)}$ s'écrit $f=v\circ u$, avec :</p>`,
+  opts:[{t:uv(i,o.X('X')),ok:true},{t:uv(o.P('x'),`${a}X^2+${b}`),why:R`Les deux fonctions sont dans le mauvais ordre : on applique d'abord $u$, puis $v$.`},{t:uv(`${a}x^2`,`${o.X('X')}+${b}`),why:R`On obtiendrait $x\mapsto ${o.P(a+'x^2')}+${b}$.`},{t:uv(`${a}x^2`,`${b}\\,${o.X('X')}`),why:R`On obtiendrait $x\mapsto ${b}\,${o.P(a+'x^2')}$.`}],
+  hint:R`Pour calculer $f(x)$ à partir de $x$, quel calcul fais-tu en premier ?`,
+  expl:R`<p>$(v\circ u)(x)=v\left(u(x)\right)$ : on applique d'abord $u$, puis $v$.</p><p>Schéma de composition :</p>$$x\ \overset{u}{\longmapsto}\ ${i}\ \overset{v}{\longmapsto}\ ${o.P(i)}$$<p>Donc $u(x)=${i}$ et $v(X)=${o.X('X')}$.</p>`}; }
+function nOrdre(){ const a=rint(2,5),b=nz(-6,6),u=lin(a,b);
+  return { q:R`<p>On considère les fonctions $u$ et $v$ définies sur $\mathbb{R}$ par $u(x)=${u}$ et $v(x)=x^2$. Pour tout réel $x$, $(v\circ u)(x)$ est égal à :</p>`,
+  opts:[{t:m(R`\left(${u}\right)^2`),ok:true},{t:m(`${a}x^2${sg(b)}`),why:R`C'est $(u\circ v)(x)$ : l'ordre compte.`},{t:m(R`x^2\left(${u}\right)`),why:R`C'est le produit $u(x)\times v(x)$, pas la composée.`},{t:m(`${a*a}x^2+${b*b}`),why:R`$\left(${u}\right)^2$ est une identité remarquable : il manque le double produit.`}],
+  hint:R`$(v\circ u)(x)=v\left(u(x)\right)$ : remplace $x$ par $u(x)$ dans $v$.`,
+  expl:R`<p>Pour tout réel $x$ :</p>$$(v\circ u)(x)=v\left(u(x)\right)=v\left(${u}\right)=\boxed{\left(${u}\right)^2}$$<p><span class="att">Attention :</span> de façon générale, $v\circ u\neq u\circ v$. Ici, $(u\circ v)(x)=u\left(x^2\right)=${a}x^2${sg(b)}$.</p>`}; }
+
+/* ===== Générateurs complémentaires ===== */
+const vc=(n,a)=>R`\vec ${n}\,(${a[0]}\,;${a[1]}\,;${a[2]})`, pt=(n,a)=>R`${n}(${a[0]}\,;${a[1]}\,;${a[2]})`;
+const dot=(u,v)=>u[0]*v[0]+u[1]*v[1]+u[2]*v[2], add=(a,b,k=1)=>a.map((x,i)=>x+k*b[i]), par=x=>x<0?`(${x})`:`${x}`;
+const aff=(a,k,t)=>k===0?`${a}`:a===0?cx(k,t):`${a}${st(k,t)}`;                       /* a + k t */
+const para=(A,u,t)=>R`\left\{\begin{array}{l}x=${aff(A[0],u[0],t)}\\ y=${aff(A[1],u[1],t)}\\ z=${aff(A[2],u[2],t)}\end{array}\right.\quad ${t}\in\mathbb{R}`;
+const planEq=(n,d)=>{let s='';['x','y','z'].forEach((v,i)=>{if(n[i])s+=s?st(n[i],v):cx(n[i],v)});return s+sg(d)+'=0'};
+const pick3=()=>[rint(-3,3),rint(-3,3),rint(-3,3)];
+
+function nTabAs(){ let a,b,c; do{a=nz(-4,3);b=nz(-4,3)}while(a===b); const M=Math.max(a,b)+rint(2,4),x=rint(-2,4);
+  return { q:R`<p>Une fonction $f$, définie sur $\mathbb{R}$, a le tableau de variations ci-dessous. La courbe $\mathcal{C}_f$ admet pour asymptotes :</p>`+tab({x:[MINF,`${x}`,PINF],rows:[{l:'f',v:[[`${a}`,'b'],[`${M}`,'t'],[`${b}`,'b']]}]}),
+  opts:[{t:R`les droites d'équations $y=${a}$ et $y=${b}$`,ok:true},{t:R`les droites d'équations $x=${a}$ et $x=${b}$`,why:R`Ces limites sont finies en $-\infty$ et en $+\infty$ : les asymptotes sont horizontales, d'équation $y=\ldots$`},{t:R`les droites d'équations $y=${a}$, $y=${M}$ et $y=${b}$`,why:R`$${M}$ est le maximum de $f$, atteint en $${x}$ : ce n'est pas une limite en l'infini.`},{t:R`la droite d'équation $x=${x}$`,why:R`En $${x}$, $f$ a une valeur finie, $f(${x})=${M}$ : il n'y a pas d'asymptote verticale.`}],
+  hint:R`Lis les limites de $f$ en $-\infty$ et en $+\infty$.`,
+  expl:R`<p>Je lis dans le tableau : $\lim\limits_{x\to-\infty}f(x)=${a}$ et $\lim\limits_{x\to+\infty}f(x)=${b}$.</p><p>La droite d'équation $\boxed{y=${a}}$ est asymptote horizontale en $-\infty$, et la droite d'équation $\boxed{y=${b}}$ est asymptote horizontale en $+\infty$.</p><p>Le nombre $${M}=f(${x})$ est le maximum de $f$ : il ne donne pas d'asymptote.</p>`}; }
+function nQuotE(){ const a=nz(-5,5),b=nz(-6,6),n=pick([1,2]),xn=n===1?'x':'x^2',f=R`\dfrac{${cx(a,xn)}${sg(b)}}{\mathrm{e}^{x}}`,k=a===1?'':a===-1?'-':`${a}\\times`;
+  return { q:R`<p>Que vaut $${LX('+\\infty')}${f}$ ?</p>`,
+  opts:[{t:m('0'),ok:true},{t:m(a>0?PINF:MINF),why:R`Le numérateur a bien cette limite, mais $\mathrm{e}^{x}$ l'emporte au dénominateur.`},{t:m(`${a}`),why:R`$${xn}$ et $\mathrm{e}^{x}$ ne se simplifient pas.`},{t:FIN,why:R`Une forme indéterminée se lève : ici, avec les croissances comparées.`}],
+  hint:R`Par croissance comparée, $\lim\limits_{x\to+\infty}\dfrac{\mathrm{e}^{x}}{${xn}}=+\infty$.`,
+  expl:R`<p>On a une forme « $\frac{\infty}{\infty}$ ». Pour tout réel $x$ :</p>$$${f}=${k}\dfrac{${xn}}{\mathrm{e}^{x}}${b>0?'+':'-'}\dfrac{${Math.abs(b)}}{\mathrm{e}^{x}}$$<p>Par croissance comparée, $\lim\limits_{x\to+\infty}\dfrac{\mathrm{e}^{x}}{${xn}}=+\infty$, donc par quotient $\lim\limits_{x\to+\infty}\dfrac{${xn}}{\mathrm{e}^{x}}=0$.</p><p>De plus, $\lim\limits_{x\to+\infty}\mathrm{e}^{x}=+\infty$, donc le second terme tend vers $0$.</p><p>Par produit et somme, la limite est $\boxed{0}$.</p>`}; }
+
+/* dérivées sans composée */
+const grille=(q,F,hint)=>({ q, parts:F.map(f=>({label:f.lab||m(f.f+'='),ch:[{t:m(f.ok),ok:true},...shuffle(f.d.slice()).slice(0,2).map(t=>({t:m(t)}))]})), hint, expl:'Les formules du cours :</p><p>'+F.map(f=>f.lab?f.lab+' '+m(f.ok):m(R`${f.f}=${f.ok}`)).join(' &nbsp;;&nbsp; ') });
+const gOperations=()=>grille(R`<p>$u$ et $v$ sont deux fonctions dérivables, $k$ est un réel et $v$ ne s'annule pas. Pour chaque ligne, choisis la formule du cours, puis valide.</p>`,
+  [{f:R`(ku)'`,ok:R`ku'`,d:[R`u'`,R`k'u'`,R`k+u'`]},...FORMULES.slice(0,4)],'Vérifie chaque formule sur un exemple simple dont tu connais la dérivée.');
+const gComposees=()=>grille(R`<p>$u$ et $v$ sont deux fonctions dérivables. Pour chaque ligne, choisis la formule du cours, puis valide.</p>`,FORMULES.slice(4),R`Dans chaque formule, on retrouve le facteur $u'$.`);
+const US=(f,ok,d)=>({lab:R`$f(x)=${f}$ : $\ f'(x)=$`,ok,d});
+const gUsuelles=()=>grille(`<p>Pour chaque fonction de référence, choisis l'expression de sa dérivée, puis valide.</p>`,
+  [US(R`ax+b`,'a',['b','ax','a+b']),US(R`x^n\ (n\in\mathbb{N}^*)`,R`nx^{n-1}`,[R`x^{n-1}`,R`nx^{n}`,R`(n-1)x^{n}`]),US(R`\dfrac1x`,R`-\dfrac{1}{x^2}`,[R`\dfrac{1}{x^2}`,R`-\dfrac1x`,'1']),US(R`\sqrt{x}`,R`\dfrac{1}{2\sqrt{x}}`,[R`\dfrac{1}{\sqrt{x}}`,R`2\sqrt{x}`,R`-\dfrac{1}{2\sqrt{x}}`]),US(R`\mathrm{e}^{x}`,R`\mathrm{e}^{x}`,[R`x\,\mathrm{e}^{x-1}`,R`\mathrm{e}^{x-1}`,R`x\,\mathrm{e}^{x}`])],'Relis le tableau des dérivées des fonctions de base.');
+function gProd(){ const a=nz(-4,5),b=nz(-6,6),u=lin(a,b),e=R`\mathrm{e}^{x}`;
+  return { q:R`<p>On considère $f$ définie et dérivable sur $\mathbb{R}$ par $f(x)=\left(${u}\right)${e}$. Quelle est l'expression de $f'(x)$ ?</p>`,
+  opts:[{t:m(R`f'(x)=\left(${lin(a,a+b)}\right)${e}`),ok:true},{t:m(R`f'(x)=${cx(a,e)}`),why:`On ne dérive pas un produit en multipliant les dérivées.`},{t:m(R`f'(x)=\left(${lin(a,b-a)}\right)${e}`),why:R`$(uv)'=u'v+uv'$ : c'est un signe $+$. Le signe $-$ est dans la formule du quotient.`},{t:m(R`f'(x)=\left(${u}\right)${e}`),why:R`Il manque le terme $u'v$, avec $u'(x)=${a}$.`}],
+  hint:R`J'applique la formule du cours $(uv)'=u'v+uv'$, puis je factorise par $${e}$.`,
+  expl:R`<p>J'applique la formule du cours $(uv)'=u'v+uv'$ avec $u(x)=${u}$ et $v(x)=${e}$. Pour tout réel $x$ :</p>$$\begin{aligned}f'(x)&=${cx(a,e)}+\left(${u}\right)${e}\\ &=\boxed{\left(${lin(a,a+b)}\right)${e}}\end{aligned}$$`}; }
+function gQuotAff(){ let a,b,c,d; do{a=nz(-4,5);b=nz(-6,6);c=rint(1,4);d=nz(-6,6)}while(a*d===b*c); const n=a*d-b*c,N=lin(a,b),D=lin(c,d),r=fr(-d,c);
+  return { q:R`<p>On considère $f$ définie et dérivable sur $\left]${r}\,;+\infty\right[$ par $f(x)=\dfrac{${N}}{${D}}$. Quelle est l'expression de $f'(x)$ ?</p>`,
+  opts:[{t:m(R`f'(x)=\dfrac{${n}}{\left(${D}\right)^2}`),ok:true},{t:m(R`f'(x)=\dfrac{${-n}}{\left(${D}\right)^2}`),why:R`Attention à l'ordre : c'est $u'v-uv'$, pas $uv'-u'v$.`},{t:m(R`f'(x)=${fr(a,c)}`),why:`On ne dérive pas un quotient en divisant les dérivées.`},{t:m(R`f'(x)=\dfrac{${n}}{${D}}`),why:R`On divise par $v^2$, pas par $v$.`}],
+  hint:R`J'applique la formule du cours $\left(\dfrac{u}{v}\right)'=\dfrac{u'v-uv'}{v^2}$.`,
+  expl:R`<p>J'applique la formule du cours $\left(\dfrac{u}{v}\right)'=\dfrac{u'v-uv'}{v^2}$ avec $u(x)=${N}$ et $v(x)=${D}$. Pour tout réel $x>${r}$ :</p>$$\begin{aligned}f'(x)&=\dfrac{${par(a)}\left(${D}\right)-\left(${N}\right)\times${c}}{\left(${D}\right)^2}\\[2mm] &=\boxed{\dfrac{${n}}{\left(${D}\right)^2}}\end{aligned}$$<p>Le dénominateur est strictement positif : $f'(x)$ est du signe de $${n}$, donc $f$ est strictement ${n>0?'croissante':'décroissante'}.</p>`}; }
+
+/* lecture graphique */
+function svgFp(p,q,s){ const r=(q-p)/2,k=s*2/(r*r),f=x=>k*(x-p)*(x-q),W=440,H=300,x0=-5.5,x1=5.5,y0=-3.4,y1=3.4,X=x=>((x-x0)/(x1-x0)*W).toFixed(1),Y=y=>(H-(y-y0)/(y1-y0)*H).toFixed(1);
+  let g='',l='',d=''; for(let i=-5;i<=5;i++){g+=`<line x1="${X(i)}" y1="0" x2="${X(i)}" y2="${H}"/>`;if(i)l+=`<text x="${X(i)}" y="${+Y(0)+16}" text-anchor="middle">${i<0?'−'+-i:i}</text>`} for(let j=-3;j<=3;j++)g+=`<line x1="0" y1="${Y(j)}" x2="${W}" y2="${Y(j)}"/>`;
+  for(let i=0;i<=300;i++){const x=x0+(x1-x0)*i/300,y=Math.max(-8,Math.min(8,f(x)));d+=(i?'L':'M')+X(x)+' '+Y(y)}
+  return `<svg viewBox="-6 -6 ${W+12} ${H+12}" style="width:100%;max-width:440px;display:block;margin:6px 0" role="img" aria-label="Courbe de la dérivée, qui coupe l'axe des abscisses en ${p} et ${q}"><defs><clipPath id="clipfp"><rect width="${W}" height="${H}"/></clipPath><marker id="arrfp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink)"/></marker></defs><g stroke="var(--line)">${g}</g><line x1="0" y1="${Y(0)}" x2="${W}" y2="${Y(0)}" stroke="var(--ink)" stroke-width="1.3" marker-end="url(#arrfp)"/><line x1="${X(0)}" y1="${H}" x2="${X(0)}" y2="0" stroke="var(--ink)" stroke-width="1.3" marker-end="url(#arrfp)"/><g fill="var(--muted)" font-size="13">${l}<text x="${+X(0)-8}" y="${+Y(1)+4}" text-anchor="end">1</text></g><path d="${d}" clip-path="url(#clipfp)" fill="none" stroke="var(--pen)" stroke-width="2.6"/></svg>`; }
+function gVarFp(){ const r=pick([1,2]),c=rint(-2,2),p=c-r,q=c+r,s=pick([1,-1]),v=s>0?'décroissante':'croissante',w=s>0?'croissante':'décroissante';
+  return { q:R`<p>On a tracé la courbe de la <b>dérivée</b> $f'$ d'une fonction $f$ dérivable sur $\mathbb{R}$.</p>${svgFp(p,q,s)}<p>Laquelle de ces affirmations est vraie ?</p>`,
+  opts:[{t:R`$f$ est ${v} sur $\left[${p}\,;${q}\right]$`,ok:true},{t:R`$f$ est ${w} sur $\left[${p}\,;${q}\right]$`,why:R`Sur cet intervalle, $f'(x)$ est ${s>0?'négatif':'positif'}.`},{t:R`$f$ est ${v} sur $\left]-\infty\,;${c}\right]$`,why:R`C'est la fonction $f'$ qui est ${v} sur cet intervalle. Pour les variations de $f$, on lit le <b>signe</b> de $f'$.`},{t:R`$f$ admet un ${s>0?'minimum':'maximum'} en $${c}$`,why:R`C'est $f'$ qui admet un extremum en $${c}$, pas $f$.`}],
+  hint:R`Le signe de $f'(x)$ donne les variations de $f$ : regarde où la courbe est au-dessus de l'axe des abscisses.`,
+  expl:R`<p>La courbe tracée est celle de $f'$. Elle coupe l'axe des abscisses en $${p}$ et en $${q}$.</p>`+tab({x:[MINF,`${p}`,`${q}`,PINF],rows:[{l:`f'(x)`,s:s>0?['+','0','-','0','+']:['-','0','+','0','-']},{l:'f',v:s>0?[['','b'],['','t'],['','b'],['','t']]:[['','t'],['','b'],['','t'],['','b']]}]})+R`<p>Sur $\left[${p}\,;${q}\right]$, $f'(x)${s>0?'\\leqslant':'\\geqslant'}0$ : $\boxed{f\text{ est ${v}}}$ sur cet intervalle.</p>`}; }
+const eqD=(mn,md,pn,pd)=>{const c=mn===md?'':mn===-md?'-':fr(mn,md); return `y=${c}x${pn===0?'':(pn*pd>0?'+':'')+fr(pn,pd)}`};
+function gTangEq(){ const t=mkTang(),{xA,yA,mn,md}=t,pn=yA*md-mn*xA,mm=fr(mn,md);
+  return { q:tangIntro(t)+R`<p>Quelle est l'équation réduite de la tangente à $\mathcal{C}_f$ au point A ?</p>`,
+  opts:[{t:m(eqD(mn,md,pn,md)),ok:true},{t:m(eqD(-mn,md,yA*md+mn*xA,md)),why:R`Regarde si la droite monte ou descend : le signe du coefficient directeur est faux.`},{t:m(eqD(mn,md,yA,1)),why:R`$${yA}$ est l'ordonnée de A, pas l'ordonnée à l'origine. On lit celle-ci en $x=0$, ou on la calcule.`},{t:m(eqD(mn,md,-pn,md)),why:R`Le coefficient directeur est juste, mais A n'appartient pas à cette droite : remplace $x$ par $${xA}$.`}],
+  hint:R`Une équation de la tangente en $a$ est $y=f'(a)(x-a)+f(a)$.`,
+  expl:R`<p>Le point A a pour coordonnées $(${xA}\,;${yA})$, donc $f(${xA})=${yA}$. La tangente passe par A et par B$(${t.xB}\,;${t.yB})$, donc :</p>$$f'(${xA})=\dfrac{${t.yB}-${par(yA)}}{${t.xB}-${par(xA)}}=${mm}$$<p>D'après le cours, la tangente a pour équation $y=f'(${xA})\left(x-${par(xA)}\right)+f(${xA})$, soit $\boxed{${eqD(mn,md,pn,md)}}$.</p>`}; }
+
+/* convexité */
+function gConvPow(pair){ const a=nz(-4,4),b=nz(-6,6),n=pair?pick([4,6]):pick([3,5,7]),u=lin(a,b),r=fr(-b,a),c1=n*a,c2=n*(n-1)*a*a,pu=(c,e)=>e===1?R`${c}\left(${u}\right)`:R`${c}\left(${u}\right)^{${e}}`,G=R`\left]-\infty\,;${r}\right]`,D=R`\left[${r}\,;+\infty\right[`,
+    cv=R`$f$ est concave sur $${a>0?G:D}$ et convexe sur $${a>0?D:G}$`,vc_=R`$f$ est convexe sur $${a>0?G:D}$ et concave sur $${a>0?D:G}$`;
+  const cal=R`<p>J'applique deux fois la formule du cours $\left(u^n\right)'=nu'u^{n-1}$, avec $u(x)=${u}$ et $u'(x)=${a}$. Pour tout réel $x$ :</p>$$\begin{aligned}f'(x)&=${n}\times${par(a)}\times\left(${u}\right)^{${n-1}}=${pu(c1,n-1)}\\ f''(x)&=${c1}\times${n-1}\times${par(a)}\times\left(${u}\right)${n===3?'':`^{${n-2}}`}=${pu(c2,n-2)}\end{aligned}$$`;
+  const Z={ q:R`<p>On considère $f$ définie sur $\mathbb{R}$ par $f(x)=\left(${u}\right)^{${n}}$. On admet que $f$ est deux fois dérivable sur $\mathbb{R}$. Que peut-on dire de sa convexité ?</p>`,hint:R`Calcule $f''(x)$, puis étudie son signe.` };
+  if(pair) return {...Z,opts:[{t:R`$f$ est convexe sur $\mathbb{R}$`,ok:true},{t:cv,why:R`$f''$ s'annule en $${r}$, mais sans changer de signe : l'exposant $${n-2}$ est pair.`},{t:vc_,why:R`$f''$ s'annule en $${r}$, mais sans changer de signe : l'exposant $${n-2}$ est pair.`},{t:R`$f$ est concave sur $\mathbb{R}$`,why:R`$f''(x)=${pu(c2,n-2)}$ est positif pour tout réel $x$.`}],
+    expl:cal+R`<p>L'exposant $${n-2}$ est pair, donc $\left(${u}\right)^{${n-2}}\geqslant0$ et $f''(x)\geqslant0$ pour tout réel $x$ : $\boxed{f\text{ est convexe sur }\mathbb{R}}$.</p><p><span class="att">Attention :</span> $f''$ s'annule en $${r}$ <b>sans changer de signe</b> : $\mathcal{C}_f$ n'a pas de point d'inflexion.</p>`};
+  return {...Z,opts:[{t:cv,ok:true},{t:vc_,why:R`Résous $${u}\geqslant0$${a<0?R` : on divise par $${a}<0$, le sens change`:''}.`},{t:R`$f$ est convexe sur $\mathbb{R}$`,why:R`$${c2}>0$, mais $${n===3?u:R`\left(${u}\right)^{${n-2}}`}$ change de signe : l'exposant est impair.`},{t:R`$f$ est concave sur $\mathbb{R}$`,why:R`$f''(x)$ change de signe en $${r}$.`}],
+    expl:cal+R`<p>$${c2}>0$ et l'exposant $${n-2}$ est impair, donc $f''(x)$ est du signe de $${u}$. Or $${u}\geqslant0\iff x${a>0?'\\geqslant':'\\leqslant'}${r}$.</p>`+tab({x:[MINF,r,PINF],rows:[{l:`f''(x)`,s:a>0?['-','0','+']:['+','0','-']}]})+R`<p>Conclusion : ${cv}. $\mathcal{C}_f$ admet un point d'inflexion d'abscisse $${r}$.</p>`}; }
+function gInflex(){ const k=nz(-3,3),c=nz(-9,9),d=nz(-9,9),a=-k,P=`x^3${st(3*k,'x^2')}${st(c)}${sg(d)}`;
+  return { q:R`<p>On considère $f$ définie sur $\mathbb{R}$ par $f(x)=${P}$. La courbe $\mathcal{C}_f$ :</p>`,
+  opts:[{t:R`admet un unique point d'inflexion, d'abscisse $${a}$`,ok:true},{t:R`admet un unique point d'inflexion, d'abscisse $${-a}$`,why:R`$6x${sg(6*k)}=0\iff x=${a}$ : attention au signe.`},{t:R`admet un unique point d'inflexion, d'abscisse $0$`,why:R`$f''(0)=${6*k}\neq0$.`},{t:R`n'admet pas de point d'inflexion`,why:R`$f''$ est une fonction affine non constante : elle s'annule en changeant de signe.`}],
+  hint:R`Calcule $f''(x)$ : en quel réel s'annule-t-elle en changeant de signe ?`,
+  expl:R`<p>Pour tout réel $x$, $f'(x)=3x^2${st(6*k)}${sg(c)}$ et $f''(x)=6x${sg(6*k)}$.</p><p>$6x${sg(6*k)}\geqslant0\iff x\geqslant${a}$ : $f''$ s'annule <b>en changeant de signe</b> en $${a}$.</p><p>$f$ est concave sur $\left]-\infty\,;${a}\right]$ et convexe sur $\left[${a}\,;+\infty\right[$. $\mathcal{C}_f$ admet un unique point d'inflexion, d'abscisse $\boxed{${a}}$.</p>`}; }
+
+/* droites de l'espace */
+const ORT=[[[1,2,-1],[1,0,1]],[[1,-1,1],[1,2,1]],[[2,1,0],[1,-2,1]],[[1,1,-2],[1,1,1]],[[0,1,1],[2,1,-1]],[[3,1,1],[1,-2,-1]]],OBL=[[[1,2,-1],[1,1,1]],[[1,0,1],[1,1,0]],[[2,-1,1],[1,0,1]],[[1,1,2],[2,-1,1]],[[1,-2,1],[1,1,-1]]];
+function gDroites(type){ const T=type||pick(['perp','ortho','sec']); let u,v,A,B,s,P,e=[1,1,1];
+  for(;;){ [u,v]=pick(T==='sec'?OBL:ORT); if(Math.random()<.5)[u,v]=[v,u]; P=pick3(); const t0=nz(-2,2),k0=nz(-2,2);
+    A=add(P,u,-t0);B=add(P,v,-k0); if(T==='ortho'){const w=[[1,0,0],[0,1,0],[0,0,1]][rint(0,2)];B=add(B,w,nz(-2,2))}
+    if([...A,...B].some(x=>Math.abs(x)>6)) continue; s=null;
+    for(const [i,j,l] of [[0,1,2],[0,2,1],[1,2,0]]){ const D=-u[i]*v[j]+u[j]*v[i]; if(!D) continue; const p=B[i]-A[i],q=B[j]-A[j],t=(-p*v[j]+q*v[i])/D,k=(u[i]*q-u[j]*p)/D; if(!Number.isInteger(t)||!Number.isInteger(k)) continue; const g=A[l]+t*u[l],h=B[l]+k*v[l]; s={t,k,l,g,h}; break; }
+    if(!s||(s.g===s.h)===(T==='ortho')) continue; break; }
+  const R1={perp:'perpendiculaires',ortho:'orthogonales, mais non sécantes',sec:'sécantes, mais pas perpendiculaires',par:'parallèles'},ds=dot(u,v),nom=['x','y','z'],au=nom.filter((_,i)=>i!==s.l);
+  const W={perp:T==='ortho'?R`Des droites perpendiculaires sont orthogonales <b>et sécantes</b> : ici, il n'y a pas de point commun.`:R`$\vec u\cdot\vec v=${ds}\neq0$ : les droites ne sont pas orthogonales.`,ortho:T==='perp'?R`Le système a une solution : les droites ont un point commun.`:R`$\vec u\cdot\vec v=${ds}\neq0$.`,sec:T==='perp'?R`$\vec u\cdot\vec v=0$ : les droites sécantes sont aussi orthogonales.`:R`Le système n'a pas de solution : il n'y a pas de point commun.`,par:R`Les vecteurs directeurs ne sont pas colinéaires.`};
+  return { q:R`<p>L'espace est muni d'un repère orthonormé. On considère les droites :</p>$$d:${para(A,u,'t')}$$$$d':${para(B,v,'k')}$$<p>Les droites $d$ et $d'$ sont :</p>`,
+  opts:[{t:R1[T],ok:true},...['perp','ortho','sec','par'].filter(x=>x!==T).map(x=>({t:R1[x],why:W[x]}))],
+  hint:R`Calcule le produit scalaire des vecteurs directeurs, puis cherche s'il existe un point commun.`,
+  expl:R`<p>$d$ est dirigée par $${vc('u',u)}$ et $d'$ par $${vc('v',v)}$, qui ne sont pas colinéaires.</p>$$\vec u\cdot\vec v=${u.map((x,i)=>`${i?par(x):x}\\times${par(v[i])}`).join('+')}=${ds}$$<p>${ds?R`$\vec u\cdot\vec v\neq0$ : les droites ne sont <b>pas orthogonales</b>.`:R`Les droites sont donc <b>orthogonales</b>. Sont-elles sécantes ?`}</p><p>Je cherche un point commun. Les équations en $${au[0]}$ et en $${au[1]}$ donnent $t=${s.t}$ et $k=${s.k}$. Je vérifie la troisième, en $${nom[s.l]}$ : on obtient $${s.g}$ pour $d$ et $${s.h}$ pour $d'$.</p><p>${s.g===s.h?R`Les trois équations sont vérifiées : les droites sont sécantes au point de coordonnées $(${P[0]}\,;${P[1]}\,;${P[2]})$.`:R`$${s.g}\neq${s.h}$ : le système n'a pas de solution, les droites n'ont pas de point commun.`}</p><p>Conclusion : $d$ et $d'$ sont <b>${R1[T]}</b>.</p>`}; }
+
+/* plans et distances */
+const N3=[[1,2,2],[2,1,-2],[2,-1,2],[1,-2,2],[2,2,-1],[2,-2,1]];
+function gPlan(){ const n=pick([[2,1,-3],[1,-2,1],[3,-1,2],[1,4,-2],[2,-3,1],...N3]); let A,d; do{A=pick3();d=-dot(n,A)}while(!d||A.join()===n.join()||dot(A,A)<3);
+  return { q:R`<p>L'espace est muni d'un repère orthonormé. Une équation cartésienne du plan $\mathcal{P}$ passant par $${pt('A',A)}$ et de vecteur normal $${vc('n',n)}$ est :</p>`,
+  opts:[{t:m(planEq(n,d)),ok:true},{t:m(planEq(n,-d)),why:R`Les coordonnées de A ne vérifient pas cette équation : attention au signe de $d$.`},{t:m(planEq(A,d)),why:R`Les coefficients de $x$, $y$ et $z$ sont les coordonnées du <b>vecteur normal</b>, pas celles du point.`},{t:m(planEq(n,0)),why:R`Ce plan passe par l'origine du repère, pas par A.`}],
+  hint:R`$\mathcal{P}$ a une équation de la forme $ax+by+cz+d=0$, où $a$, $b$ et $c$ sont les coordonnées de $\vec n$.`,
+  expl:R`<p>$${vc('n',n)}$ est normal à $\mathcal{P}$, donc $\mathcal{P}$ admet une équation de la forme $${planEq(n,0).replace('=0','')}+d=0$, avec $d\in\mathbb{R}$.</p>$$\begin{aligned}A\in\mathcal{P}&\iff${n.map((x,i)=>`${i?par(x):x}\\times${par(A[i])}`).join('+')}+d=0\\ &\iff d=${d}\end{aligned}$$<p>Une équation cartésienne de $\mathcal{P}$ est $\boxed{${planEq(n,d)}}$.</p>`}; }
+function gDistPlan(){ const n=pick(N3); let H,k,M,d; do{H=[rint(-2,3),rint(-2,3),rint(-2,3)];k=pick([1,-1,2,-2]);M=add(H,n,k);d=-dot(n,H)}while(!d);
+  const D=3*Math.abs(k),t=-k;
+  return { q:R`<p>L'espace est muni d'un repère orthonormé. On considère le plan $\mathcal{P}$ d'équation $${planEq(n,d)}$ et le point $${pt('M',M)}$. La distance du point $M$ au plan $\mathcal{P}$ est égale à :</p>`,
+  opts:[{t:m(`${D}`),ok:true},{t:m(`${D*D}`),why:R`C'est $MH^2$ : il ne faut pas oublier la racine carrée.`},{t:m(`${Math.abs(k)}`),why:R`C'est la valeur absolue du paramètre $t$. Il faut encore calculer la distance $MH$.`},{t:m('0'),why:R`Les coordonnées de $M$ ne vérifient pas l'équation de $\mathcal{P}$ : $M\notin\mathcal{P}$.`}],
+  hint:R`Cherche le projeté orthogonal $H$ de $M$ sur $\mathcal{P}$ : la distance cherchée est $MH$.`,
+  expl:R`<p>La droite $\Delta$ passant par $M$ et orthogonale à $\mathcal{P}$ est dirigée par le vecteur normal $${vc('n',n)}$ :</p>$$\Delta:${para(M,n,'t')}$$<p>Je remplace $x$, $y$ et $z$ dans l'équation de $\mathcal{P}$ : on obtient $${cx(9,'t')}${sg(9*k)}=0$, donc $t=${t}$.</p><p>Le projeté orthogonal de $M$ sur $\mathcal{P}$ est donc $${pt('H',H)}$, et $\overrightarrow{MH}=${cx(t,R`\,\vec n`)}$.</p>$$MH=\sqrt{${[0,1,2].map(i=>`${par(t*n[i])}^2`).join('+')}}=\sqrt{${D*D}}=${D}$$<p>La distance de $M$ à $\mathcal{P}$ est $\boxed{${D}}$.</p>`}; }
+
+/* volumes */
+function gVolO(){ let a,b,c; do{a=rint(1,6);b=rint(1,6);c=rint(1,6)}while(a*b*c%6||a*b*c<12||new Set([a,b,c]).size<3); const V=a*b*c/6;
+  return { q:R`<p>L'espace est muni d'un repère orthonormé $\left(O\,;\vec\imath,\vec\jmath,\vec k\right)$. On considère les points $A(${a}\,;0\,;0)$, $B(0\,;${b}\,;0)$ et $C(0\,;0\,;${c})$. Le volume du tétraèdre $OABC$ est égal à :</p>`,
+  opts:[{t:m(`${V}`),ok:true},{t:m(`${2*V}`),why:R`L'aire du triangle $OAB$ est $\dfrac{OA\times OB}{2}$ : il manque le $\dfrac12$.`},{t:m(`${3*V}`),why:R`Il manque le facteur $\dfrac13$ de la formule du volume.`},{t:m(`${6*V}`),why:R`C'est le volume du pavé droit de côtés $OA$, $OB$ et $OC$.`}],
+  hint:R`Prends pour base le triangle $OAB$, rectangle en $O$.`,
+  expl:R`<p>Les droites $(OA)$, $(OB)$ et $(OC)$ sont deux à deux perpendiculaires, car le repère est orthonormé.</p><p>Je prends pour base le triangle $OAB$, rectangle en $O$ : $\mathcal{B}=\dfrac{OA\times OB}{2}=\dfrac{${a}\times${b}}{2}=${fr(a*b,2)}$.</p><p>La droite $(OC)$ est orthogonale au plan $(OAB)$ : la hauteur est $OC=${c}$.</p>$$V=\dfrac13\times\mathcal{B}\times OC=\dfrac13\times${fr(a*b,2)}\times${c}=\boxed{${V}}$$`}; }
+function gHaut(){ let S,h; do{S=rint(2,9);h=rint(2,6)}while(S*h%3||S===h||S*h/3===h); const V=S*h/3;
+  return { q:R`<p>Un tétraèdre $ABCD$ a pour volume $V=${V}$ et le triangle $BCD$ a pour aire $${S}$. La distance du point $A$ au plan $(BCD)$ est égale à :</p>`,
+  opts:[{t:m(`${h}`),ok:true},{t:m(fr(V,S)),why:R`On a $V=\dfrac13\times\mathcal{B}\times h$ : il manque le facteur $3$.`},{t:m(fr(V,3*S)),why:R`On multiplie le volume par $3$, on ne le divise pas.`},{t:m(fr(3*S,V)),why:R`Le quotient est inversé.`}].filter((o,i,t)=>t.findIndex(x=>x.t===o.t)===i),
+  hint:R`La distance cherchée est la hauteur $AH$ relative à la base $BCD$.`,
+  expl:R`<p>Je note $H$ le projeté orthogonal de $A$ sur le plan $(BCD)$. La distance cherchée est la hauteur $AH$.</p>$$V=\dfrac13\times\text{aire}(BCD)\times AH\iff AH=\dfrac{3V}{\text{aire}(BCD)}=\dfrac{3\times${V}}{${S}}=${h}$$<p>La distance de $A$ au plan $(BCD)$ est $\boxed{${h}}$.</p><p>C'est l'idée à retenir : quand on connaît le volume et l'aire d'une base, on en déduit la distance d'un point à un plan.</p>`}; }
+function gPyr(){ const a=pick([2,3,4,6]),q=a**3;
+  return { q:R`<p>On considère le cube $ABCDEFGH$ d'arête $${a}$ ci-dessous. Le volume de la pyramide $EABCD$ (de sommet $E$ et de base $ABCD$) est égal à :</p><div class="fig" style="max-width:270px">${cube('')}</div>`,
+  opts:[{t:m(fr(q,3)),ok:true},{t:m(fr(q,6)),why:R`La base est le carré $ABCD$, pas un triangle.`},{t:m(fr(q,2)),why:R`Le facteur est $\dfrac13$, pas $\dfrac12$.`},{t:m(`${q}`),why:R`C'est le volume du cube : il manque le facteur $\dfrac13$.`}],
+  hint:R`La droite $(EA)$ est orthogonale au plan $(ABC)$.`,
+  expl:R`<p>La base est le carré $ABCD$, d'aire $\mathcal{B}=${a}^2=${a*a}$. La droite $(EA)$ est orthogonale au plan $(ABC)$ : la hauteur est $EA=${a}$.</p>$$V=\dfrac13\times\mathcal{B}\times EA=\dfrac13\times${a*a}\times${a}=\boxed{${fr(q,3)}}$$<p>Le volume de la pyramide est le tiers de celui du cube.</p>`}; }
 
 /* espaces insécables devant ? ! : ; » et après «, hors des formules */
 const insec=s=>typeof s!=='string'?s:s.split(/(\$\$[\s\S]*?\$\$|\$[^$]*\$|<[^>]*>)/).map((t,i)=>i%2?t:t.replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0')).join('');
-function mk([th,ti,f]){const q=safe(f);q.th=th;q.ti=ti;for(const k of ['q','hint','expl'])q[k]=insec(q[k]);if(q.opts)q.opts.forEach(o=>{o.t=insec(o.t);o.why=insec(o.why)});return q}
+/* une question fixe {ti, s, o (la 1re est la bonne), c, f} -> le format des questions tirées au sort */
+const fixe=x=>({q:(x.f?`<div class="qrow"><div class="stem">${x.s}</div><div class="fig">${FIG[x.f]?FIG[x.f]():cube(x.f)}</div></div>`:`<p>${x.s}</p>`),opts:x.o.map((t,i)=>({t,ok:i===0})),expl:x.c});
+/* un élément de série : question fixe, [titre, générateur], ou {une:[…]} (une seule parmi plusieurs) */
+function mk(el,th){
+ while(el.une)el=pick(el.une);
+ const q=Array.isArray(el)?safe(el[1]):fixQ(fixe(el));q.th=th;q.ti=Array.isArray(el)?el[0]:el.ti;
+ for(const k of ['q','hint','expl'])q[k]=insec(q[k]);if(q.opts)q.opts.forEach(o=>{o.t=insec(o.t);o.why=insec(o.why)});return q}
+/* série : [[thème, nombre de questions tirées, [éléments]], …] */
+let THEMES=[],CHAP='',LIEN='',SERIE=null;
+function buildSet(){const s=SERIE();THEMES=s.map(g=>g[0]);
+ return s.flatMap(([,n,els],th)=>shuffle(els.map((_,i)=>i)).slice(0,n).sort((a,b)=>a-b).map(i=>mk(els[i],th)))}
 /* ---------- état ---------- */
 const L='ABCD',$=id=>document.getElementById(id);
 let Q=[],N=0,order=[],ans=[],sel=[],aide=[],cur=0,view='q',pool=null,serie=0;
@@ -981,7 +1092,7 @@ window.mjRetype=()=>typeset($('main'));
 function nav(){
  let h='';
  THEMES.forEach((t,k)=>{
-  h+=`<div class="grp"><b>${t}</b><div class="dots">`;
+  h+=`<div class="grp">${THEMES.length>1?`<b>${t}</b>`:''}<div class="dots">`;
   Q.forEach((q,i)=>{if(q.th!==k)return;
    h+=`<button class="dot ${ans[i]==null?'':juste(i)?'ok':'ko'} ${i===cur&&view==='q'?'cur':''}" data-q="${i}" aria-label="Question ${i+1}">${i+1}</button>`});
   h+='</div></div>'});
@@ -996,7 +1107,7 @@ function choix(q,done){
  }
  return '<div class="opts">'+order[cur].map((oi,pos)=>{const o=q.opts[oi],a=ans[cur];
   const c=done?(o.ok?'good':oi===a?'bad':''):'';
-  return `<button class="opt ${c}" data-o="${oi}" ${done?'disabled':''}><span class="l">${L[pos]}</span><span class="c">${o.t}${done&&oi===a&&!o.ok?`<span class="why">${o.why}</span>`:''}</span></button>`}).join('')+'</div>';
+  return `<button class="opt ${c}" data-o="${oi}" ${done?'disabled':''}><span class="l">${L[pos]}</span><span class="c">${o.t}${done&&oi===a&&!o.ok&&o.why?`<span class="why">${o.why}</span>`:''}</span></button>`}).join('')+'</div>';
 }
 function render(){
  nav();
@@ -1008,9 +1119,9 @@ function render(){
   <div class="bt"><span class="sq"></span><span class="k">Question ${cur+1}</span><span class="t">(${q.ti})</span></div>
   <div class="stem">${q.q}</div>
   ${choix(q,done)}
-  ${!done&&aide[cur]?`<div class="aide"><b>Indice.</b> ${q.hint}</div>`:''}
+  ${!done&&aide[cur]&&q.hint?`<div class="aide"><b>Indice.</b> ${q.hint}</div>`:''}
   ${done?`<p class="verdict ${ok?'ok':'ko'}">${verd}</p><div class="cor"><h3>Correction</h3>${/^\s*<p/.test(q.expl)?q.expl:`<p>${q.expl}</p>`}</div>`:''}
-  ${done?'':`<div class="sous">${q.parts?`<button class="btn p" id="val" ${sel[cur].every(v=>v!=null)?'':'disabled'}>Valider</button>`:''}${aide[cur]?'':'<button class="btn" id="aide">Un indice</button>'}</div>`}
+  ${done||(!q.parts&&!q.hint)?'':`<div class="sous">${q.parts?`<button class="btn p" id="val" ${sel[cur].every(v=>v!=null)?'':'disabled'}>Valider</button>`:''}${aide[cur]||!q.hint?'':'<button class="btn" id="aide">Un indice</button>'}</div>`}
  </section>
  <div class="bar">
   <button class="btn" id="prev" ${prevIdx()==null?'disabled':''}>← Précédente</button>
@@ -1027,7 +1138,7 @@ function endHtml(){
  let th='';
  THEMES.forEach((t,k)=>{const ids=s.filter(i=>Q[i].th===k);if(!ids.length)return;
   const g=ids.filter(juste).length;
-  th+=`<div class="th"><span>${t}</span><span class="m"><i style="width:${100*g/ids.length}%"></i></span><span>${g} / ${ids.length}</span></div>`});
+  if(THEMES.length>1)th+=`<div class="th"><span>${t}</span><span class="m"><i style="width:${100*g/ids.length}%"></i></span><span>${g} / ${ids.length}</span></div>`});
  const msg=sc===s.length?'Tout est juste : les méthodes du chapitre sont acquises.':sc>=0.75*s.length?'Bon travail. Relis les corrections des questions manquées.':sc>=0.5*s.length?'Des bases solides, mais plusieurs méthodes sont à revoir dans le cours.':`Reprends le cours ${CHAP} puis refais le QCM.`;
  return `<section class="box">
   <div class="bt"><span class="sq"></span><span class="k">Bilan</span>${pool?'<span class="t">(questions revues)</span>':''}</div>
@@ -1035,10 +1146,11 @@ function endHtml(){
   <p>${msg}</p>
   ${th}
   ${wrong.length?`<p style="margin-top:16px"><b>Questions à revoir :</b></p><ul class="miss">${wrong.map(i=>`<li><a data-go="${i}">Question ${i+1} — ${Q[i].ti}</a></li>`).join('')}</ul>`:''}
+  ${LIEN?`<p style="margin-top:16px">Pour revoir la méthode : ${LIEN}</p>`:''}
  </section>
  <div class="bar">
   ${wrong.length?`<button class="btn p" id="redo">Refaire mes erreurs</button>`:''}
-  <button class="btn" data-new>Nouvelle série : ${N} questions, autres valeurs</button>
+  <button class="btn" data-new>Nouvelle série</button>
  </div>`;
 }
 function answer(oi){if(view!=='q'||ans[cur]!=null||Q[cur].parts||oi==null)return;ans[cur]=oi;render()}
@@ -1063,8 +1175,4 @@ document.addEventListener('keydown',e=>{
  if(e.key==='ArrowRight'){const n=nextIdx();if(view==='q'&&n!=null){cur=n;render()}}
  if(e.key==='ArrowLeft'){const p=prevIdx();if(view==='q'&&p!=null){cur=p;render()}}
 });
-nouvelle();
-}
-</script>
-</body>
-</html>
+function QCM(o){CHAP=o.chap;LIEN=o.lien||'';SERIE=o.serie;nouvelle()}

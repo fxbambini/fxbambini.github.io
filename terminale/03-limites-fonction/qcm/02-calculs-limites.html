@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="qcm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Calculs de limites</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/qcm.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Calculs de limites</h1>
+<span class="sub">Terminale spécialité · limites de fonctions</span>
+</header>
+<div class="serie"><span id="serie"></span><button class="btn" data-new>Nouvelle série</button><span>Les questions changent à chaque série.</span></div>
+<nav class="nav" id="nav" aria-label="Questions"></nav>
+<main id="main"><p>Chargement des questions…</p></main>
+</div>
+<script src="../../../style/qcm.js"></script>
+<script>
+QCM({chap:'(chapitre 3)',serie(){
+return [
+['Formes indéterminées',3,[['Reconnaître une forme indéterminée',nFI],['Polynôme',nPoly],['Quotient de polynômes',nQuot],['Quotient avec l’exponentielle',nQuotExp]]],
+['Limite en un réel',2,[['Quotient, d’un côté',gLimQuot],['Limite et asymptote',gAsymV],['Limite en 0',()=>gLim0({t:'B',k:rint(1,3)})]]],
+['Comparaison et encadrement',2,[['Théorème de minoration',nEnc],['Théorème d’encadrement',nGend],['Une inégalité dans le bon sens',nIneg]]]
+];
+}});
+</script>
+</body>
+</html>

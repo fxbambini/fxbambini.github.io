@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="qcm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Croissances comparées</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/qcm.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Croissances comparées</h1>
+<span class="sub">Terminale spécialité · limites de fonctions</span>
+</header>
+<div class="serie"><span id="serie"></span><button class="btn" data-new>Nouvelle série</button><span>Les questions changent à chaque série.</span></div>
+<nav class="nav" id="nav" aria-label="Questions"></nav>
+<main id="main"><p>Chargement des questions…</p></main>
+</div>
+<script src="../../../style/qcm.js"></script>
+<script>
+QCM({chap:'(chapitre 3)',serie(){
+let p,q; do{p=nz(-3,3);q=nz(-2,4)}while(q<=p||p+q===0);
+return [
+['Quotients et produits',3,[['Exponentielle et puissance',()=>gCroiss([3,4])],['Quotient en +∞',nQuotE],['Produit en −∞',nMoins]]],
+['Sommes et asymptotes',2,[['Différence',nSomme],['Asymptotes d’une courbe',()=>gAsymPoly({p,q,s:pick([-1,1])})]]]
+];
+}});
+</script>
+</body>
+</html>

@@ -25,10 +25,7 @@
     {
       "dossier": "05-continuite",
       "titre": "Continuité",
-      "qcm": [],
-      "noms": {
-        "01-qcm-fonctions.html": "QCM synthèse"
-      }
+      "qcm": []
     },
     {
       "dossier": "06-espace-vecteurs",
@@ -42,8 +39,7 @@
       "noms": {
         "06-exercice-1.html": "Exercice 1 : produits scalaires dans le cube",
         "07-exercice-5.html": "Exercice 5 : le cube animé",
-        "08-exercice-13.html": "Exercice 13 : la pyramide FBGI",
-        "01-qcm-espace.html": "QCM interrogation 5 (géométrie)"
+        "08-exercice-13.html": "Exercice 13 : la pyramide FBGI"
       }
     },
     {

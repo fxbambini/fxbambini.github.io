@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="qcm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Convexité</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/qcm.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Convexité</h1>
+<span class="sub">Terminale spécialité · fonctions convexes, points d’inflexion</span>
+</header>
+<div class="serie"><span id="serie"></span><button class="btn" data-new>Nouvelle série</button><span>Les questions changent à chaque série.</span></div>
+<nav class="nav" id="nav" aria-label="Questions"></nav>
+<main id="main"><p>Chargement des questions…</p></main>
+</div>
+<script src="../../../style/qcm.js"></script>
+<script>
+QCM({chap:'(convexité)',serie(){
+return [
+['Cours',2,[{ti:'Convexité et dérivée',
+ s:R`$f$ est une fonction dérivable sur $\left[0\,;5\strut\right]$ et on sait que $f'$ est croissante sur $\left[0\,;5\strut\right]$. On peut en déduire que :`,
+ o:[R`$f$ est convexe sur $\left[0\,;5\strut\right]$`,R`$f$ est croissante sur $\left[0\,;5\strut\right]$`,R`$f$ est positive sur $\left[0\,;5\strut\right]$`,R`$\mathcal C_f$ est en dessous de ses tangentes sur $\left[0\,;5\strut\right]$`],
+ c:R`<p>D'après le cours : $f$ est convexe sur $I$ si, et seulement si, $f'$ est croissante sur $I$, si, et seulement si, $f''$ est positive sur $I$ (quand elle existe).</p>
+<p>Donc $f$ est <b>convexe</b> sur $\left[0\,;5\strut\right]$ et sa courbe est <b>au-dessus</b> de ses tangentes.</p>
+<p>Le sens de variation de $f$ dépend du <b>signe</b> de $f'$, pas de ses variations : $f'$ peut être croissante et négative.</p>`},{ti:'Point d’inflexion',
+ s:R`$f$ est deux fois dérivable sur $\R$ et $A(a\,;f(a))$ est un point de $\mathcal C_f$. Le point $A$ est un point d'inflexion de $\mathcal C_f$ si, et seulement si :`,
+ o:[R`$f''$ s'annule en changeant de signe en $a$`,R`$f''(a)=0$`,R`$f'(a)=0$`,R`$f'$ s'annule en changeant de signe en $a$`],
+ c:R`<p>D'après le cours, $A$ est un point d'inflexion lorsque la courbe <b>traverse sa tangente</b> en $A$, c'est-à-dire lorsque la convexité change en $a$ : $f''$ s'annule <b>en changeant de signe</b> en $a$.</p>
+<p><span class="att">Attention :</span> $f''(a)=0$ ne suffit pas. Pour $f : x\longmapsto x^4$, $f''(x)=12x^2$ et $f''(0)=0$, mais $f''$ reste positive : $f$ est convexe sur $\R$ et l'origine n'est pas un point d'inflexion.</p>
+<p>« $f'$ s'annule en changeant de signe » caractérise un <b>extremum</b>, pas un point d'inflexion.</p>`},{ti:'Convexité et inégalité',
+ s:R`La fonction exponentielle est convexe sur $\R$, et sa tangente au point d'abscisse $0$ a pour équation $y=x+1$. On en déduit que, pour tout réel $x$ :`,
+ o:[R`$\e^x\geqslant x+1$`,R`$\e^x\leqslant x+1$`,R`$\e^x>x+1$`,R`$\e^x\geqslant x$, et seulement pour $x\geqslant0$`],
+ c:R`<p>$\exp$ est convexe sur $\R$ : sa courbe est située <b>au-dessus</b> de chacune de ses tangentes, en particulier de la tangente $y=x+1$ au point d'abscisse $0$.</p>
+<p>Donc pour tout réel $x$ : $\boxed{\e^x\geqslant x+1}$.</p>
+<p>L'inégalité stricte est fausse : pour $x=0$, $\e^0=1=0+1$ (le point de contact).</p>`}]],
+['Étudier la convexité',2,[{ti:'Convexité et signe de f″',
+ s:R`$f$ est une fonction deux fois dérivable sur $\R$ telle que, pour tout réel $x$, $f''(x)=(2x-4)\,\e^{-x}$. Alors :`,
+ o:[R`$f$ est concave sur $\left]-\infty\,;2\strut\right]$ et convexe sur $\left[2\,;+\infty\strut\right[$`,R`$f$ est convexe sur $\left]-\infty\,;2\strut\right]$ et concave sur $\left[2\,;+\infty\strut\right[$`,R`$f$ est convexe sur $\R$, car $\e^{-x}>0$`,R`$f$ est croissante sur $\left[2\,;+\infty\strut\right[$`],
+ c:R`<p>Pour tout réel $x$, $\e^{-x}>0$ : $f''(x)$ est du signe de $2x-4$, et $2x-4\geqslant0\iff x\geqslant2$.</p>
+`+tab({x:[R`-\infty`,'2',R`+\infty`],rows:[{l:'2x-4',s:['-','0','+']},{l:R`\e^{-x}`,s:['+','','+']},{l:`f''(x)`,s:['-','0','+']}]})+R`
+<p>$f''$ est négative sur $\left]-\infty\,;2\strut\right]$ et positive sur $\left[2\,;+\infty\strut\right[$, donc $f$ est <b>concave</b> sur $\left]-\infty\,;2\strut\right]$ et <b>convexe</b> sur $\left[2\,;+\infty\strut\right[$.</p>
+<p>Le signe de $f''$ renseigne sur la convexité de $f$ (et sur les variations de $f'$), pas sur les variations de $f$.</p>`},{une:[{ti:'Coordonnées d’un point d’inflexion',
+ s:R`On considère la fonction $f$ définie sur $\R$ par $f(x)=x^3+3x^2-x+1$. La courbe $\mathcal C_f$ admet un point d'inflexion de coordonnées :`,
+ o:[R`$(-1\,;4)$`,R`$(1\,;4)$`,R`$(0\,;1)$`,R`$\mathcal C_f$ n'a pas de point d'inflexion`],
+ c:R`<p>Pour tout réel $x$ : $f'(x)=3x^2+6x-1$ et $f''(x)=6x+6$.</p>
+<p>$6x+6\geqslant0\iff x\geqslant-1$ : $f''$ s'annule en changeant de signe en $-1$.</p>
+`+tab({x:[R`-\infty`,'-1',R`+\infty`],rows:[{l:`f''(x)`,s:['-','0','+']}]})+R`
+<p>$f(-1)=(-1)^3+3\times(-1)^2-(-1)+1=-1+3+1+1=4$.</p>
+<p>Conclusion : $\mathcal C_f$ admet un unique point d'inflexion, de coordonnées $\boxed{(-1\,;4)}$.</p>
+<p>Le piège $(1\,;4)$ : on a aussi $f(1)=4$, mais $f''(1)=12\neq0$.</p>`},['Point d’inflexion d’une courbe',gInflex]]}]],
+['Fonctions (ax + b)ⁿ',2,[['Puissance impaire',()=>gConvPow(false)],['Puissance paire',()=>gConvPow(true)]]]
+];
+}});
+</script>
+</body>
+</html>

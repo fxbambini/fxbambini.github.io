@@ -19,6 +19,7 @@ Il suffit de déposer un fichier au bon endroit pour que le bouton s'active :
     terminale/<chapitre>/corrections/05.pdf, 01-02-03.pdf… (numéros des exercices)
     terminale/<chapitre>/animations/*.html
     terminale/<chapitre>/qcm/*.html
+        (style/qcm.js : moteur commun des QCM de Terminale, questions tirées au sort)
 Dans chapitres.json, « noms » donne le titre affiché d'un fichier. Un QCM commun à deux
 chapitres est rangé dans un seul ; l'autre y renvoie avec {"fichier": …, "nom": …}.
 """
@@ -255,6 +256,7 @@ def main():
     sortie = Path("_site")
     sortie.mkdir(exist_ok=True)
     shutil.copytree("style", sortie / "style", dirs_exist_ok=True)
+    shutil.copy("404.html", sortie / "404.html")  # affichée pour une adresse qui n'existe plus
     (sortie / "index.html").write_text(page, encoding="utf-8")
     # Moteurs de recherche : l'accueil reste lisible pour que « noindex » soit vu,
     # tout le reste (PDF, animations, QCM des autres dépôts) est interdit d'exploration.

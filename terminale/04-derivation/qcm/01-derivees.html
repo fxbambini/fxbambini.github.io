@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="qcm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Formules et calculs de dérivées</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/qcm.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Formules et calculs de dérivées</h1>
+<span class="sub">Terminale spécialité · dérivation, sans fonction composée</span>
+</header>
+<div class="serie"><span id="serie"></span><button class="btn" data-new>Nouvelle série</button><span>Les questions changent à chaque série.</span></div>
+<nav class="nav" id="nav" aria-label="Questions"></nav>
+<main id="main"><p>Chargement des questions…</p></main>
+</div>
+<script src="../../../style/qcm.js"></script>
+<script>
+QCM({chap:'(chapitre 4)',serie(){
+return [
+['Formules',2,[['Opérations sur les dérivées',gOperations],['Fonctions de référence',gUsuelles]]],
+['Cours',2,[['Taux d’accroissement',gTaux],{une:[['Fonction croissante',gDefCroiss],{ti:'Extremum et dérivée',
+ s:R`$f$ est une fonction dérivable sur $\R$ et $a$ est un réel tel que $f'(a)=0$. On peut en conclure que :`,
+ o:[R`rien de plus : il faut que $f'$ s'annule <b>en changeant de signe</b> en $a$ pour avoir un extremum`,R`$f$ admet un extremum local en $a$`,R`$f$ admet un maximum local en $a$`,R`$f$ change de sens de variation en $a$`],
+ c:R`<p>$f'(a)=0$ signifie seulement que la tangente à $\mathcal C_f$ au point d'abscisse $a$ est horizontale.</p>
+<p>D'après le cours, si $f'(a)=0$ <b>et</b> si $f'$ change de signe en $a$, alors $f$ admet un extremum local en $a$.</p>
+<p><span class="att">Attention :</span> pour $f : x\longmapsto x^3$, on a $f'(x)=3x^2$ et $f'(0)=0$, mais $f'$ reste positive : $f$ est croissante sur $\R$ et n'a pas d'extremum en $0$.</p>`}]}]],
+['Calculer une dérivée',4,[['Polynôme',()=>gDerSimple(['poly'])],['Inverse',()=>gDerSimple(['inv'])],['Produit',gProd],['Quotient',gQuotAff],['Quotient avec l’exponentielle',()=>gQuot({t:'B',k:1})]]]
+];
+}});
+</script>
+</body>
+</html>
