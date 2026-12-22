@@ -24,6 +24,7 @@ Dans chapitres.json, « noms » donne le titre affiché d'un fichier. Un QCM com
 chapitres est rangé dans un seul ; l'autre y renvoie avec {"fichier": …, "nom": …}.
 """
 
+import hashlib
 import html
 import json
 import os
@@ -204,6 +205,23 @@ def deroule(niveau, racine, depots):
             f'    <ol class="chapitres">\n' + "\n".join(blocs) + f'\n    </ol>\n  </section>')
 
 
+def versionner_style(sortie):
+    """Ajoute ?v=<empreinte> aux liens vers style/ : quand un fichier commun change,
+    son adresse change aussi et le navigateur ne peut pas garder l'ancienne version."""
+    versions = {f.name: hashlib.sha256(f.read_bytes()).hexdigest()[:8]
+                for f in (sortie / "style").iterdir() if f.is_file()}
+    motif = re.compile(r'((?:href|src)="[^":]*style/)([\w.-]+)(")')
+
+    def lien(m):
+        v = versions.get(m[2])
+        return f"{m[1]}{m[2]}?v={v}{m[3]}" if v else m[0]
+    for page in sortie.rglob("*.html"):
+        texte = page.read_bytes().decode("utf-8")
+        nouveau = motif.sub(lien, texte)
+        if nouveau != texte:
+            page.write_bytes(nouveau.encode("utf-8"))
+
+
 def main():
     sections = {titre: [] for titre in NIVEAUX.values()}
     sections[AUTRES] = []
@@ -262,6 +280,7 @@ def main():
     # tout le reste (PDF, animations, QCM des autres dépôts) est interdit d'exploration.
     (sortie / "robots.txt").write_text(
         "User-agent: *\nAllow: /$\nDisallow: /\n", encoding="utf-8")
+    versionner_style(sortie)
     print(f"index.html : {total} page(s)", file=sys.stderr)
 
 
