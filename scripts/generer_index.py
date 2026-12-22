@@ -101,15 +101,16 @@ def date_fr(iso):
     return f"{d.day} {MOIS[d.month - 1]} {d.year}"
 
 
-def bouton(libelle, liens):
-    """Un lien direct, une liste dépliante s'il y a plusieurs fichiers, ou un bouton grisé."""
+def bouton(libelle, liens, direct=True):
+    """Un lien direct (sauf si direct=False : le nom s'affiche d'abord), une liste dépliante s'il y a plusieurs fichiers, ou un bouton grisé."""
     if not liens:
         return f'<span class="b vide">{libelle}</span>'
-    if len(liens) == 1:
+    if len(liens) == 1 and direct:
         return f'<a class="b" href="{html.escape(liens[0][1])}">{libelle}</a>'
     items = "".join(f'<li><a href="{html.escape(u)}">{html.escape(t)}</a></li>'
                     for t, u in liens)
-    return (f'<details><summary class="b">{libelle} <small>({len(liens)})</small></summary>'
+    nombre = f" <small>({len(liens)})</small>" if len(liens) > 1 else ""
+    return (f'<details><summary class="b">{libelle}{nombre}</summary>'
             f'<ul>{items}</ul></details>')
 
 
@@ -134,12 +135,15 @@ def deroule(niveau, racine, depots):
     utilises, blocs = set(), []
 
     for numero, c in enumerate(conf["chapitres"], 1):
-        d, noms = c["dossier"], c.get("qcm", [])
-        utilises.update(noms)
+        # un QCM : "depot", ou {"depot": …, "nom": …} pour afficher un autre nom
+        d = c["dossier"]
+        qcm = [q if isinstance(q, dict) else {"depot": q} for q in c.get("qcm", [])]
+        utilises.update(q["depot"] for q in qcm)
         boutons = [
             ("Cours", fichiers(racine, d, "cours.pdf")),
             ("Exercices", fichiers(racine, d, "exercices.pdf")),
-            ("QCM", [(par_nom[n]["titre"], par_nom[n]["url"]) for n in noms if n in par_nom]),
+            ("QCM", [(q.get("nom") or par_nom[q["depot"]]["titre"], par_nom[q["depot"]]["url"])
+                     for q in qcm if q["depot"] in par_nom], False),
             ("Animations du cours", fichiers(racine, d, "animations/*.html")),
         ]
         suite = ' class="suite"' if numero > VISIBLES else ""

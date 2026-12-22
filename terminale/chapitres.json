@@ -16,7 +16,6 @@
       "dossier": "03-limites-fonction",
       "titre": "Limites d’une fonction",
       "qcm": [
-        "qcm-fonctions",
         "interro4-term"
       ]
     },
@@ -32,21 +31,25 @@
       "dossier": "05-continuite",
       "titre": "Continuité",
       "qcm": [
-        "qcm-fonctions"
+        {
+          "depot": "qcm-fonctions",
+          "nom": "QCM interrogation 4"
+        }
       ]
     },
     {
       "dossier": "06-espace-vecteurs",
       "titre": "Vecteurs, droites et plans de l’espace",
-      "qcm": [
-        "qcm-espace"
-      ]
+      "qcm": []
     },
     {
       "dossier": "07-espace-produit-scalaire",
       "titre": "Produit scalaire et plans de l’espace",
       "qcm": [
-        "qcm-espace"
+        {
+          "depot": "qcm-espace",
+          "nom": "QCM interrogation 5 (géométrie)"
+        }
       ]
     },
     {
