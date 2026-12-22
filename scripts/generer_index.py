@@ -539,7 +539,7 @@ def parcoursup(dossier):
     <details class="encart rub"><summary><h3>CPGE</h3></summary><div class="contenu">
       {bloc("Les filières et les lycées", f'''<div class="filtres" role="group" aria-label="Filtrer les lycées">{boutons}<button class="b lieu" type="button" aria-pressed="false">Paris seulement</button></div>
         <div class="filtres niveaux" role="group" aria-label="Filtrer par sélectivité">{niveaux}</div>
-        <p class="note">Le pourcentage indique la part des admis qui ont eu une mention très bien au bac (Parcoursup 2025).</p>
+        <p class="note">Le pourcentage est le taux de mentions très bien au bac parmi les admis, avec ou sans les félicitations du jury (Parcoursup 2025).</p>
         <p class="note compte" aria-live="polite"></p>
         <ul class="lycees">{"".join(lignes)}</ul>''', True)}
       {bloc("Journées portes ouvertes 2027", f'''<ol class="jpo">{"".join(jpo)}</ol>
