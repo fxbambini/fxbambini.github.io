@@ -8,13 +8,24 @@ Classement par niveau : ajouter un « topic » au dépôt de l'animation
     terminale, premiere, seconde, 3e
 Un dépôt sans topic de niveau va dans « Autres ».
 Topic « masquer » : le dépôt n'apparaît pas dans l'index.
+
+Déroulé de l'année : un bloc par chapitre de terminale/chapitres.json, les premiers
+visibles, la suite derrière un bouton. Pour un autre niveau, créer le même dossier
+et l'ajouter à DOSSIERS ci-dessous.
+Il suffit de déposer un fichier au bon endroit pour que le bouton s'active :
+    terminale/<chapitre>/cours.pdf
+    terminale/<chapitre>/exercices.pdf
+    terminale/<chapitre>/animations/*.html
+Les QCM (un dépôt chacun) sont rattachés aux chapitres dans chapitres.json.
 """
 
 import html
 import json
 import os
 import re
+import shutil
 import sys
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -34,6 +45,9 @@ NIVEAUX = {
     "3e": "Troisième",
     "troisieme": "Troisième",
 }
+# section -> dossier contenant chapitres.json et les fichiers des chapitres
+DOSSIERS = {"Terminale": Path("terminale")}
+VISIBLES = 2  # nombre de chapitres affichés avant le bouton
 AUTRES = "Autres"
 MASQUER = "masquer"
 
@@ -87,6 +101,67 @@ def date_fr(iso):
     return f"{d.day} {MOIS[d.month - 1]} {d.year}"
 
 
+def bouton(libelle, liens):
+    """Un lien direct, une liste dépliante s'il y a plusieurs fichiers, ou un bouton grisé."""
+    if not liens:
+        return f'<span class="b vide">{libelle}</span>'
+    if len(liens) == 1:
+        return f'<a class="b" href="{html.escape(liens[0][1])}">{libelle}</a>'
+    items = "".join(f'<li><a href="{html.escape(u)}">{html.escape(t)}</a></li>'
+                    for t, u in liens)
+    return (f'<details><summary class="b">{libelle} <small>({len(liens)})</small></summary>'
+            f'<ul>{items}</ul></details>')
+
+
+def fichiers(racine, dossier, motif):
+    """[(titre, adresse relative)] des fichiers déposés dans un chapitre."""
+    liens = []
+    for f in sorted((racine / dossier).glob(motif)):
+        titre = None
+        if f.suffix == ".html":
+            m = re.search(r"<title[^>]*>(.*?)</title>",
+                          f.read_text(encoding="utf-8", errors="replace"), re.I | re.S)
+            titre = m and " ".join(html.unescape(m.group(1)).split())
+        adresse = urllib.parse.quote(f.as_posix())
+        liens.append((titre or joli_nom(f.stem), adresse))
+    return liens
+
+
+def deroule(niveau, racine, depots):
+    """Section d'un niveau : ses chapitres, les premiers visibles. Copie aussi les fichiers."""
+    conf = json.loads((racine / "chapitres.json").read_text(encoding="utf-8"))
+    par_nom = {d["nom"]: d for d in depots}
+    utilises, blocs = set(), []
+
+    for numero, c in enumerate(conf["chapitres"], 1):
+        d, noms = c["dossier"], c.get("qcm", [])
+        utilises.update(noms)
+        boutons = [
+            ("Cours", fichiers(racine, d, "cours.pdf")),
+            ("Exercices", fichiers(racine, d, "exercices.pdf")),
+            ("QCM", [(par_nom[n]["titre"], par_nom[n]["url"]) for n in noms if n in par_nom]),
+            ("Animations du cours", fichiers(racine, d, "animations/*.html")),
+        ]
+        suite = ' class="suite"' if numero > VISIBLES else ""
+        blocs.append(
+            f'      <li{suite}><span class="n">{numero}</span><div>'
+            f'<h3>{html.escape(c["titre"])}</h3>'
+            f'<div class="bs">{"".join(bouton(*b) for b in boutons)}</div></div></li>')
+
+    for d in depots:
+        if d["nom"] not in utilises:
+            print(f"  ! {d['nom']} : rattaché à aucun chapitre, non affiché", file=sys.stderr)
+
+    shutil.copytree(racine, Path("_site") / racine, dirs_exist_ok=True,
+                    ignore=shutil.ignore_patterns("chapitres.json", ".*"))
+    reste = len(blocs) - VISIBLES
+    plus = (f'\n    <button class="plus" type="button" aria-expanded="false" '
+            f'data-plus="Voir les {reste} chapitres suivants">'
+            f'Voir les {reste} chapitres suivants</button>') if reste > 0 else ""
+    return (f'  <section>\n    <h2>{html.escape(niveau)}</h2>\n'
+            f'    <ol class="chapitres">\n' + "\n".join(blocs) + f'\n    </ol>{plus}\n  </section>')
+
+
 def main():
     sections = {titre: [] for titre in NIVEAUX.values()}
     sections[AUTRES] = []
@@ -101,6 +176,7 @@ def main():
         print(f"- {nom}", file=sys.stderr)
         niveau = next((NIVEAUX[t] for t in NIVEAUX if t in topics), AUTRES)
         sections[niveau].append({
+            "nom": nom,
             "titre": titre_de_la_page(nom) or d.get("description") or joli_nom(nom),
             "description": d.get("description") or "",
             "url": f"{SITE}/{nom}/",
@@ -109,6 +185,10 @@ def main():
 
     blocs = []
     for niveau, items in sections.items():
+        racine = DOSSIERS.get(niveau)
+        if racine and (racine / "chapitres.json").exists():
+            blocs.append(deroule(niveau, racine, items))
+            continue
         if not items:
             continue
         items.sort(key=lambda x: x["date"], reverse=True)
@@ -127,7 +207,6 @@ def main():
     page = MODELE.format(
         titre=html.escape(TITRE_PAGE),
         sections="\n".join(blocs) or "  <p>Aucune page pour l'instant.</p>",
-        total=total,
         maj=date_fr(datetime.now(timezone.utc).isoformat()),
     )
     sortie = Path("_site")
@@ -156,24 +235,57 @@ MODELE = """<!DOCTYPE html>
   h1 {{ font-size:2rem; margin:0 0 1.25rem; }}
   h2 {{ font-size:1.25rem; margin:2.25rem 0 .75rem; padding-bottom:.35rem;
        border-bottom:2px solid var(--accent); }}
-  ul {{ list-style:none; margin:0; padding:0; display:grid; gap:.75rem;
+  section > ul {{ list-style:none; margin:0; padding:0; display:grid; gap:.75rem;
        grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); }}
-  li a {{ display:flex; flex-direction:column; gap:.2rem; height:100%; padding:1rem 1.1rem;
+  section > ul a {{ display:flex; flex-direction:column; gap:.2rem; height:100%; padding:1rem 1.1rem;
          background:var(--carte); border:1px solid var(--bord); border-radius:12px;
          color:inherit; text-decoration:none; transition:border-color .15s, transform .15s; }}
-  li a:hover, li a:focus-visible {{ border-color:var(--accent); transform:translateY(-2px); }}
+  section > ul a:hover, section > ul a:focus-visible {{ border-color:var(--accent); transform:translateY(-2px); }}
   .t {{ font-weight:600; color:var(--accent); }}
   .d {{ color:var(--texte); font-size:.95rem; }}
   .m {{ color:var(--doux); font-size:.8rem; margin-top:auto; padding-top:.35rem; }}
+  .chapitres {{ list-style:none; margin:0; padding:0; display:grid; gap:.75rem; }}
+  .chapitres > li {{ display:flex; gap:1rem; padding:1rem 1.1rem;
+         background:var(--carte); border:1px solid var(--bord); border-radius:12px; }}
+  .chapitres > li > div {{ flex:1; min-width:0; }}
+  .js .chapitres:not(.ouvert) > .suite {{ display:none; }}
+  .n {{ flex:none; width:1.6rem; font-size:1.25rem; line-height:1.3; font-weight:700;
+       text-align:right; color:var(--accent); font-variant-numeric:tabular-nums; }}
+  h3 {{ font-size:1.1rem; line-height:1.45; margin:0 0 .6rem; }}
+  .bs {{ display:flex; flex-wrap:wrap; gap:.5rem; align-items:flex-start; }}
+  .b {{ display:inline-block; padding:.4rem .8rem; border:1px solid var(--accent); border-radius:8px;
+       font-size:.92rem; line-height:1.3; text-decoration:none; color:var(--accent); cursor:pointer; }}
+  .b:hover, .b:focus-visible, details[open] > .b {{ background:var(--accent); color:var(--carte); }}
+  .vide, .vide:hover {{ background:none; border:1px dashed var(--bord); color:var(--doux); cursor:default; }}
+  summary {{ list-style:none; }}
+  summary::-webkit-details-marker {{ display:none; }}
+  details ul {{ margin:.5rem 0 .25rem; padding-left:1.1rem; font-size:.95rem; }}
+  details li {{ margin:.3rem 0; }}
+  details a {{ color:var(--accent); }}
+  .plus {{ display:none; width:100%; margin-top:.75rem; padding:.7rem 1rem; font:inherit; font-weight:600;
+          color:var(--accent); background:none; border:1px solid var(--bord); border-radius:12px; cursor:pointer; }}
+  .js .plus {{ display:block; }}
+  .plus:hover, .plus:focus-visible {{ border-color:var(--accent); }}
   footer {{ margin-top:3rem; color:var(--doux); font-size:.8rem; }}
 </style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <main>
   <h1>{titre}</h1>
 {sections}
-  <footer>{total} page(s) · index mis à jour le {maj}</footer>
+  <footer>Index mis à jour le {maj}</footer>
 </main>
+<script>
+  document.querySelectorAll(".plus").forEach(function (b) {{
+    b.addEventListener("click", function () {{
+      var ouvert = b.previousElementSibling.classList.toggle("ouvert");
+      b.setAttribute("aria-expanded", ouvert);
+      b.textContent = ouvert ? "Réduire" : b.dataset.plus;
+      if (!ouvert) b.parentElement.scrollIntoView();
+    }});
+  }});
+</script>
 </body>
 </html>
 """

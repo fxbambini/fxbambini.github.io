@@ -1,0 +1,88 @@
+{
+  "titre": "Terminale – Spécialité mathématiques",
+  "annee": "2026-2027",
+  "chapitres": [
+    {
+      "dossier": "01-suites-recurrence",
+      "titre": "Suites numériques et récurrence",
+      "qcm": []
+    },
+    {
+      "dossier": "02-limite-suite",
+      "titre": "Limite d’une suite",
+      "qcm": []
+    },
+    {
+      "dossier": "03-limites-fonction",
+      "titre": "Limites d’une fonction",
+      "qcm": [
+        "qcm-fonctions",
+        "interro4-term"
+      ]
+    },
+    {
+      "dossier": "04-derivation",
+      "titre": "Compléments sur la dérivation",
+      "qcm": [
+        "qcm-fonctions",
+        "interro4-term"
+      ]
+    },
+    {
+      "dossier": "05-continuite",
+      "titre": "Continuité",
+      "qcm": [
+        "qcm-fonctions"
+      ]
+    },
+    {
+      "dossier": "06-espace-vecteurs",
+      "titre": "Vecteurs, droites et plans de l’espace",
+      "qcm": [
+        "qcm-espace"
+      ]
+    },
+    {
+      "dossier": "07-espace-produit-scalaire",
+      "titre": "Produit scalaire et plans de l’espace",
+      "qcm": [
+        "qcm-espace"
+      ]
+    },
+    {
+      "dossier": "08-logarithme",
+      "titre": "Fonction logarithme népérien",
+      "qcm": []
+    },
+    {
+      "dossier": "09-primitives-equations-differentielles",
+      "titre": "Primitives – équations différentielles",
+      "qcm": []
+    },
+    {
+      "dossier": "10-trigonometrie",
+      "titre": "Fonctions trigonométriques",
+      "qcm": []
+    },
+    {
+      "dossier": "11-denombrement",
+      "titre": "Dénombrement et combinatoire",
+      "qcm": []
+    },
+    {
+      "dossier": "12-loi-binomiale",
+      "titre": "Loi binomiale",
+      "qcm": []
+    },
+    {
+      "dossier": "13-calcul-integral",
+      "titre": "Calcul intégral",
+      "qcm": []
+    },
+    {
+      "dossier": "14-probabilites",
+      "titre": "Compléments sur les probabilités",
+      "qcm": []
+    }
+  ]
+}
