@@ -1,108 +1,107 @@
 {
-  "rubriques": [
-    {
-      "titre": "DST et bacs blancs",
-      "large": true,
-      "evaluations": [
-        {
-          "titre": "DST 1",
-          "fichier": "communs/dst-1",
-          "date": "vendredi 6 novembre 2026",
-          "duree": "2 h",
-          "groupes": "commun à tous les groupes",
-          "themes": "Suites : récurrence, convergence, suite auxiliaire géométrique, limites ; Python"
-        },
-        {
-          "titre": "Bac blanc 1",
-          "fichier": "communs/bac-blanc-1"
-        },
-        {
-          "titre": "Bac blanc 2",
-          "fichier": "communs/bac-blanc-2"
-        }
-      ]
+  "communs": {
+    "titre": "DST et bacs blancs",
+    "evaluations": [
+      {
+        "titre": "DST 1",
+        "fichier": "communs/dst-1",
+        "date": "6 novembre",
+        "duree": "2 h",
+        "note": "commun à tous",
+        "themes": "Suites, Python"
+      },
+      {
+        "titre": "Bac blanc 1",
+        "fichier": "communs/bac-blanc-1"
+      },
+      {
+        "titre": "Bac blanc 2",
+        "fichier": "communs/bac-blanc-2"
+      }
+    ]
+  },
+  "interrogations": {
+    "titre": "Interrogations",
+    "groupes": {
+      "MATHS2": "groupe du lundi matin",
+      "MATHS4": "groupe du lundi après-midi"
     },
-    {
-      "titre": "MATHS2",
-      "note": "Groupe du lundi matin",
-      "evaluations": [
-        {
-          "titre": "Interrogation 1",
-          "fichier": "maths2/interrogation-1",
-          "date": "mardi 15 septembre 2026",
-          "duree": "1 h",
-          "themes": "Récurrence, sens de variation, suites arithmétiques et géométriques, somme de termes"
-        },
-        {
-          "titre": "Interrogation 2",
-          "fichier": "maths2/interrogation-2",
-          "date": "vendredi 2 octobre 2026",
-          "duree": "1 h",
-          "themes": "Limites de suites, théorème de la limite monotone, encadrement, récurrence"
-        },
-        {
-          "titre": "Interrogation 3",
-          "fichier": "maths2/interrogation-3",
-          "date": "mardi 13 octobre 2026",
-          "duree": "1 h",
-          "themes": "Limites de suites, encadrement, suite définie par récurrence, algorithme de seuil en Python"
-        },
-        {
-          "titre": "Interrogation 4",
-          "fichier": "maths2/interrogation-4",
-          "date": "vendredi 20 novembre 2026",
-          "duree": "1 h",
-          "themes": "Limites de fonctions, asymptotes, croissances comparées, dérivation, convexité, lecture graphique"
-        },
-        {
-          "titre": "Interrogation 5",
-          "fichier": "maths2/interrogation-5",
-          "date": "vendredi 11 décembre 2026",
-          "duree": "1 h",
-          "themes": "Étude de fonction, point d’inflexion, théorème des valeurs intermédiaires ; géométrie dans l’espace : droites sécantes, équation de plan"
+    "liste": [
+      {
+        "titre": "Interrogation 1",
+        "duree": "1 h",
+        "themes": "Récurrence, suites",
+        "groupes": {
+          "MATHS2": {
+            "date": "15 septembre",
+            "fichier": "maths2/interrogation-1"
+          },
+          "MATHS4": {
+            "date": "16 septembre",
+            "fichier": "maths4/interrogation-1"
+          }
         }
-      ]
-    },
-    {
-      "titre": "MATHS4",
-      "note": "Groupe du lundi après-midi",
-      "evaluations": [
-        {
-          "titre": "Interrogation 1",
-          "fichier": "maths4/interrogation-1",
-          "date": "mercredi 16 septembre 2026",
-          "duree": "1 h",
-          "themes": "Récurrence, sens de variation, suites arithmétiques et géométriques, somme de termes"
-        },
-        {
-          "titre": "Interrogation 2",
-          "fichier": "maths4/interrogation-2",
-          "date": "mercredi 30 septembre 2026",
-          "duree": "1 h",
-          "themes": "Limites de suites, comparaison, suite géométrique, récurrence"
-        },
-        {
-          "titre": "Interrogation 3",
-          "fichier": "maths4/interrogation-3",
-          "date": "mercredi 14 octobre 2026",
-          "duree": "1 h",
-          "themes": "Limites de suites, encadrement, suite définie par récurrence, lecture d’un programme Python"
-        },
-        {
-          "titre": "Interrogation 4",
-          "fichier": "maths4/interrogation-4",
-          "date": "mercredi 18 novembre 2026",
-          "duree": "1 h",
-          "themes": "Limites de fonctions, asymptotes, croissances comparées, dérivation, lecture graphique"
-        },
-        {
-          "titre": "Interrogation 5",
-          "fichier": "maths4/interrogation-5",
-          "date": "mercredi 9 décembre 2026",
-          "duree": "1 h",
-          "themes": "Étude de fonction, théorème des valeurs intermédiaires, tangente ; géométrie dans l’espace : projeté orthogonal, volume, distance à un plan"
+      },
+      {
+        "titre": "Interrogation 2",
+        "duree": "1 h",
+        "themes": "Limites de suites",
+        "groupes": {
+          "MATHS2": {
+            "date": "2 octobre",
+            "fichier": "maths2/interrogation-2"
+          },
+          "MATHS4": {
+            "date": "30 septembre",
+            "fichier": "maths4/interrogation-2"
+          }
         }
-      ]
-    }
-  ]
+      },
+      {
+        "titre": "Interrogation 3",
+        "duree": "1 h",
+        "themes": "Limites de suites, Python",
+        "groupes": {
+          "MATHS2": {
+            "date": "13 octobre",
+            "fichier": "maths2/interrogation-3"
+          },
+          "MATHS4": {
+            "date": "14 octobre",
+            "fichier": "maths4/interrogation-3"
+          }
+        }
+      },
+      {
+        "titre": "Interrogation 4",
+        "duree": "1 h",
+        "themes": "Limites de fonctions, dérivation",
+        "groupes": {
+          "MATHS2": {
+            "date": "20 novembre",
+            "fichier": "maths2/interrogation-4"
+          },
+          "MATHS4": {
+            "date": "18 novembre",
+            "fichier": "maths4/interrogation-4"
+          }
+        }
+      },
+      {
+        "titre": "Interrogation 5",
+        "duree": "1 h",
+        "themes": "Fonctions, géométrie dans l’espace",
+        "groupes": {
+          "MATHS2": {
+            "date": "11 décembre",
+            "fichier": "maths2/interrogation-5"
+          },
+          "MATHS4": {
+            "date": "9 décembre",
+            "fichier": "maths4/interrogation-5"
+          }
+        }
+      }
+    ]
+  }
 }

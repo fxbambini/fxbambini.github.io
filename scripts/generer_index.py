@@ -253,23 +253,34 @@ def evaluations(niveau, racine, ident):
         return (f'<a class="b" href="{e(urllib.parse.quote(chemin.as_posix()))}" '
                 f'aria-label="{e(nom)}">{libelle}</a>')
 
-    def bloc(r):
-        cartes = []
-        for v in r["evaluations"]:
-            sujet, corrige = (racine / "evaluations" / f'{v["fichier"]}-{t}.pdf' for t in ("sujet", "corrige"))
-            quand = " · ".join(v[k] for k in ("date", "duree", "groupes") if v.get(k)) or "À venir"
-            nom = f'{v["titre"]} {"" if r.get("large") else r["titre"]}'.strip()
-            themes = f'<p class="themes">{e(v["themes"])}</p>' if v.get("themes") else ""
-            boutons = (pdf("Sujet", sujet, f"{nom} : sujet") + pdf("Corrigé", corrige, f"{nom} : corrigé")
-                       if v.get("date") or sujet.exists() else "")
-            cartes.append(f'        <li{"" if boutons else " class=avenir"}><h4>{e(v["titre"])}</h4><p class="quand">{e(quand)}</p>'
-                          f'{themes}' + (f'<div class="bs">{boutons}</div>' if boutons else "") + "</li>")
-        return (f'      <div class="groupe{" large" if r.get("large") else ""}"><h3>{e(r["titre"])}'
-                + (f' <small>{e(r["note"])}</small>' if r.get("note") else "") + '</h3>\n        <ul>\n' + "\n".join(cartes) + "\n        </ul></div>")
+    def boutons(fichier, nom):
+        base = racine / "evaluations"
+        return (pdf("Sujet", base / f"{fichier}-sujet.pdf", f"{nom} : sujet")
+                + pdf("Corrigé", base / f"{fichier}-corrige.pdf", f"{nom} : corrigé"))
 
     conf = json.loads(f.read_text(encoding="utf-8"))
-    return (debut + '    <div class="groupes">\n' + "\n".join(map(bloc, conf["rubriques"]))
-            + "\n    </div>\n  </section>")
+    cartes = []
+    for v in conf["communs"]["evaluations"]:
+        if not v.get("date"):
+            cartes.append(f'        <li class="avenir"><h4>{e(v["titre"])}</h4><p class="quand">À venir</p></li>')
+            continue
+        quand = " · ".join(v[k] for k in ("date", "duree", "note") if v.get(k))
+        cartes.append(f'        <li><h4>{e(v["titre"])} <small>{e(v["themes"])}</small></h4><p class="quand">{e(quand)}</p>'
+                      f'<div class="bs">{boutons(v["fichier"], v["titre"])}</div></li>')
+    inter = conf["interrogations"]
+    lignes = []
+    for v in inter["liste"]:  # une carte par interrogation, une ligne par groupe
+        groupes = "".join(
+            f'<div class="gr"><b>{e(g)}</b><span class="quand">{e(x["date"])}</span>'
+            f'<div class="bs">{boutons(x["fichier"], v["titre"] + " " + g)}</div></div>'
+            for g, x in v["groupes"].items())
+        lignes.append(f'        <li><h4>{e(v["titre"])} <small>{e(v["themes"])} · {e(v["duree"])}</small></h4>'
+                      f'<div class="grs">{groupes}</div></li>')
+    legende = " · ".join(f"<b>{e(g)}</b> : {e(t)}" for g, t in inter["groupes"].items())
+    return (debut + f'    <div class="groupe large"><h3>{e(conf["communs"]["titre"])}</h3>\n      <ul>\n'
+            + "\n".join(cartes) + "\n      </ul></div>\n"
+            f'    <div class="groupe"><h3>{e(inter["titre"])}</h3><p class="legende">{legende}</p>\n      <ul>\n'
+            + "\n".join(lignes) + "\n      </ul></div>\n  </section>")
 
 
 def sujets_examen(racine, conf):
@@ -478,24 +489,28 @@ MODELE = """<!DOCTYPE html>
   p.encart {{ margin:0 0 .75rem; }}
   .bs.sujets {{ gap:.5rem 1.5rem; }}
   .paire {{ display:flex; gap:.5rem; }}
-  /* évaluations : la rubrique commune sur toute la largeur, puis une colonne par groupe */
-  .groupes {{ display:grid; grid-template-columns:1fr 1fr; gap:1.75rem 1rem; align-items:start; }}
-  .groupe {{ min-width:0; }}
-  .groupe.large {{ grid-column:1/-1; padding:1rem 1.1rem 1.1rem; border-radius:12px; background:var(--c-encart); }}
-  .groupe > h3 {{ margin:0 0 .7rem; font-size:1.2rem; }}
-  .groupe > h3 small {{ margin-left:.35rem; font-size:.92rem; font-weight:400; color:var(--doux); }}
-  .groupe.large > h3 small {{ color:inherit; opacity:.8; }}
+  /* évaluations : la rubrique commune, puis une carte par interrogation avec les deux groupes */
+  .groupe > h3 {{ margin:1.75rem 0 .2rem; font-size:1.2rem; }}
+  .groupe.large {{ padding:1rem 1.1rem 1.1rem; border-radius:12px; background:var(--c-encart); }}
+  .groupe.large > h3 {{ margin:0 0 .7rem; }}
+  .groupe p {{ margin:.1rem 0 0; }}
+  .groupe .legende {{ margin-bottom:.75rem; color:var(--doux); }}
+  .legende b {{ color:var(--texte); }}
   .groupe > ul {{ list-style:none; margin:0; padding:0; display:grid; gap:.75rem; }}
   .groupe.large > ul {{ grid-template-columns:2fr 1fr 1fr; }}
   .groupe li {{ padding:.9rem 1.1rem 1rem; background:var(--carte); border:1px solid var(--bord); border-radius:12px; }}
   .groupe.large li {{ border-color:transparent; }}
   .groupe li.avenir {{ background:none; border:1px dashed var(--doux); }}
   .groupe h4 {{ margin:0; font-size:1.05rem; }}
-  .groupe p {{ margin:.15rem 0 0; }}
+  .groupe h4 small {{ margin-left:.4rem; font-size:.95rem; font-weight:400; }}
   .quand {{ color:var(--doux); font-size:.92rem; }}
-  .groupe .themes {{ margin-top:.45rem; font-size:.97rem; }}
-  .groupe .bs {{ margin-top:.7rem; }}
-  @media (max-width:760px) {{ .groupes, .groupe.large > ul {{ grid-template-columns:1fr; }} }}
+  .groupe .bs {{ margin-top:.6rem; }}
+  .grs {{ display:grid; grid-template-columns:1fr 1fr; gap:.6rem 1.5rem; margin-top:.7rem; }}
+  .gr {{ display:flex; align-items:center; gap:.6rem; }}
+  .gr .quand {{ flex:1; }}
+  .gr .bs {{ margin:0; flex:none; }}
+  @media (max-width:820px) {{ .groupe.large > ul, .grs {{ grid-template-columns:1fr; }} }}
+  @media (max-width:420px) {{ .gr {{ display:grid; grid-template-columns:1fr auto; gap:0 .6rem; line-height:1.3; }} .gr .bs {{ grid-area:1/2/3/3; }} }}
   .chantier h3 {{ margin:0 0 .25rem; }}
   .chantier p {{ margin:0; }}
   @media (max-width:420px) {{ .rubriques {{ width:100%; }} .rubriques a {{ flex:1 1 auto; text-align:center; padding-inline:.6rem; }} }}
