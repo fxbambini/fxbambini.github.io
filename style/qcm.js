@@ -1136,25 +1136,28 @@ function gCubeDot(){ const [s,t]=pick([['AB','HC'],['AB','AG'],['AC','AG'],['AC'
   hint:R`Place-toi dans le repère orthonormé $\left(A\,;\vect{AB},\vect{AD},\vect{AE}\right)$.`,
   expl:R`<p>L'arête du cube mesure $1$, donc le repère $\left(A\,;\vect{AB},\vect{AD},\vect{AE}\right)$ est orthonormé.</p><p>${[...new Set((s+t).split(''))].map(x=>m(pt(x,VC[x]))).join(', ')}, donc :</p>$$\vect{${s}}${CV(u)}\qquad\vect{${t}}${CV(v)}$$$$\vect{${s}}\cdot\vect{${t}}=${calc(u,v)}=\boxed{${d}}$$${d===0?R`<p>Les droites $(${s})$ et $(${t})$ sont donc orthogonales.</p>`:R`<p>On peut aussi décomposer les vecteurs avec la relation de Chasles, ou utiliser un projeté orthogonal.</p>`}`}; }
 
+/* ===== Python : bloc de code (les signes < et > sont protégés) ===== */
+const py=t=>`<pre><code>${t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</code></pre>`;
+
 /* espaces insécables devant ? ! : ; » et après «, hors des formules */
 const insec=s=>typeof s!=='string'?s:s.split(/(\$\$[\s\S]*?\$\$|\$[^$]*\$|<[^>]*>)/).map((t,i)=>i%2?t:t.replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0')).join('');
 /* une question fixe {ti, s, o (la 1re est la bonne), c, f} -> le format des questions tirées au sort */
-const fixe=x=>({q:(x.f?`<div class="qrow"><div class="stem">${x.s}</div><div class="fig">${FIG[x.f]?FIG[x.f]():cube(x.f)}</div></div>`:`<p>${x.s}</p>`),opts:x.o.map((t,i)=>({t,ok:i===0})),expl:x.c});
+const fixe=x=>({q:(x.f?`<div class="qrow"><div class="stem">${x.s}</div><div class="fig">${FIG[x.f]?FIG[x.f]():cube(x.f)}</div></div>`:`<p>${x.s}</p>`),opts:(x.rep?[x.rep[0],'']:x.o).map((t,i)=>({t,ok:i===0})),expl:x.c});
 /* un élément de série : question fixe, [titre, générateur], ou {une:[…]} (une seule parmi plusieurs) */
 function mk(el,th){
  while(el.une)el=pick(el.une);
  const q=Array.isArray(el)?safe(el[1]):fixQ(fixe(el));q.th=th;q.ti=Array.isArray(el)?el[0]:el.ti;
- for(const k of ['q','hint','expl'])q[k]=insec(q[k]);if(q.opts)q.opts.forEach(o=>{o.t=insec(o.t);o.why=insec(o.why)});return q}
+ if(el.rep)q.rep=el.rep;for(const k of ['q','hint','expl'])q[k]=insec(q[k]);if(q.opts)q.opts.forEach(o=>{o.t=insec(o.t);o.why=insec(o.why)});return q}
 /* série : [[thème, nombre de questions tirées, [éléments]], …] */
 let THEMES=[],CHAP='',LIEN='',SERIE=null;
 function buildSet(){const s=SERIE();THEMES=s.map(g=>g[0]);
  return s.flatMap(([,n,els],th)=>shuffle(els.map((_,i)=>i)).slice(0,n).sort((a,b)=>a-b).map(i=>mk(els[i],th)))}
 /* ---------- état ---------- */
 const L='ABCD',$=id=>document.getElementById(id);
-let Q=[],N=0,order=[],ans=[],sel=[],aide=[],cur=0,view='q',pool=null,serie=0;
+let Q=[],N=0,order=[],ans=[],sel=[],aide=[],txt=[],cur=0,view='q',pool=null,serie=0;
 function ouvrir(only){
  pool=only||null;
- Q.forEach((q,i)=>{if(!only||only.includes(i)){order[i]=q.parts?q.parts.map(p=>shuffle(p.ch.map((_,j)=>j))):shuffle(q.opts.map((_,j)=>j));sel[i]=q.parts?q.parts.map(()=>null):null;ans[i]=null;aide[i]=false}});
+ Q.forEach((q,i)=>{if(!only||only.includes(i)){order[i]=q.parts?q.parts.map(p=>shuffle(p.ch.map((_,j)=>j))):shuffle(q.opts.map((_,j)=>j));sel[i]=q.parts?q.parts.map(()=>null):null;ans[i]=null;aide[i]=false;txt[i]=''}});
  cur=only?only[0]:0;view='q';render();
 }
 function nouvelle(){Q=buildSet();N=Q.length;serie++;ouvrir()}
@@ -1174,7 +1177,9 @@ function nav(){
   h+='</div></div>'});
  $('nav').innerHTML=h;$('serie').textContent=`Série n° ${serie}`;
 }
+const norme=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ\s'"’.;]/g,'');
 function choix(q,done){
+ if(q.rep)return `<form class="rep" id="rep"><input id="txt" type="text" aria-label="Ta réponse" placeholder="Ta réponse" autocomplete="off" autocapitalize="off" spellcheck="false" class="${done?(ans[cur]===0?'good':'bad'):''}" ${done?'disabled':''}>${done?(ans[cur]===0?'':`<span>Réponse attendue : <code>${q.rep[0]}</code></span>`):'<button class="btn p">Valider</button>'}</form>`;
  if(q.parts){
   const cs=done?ans[cur]:sel[cur];
   return '<div class="parts">'+q.parts.map((p,k)=>`<div class="part"><span class="lab">${p.label}</span>`+order[cur][k].map(j=>{
@@ -1204,6 +1209,8 @@ function render(){
   ${left===0?`<button class="btn p" id="fin">Voir mon bilan</button>`:`<button class="btn p" id="next" ${nextIdx()==null?'disabled':''}>Suivante →</button>`}
  </div>
  <p class="hint">Réponds avec les touches A, B, C, D ; passe d'une question à l'autre avec les flèches ← et →.</p>`;
+
+ const x=$('txt');if(x){x.value=txt[cur]||'';if(!done&&matchMedia('(pointer:fine)').matches)x.focus({preventScroll:true})}
  typeset(m);
 }
 function seq(){return pool||Q.map((_,i)=>i)}
@@ -1244,10 +1251,13 @@ document.addEventListener('click',e=>{
  if(t.id==='fin'){view='end';render();window.scrollTo({top:0})}
  if(t.id==='redo'){ouvrir(seq().filter(i=>!juste(i)))}
 });
+document.addEventListener('input',e=>{if(e.target.id==='txt')txt[cur]=e.target.value});
+document.addEventListener('submit',e=>{e.preventDefault();const v=norme(txt[cur]||'');if(v)answer(Q[cur].rep.some(a=>norme(a)===v)?0:1)});
 document.addEventListener('keydown',e=>{
+ if(e.target.tagName==='INPUT'&&!e.target.disabled)return;
  if(e.altKey||e.ctrlKey||e.metaKey)return;
  const k=e.key.toUpperCase();
- if(view==='q'&&L.includes(k)&&k.length===1){if(!Q[cur].parts)answer(order[cur][L.indexOf(k)]);return}
+ if(view==='q'&&L.includes(k)&&k.length===1){if(!Q[cur].parts&&!Q[cur].rep)answer(order[cur][L.indexOf(k)]);return}
  if(e.key==='ArrowRight'){const n=nextIdx();if(view==='q'&&n!=null){cur=n;render()}}
  if(e.key==='ArrowLeft'){const p=prevIdx();if(view==='q'&&p!=null){cur=p;render()}}
 });

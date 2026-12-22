@@ -9,6 +9,7 @@
   --c-bandeau: #1b2d69;       /* bleu « aiguilles Breguet » du bandeau d'accueil */
   --c-bandeau-clair: #28428f;
   --c-accent-fond: light-dark(#eaf0fc, #1c2942);
+  --c-encart: light-dark(#dbe4f7, #22304f);  /* rubriques hors chapitres de l'accueil */
   --c-bord: light-dark(#e1e5eb, #2c323c);
   --c-trait: light-dark(#ccd3de, #404857);
   --c-juste: light-dark(#1f7a45, #7fd3a1);

@@ -20,7 +20,7 @@ Il suffit de déposer un fichier au bon endroit pour que le bouton s'active :
     terminale/<chapitre>/animations/*.html
     terminale/<chapitre>/qcm/*.html
         (style/qcm.js : moteur commun des QCM de Terminale, questions tirées au sort)
-Dans chapitres.json, « noms » donne le titre affiché d'un fichier. Un QCM commun à deux
+Dans chapitres.json, « encarts » décrit les rubriques hors chapitres (rappels, Python) ; « noms » donne le titre affiché d'un fichier. Un QCM commun à deux
 chapitres est rangé dans un seul ; l'autre y renvoie avec {"fichier": …, "nom": …}.
 """
 
@@ -153,6 +153,23 @@ def corrections(racine, dossier):
             f'<div class="cor" id="{ident}"><span>Exercice</span>{"".join(pastilles)}{note}</div>')
 
 
+def encarts(racine, conf):
+    """Rubriques hors chapitres (rappels, Python), affichées avant la liste des chapitres."""
+    blocs = []
+    for e in conf.get("encarts", []):
+        for b in e["boutons"]:
+            if not (racine / b["fichier"]).exists():
+                print(f"  ! {racine / b['fichier']} : fichier introuvable", file=sys.stderr)
+        boutons = "".join(
+            bouton(html.escape(b["nom"]),
+                   [(b["nom"], urllib.parse.quote((racine / b["fichier"]).as_posix()))]
+                   if (racine / b["fichier"]).exists() else [])
+            for b in e["boutons"])
+        blocs.append(f'      <div class="encart"><h3>{html.escape(e["titre"])}</h3>'
+                     f'<div class="bs">{boutons}</div></div>')
+    return '    <div class="encarts">\n' + "\n".join(blocs) + "\n    </div>\n" if blocs else ""
+
+
 def deroule(niveau, racine, depots):
     """Section d'un niveau : ses chapitres, les premiers visibles. Copie aussi les fichiers."""
     conf = json.loads((racine / "chapitres.json").read_text(encoding="utf-8"))
@@ -202,7 +219,7 @@ def deroule(niveau, racine, depots):
     shutil.copytree(racine, Path("_site") / racine, dirs_exist_ok=True,
                     ignore=shutil.ignore_patterns("chapitres.json", ".*"))
     return (f'  <section id="{racine}">\n    <h2>{html.escape(niveau)}</h2>\n'
-            f'    <ol class="chapitres">\n' + "\n".join(blocs) + f'\n    </ol>\n  </section>')
+            f'{encarts(racine, conf)}    <ol class="chapitres">\n' + "\n".join(blocs) + f'\n    </ol>\n  </section>')
 
 
 def versionner_style(sortie):
@@ -327,6 +344,11 @@ MODELE = """<!DOCTYPE html>
   .chapitres > li {{ display:flex; gap:1rem; padding:1rem 1.1rem;
          background:var(--carte); border:1px solid var(--bord); border-radius:12px; }}
   .chapitres > li > div {{ flex:1; min-width:0; }}
+  /* rubriques hors chapitres : fond teinté, sans bordure ni numéro, boutons pleins */
+  .encarts {{ display:grid; gap:.75rem; margin-bottom:.75rem; grid-template-columns:2fr 1fr; }}
+  .encart {{ padding:1rem 1.1rem; border-radius:12px; background:var(--c-encart); }}
+  .encart .b:not(.vide):not(:hover):not(:focus-visible) {{ background:var(--carte); border-color:transparent; }}
+  @media (max-width:640px) {{ .encarts {{ grid-template-columns:1fr; }} }}
   .n {{ flex:none; width:1.6rem; font-size:1.25rem; line-height:1.3; font-weight:700;
        text-align:right; color:var(--accent); font-variant-numeric:tabular-nums; }}
   h3 {{ font-size:1.1rem; line-height:1.45; margin:0 0 .6rem; }}
