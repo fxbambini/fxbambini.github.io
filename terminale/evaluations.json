@@ -22,14 +22,14 @@
   },
   "interrogations": {
     "titre": "Interrogations",
+    "duree": "1 h chacune",
     "groupes": {
-      "MATHS2": "groupe du lundi matin",
-      "MATHS4": "groupe du lundi après-midi"
+      "MATHS2": "lundi matin",
+      "MATHS4": "lundi après-midi"
     },
     "liste": [
       {
         "titre": "Interrogation 1",
-        "duree": "1 h",
         "themes": "Récurrence, suites",
         "groupes": {
           "MATHS2": {
@@ -44,7 +44,6 @@
       },
       {
         "titre": "Interrogation 2",
-        "duree": "1 h",
         "themes": "Limites de suites",
         "groupes": {
           "MATHS2": {
@@ -59,7 +58,6 @@
       },
       {
         "titre": "Interrogation 3",
-        "duree": "1 h",
         "themes": "Limites de suites, Python",
         "groupes": {
           "MATHS2": {
@@ -74,7 +72,6 @@
       },
       {
         "titre": "Interrogation 4",
-        "duree": "1 h",
         "themes": "Limites de fonctions, dérivation",
         "groupes": {
           "MATHS2": {
@@ -89,7 +86,6 @@
       },
       {
         "titre": "Interrogation 5",
-        "duree": "1 h",
         "themes": "Fonctions, géométrie dans l’espace",
         "groupes": {
           "MATHS2": {
