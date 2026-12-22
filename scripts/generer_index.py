@@ -532,14 +532,17 @@ def parcoursup(dossier):
     commerce = pages(com["programmes"], f'<div class="bloc"><h4>Les concours communs</h4>{liens(com["concours"])}<p class="note">{e(com["note"])}</p></div>')
     ingenieurs = pages(conf["ingenieurs"]["blocs"], f'<p class="note rappel">{e(conf["ingenieurs"]["note"])}</p>')
 
-    return (f"""{frise}
-    <div class="rubs">
-    <details class="encart rub"><summary><h3>{e(act["titre"])}</h3></summary><div class="contenu">
+    # la rubrique du dossier à remplir se déplie dans la carte du calendrier
+    activites = f"""<details class="encart rub"><summary><h3>{e(act["titre"])}</h3></summary><div class="contenu">
       <p>{e(act["intro"])}</p>
       <div class="parties">{parties}</div>
       <div class="bloc"><h4>Conseils</h4><ul>{"".join(f"<li>{e(x)}</li>" for x in act["conseils"])}</ul>
         <p class="note">{e(act["fin"])} <a href="{e(act["lien"][1])}" rel="noreferrer">{e(act["lien"][0])}</a></p></div>
-    </div></details>
+    </div></details>"""
+    frise = frise.removesuffix("</div>") + activites + "</div>"
+
+    return (f"""{frise}
+    <div class="rubs">
     <details class="encart rub"><summary><h3>{e(sc["titre"])}</h3></summary>{sciences}</details>
     <details class="encart rub"><summary><h3>CPGE</h3></summary><div class="contenu">
       {bloc("Les filières et les lycées", f'''<div class="filtres tete"><div class="familles" role="group" aria-label="Type de prépa">{familles}</div><button class="b lieu" type="button" aria-pressed="false">Paris seulement</button></div>
@@ -804,6 +807,7 @@ MODELE = """<!DOCTYPE html>
   /* Parcoursup : frise (horizontale sur ordinateur, verticale sur téléphone), puis les rubriques */
   .frise {{ padding:1.3rem 1.5rem 1.3rem; border-radius:12px; background:var(--carte); border:1px solid var(--bord); }}
   .frise h3 {{ font-size:1.25rem; margin:0 0 .9rem; }}
+  .frise .rub {{ margin-top:1.1rem; }} .frise .rub h3 {{ margin:0; font-size:1.1rem; }} .frise .rub h4 {{ margin:0 0 .4rem; }}
   .phases, .frise ol {{ display:grid; grid-template-columns:repeat(5, 1fr); gap:0 .5rem; }}
   .phases span {{ padding:.35rem .8rem; border-radius:8px; background:var(--c-encart); font-size:.92rem; font-weight:600; text-align:center; }}
   .frise ol {{ list-style:none; margin:0 0 1.2rem; padding:0; }}
