@@ -522,7 +522,8 @@ def parcoursup(dossier):
         return '<ul class="voies">' + "".join(
             f'<li><div><b>{e(x["nom"])}</b>'
             + (f'<div class="puces"><span>{e(x["niveau"])}</span></div>' if x["niveau"] else "") + f'</div><div><p>{e(x["texte"])}</p>'
-            + (f'<p class="ex">Sur Parcoursup : {fiches(x["exemples"])}</p>' if x["exemples"] else "") + "</div></li>" for x in liste) + "</ul>"
+            + (f'<p class="ex">Sur Parcoursup : {fiches(x["exemples"])}</p>' if x["exemples"] else "")
+            + (f'<p class="ex">Site : {fiches(x["sites"])}</p>' if x.get("sites") else "") + "</div></li>" for x in liste) + "</ul>"
 
     com = conf["commerce"]
 
@@ -534,13 +535,14 @@ def parcoursup(dossier):
                                                   for x in blocs) + fin + "</div>")
 
     commerce = pages(com["programmes"], f'<div class="bloc"><h4>Les concours communs</h4>{liens(com["concours"])}<p class="note">{e(com["note"])}</p></div>')
-    lic = ing["licence"]
-    ingenieurs = ('<div class="contenu">' + bloc("Toutes les voies", voies(ing["voies"]) + f'<p class="note">{e(ing["note_voies"])}</p>', True)
-                  + "".join(bloc(e(x["titre"]), f'<p class="source">{e(x["resume"])}</p>{liens(x["ecoles"])}') for x in ing["blocs"])
-                  + bloc(e(lic["titre"]), f'<p class="source">{e(lic["resume"])}</p>{points(lic["points"])}'
-                         f'<p class="ex">Licences sur Parcoursup : {fiches(lic["exemples"])}</p><p class="ex">Pour candidater ensuite : {fiches(lic["liens"])}</p>')
+    lic = conf["licence"]
+    ingenieurs = (f'<div class="contenu"><p class="note rappel">{e(ing["resume"])}</p>'
+                  + "".join(f'<div class="bloc"><h4>{e(x["titre"])}</h4>' + (f'<p class="note rappel">{e(x["resume"])}</p>' if x.get("resume") else "") + voies(x["voies"]) + "</div>" for x in ing["groupes"])
                   + bloc(e(ing["titre_ingenieur"]["titre"]), points(ing["titre_ingenieur"]["points"]))
                   + f'<p class="note rappel">{e(ing["note"])}</p></div>')
+    licences = (f'<div class="contenu"><div class="bloc"><p class="source">{e(lic["resume"])}</p><h4>{e(lic["titre_suite"])}</h4>{points(lic["points"])}'
+                f'<p class="ex">En savoir plus : {fiches(lic["liens"])}</p></div>'
+                f'<div class="bloc"><h4>{e(lic["titre_liste"])}</h4>{voies(lic["voies"])}<p class="note">{e(lic["note"])}</p></div></div>')
     buts = (f'<div class="contenu"><div class="bloc"><p class="source">{e(but["resume"])}</p><h4>{e(but["suite"]["titre"])}</h4>{points(but["suite"]["points"])}</div>'
             f'<div class="bloc"><h4>{e(but["titre_liste"])}</h4>{voies(but["voies"])}<p class="note">{e(but["note"])}</p></div></div>')
 
@@ -571,6 +573,7 @@ def parcoursup(dossier):
     </div></details>
     <details class="encart rub"><summary><h3>Écoles d’ingénieurs</h3></summary>{ingenieurs}</details>
     <details class="encart rub"><summary><h3>{e(but["titre"])}</h3></summary>{buts}</details>
+    <details class="encart rub"><summary><h3>{e(lic["titre"])}</h3></summary>{licences}</details>
     <details class="encart rub"><summary><h3>Écoles de commerce</h3></summary>{commerce}</details>
     </div>
     <dialog class="visionneuse film" aria-label="Vidéo"><button class="vf" aria-label="Fermer">✕</button><div class="vi"></div></dialog>""")
@@ -844,7 +847,7 @@ MODELE = """<!DOCTYPE html>
   .contenu {{ padding:.1rem 1.1rem 1.1rem; }} .contenu > p {{ margin:0; }}
   .bloc {{ padding:1.1rem 1.25rem 1.2rem; border-radius:10px; background:var(--carte); }} .contenu > .bloc + .bloc, .parties + .bloc {{ margin-top:.75rem; }}
   .bloc.rub {{ padding:0; }} .bloc.rub > summary {{ padding:.9rem 1.25rem; }} .bloc.rub > summary h3 {{ font-size:1.05rem; }} .dedans {{ padding:.2rem 1.25rem 1.2rem; }}
-  .contenu .voies.voies {{ list-style:none; margin:0; padding:0; }} .dedans > .ex {{ margin:.7rem 0 0; font-size:.95rem; }} .bloc .source + h4 {{ margin-top:0; }} .voies > li {{ display:grid; grid-template-columns:13rem 1fr; gap:.4rem 1rem; margin:0; padding:.85rem 0; border-top:1px solid var(--c-trait); }}
+  .contenu .voies.voies {{ list-style:none; margin:0; padding:0; }} .contenu .rappel + .voies.voies {{ margin-top:.8rem; }} .dedans > .ex, .bloc > .ex {{ margin:.7rem 0 0; font-size:.95rem; }} .bloc .source + h4 {{ margin-top:0; }} .voies > li {{ display:grid; grid-template-columns:13rem 1fr; gap:.4rem 1rem; margin:0; padding:.85rem 0; border-top:1px solid var(--c-trait); }}
   .voies > li:first-child {{ border-top:0; padding-top:0; }} .voies .puces {{ margin-top:.3rem; }} .voies p {{ margin:0; }} .voies .ex {{ margin-top:.3rem; font-size:.92rem; color:var(--doux); }}
   .contenu .bloc > ul {{ margin:0; padding-left:1.1rem; font-size:.95rem; }}
   .parties {{ display:grid; grid-template-columns:1fr 1fr; gap:.75rem; margin-top:.9rem; }}

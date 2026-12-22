@@ -68,108 +68,88 @@
   ]
  },
  "ingenieurs": {
-  "blocs": [
+  "resume": "On y entre directement après le bac, pour 5 ans. Les deux premières années tiennent lieu de prépa, sans concours à la fin.",
+  "groupes": [
    {
-    "titre": "Écoles en 5 ans, sur dossier et entretien",
-    "resume": "On entre directement après le bac, pour 5 ans, avec une prépa intégrée les deux premières années. Attention : les INSA sont très difficiles à obtenir sans un excellent dossier.",
-    "ecoles": [
-     { "nom": "Groupe INSA", "info": "7 INSA et 6 écoles partenaires, publiques. Une seule candidature commune", "url": "https://www.groupe-insa.fr/" },
-     { "nom": "ECAM LaSalle", "info": "Lyon et d’autres villes, dont Rueil-Malmaison, Reims et Dijon. École privée du réseau La Salle. Dossier et entretien", "url": "https://www.ecam.fr/formation-ingenieur-lyon/" }
+    "titre": "Sur dossier et entretien",
+    "voies": [
+     {
+      "nom": "INSA",
+      "niveau": "Très sélectif",
+      "texte": "7 écoles publiques et 6 écoles partenaires, une seule candidature. Excellente formation, mais souvent plus difficile à obtenir que de nombreuses prépas : 12 % de taux d’accès à Lyon et 13 % à Toulouse.",
+      "exemples": [
+       [ "INSA Toulouse", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=59&typeBac=0&originePc=0" ]
+      ],
+      "sites": [
+       [ "groupe-insa.fr", "https://www.groupe-insa.fr/" ]
+      ]
+     },
+     {
+      "nom": "Universités de technologie (UT)",
+      "niveau": "Sélectif",
+      "texte": "3 écoles publiques, une seule candidature : Compiègne (UTC, 22 % de taux d’accès), Troyes (UTT, 43 %) et Belfort-Montbéliard (UTBM, 67 %). Chacun choisit ses cours et construit son parcours, ce qui demande de l’autonomie.",
+      "exemples": [
+       [ "UTC", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=55&typeBac=0&originePc=0" ]
+      ],
+      "sites": [
+       [ "UTC", "https://www.utc.fr/formations/diplome-dingenieur/" ],
+       [ "UTT", "https://www.utt.fr/formations" ],
+       [ "UTBM", "https://www.utbm.fr/formation/cursus-ingenieur/" ]
+      ]
+     }
     ]
    },
    {
-    "titre": "Les concours",
-    "resume": "Un concours ouvre plusieurs écoles d’un coup, avec étude du dossier puis épreuves. Le concours Avenir est souvent le plus sélectif des concours d’écoles privées, surtout pour l’ESTACA et l’ESILV à Paris.",
-    "ecoles": [
-     { "nom": "Concours Avenir", "info": "8 écoles privées : Builders, EBI, ECE, EIGSI, EPF, ESIGELEC, ESILV, ESTACA", "url": "https://www.concoursavenir.fr/" },
-     { "nom": "Concours Geipi Polytech", "info": "35 écoles publiques, dont le réseau Polytech. Écrit le 28 avril 2027", "url": "https://www.geipi-polytech.org/" },
-     { "nom": "Concours Advance", "info": "4 écoles privées : EPITA, ESME, IPSA, SupBiotech", "url": "https://www.concours-advance.fr/" },
-     { "nom": "Concours Puissance Alpha", "info": "17 écoles privées non lucratives, dont EFREI, ESIEA et Isep. Écrit le 24 avril 2027", "url": "https://www.puissance-alpha.fr/" }
-    ]
-   },
-   {
-    "titre": "Les universités de technologie (UT)",
-    "resume": "Ce sont des écoles d’ingénieurs publiques, à mi-chemin entre l’université et la grande école. Deux ans de tronc commun, puis trois ans de spécialité : chacun choisit ses cours et construit son parcours à la carte, ce qui demande de l’autonomie. La candidature est commune aux trois UT, sur dossier puis entretien. C’est sélectif sans être élitiste : il faut un bon niveau.",
-    "ecoles": [
-     { "nom": "UTC", "info": "Compiègne. La plus sélective des trois", "url": "https://www.utc.fr/formations/diplome-dingenieur/" },
-     { "nom": "UTT", "info": "Troyes", "url": "https://www.utt.fr/formations" },
-     { "nom": "UTBM", "info": "Belfort-Montbéliard. La plus accessible des trois", "url": "https://www.utbm.fr/formation/cursus-ingenieur/" }
+    "titre": "Sur concours",
+    "resume": "Un concours ouvre plusieurs écoles d’un coup : étude du dossier, puis épreuves au printemps.",
+    "voies": [
+     {
+      "nom": "Geipi Polytech",
+      "niveau": "Sélectif",
+      "texte": "35 écoles publiques, dont le réseau Polytech, au sein des universités. Formation sérieuse, cadre universitaire. Écrit le 28 avril 2027.",
+      "exemples": [
+       [ "Polytech Sorbonne", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=31&typeBac=0&originePc=0" ]
+      ],
+      "sites": [
+       [ "geipi-polytech.org", "https://www.geipi-polytech.org/" ]
+      ]
+     },
+     {
+      "nom": "Avenir",
+      "niveau": "Sélectif",
+      "texte": "8 écoles privées : Builders, EBI, ECE, EIGSI, EPF, ESIGELEC, ESILV, ESTACA. Souvent le plus sélectif des concours privés, surtout pour l’ESTACA et l’ESILV.",
+      "exemples": [
+       [ "ESTACA", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=105&typeBac=0&originePc=0" ]
+      ],
+      "sites": [
+       [ "concoursavenir.fr", "https://www.concoursavenir.fr/" ]
+      ]
+     },
+     {
+      "nom": "Puissance Alpha",
+      "niveau": "Variable",
+      "texte": "17 écoles privées non lucratives, dont EFREI, ESIEA et Isep. Écrit le 24 avril 2027.",
+      "exemples": [],
+      "sites": [
+       [ "puissance-alpha.fr", "https://www.puissance-alpha.fr/" ]
+      ]
+     },
+     {
+      "nom": "Advance",
+      "niveau": "Variable",
+      "texte": "4 écoles privées : EPITA, ESME, IPSA, SupBiotech.",
+      "exemples": [],
+      "sites": [
+       [ "concours-advance.fr", "https://www.concours-advance.fr/" ]
+      ]
+     }
     ]
    }
   ],
-  "note": "Un concours ou une candidature commune compte pour un seul vœu sur Parcoursup, à formuler avant le 11 mars. Vérifiez que l’école est habilitée par la Commission des titres d’ingénieur (CTI).",
-  "voies": [
-   {
-    "nom": "INSA",
-    "niveau": "Très sélectif",
-    "texte": "Réseau public. Excellente formation. Sélection sur dossier et entretien, souvent plus exigeante que celle de nombreuses prépas : le taux d’accès était de 12 % à Lyon et de 13 % à Toulouse en 2025.",
-    "exemples": [
-     [ "INSA Toulouse", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=59&typeBac=0&originePc=0" ]
-    ]
-   },
-   {
-    "nom": "Réseau Polytech",
-    "niveau": "Sélectif",
-    "texte": "Écoles publiques, au sein des universités, sur concours (Geipi Polytech). Formation sérieuse et très bonne insertion, mais un cadre universitaire qui demande de l’autonomie.",
-    "exemples": [
-     [ "Polytech Sorbonne", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=31&typeBac=0&originePc=0" ]
-    ]
-   },
-   {
-    "nom": "Universités de technologie",
-    "niveau": "Sélectif",
-    "texte": "Il faut un bon niveau, sans que ce soit élitiste. Dossier puis entretien. L’UTC est la plus difficile à obtenir (22 % de taux d’accès en 2025), puis viennent l’UTT (43 %) et l’UTBM (67 %).",
-    "exemples": [
-     [ "UTC", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=55&typeBac=0&originePc=0" ]
-    ]
-   },
-   {
-    "nom": "Écoles privées sur concours",
-    "niveau": "Variable",
-    "texte": "Avenir (8 écoles), Puissance Alpha (17) et Advance (4), avec des épreuves en avril ou mai. Stages longs, alternance, intervenants venus de l’industrie et très bonne insertion. Le niveau demandé change beaucoup d’une école à l’autre.",
-    "exemples": [
-     [ "ESTACA", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=105&typeBac=0&originePc=0" ]
-    ]
-   },
-   {
-    "nom": "CPGE",
-    "niveau": "Selon le lycée",
-    "texte": "Deux ans de prépa, puis des concours. Les lycées sont plus ou moins sélectifs : parlez-en avec vos professeurs de mathématiques et de physique-chimie pour viser juste. Les notes de français comptent aussi. Voir la rubrique « CPGE ».",
-    "exemples": []
-   },
-   {
-    "nom": "BUT",
-    "niveau": "Plus accessible",
-    "texte": "Diplôme en 3 ans, puis entrée en école d’ingénieurs par admission sur titre. Voir la rubrique « BUT scientifiques ».",
-    "exemples": []
-   },
-   {
-    "nom": "Licence scientifique",
-    "niveau": "Non sélectif",
-    "texte": "Après une L2 ou une L3, on peut entrer en école d’ingénieurs par admission sur titre. Voir plus bas.",
-    "exemples": []
-   }
-  ],
-  "note_voies": "Taux d’accès : part des candidats qui pouvaient recevoir une proposition d’admission, d’après les données officielles de Parcoursup 2025.",
+  "note": "Un concours ou une candidature commune compte pour un seul vœu, à formuler avant le 11 mars. Taux d’accès : part des candidats qui pouvaient recevoir une proposition d’admission (Parcoursup 2025).",
   "titre_ingenieur": {
    "titre": "Le titre d’ingénieur",
    "points": [ "En France, le titre d’« ingénieur diplômé » est protégé par la loi. Seules les écoles accréditées après évaluation de la CTI (Commission des titres d’ingénieur) peuvent le délivrer.", "Il confère le grade de master. À l’étranger, on parle le plus souvent de master en ingénierie.", "Un bachelor, même dans une école d’ingénieurs, ne donne pas ce titre. Si une formation n’est pas accréditée par la CTI, examinez-la avec prudence." ]
-  },
-  "licence": {
-   "titre": "Après une licence : l’admission sur titre",
-   "resume": "On peut entrer en école d’ingénieurs sans prépa ni concours post-bac : c’est l’admission sur titre. L’école recrute après une L2 ou une L3, sur dossier et le plus souvent avec un entretien.",
-   "points": [ "Il faut de très bons résultats à l’université, dans les matières de l’école visée : mathématiques, physique, informatique, chimie…", "Après une L3, quinze grandes écoles, dont Polytechnique et Télécom Paris, recrutent par une procédure commune : GEI-UNIV.", "D’autres écoles passent par le concours Pass’Ingénieur, ou recrutent directement, comme le réseau Polytech.", "La licence n’est pas sélective, mais une licence très demandée peut manquer de places. Une double licence, elle, est très sélective.", "L’université demande beaucoup d’autonomie : le travail personnel y est moins encadré qu’en prépa ou en BUT." ],
-   "exemples": [
-    [ "Maths, informatique, Sorbonne", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47331&typeBac=0&originePc=0" ],
-    [ "Maths, physique, mécanique, Sorbonne", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47334&typeBac=0&originePc=0" ],
-    [ "Mathématiques, Paris Cité", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47262&typeBac=0&originePc=0" ],
-    [ "Maths et physique (double licence), Paris Cité", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35853&typeBac=0&originePc=0" ],
-    [ "Informatique et maths (double licence), Paris Cité", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47242&typeBac=0&originePc=0" ]
-   ],
-   "liens": [
-    [ "GEI-UNIV", "https://www.geiuniv.com/" ],
-    [ "Pass’Ingénieur, mode d’emploi", "https://www.letudiant.fr/etudes/ecole-ingenieur/ecoles-d-ingenieurs-le-concours-pass-ingenieur-mode-d-emploi.html" ]
-   ]
   }
  },
  "commerce": {
@@ -707,5 +687,82 @@
    }
   ],
   "note": "Fiches Parcoursup 2027, en Île-de-France. Aucun BUT ne donne accès à toutes les écoles : avant de choisir, regardez les conditions d’admission de celles qui vous plaisent."
+ },
+ "licence": {
+  "titre": "Licences scientifiques",
+  "resume": "La licence se prépare en 3 ans à l’université. Après une L2 ou une L3, on peut entrer en école d’ingénieurs par admission sur titre : l’école recrute sur dossier, et le plus souvent avec un entretien.",
+  "points": [ "Il faut de très bons résultats, dans les matières de l’école visée.", "Après une L3, quinze grandes écoles, dont Polytechnique et Télécom Paris, recrutent par une procédure commune : GEI-UNIV.", "D’autres écoles passent par le concours Pass’Ingénieur, ou recrutent directement, comme le réseau Polytech.", "L’université demande beaucoup d’autonomie : le travail y est moins encadré qu’en prépa ou en BUT.", "Une licence n’est pas sélective, mais les places peuvent manquer quand elle est très demandée." ],
+  "liens": [
+   [ "GEI-UNIV", "https://www.geiuniv.com/" ],
+   [ "Pass’Ingénieur, mode d’emploi", "https://www.letudiant.fr/etudes/ecole-ingenieur/ecoles-d-ingenieurs-le-concours-pass-ingenieur-mode-d-emploi.html" ]
+  ],
+  "titre_suite": "De la licence à l’école d’ingénieurs",
+  "titre_liste": "Les mentions à Paris, autour des maths",
+  "voies": [
+   {
+    "nom": "Mathématiques",
+    "niveau": "",
+    "texte": "Des mathématiques théoriques et appliquées, avec un peu d’informatique ou de physique.",
+    "exemples": [
+     [ "Sorbonne, avec informatique", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47331&typeBac=0&originePc=0" ],
+     [ "Sorbonne, avec physique et mécanique", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47334&typeBac=0&originePc=0" ],
+     [ "Paris Cité", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47262&typeBac=0&originePc=0" ]
+    ]
+   },
+   {
+    "nom": "Informatique",
+    "niveau": "",
+    "texte": "Programmation, algorithmique, et beaucoup de mathématiques.",
+    "exemples": [
+     [ "Sorbonne, avec mathématiques", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47331&typeBac=0&originePc=0" ],
+     [ "Sorbonne, avec électronique", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47328&typeBac=0&originePc=0" ],
+     [ "Paris Cité", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47254&typeBac=0&originePc=0" ]
+    ]
+   },
+   {
+    "nom": "MIASHS",
+    "niveau": "",
+    "texte": "Mathématiques et informatique appliquées à l’économie et aux sciences sociales.",
+    "exemples": [
+     [ "Panthéon-Sorbonne", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9217&typeBac=0&originePc=0" ],
+     [ "Paris Cité", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9347&typeBac=0&originePc=0" ]
+    ]
+   },
+   {
+    "nom": "Physique",
+    "niveau": "",
+    "texte": "Mécanique, électromagnétisme, optique, avec de solides mathématiques.",
+    "exemples": [
+     [ "Sorbonne, avec mathématiques et mécanique", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47334&typeBac=0&originePc=0" ],
+     [ "Sorbonne, avec chimie", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47347&typeBac=0&originePc=0" ]
+    ]
+   },
+   {
+    "nom": "Sciences de l’ingénieur",
+    "niveau": "",
+    "texte": "Électronique et mécanique.",
+    "exemples": [
+     [ "Sorbonne", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47355&typeBac=0&originePc=0" ]
+    ]
+   },
+   {
+    "nom": "Doubles licences",
+    "niveau": "Très sélectif",
+    "texte": "Deux disciplines à la fois, avec un rythme proche de la prépa.",
+    "exemples": [
+     [ "Maths et physique, Paris Cité", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35853&typeBac=0&originePc=0" ],
+     [ "Informatique et maths, Paris Cité", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47242&typeBac=0&originePc=0" ]
+    ]
+   },
+   {
+    "nom": "Maths-informatique à Dauphine",
+    "niveau": "Très sélectif",
+    "texte": "Un diplôme de niveau licence, tourné vers les mathématiques appliquées, l’informatique et la finance.",
+    "exemples": [
+     [ "Paris-Dauphine", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=25821&typeBac=0&originePc=0" ]
+    ]
+   }
+  ],
+  "note": "Fiches Parcoursup 2027. À la Sorbonne, on s’inscrit d’abord dans un portail de plusieurs disciplines, puis on choisit sa mention."
  }
 }
