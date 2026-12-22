@@ -391,13 +391,15 @@ def grand_oral(dossier):
             + f'</tbody></table><h4>Repères de notation</h4>{paires(conf["notes"])}<p class="note">{e(conf["grille_note"])}</p>'
             f'<div class="bs">{lien(conf["annexe1"], bouton)}</div></div>')
 
-    classes = {"Recommandé": "oui", "Très vu": "non"}
+    def marque(avis):
+        return f' <span class="avis{" non" if avis == "Très vu" else ""}">{e(avis)}</span>' if avis else ""
+
     alerte = (f'<div class="alerte" role="note"><h4>{e(conf["alerte"]["titre"])}</h4>'
               + "".join(f"<p>{e(x)}</p>" for x in conf["alerte"]["texte"]) + "</div>")
     themes = ""
     for t in conf["themes"]:
         items = "".join(
-            f'<li><h4>{e(x["question"])} <span class="avis {classes.get(x["avis"], "")}">{e(x["avis"])}</span></h4><p>{e(x["texte"])}</p>'
+            f'<li><h4>{e(x["question"])}{marque(x["avis"])}</h4><p>{e(x["texte"])}</p>'
             + ('<p class="ex">' + " · ".join(lien(y) for y in x["liens"]) + "</p>" if x["liens"] else "") + "</li>" for x in t["questions"])
         themes += bloc(t["titre"], f'<ul class="idees">{items}</ul>', classe=" risque" if t.get("proba") else "")
     ressources = '<div class="ecoles">' + "".join(
@@ -929,7 +931,7 @@ MODELE = """<!DOCTYPE html>
   .dedans .idees {{ list-style:none; margin:0; padding:0; }} .idees li {{ margin:0; padding:.8rem 0; border-top:1px solid var(--c-trait); }} .idees li:first-child {{ border:0; padding-top:.2rem; }}
   .idees h4 {{ margin:0 0 .15rem; font-size:1rem; line-height:1.4; }} .idees p {{ margin:0; font-size:.95rem; }} .idees .ex {{ margin-top:.2rem; font-size:.9rem; }}
   .avis {{ display:inline-block; margin-left:.35rem; padding:.05rem .5rem; border-radius:6px; background:var(--c-encart); font-size:.8rem; font-weight:500; white-space:nowrap; }}
-  .avis.oui {{ background:var(--c-juste-fond); color:var(--c-juste); }} .avis.non {{ background:var(--c-faux-fond); color:var(--c-faux); }}
+  .avis.non {{ background:var(--c-faux-fond); color:var(--c-faux); }}
   .dedans dl + h4 {{ margin:1.2rem 0 .3rem; }} .contenu sup {{ font-size:.7em; line-height:0; }}
   @media (max-width:700px) {{
     .frise .temps {{ display:grid; grid-template-columns:1fr; gap:.5rem; }}

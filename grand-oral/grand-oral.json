@@ -56,7 +56,7 @@
    "questions": [
     {
      "question": "Une somme infinie peut-elle être finie ?",
-     "avis": "Recommandé",
+     "avis": "",
      "texte": "Zénon, Achille et la tortue, somme des termes d’une suite géométrique. Se croise bien avec HLP.",
      "liens": [
       [ "Achille et la tortue (PDF)", "https://bibnum.publimath.fr/AAA/AAA06024.pdf" ]
@@ -64,7 +64,7 @@
     },
     {
      "question": "Comment calculait-on les racines carrées avant la calculatrice ?",
-     "avis": "Recommandé",
+     "avis": "",
      "texte": "Méthode de Héron : une suite récurrente, sa convergence, et une comparaison avec la dichotomie.",
      "liens": [
       [ "Calcul de racines, D. Perrin (PDF)", "https://www.imo.universite-paris-saclay.fr/~perrin/CAPES/analyse/Suites/calcul-de-racine%282%29.pdf" ]
@@ -72,13 +72,13 @@
     },
     {
      "question": "Pourquoi la longueur d’un littoral n’a-t-elle pas de sens ?",
-     "avis": "Recommandé",
+     "avis": "",
      "texte": "Flocon de Koch : périmètre infini, aire finie. Plan détaillé dans « Exemples de sujets ».",
      "liens": []
     },
     {
      "question": "Peut-on prouver que π = 2 ?",
-     "avis": "Recommandé",
+     "avis": "",
      "texte": "Des demi-cercles de plus en plus petits s’écrasent sur un segment. La limite des longueurs n’est pas la longueur de la limite.",
      "liens": [
       [ "Le raisonnement", "https://automathssite.wordpress.com/2017/06/24/pi-vaut-deux/" ]
@@ -86,13 +86,13 @@
     },
     {
      "question": "Pourquoi un piano est-il toujours un peu faux ?",
-     "avis": "Recommandé",
+     "avis": "",
      "texte": "Gammes et suites géométriques : le demi-ton tempéré est de raison 2^(1/12). Le logarithme explique ce que l’oreille perçoit.",
      "liens": []
     },
     {
      "question": "Acheter ou louer : que disent les mathématiques ?",
-     "avis": "Recommandé",
+     "avis": "",
      "texte": "Le capital restant dû est une suite arithmético-géométrique. Se croise avec SES.",
      "liens": [
       [ "Les clés du crédit", "https://culturemath.ens.fr/thematiques/concours-d-enseignement/les-cles-du-credit" ]
@@ -133,13 +133,13 @@
    "questions": [
     {
      "question": "Peut-on retrouver l’heure d’un décès ?",
-     "avis": "Recommandé",
+     "avis": "",
      "texte": "Loi de refroidissement de Newton. Plan détaillé dans « Exemples de sujets ».",
      "liens": []
     },
     {
      "question": "Pourquoi une échelle linéaire ne suffit-elle pas toujours ?",
-     "avis": "Recommandé",
+     "avis": "",
      "texte": "Décibels, séismes, pH. Plan détaillé dans « Exemples de sujets ».",
      "liens": [
       [ "Le logarithme (vidéo)", "https://www.youtube.com/watch?v=x6RAXP6EcPQ" ]
@@ -147,19 +147,19 @@
     },
     {
      "question": "Une population peut-elle croître indéfiniment ?",
-     "avis": "Recommandé",
+     "avis": "",
      "texte": "Modèle de Malthus, puis de Verhulst : deux équations différentielles. Se croise avec SVT ou SES.",
      "liens": []
     },
     {
      "question": "Quelle courbe dessine une chaîne suspendue ?",
-     "avis": "Recommandé",
+     "avis": "",
      "texte": "Pas une parabole : f(x) = (a/2)(e^(x/a) + e^(−x/a)). On vérifie que f″ = f/a², puis on regarde les ponts et les arches.",
      "liens": []
     },
     {
      "question": "Un parachutiste accélère-t-il jusqu’au sol ?",
-     "avis": "Recommandé",
+     "avis": "",
      "texte": "Chute avec frottements : y′ = ay + b et vitesse limite. Se croise avec la physique.",
      "liens": [
       [ "La chute des corps", "https://accromath.uqam.ca/2016/10/la-chute-des-corps/" ]
@@ -222,31 +222,31 @@
    "questions": [
     {
      "question": "Peut-on remplir un objet qu’on ne pourrait jamais peindre ?",
-     "avis": "Recommandé",
+     "avis": "",
      "texte": "La trompette de Torricelli : volume fini, surface infinie. Intégrales et limites de ln.",
      "liens": []
     },
     {
      "question": "Comment Archimède a-t-il calculé une aire sans intégrale ?",
-     "avis": "Recommandé",
+     "avis": "",
      "texte": "Quadrature de la parabole : une somme géométrique de raison 1/4, à comparer avec l’intégrale.",
      "liens": []
     },
     {
      "question": "Comment connaître le contenu d’un tonneau sans l’ouvrir ?",
-     "avis": "Recommandé",
+     "avis": "",
      "texte": "Volume par une intégrale, et précision des anciennes règles de jauge.",
      "liens": []
     },
     {
      "question": "Pourquoi une feuille A4 et une canette ont-elles cette forme ?",
-     "avis": "Recommandé",
+     "avis": "",
      "texte": "Le format A4 et √2 ; la canette qui utilise le moins de métal, avec une dérivée. Un seul des deux suffit.",
      "liens": []
     },
     {
      "question": "Comment un jeu vidéo affiche-t-il la 3D sur un écran plat ?",
-     "avis": "Recommandé",
+     "avis": "",
      "texte": "Droites et plans de l’espace : l’image d’un point est l’intersection d’une droite et d’un plan. Se croise avec NSI.",
      "liens": []
     },
@@ -269,14 +269,14 @@
    "questions": [
     {
      "question": "Y a-t-il plus de nombres réels que d’entiers ?",
-     "avis": "Recommandé",
+     "avis": "",
      "texte": "Cantor et l’argument de la diagonale : une démonstration courte et spectaculaire. Se croise avec HLP.",
      "liens": []
     },
     {
-     "question": "Comment une femme effacée de la pierre peut-elle être présente dans la structure de la tour Eiffel ?",
-     "avis": "Recommandé",
-     "texte": "Sophie Germain. Plan détaillé dans « Exemples de sujets ».",
+     "question": "En quoi l’héritage de Sophie Germain a-t-il contribué à la conception de la tour Eiffel, alors même qu’elle n’y est pas reconnue ?",
+     "avis": "",
+     "texte": "Une équation différentielle et une exponentielle pour décrire la forme de la tour. Plan détaillé dans « Exemples de sujets ».",
      "liens": []
     },
     {
@@ -409,7 +409,7 @@
  "exemples": [
   {
    "titre": "Sophie Germain et la tour Eiffel",
-   "question": "Comment une femme effacée de la pierre peut-elle être présente dans la structure même de la tour Eiffel ?",
+   "question": "En quoi l’héritage de Sophie Germain a-t-il contribué à la conception de la tour Eiffel, alors même qu’elle n’y est pas reconnue ?",
    "etapes": [
     [ "Accroche", "72 noms de savants sont inscrits sur la tour, tous des hommes. Sophie Germain n’y est pas, alors que ses travaux portent sur l’élasticité des surfaces." ],
     [ "Histoire", "Elle écrit à Lagrange et à Gauss sous le nom de M. Le Blanc, étudie les nombres premiers qui portent son nom, et reçoit en 1816 le grand prix de l’Académie des sciences pour ses travaux sur les plaques vibrantes." ],
