@@ -1,72 +1,25 @@
 <!DOCTYPE html>
-<html lang="fr" data-s="espace">
+<html lang="fr" data-s="anim" data-geo>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Produits scalaires dans le cube</title>
 <link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/geometrie.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday, a lesson projected in class: calm, legible, exact
-   IDEA the figure of the exercise sheet, drawn with coloured felt pens on the board
-   PICTURE the cube in cavalier view, vectors growing, sliding and projecting step by step
-   COLOUR white ground, black ink, red = 1st vector, blue = 2nd vector, green = projections, yellow tint for planes
-   TYPE Atkinson Hyperlegible for text, MathJax for formulas
-   LAYOUT laptop: cube left (wide), calculation and commentary right; phone: tabs, cube, controls, calculation */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#16181d,#eceef2);--muted:light-dark(#5b616d,#a3aab8);--rule:light-dark(#dfe2e8,#2a2f39);--edge:light-dark(#2a2d33,#c9ced8);--red:light-dark(#d63a22,#ff6b52);--blue:light-dark(#1f4fd8,#7d9eff);--green:light-dark(#0c8a50,#3bd18c);--yel:light-dark(#f2b400,#f5c542);--soft:light-dark(#fff6d6,#2a2410)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:1280px;margin:0 auto;padding:clamp(16px,3vw,36px) max(4vw,16px) 40px}
-h1{font-size:clamp(28px,3.6vw,42px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
-.lead{margin:0 0 18px;color:var(--muted);max-width:70ch}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-.tabs button{font:inherit;font-size:16px;min-height:46px;padding:6px 14px;border:1.5px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:8px}
-.tabs button b{font-size:15px}
-.tabs button:hover{border-color:var(--muted)}
-.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.main{display:grid;gap:clamp(18px,3vw,40px);grid-template-columns:minmax(0,1fr)}
-@media(min-width:900px){.main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
-.fig{position:relative;min-height:clamp(340px,52vw,560px);border:1px solid var(--rule);border-radius:14px;touch-action:none;cursor:grab}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.fig svg text{font:italic 19px "Times New Roman",Times,serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
-.reset{position:absolute;right:10px;top:10px;font:inherit;font-size:14px;min-height:40px;padding:4px 12px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
-.reset[hidden]{display:none}
-.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 2px 0;font-size:14px;color:var(--muted)}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-.legend i{width:22px;height:4px;border-radius:2px;display:inline-block}
-.panel{display:flex;flex-direction:column;gap:16px}
-.chainbox{overflow-x:auto;padding:4px 2px}
-.chain{display:grid;grid-template-columns:max-content max-content;column-gap:.3em;row-gap:10px;font-size:clamp(16px,1.7vw,20px);align-items:center}
-.chain .l{justify-self:end}
-.chain .rr{padding:3px 8px;border-radius:8px;transition:opacity .45s,background .45s}
-.chain .rr.off{opacity:0;visibility:hidden}
-.chain .rr.cur{background:var(--soft)}
-.chain .r,.legend .r{color:var(--red)}
-.chain .b{color:var(--blue)}
-.chain .g{color:var(--green)}
-.chain g.r,.chain g.b,.chain g.g{fill:currentColor;stroke:currentColor}
-.chain g.t1,.chain g.t2,.chain g.t3,.chain g.t4{transition:opacity .4s}
-.focus g.t1,.focus g.t2,.focus g.t3,.focus g.t4{opacity:.25}
-.focus g.hl{opacity:1}
-.note{border-top:1px solid var(--rule);padding-top:14px;min-height:7.5em}
-.note p{margin:0;max-width:62ch}
-.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.ctrl button{font:inherit;font-size:16px;min-height:46px;min-width:46px;padding:6px 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
-.ctrl button.pri{background:var(--ink);color:var(--bg)}
-.ctrl button:disabled{opacity:.35;cursor:default}
-.count{font-size:15px;color:var(--muted);white-space:nowrap;margin-left:auto}
-.dots{display:flex;flex-wrap:wrap;gap:6px}
-.dots button{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--muted);background:transparent;padding:0;cursor:pointer;font-size:12px;color:var(--muted);font-family:inherit}
-.dots button.done{background:var(--muted);color:var(--bg)}
-.dots button.now{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.foot{margin-top:28px;font-size:14px;color:var(--muted)}
+:root{--yel:light-dark(#f2b400,#f5c542);--soft:light-dark(#fff6d6,#2a2410)}
+.panel .tabs button{display:flex;align-items:center;gap:8px}
+.vue svg text{font:italic 20px "STIX Two Text",Georgia,serif;fill:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:14px;color:var(--mut)}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:22px;height:4px;border-radius:2px;display:inline-block}
+.chainbox{overflow-x:auto;padding:4px 2px;margin:14px 0}
+.chain{display:grid;grid-template-columns:max-content max-content;column-gap:.3em;row-gap:10px;font-size:clamp(16px,1.6vw,20px);align-items:center}.chain .l{justify-self:end}
+.chain .rr{padding:3px 8px;border-radius:8px;transition:opacity .45s,background .45s}.chain .rr.off{opacity:0;visibility:hidden}.chain .rr.cur{background:var(--soft)}
+.chain :is(.r,.b,.g){font-size:1em}
+.chain g.r,.chain g.b,.chain g.g{fill:currentColor;stroke:currentColor}.chain :is(g.t1,g.t2,g.t3,g.t4){transition:opacity .4s}.focus :is(g.t1,g.t2,g.t3,g.t4){opacity:.25}.focus g.hl{opacity:1}
+.note{min-height:7em}
 mjx-container{margin:0!important}
-@media(max-width:600px){.ctrl{position:sticky;bottom:0;background:var(--bg);padding:8px 0;border-top:1px solid var(--rule);z-index:2}.panel{gap:12px}}
 </style>
 <script>
 window.MathJax={tex:{inlineMath:[['\\(','\\)']],macros:{vv:['\\overrightarrow{#1}',1]}},svg:{fontCache:'none'},startup:{typeset:false,ready:()=>{MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>window.__mjok&&window.__mjok())}}};
@@ -74,29 +27,25 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],macros:{vv:['\\overrightarrow{#1
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js" async></script>
 </head>
 <body>
-<div class="wrap">
-<h1>Produits scalaires dans le cube</h1>
-<p class="lead" id="lead">Cube d'arête \(a>0\) ; \(I\) est le milieu de \([EH]\) et \(J\) le centre de la face \(CDHG\). Chaque produit scalaire est calculé pas à pas en décomposant sur les arêtes du cube.</p>
-<div class="tabs" role="tablist" id="tabs"></div>
-<div class="main">
-<div>
-<div class="fig" id="fig"><svg id="svg" aria-label="Cube ABCDEFGH en perspective cavalière"></svg><button class="reset" id="reset" hidden>Vue de l'énoncé</button></div>
-<div class="legend"><span><i style="background:var(--red)"></i>premier vecteur et ses morceaux</span><span><i style="background:var(--blue)"></i>second vecteur et ses morceaux</span><span><i style="background:var(--green)"></i>projections, translations</span><span>Faire glisser pour tourner le cube</span></div>
-</div>
-<div class="panel">
-<div class="chainbox"><div class="chain" id="chain"></div></div>
-<div class="note" id="note"></div>
-<div class="dots" id="dots"></div>
-<div class="ctrl">
-<button id="prev" aria-label="Étape précédente">←</button>
-<button id="next" class="pri">Étape suivante →</button>
-<button id="play">Lecture auto</button>
-<span class="count" id="count"></span>
-</div>
-</div>
-</div>
-<p class="foot">Flèches du clavier : étape précédente / suivante. Touches 1 à 5 : changer de question.</p>
-</div>
+<header class="top">
+  <h1>Produits scalaires dans le cube</h1>
+  <nav class="steps" id="dots" aria-label="Étapes"></nav>
+  <button class="fs" id="fs">Plein écran</button>
+</header>
+<main class="stage">
+  <div class="fig">
+    <div class="vue" id="fig"><svg id="svg" aria-label="Cube ABCDEFGH en perspective cavalière"></svg></div>
+    <div class="outil"><div class="legend"><span><i style="background:var(--red)"></i>premier vecteur</span><span><i style="background:var(--blue)"></i>second vecteur</span><span><i style="background:var(--green)"></i>projections, translations</span></div><button class="btn" id="play">Lecture auto</button><button class="btn" id="reset" hidden>Recentrer</button><p class="hint">Glissez la figure pour la faire tourner.</p></div>
+  </div>
+  <aside class="panel">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="note" id="note"></div>
+    <div class="chainbox"><div class="chain" id="chain"></div></div>
+    <p class="hint" id="lead">Cube d'arête \(a>0\) ; \(I\) est le milieu de \([EH]\) et \(J\) le centre de la face \(CDHG\). Chaque produit scalaire est calculé pas à pas en décomposant sur les arêtes du cube.</p><span id="count" hidden></span>
+  </aside>
+</main>
+<div class="nav"><button class="btn" id="prev">← Précédent</button><button class="btn go" id="next">Suivant →</button></div>
+
 <script>
 {
 const X=String.raw;
@@ -263,7 +212,7 @@ const prevB=document.getElementById('prev'),nextB=document.getElementById('next'
 let qi=0,si=0,timer=null,MJ=false;
 function tex(t){if(MJ){try{return MathJax.tex2svg('\\displaystyle '+t,{display:false})}catch(e){}}const s=document.createElement('code');s.textContent=t;return s}
 function typeset(el){if(MJ&&MathJax.typesetPromise){MathJax.typesetClear&&MathJax.typesetClear([el]);MathJax.typesetPromise([el]).catch(()=>{})}}
-function buildTabs(){tabs.innerHTML=Q.map((q,i)=>`<button role="tab" id="tab${i+1}" aria-selected="${i===qi}"><b>${i+1}.</b><span>\\(${q.tab}\\)</span></button>`).join('');
+function buildTabs(){tabs.innerHTML=Q.map((q,i)=>`<button role="tab" id="tab${i+1}" aria-selected="${i===qi}"><span>\\(${q.tab}\\)</span></button>`).join('');
  [...tabs.children].forEach((b,i)=>b.addEventListener('click',()=>go(i,0)));typeset(tabs)}
 function buildChain(){const q=Q[qi];chain.innerHTML='';
  q.lines.forEach((ln,i)=>{const l=document.createElement('div');l.className='l';if(i===0)l.appendChild(tex(q.lhs));
@@ -284,7 +233,7 @@ function show(i){const q=Q[qi];si=Math.max(0,Math.min(q.steps.length-1,i));const
  [...dots.children].forEach((b,k)=>{b.className=k<si?'done':k===si?'now':''});
  count.textContent=`Étape ${si+1} / ${q.steps.length}`;
  prevB.disabled=si===0&&qi===0;
- nextB.textContent=si<q.steps.length-1?'Étape suivante →':qi<Q.length-1?'Question suivante →':'Terminé';
+ nextB.textContent=si<q.steps.length-1?'Suivant →':qi<Q.length-1?'Question suivante →':'Terminé';
  nextB.disabled=si===q.steps.length-1&&qi===Q.length-1;
  setScene(st.s,qi)}
 function go(q,s){qi=q;stop();[...tabs.children].forEach((b,i)=>b.setAttribute('aria-selected',i===qi));

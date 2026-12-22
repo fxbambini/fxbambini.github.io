@@ -1,62 +1,35 @@
 <!DOCTYPE html>
-<html lang="fr" data-s="espace">
+<html lang="fr" data-s="anim" data-geo>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Exercice 5 — le cube animé</title>
 <link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/geometrie.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
 <script>window.MathJax={tex:{inlineMath:[['$','$']]},svg:{fontCache:'global'},startup:{typeset:true}};</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
 <style>
-/* VOICE: planche de correction projetée au tableau, calme et précise
-   IDEA: la figure du poly qui prend vie, question par question
-   PICTURE: le cube 3D tournable, plans de section et vecteurs qui se construisent
-   COLOUR and TYPE: blanc, encre ; bleu de Prusse, bordeaux, vert, orange brûlé pour les objets ; Literata + MathJax
-   LAYOUT: étapes en haut, figure large à gauche, rédaction à droite ; empilé sur mobile */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e9ebf1);--mute:light-dark(#5b6170,#9aa1b2);
---line:light-dark(#d9dce3,#2a303b);--panel:light-dark(#f6f7f9,#161a22);
---rep:light-dark(#0b4f8a,#79b8ff);--ijk:light-dark(#8b1a3a,#ec6a8c);--ce:light-dark(#1f7a3a,#5fd38a);--cfl:light-dark(#b45309,#f5a65b)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip}
-.band{padding:clamp(18px,3vw,36px) max(4vw,16px);max-width:1320px;margin:auto}
-h1{font-size:clamp(26px,3.2vw,40px);line-height:1.08;font-weight:600;margin:0 0 14px;text-wrap:balance}
-.steps{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px}
-.steps button{flex:none}
-button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
-button[aria-current=step]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-button:focus-visible,input:focus-visible{outline:3px solid var(--rep);outline-offset:2px}
-.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px;align-items:start}
-.fig{position:relative;height:min(70vh,640px);min-height:360px;border:1px solid var(--line);border-radius:10px;touch-action:none;cursor:grab}
-.fig:active{cursor:grabbing}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.hint{position:absolute;left:12px;bottom:8px;font-size:13px;color:var(--mute);pointer-events:none}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
-.panel h2{font-size:22px;line-height:1.2;margin:0 0 10px;font-weight:600}
-.st{display:none}.st.on{display:block}
-.st p{margin:.55em 0}
-.concl{border-left:3px solid var(--ce);padding:4px 0 4px 12px;margin-top:12px}
-.concl.no{border-color:var(--cfl)}
-.note{font-size:14px;color:var(--mute)}
-.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
-.ctrl .main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-label.chk{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px;cursor:pointer}
-label.chk input{width:20px;height:20px;accent-color:var(--rep)}
-mjx-container{font-size:105%!important}.st mjx-container[display]{overflow-x:auto}.st{overflow-wrap:anywhere}
-@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.fig{height:56vh}}
+:root{--rep:var(--bleu);--ijk:var(--rouge);--ce:var(--vert);--cfl:var(--orange)}
+.st{display:none;overflow-wrap:anywhere}.st.on{display:block}
+.concl{border-left:3px solid var(--ce);padding:4px 0 4px 12px;margin-top:12px}.concl.no{border-color:var(--cfl)}.note{font-size:15px;color:var(--mut)}
+mjx-container{font-size:105%!important}.st mjx-container[display]{overflow-x:auto}
 </style>
 </head>
 <body>
-<div class="band">
-  <h1>Exercice 5 — le cube <span style="font-style:italic">ABCDEFGH</span></h1>
+<header class="top">
+  <h1>Exercice 5 : le cube <i>ABCDEFGH</i></h1>
   <nav class="steps" id="steps" aria-label="Étapes"></nav>
-  <div class="grid">
-    <div class="fig" id="fig"><svg id="s" role="img" aria-label="Cube ABCDEFGH en perspective"></svg><div class="hint">Faire glisser pour tourner le cube</div></div>
-    <div>
-      <div class="panel" id="panel">
+  <button class="fs" id="fs">Plein écran</button>
+</header>
+<main class="stage">
+  <div class="fig">
+    <div class="vue" id="fig"><svg id="s" role="img" aria-label="Cube ABCDEFGH en perspective"></svg></div>
+    <div class="outil"><button class="btn" id="replay">Rejouer</button><label class="chip"><input type="checkbox" id="rot"> Rotation auto</label><p class="hint">Glissez la figure pour la faire tourner.</p></div>
+  </div>
+  <aside class="panel">
+    <div id="panel">
         <div class="st"><h2>Le cube dans le repère</h2>
           <p>Dans le repère orthonormé $(A;\overrightarrow{AB},\overrightarrow{AD},\overrightarrow{AE})$, les sommets du cube ont pour coordonnées :</p>
           <p>$A(0;0;0)$, $B(1;0;0)$, $C(1;1;0)$, $D(0;1;0)$,<br>$E(0;0;1)$, $F(1;0;1)$, $G(1;1;1)$, $H(0;1;1)$.</p></div>
@@ -84,17 +57,10 @@ mjx-container{font-size:105%!important}.st mjx-container[display]{overflow-x:aut
           <p>$\overrightarrow{CE}\cdot\overrightarrow{KB}=(-1)\times0{,}5+(-1)\times(-1)+1\times(-1)$<br>$\phantom{\overrightarrow{CE}\cdot\overrightarrow{KB}}=-0{,}5$, donc $\overrightarrow{CE}\cdot\overrightarrow{KB}\neq0$.</p>
           <p class="concl no">Les vecteurs normaux $\overrightarrow{CE}$ et $\overrightarrow{KB}$ ne sont pas orthogonaux, donc les plans $(IJK)$ et $(CFL)$ ne sont pas perpendiculaires.</p>
           <p class="note">Sur la figure, les deux normales forment un angle d’environ 101°, et non 90°. $L$ est le milieu de $[AE]$.</p></div>
-      </div>
-      <div class="ctrl">
-        <button id="prev">← Précédent</button>
-        <button class="main" id="next">Suivant →</button>
-        <button id="replay">Rejouer</button>
-        <button id="fs">Plein écran</button>
-        <label class="chk"><input type="checkbox" id="rot"> Rotation lente</label>
-      </div>
     </div>
-  </div>
-</div>
+  </aside>
+</main>
+<div class="nav"><button class="btn" id="prev">← Précédent</button><button class="btn go" id="next">Suivant →</button></div>
 
 <script>
 {
@@ -113,7 +79,7 @@ const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
 const seg=(t,a,b)=>ease(Math.max(0,Math.min(1,(t-a)/(b-a))));
 
 // étapes
-$('steps').innerHTML=NAMES.map((n,i)=>`<button data-i="${i}">${i+1}. ${n}</button>`).join('');
+$('steps').innerHTML=NAMES.map((n,i)=>`<button data-i="${i}" title="${n}" aria-label="Étape ${i+1} : ${n}">${i+1}</button>`).join('');
 function go(i){step=Math.max(0,Math.min(5,i));p=reduce?1:0;
   document.querySelectorAll('#steps button').forEach((b,j)=>{if(j===step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
   document.querySelectorAll('.st').forEach((e,j)=>e.classList.toggle('on',j===step));
@@ -136,7 +102,7 @@ function draw(){
   const arrow=(a,b,col,w,op=1)=>{if(Math.hypot(...sub(b,a))<1e-3)return'';const A=P(a),B=P(b),dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l,h=Math.min(13,l*.4);
     return `<g opacity="${op}"><line x1="${A[0]}" y1="${A[1]}" x2="${B[0]-ux*h*.8}" y2="${B[1]-uy*h*.8}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/><path d="M${B[0]},${B[1]}L${B[0]-ux*h-uy*h*.42},${B[1]-uy*h+ux*h*.42}L${B[0]-ux*h+uy*h*.42},${B[1]-uy*h-ux*h*.42}Z" fill="${col}"/></g>`};
   const poly=(pts,col,op,sop=1)=>`<path d="M${pts.map(pt).join('L')}Z" fill="${col}" fill-opacity="${op}" stroke="${col}" stroke-opacity="${sop}" stroke-width="1.6"/>`;
-  const text=(xy,t,col,size=20,arr=false)=>{const[x,y]=xy;let g=`<text x="${x}" y="${y}" font-family="Literata,Georgia,serif" font-style="italic" font-size="${size}" text-anchor="middle" fill="${col}" paint-order="stroke" stroke="${C.bg}" stroke-width="4">${t}</text>`;
+  const text=(xy,t,col,size=20,arr=false)=>{const[x,y]=xy;let g=`<text x="${x}" y="${y}" font-family="STIX Two Text,Georgia,serif" font-style="italic" font-size="${size}" text-anchor="middle" fill="${col}" paint-order="stroke" stroke="${C.bg}" stroke-width="4">${t}</text>`;
     if(arr){const w=t.length*6.5+2;g+=`<line x1="${x-w}" y1="${y-size+1}" x2="${x+w-2}" y2="${y-size+1}" stroke="${col}" stroke-width="1.3"/><path d="M${x+w+2},${y-size+1}l-6,-3.2v6.4z" fill="${col}"/>`}return g};
   const nameAt=(q,t,col,k=22)=>{const c=P(O),a=P(q);let dx=a[0]-c[0],dy=a[1]-c[1],l=Math.hypot(dx,dy)||1;return text([a[0]+dx/l*k,a[1]+dy/l*k+7],t,col)};
   const vlab=(a,b,t,col,side=1,f=.5)=>{const A=P(a),B=P(b),mx=A[0]+(B[0]-A[0])*f,my=A[1]+(B[1]-A[1])*f;let dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy)||1;return text([mx-dy/l*22*side,my+dx/l*22*side+7],t,col,19,true)};

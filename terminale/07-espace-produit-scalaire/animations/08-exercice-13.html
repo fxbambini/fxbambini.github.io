@@ -1,102 +1,44 @@
 <!DOCTYPE html>
-<html lang="fr" data-s="espace" data-play>
+<html lang="fr" data-s="anim" data-geo>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pyramide FBGI</title>
 <link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/geometrie.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400;1,7..72,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday: a Terminale exercise projected in class, calm and exact
-   IDEA a scientific plate: the cube of exercise 13 drawn large, its construction revealed question by question
-   PICTURE the live 3D cube with plane (BGI), normal vector, line d, point L and the pyramid FBGI lifted out
-   COLOUR white ground, ink #10131a, prussian for the pyramid, carmine for the plane, ochre for the other base
-   TYPE Literata display + Literata text, mathematics in italic
-   LAYOUT laptop: stage two-thirds left, question column right; phone: title, stage, controls, text */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e9ebf0);--mut:light-dark(#5b6270,#9ba2ae);--pan:light-dark(#f3f5f8,#171b22);--rule:light-dark(#dde2e9,#2b313c);--c1:light-dark(#0b4f8a,#66aaf0);--c2:light-dark(#c1121f,#f2646f);--c3:light-dark(#b37900,#e9b63f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip}
-.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px;padding:22px max(3vw,16px) 6px;max-width:1440px;margin:0 auto}
-h1{font-size:clamp(30px,3.4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:600}
-.sub{margin:0;color:var(--mut)}
-.app{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:22px;padding:12px max(3vw,16px) 36px;max-width:1440px;margin:0 auto;background:var(--bg)}
-.stage{display:flex;flex-direction:column;gap:10px}
-.fig{position:relative;height:clamp(380px,66vh,700px);border:1px solid var(--rule);border-radius:12px;touch-action:none;cursor:grab;overflow:hidden}
-.fig:active{cursor:grabbing}
-.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
-.hint{position:absolute;left:14px;bottom:10px;font-size:13px;color:var(--mut);pointer-events:none}
-.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-button{font:inherit;font-size:16px;color:var(--ink);background:var(--pan);border:1px solid var(--rule);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
-button:hover{border-color:var(--mut)}
-button:focus-visible,input:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
-#play{background:var(--ink);color:var(--bg);border-color:var(--ink);min-width:110px;font-weight:600}
-.dots{display:flex;flex-wrap:wrap;flex:1 1 200px}
-.dots button{background:none;border:0;min-width:28px;min-height:44px;padding:0;display:grid;place-items:center}
-.dots button::before{content:"";width:11px;height:11px;border-radius:50%;border:2px solid var(--mut)}
-.dots button.on::before{background:var(--ink);border-color:var(--ink)}
-.dots button.done::before{background:var(--mut)}
-.chk{display:flex;align-items:center;gap:6px;font-size:15px;color:var(--mut);min-height:44px;cursor:pointer}
-.chk input{width:20px;height:20px;accent-color:var(--c1)}
-aside{display:flex;flex-direction:column;gap:16px}
-.cap{border-left:3px solid var(--ink);padding:2px 0 2px 16px;min-height:250px}
-.cnt{font-size:14px;color:var(--mut);margin:0}
-.cap h2{font-size:26px;line-height:1.15;letter-spacing:-.01em;margin:2px 0 8px;font-weight:600}
-.cap p{margin:0;font-size:18px}
-.q{display:inline-block;font-size:14px;font-weight:600;border:1.5px solid var(--ink);border-radius:5px;padding:0 6px;margin-right:6px;font-style:normal;line-height:1.5}
-.ans{display:block;margin-top:12px;padding:10px 12px;background:var(--pan);border-radius:8px;border:1px solid var(--rule)}
-body:not(.show) .ans{display:none}
-.k1,.k2,.k3{font-weight:600;font-style:normal}
-.k1{color:var(--c1)}.k2{color:var(--c2)}.k3{color:var(--c3)}
-.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.8em;line-height:1.05;margin:0 .1em}
-.fr span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
-.vec{position:relative;display:inline-block;font-style:italic}
-.vec::before{content:"";position:absolute;left:.05em;right:.05em;top:.05em;border-top:1.4px solid currentColor}
-.vec::after{content:"";position:absolute;right:0;top:-.17em;border:.2em solid transparent;border-left:.38em solid currentColor;border-right:0}
-.panel{background:var(--pan);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
-.panel h3{font-size:17px;margin:0 0 6px;font-weight:600}
-.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:2px 14px;font-size:16px}
-.pts span{white-space:nowrap;font-variant-numeric:tabular-nums}
-body:not(.show) .pts .hid{color:var(--mut)}
-.app:fullscreen{max-width:none;height:100%;align-content:center;padding:16px}
-.app:fullscreen .fig{height:calc(100vh - 90px)}
-@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.fig{height:clamp(330px,60vh,540px)}.cap{min-height:0}}
-@media(max-width:520px){.cap h2{font-size:22px}.cap p{font-size:17px}#fs{display:none}}
+:root{--c1:var(--bleu);--c2:var(--rouge);--c3:var(--ocre)}.k1{color:var(--c1)}.k2{color:var(--c2)}.k3{color:var(--c3)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font:.85em/1.05 "STIX Two Text",Georgia,serif;margin:0 .12em}.fr span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
+.q{display:inline-block;font-size:14px;font-weight:600;border:1.5px solid var(--c-accent);color:var(--c-accent);border-radius:6px;padding:0 7px;margin-right:6px;line-height:1.5}
+.ans{display:block;margin-top:12px;padding:10px 14px;background:var(--c-juste-fond);border-radius:8px}body:not(.show) .ans{display:none}
+#txt{min-height:5em}
+.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:2px 14px;font-family:"STIX Two Text",Georgia,serif}.pts span{white-space:nowrap}body:not(.show) .pts .hid{color:var(--mut)}
 </style>
 </head>
 <body>
 <header class="top">
-  <h1>La pyramide <i>FBGI</i></h1>
-  <p class="sub">Exercice 13 : un cube, un plan, une droite orthogonale et un volume.</p>
+  <h1>Exercice 13 : la pyramide <i>FBGI</i></h1>
+  <nav class="steps" id="dots" aria-label="Étapes"></nav>
+  <button class="fs" id="fs">Plein écran</button>
 </header>
-<main class="app" id="app">
-  <section class="stage">
-    <div class="fig" id="fig"><canvas id="cv" aria-label="Cube ABCDEFGH en 3D avec le plan BGI et la pyramide FBGI"></canvas><span class="hint">Glisser pour faire tourner</span></div>
-    <div class="bar">
-      <button id="prev" aria-label="Étape précédente">◀</button>
-      <button id="play">Pause</button>
-      <button id="next" aria-label="Étape suivante">▶</button>
-      <div class="dots" id="dots"></div>
-      <label class="chk"><input type="checkbox" id="rot"> Rotation</label>
-      <button id="fs">Plein écran</button>
-    </div>
-  </section>
-  <aside>
-    <div class="cap" aria-live="polite">
-      <p class="cnt" id="cnt"></p>
-      <h2 id="ttl"></h2>
-      <p id="txt"></p>
-    </div>
-    <label class="chk"><input type="checkbox" id="show"> Afficher les réponses</label>
-    <div class="panel">
-      <h3>Coordonnées dans le repère (<i>A</i> ; <span class=vec>AB</span>, <span class=vec>AD</span>, <span class=vec>AE</span>)</h3>
+<main class="stage">
+  <div class="fig">
+    <div class="vue" id="fig"><canvas id="cv" aria-label="Cube ABCDEFGH en 3D avec le plan BGI et la pyramide FBGI"></canvas></div>
+    <div class="outil"><button class="btn" id="play">Lecture auto</button><label class="chip"><input type="checkbox" id="rot"> Rotation auto</label><p class="hint">Glissez la figure pour la faire tourner.</p></div>
+  </div>
+  <aside class="panel">
+    <div aria-live="polite"><h2 id="ttl"></h2>
+      <p id="txt"></p><p id="cnt" hidden></p></div>
+    <label class="chip"><input type="checkbox" id="show"> Afficher les réponses</label>
+    <div class="box neutre">
+      <h3>Coordonnées dans le repère (<i>A</i> ; <span class="vec">AB</span>, <span class="vec">AD</span>, <span class="vec">AE</span>)</h3>
       <div class="pts" id="pts"></div>
     </div>
   </aside>
 </main>
+<div class="nav"><button class="btn" id="prev">← Précédent</button><button class="btn go" id="next">Suivant →</button></div>
 <div hidden id="pal"><i style="color:var(--ink)"></i><i style="color:var(--bg)"></i><i style="color:var(--mut)"></i><i style="color:var(--rule)"></i><i style="color:var(--c1)"></i><i style="color:var(--c2)"></i><i style="color:var(--c3)"></i></div>
 <script>
 {
@@ -194,8 +136,8 @@ function mark(p,col,a,kind){if(a<=.003)return;const q=P2(p);ctx.strokeStyle=rgba
 function lab(p,s,a,col=C.ink,dir=null,sz=18){if(a<=.01)return;const q=P2(p);let dx,dy;
   if(dir){dx=dir[0];dy=dir[1]}else{const c=P2([.5,.5,.5]);dx=q[0]-c[0];dy=q[1]-c[1]}
   const m=Math.hypot(dx,dy)||1,x=q[0]+dx/m*17,y=q[1]+dy/m*17;
-  ctx.font=`italic 600 ${sz}px Literata, Georgia, serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=4;ctx.strokeStyle=rgba(C.bg,a);ctx.strokeText(s,x,y);ctx.fillStyle=rgba(col,a);ctx.fillText(s,x,y)}
-function labMid(p,q,s,a,col,off=[14,0]){if(a<=.01)return;const m=P2(mul(add(p,q),.5));ctx.font='italic 600 16px Literata, Georgia, serif';ctx.textAlign='left';ctx.textBaseline='middle';ctx.lineWidth=4;ctx.strokeStyle=rgba(C.bg,a);ctx.strokeText(s,m[0]+off[0],m[1]+off[1]);ctx.fillStyle=rgba(col,a);ctx.fillText(s,m[0]+off[0],m[1]+off[1])}
+  ctx.font=`italic 600 ${sz}px "STIX Two Text",Georgia,serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=4;ctx.strokeStyle=rgba(C.bg,a);ctx.strokeText(s,x,y);ctx.fillStyle=rgba(col,a);ctx.fillText(s,x,y)}
+function labMid(p,q,s,a,col,off=[14,0]){if(a<=.01)return;const m=P2(mul(add(p,q),.5));ctx.font='italic 600 16px "STIX Two Text",Georgia,serif';ctx.textAlign='left';ctx.textBaseline='middle';ctx.lineWidth=4;ctx.strokeStyle=rgba(C.bg,a);ctx.strokeText(s,m[0]+off[0],m[1]+off[1]);ctx.fillStyle=rgba(col,a);ctx.fillText(s,m[0]+off[0],m[1]+off[1])}
 
 function render(k){
   ctx.clearRect(0,0,W,H);setView();
@@ -212,7 +154,7 @@ function render(k){
   seg(P.F,P.J,C.ink,k.ij,1.6);mark(P.I,C.ink,k.ij,'x');mark(P.J,C.ink,k.ij,'x');
   /* vector DJ sliding onto L */
   if(k.nv>0){const s=ease(k.sl),st=add(mul(P.D,1-s),mul(P.L,s));arrow(st,add(st,DJ),C.c3,k.nv,3);labMid(st,add(st,DJ),'',0,C.c3);
-    const lp=P2(add(st,mul(DJ,.55)));ctx.font='italic 600 17px Literata, Georgia, serif';ctx.textAlign='left';ctx.lineWidth=4;ctx.strokeStyle=rgba(C.bg,k.nv);ctx.strokeText('DJ',lp[0]+10,lp[1]-14);ctx.fillStyle=rgba(C.c3,k.nv);ctx.fillText('DJ',lp[0]+10,lp[1]-14);
+    const lp=P2(add(st,mul(DJ,.55)));ctx.font='italic 600 17px "STIX Two Text",Georgia,serif';ctx.textAlign='left';ctx.lineWidth=4;ctx.strokeStyle=rgba(C.bg,k.nv);ctx.strokeText('DJ',lp[0]+10,lp[1]-14);ctx.fillStyle=rgba(C.c3,k.nv);ctx.fillText('DJ',lp[0]+10,lp[1]-14);
     const tw=ctx.measureText('DJ').width;ctx.strokeStyle=rgba(C.c3,k.nv);ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(lp[0]+10,lp[1]-27);ctx.lineTo(lp[0]+12+tw,lp[1]-27);ctx.lineTo(lp[0]+8+tw,lp[1]-30);ctx.stroke();
     const sa=k.nv*Math.max(0,s*2-1);
     seg(sub(P.L,mul(BG,.32)),add(P.L,mul(BG,.32)),C.c2,sa,2,[5,4]);seg(sub(P.L,mul(BI,.3)),add(P.L,mul(BI,.3)),C.c2,sa,2,[5,4]);
@@ -238,18 +180,18 @@ function pts(){const sh=document.body.classList.contains('show');$('#pts').inner
 $('#show').addEventListener('change',e=>{document.body.classList.toggle('show',e.target.checked);pts()});pts();
 
 /* steps & controls */
-let cur=0,prev=0,tStart=performance.now(),playing=!reduce;
-const dots=$('#dots');dots.innerHTML=ST.map((s,i)=>`<button aria-label="Étape ${i+1} : ${s.t}" data-i=${i}></button>`).join('');
+let cur=0,prev=0,tStart=performance.now(),playing=false;
+const dots=$('#dots');dots.innerHTML=ST.map((s,i)=>`<button aria-label="Étape ${i+1} : ${s.t}" data-i=${i}>${i+1}</button>`).join('');
 dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b){playing=false;go(+b.dataset.i)}});
 function go(i){if(i<0||i>=N)return;prev=cur;cur=i;tStart=performance.now();camFrom={...cam};caption()}
 function caption(){const s=ST[cur];$('#cnt').textContent=`Étape ${cur+1} sur ${N}`;$('#ttl').textContent=s.t;$('#txt').innerHTML=s.x;
-  [...dots.children].forEach((b,i)=>{b.classList.toggle('on',i===cur);b.classList.toggle('done',i<cur);b.toggleAttribute('aria-current',i===cur)});btn()}
-function btn(){$('#play').textContent=playing?'Pause':(cur===N-1?'Rejouer':'Lecture')}
+  [...dots.children].forEach((b,i)=>{b.classList.toggle('on',i===cur);b.classList.toggle('done',i<cur);i===cur?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});btn()}
+function btn(){$('#prev').disabled=cur===0;$('#next').disabled=cur===N-1;$('#play').textContent=playing?'Pause':(cur===N-1?'Rejouer':'Lecture auto')}
 $('#play').addEventListener('click',()=>{if(!playing&&cur===N-1){playing=true;go(0);return}playing=!playing;if(playing)tStart=performance.now()-TR;btn()});
 $('#prev').addEventListener('click',()=>{playing=false;go(cur-1);btn()});
 $('#next').addEventListener('click',()=>{playing=false;go(cur+1);btn()});
-document.addEventListener('keydown',e=>{if(e.target.matches('input,button'))return;if(e.key==='ArrowRight'){playing=false;go(cur+1);btn()}else if(e.key==='ArrowLeft'){playing=false;go(cur-1);btn()}else if(e.key===' '){e.preventDefault();$('#play').click()}});
-$('#fs').addEventListener('click',()=>{try{const p=document.fullscreenElement?document.exitFullscreen():$('#app').requestFullscreen();p&&p.catch&&p.catch(()=>{})}catch(err){}});
+document.addEventListener('keydown',e=>{if(e.target.matches('input')||(e.key===' '&&e.target.matches('button')))return;if(e.key==='ArrowRight'){playing=false;go(cur+1);btn()}else if(e.key==='ArrowLeft'){playing=false;go(cur-1);btn()}else if(e.key===' '){e.preventDefault();$('#play').click()}});
+$('#fs').addEventListener('click',()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p&&p.catch&&p.catch(()=>{})}catch(err){}});
 caption();
 
 /* loop */

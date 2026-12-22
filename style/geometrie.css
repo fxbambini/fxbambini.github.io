@@ -1,0 +1,84 @@
+/* Animations de géométrie dans l'espace (chapitres 6 et 7) : même cadre que les animations des suites.
+   Bandeau (titre, étapes, plein écran), figure à gauche, texte à droite, Précédent / Suivant en bas.
+   Les couleurs et les polices viennent de commun.css (famille « anim »). */
+:root[data-s=anim][data-geo] {
+  --mute: var(--mut); --muted: var(--mut); --rule: var(--line); --card: var(--c-carte); --pan: var(--c-carte); --edge: var(--ink); --plane: light-dark(rgba(16,19,26,.05), rgba(233,235,241,.06));
+  --bleu: var(--c-accent); --rouge: light-dark(#c62828, #ff8a80); --vert: light-dark(#1f7a45, #7fd3a1); --violet: light-dark(#7b3fb0, #c79bff); --orange: light-dark(#c2470a, #ff9d52); --ocre: light-dark(#b07400, #f0b84a);
+  --blue: var(--bleu); --red: var(--rouge); --green: var(--vert); --gold: var(--orange); --or: var(--orange);
+}
+[data-geo] * { box-sizing: border-box; min-width: 0; }
+[data-geo] [hidden] { display: none !important; }
+[data-geo] body { margin: 0; background: var(--bg); color: var(--ink); font-size: 17px; line-height: 1.5; overflow-x: clip; min-height: 100svh; display: flex; flex-direction: column; }
+[data-geo] :is(i, .mt, .v, .vec, .m) { font-family: "STIX Two Text", Georgia, serif; }
+[data-geo] :is(i, .mt, .m) { font-size: 1.05em; }
+[data-geo] :is(sub, sup) { font-size: .7em; line-height: 0; }
+
+/* bandeau */
+[data-geo] .top { padding: 12px max(3vw, 16px); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; }
+[data-geo] .top h1 { margin: 0; }
+[data-geo] .steps { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+[data-geo] .top button { font-weight: 600; font-size: 16px; height: 42px; min-width: 42px; padding: 0 12px; cursor: pointer; }
+[data-geo] .steps button { border-radius: 22px; }
+[data-geo] .steps button:is(.on, .now, [aria-current=step]) { background: var(--c-accent); color: var(--c-carte); border-color: var(--c-accent); }
+[data-geo] .steps .lbl { display: none; }
+[data-geo] .steps + .fs, [data-geo] .tabs + .fs { margin-left: 0; } [data-geo] h1 + .fs { margin-left: auto; }
+[data-geo] .top .tabs { display: flex; gap: 6px; margin-left: 6px; margin-right: auto; }
+[data-geo] .top .tabs button { border-radius: 8px; }
+[data-geo] .top .tabs button.on { background: var(--c-accent); color: var(--c-carte); border-color: var(--c-accent); }
+
+/* figure et texte */
+[data-geo] .stage { flex: 1; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); width: 100%; max-width: 1440px; margin: 0 auto; }
+[data-geo] .fig { display: flex; flex-direction: column; height: clamp(420px, calc(100svh - 150px), 800px); position: sticky; top: 0; }
+[data-geo] .vue { flex: 1; position: relative; min-height: 0; overflow: hidden; touch-action: none; cursor: grab; }
+[data-geo] .vue:active { cursor: grabbing; }
+[data-geo] .vue > :is(svg, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; }
+[data-geo] .vue svg text { paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
+[data-geo] .outil { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; padding: 8px 12px 14px; }
+[data-geo] .outil .hint { flex-basis: 100%; margin: 0; text-align: center; }
+[data-geo] .hint { font-size: 14px; color: var(--mut); }
+[data-geo] .panel { padding: 22px max(2.4vw, 16px); background: var(--panel); border-left: 1px solid var(--line); }
+[data-geo][data-s] .panel h2 { margin: 0 0 10px; font-size: clamp(1.3rem, 2.1vw, 1.7rem); line-height: 1.2; text-wrap: balance; }
+[data-geo][data-s] .panel h3 { margin: 0 0 8px; font-size: 1rem; color: var(--c-accent); }
+[data-geo] .panel p { margin: 0 0 10px; max-width: 66ch; }
+
+/* encadrés, boutons */
+[data-geo] .box { border: 1.5px solid var(--c-accent); border-radius: 10px; padding: 12px 16px; margin: 14px 0; background: var(--c-carte); }
+[data-geo] .box:empty { display: none; }
+[data-geo] .box > b:first-child { color: var(--c-accent); }
+[data-geo] .box p:last-child { margin-bottom: 0; }
+[data-geo] .box.neutre { border: 1px solid var(--line); }
+[data-geo] :is(.btn, .chip, .panel .tabs button, .cases button) { font: 600 16px/1.25 var(--c-police); color: var(--ink); background: var(--c-carte); border: 1.5px solid var(--line); border-radius: 8px; padding: 8px 14px; min-height: 42px; cursor: pointer; }
+[data-geo] :is(.btn, .chip, .panel .tabs button, .cases button):hover { border-color: var(--c-accent); }
+[data-geo] :is(.chip[aria-pressed=true], label.chip:has(input:checked), .panel .tabs button[aria-selected=true], .cases button.on, .btn.go) { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-carte); }
+[data-geo] .btn:disabled { opacity: .35; cursor: default; }
+[data-geo] :is(.panel .tabs, .cases) { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; }
+[data-geo] .panel .tabs button { text-align: left; }
+[data-geo] label.chip { position: relative; display: inline-flex; align-items: center; gap: .3em; }
+[data-geo] label.chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+[data-geo] label.chip:has(:focus-visible) { outline: 3px solid var(--c-accent); outline-offset: 2px; }
+[data-geo] input[type=range] { accent-color: var(--orange); }
+[data-geo] .nav { position: sticky; bottom: 0; z-index: 3; display: flex; justify-content: center; gap: 16px; padding: 14px 16px; background: var(--bg); border-top: 1px solid var(--line); }
+[data-geo][data-s] .nav .btn.btn { min-height: 54px; padding: 10px 24px; font-size: 18px; }
+[data-geo][data-s] .nav .btn.go { min-width: 230px; font-size: 21px; font-weight: 700; }
+
+/* mathématiques : couleurs des objets, vecteurs */
+[data-geo] :is(.r, .b, .g, .vi, .o, .k1, .k2, .k3) { font-family: "STIX Two Text", Georgia, serif; font-weight: 600; font-size: 1.05em; }
+[data-geo] :is(.r, .b, .g, .vi, .o, .k1, .k2, .k3) :is(i, .m, .v) { font-size: 1em; }
+[data-geo] .r { color: var(--red); } [data-geo] .b { color: var(--blue); } [data-geo] .g { color: var(--green); } [data-geo] .vi { color: var(--violet); } [data-geo] .o { color: var(--orange); }
+[data-geo] .m { font-style: italic; }
+[data-geo] :is(.v, .vec) { position: relative; display: inline-block; font-style: italic; padding: .16em .06em 0; line-height: 1; white-space: nowrap; }
+[data-geo] :is(.v, .vec)::before { content: ""; position: absolute; left: .04em; right: .14em; top: .05em; border-top: .07em solid currentColor; }
+[data-geo] :is(.v, .vec)::after { content: ""; position: absolute; right: -.02em; top: -.07em; border-left: .28em solid currentColor; border-top: .15em solid transparent; border-bottom: .15em solid transparent; }
+
+@media (max-width: 860px) {
+  [data-geo] .stage { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  [data-geo] .fig { position: static; height: auto; }
+  [data-geo] .vue { flex: none; height: clamp(300px, 84vw, 460px); }
+  [data-geo] .panel { border-left: 0; border-top: 1px solid var(--line); }
+  [data-geo] .outil { padding: 4px 10px 12px; } [data-geo][data-s][data-s] .outil :is(.btn, .chip) { font-size: 14px; padding: 6px 9px; min-height: 38px; } [data-geo] .outil { gap: 6px; }
+  [data-geo] .top { gap: 10px; } [data-geo] .top .fs { display: none; }
+  [data-geo] .steps { gap: 4px; flex-wrap: nowrap; width: 100%; margin-left: 0; }
+  [data-geo] .steps button { min-width: 0; flex: 1; max-width: 42px; height: 36px; padding: 0; font-size: 15px; }
+  [data-geo] .top .tabs { margin: 0; width: 100%; } [data-geo] .top .tabs button { flex: 1; padding: 0 6px; font-size: 14px; }
+  [data-geo] .nav { gap: 10px; padding: 10px 14px; } [data-geo][data-s] .nav .btn.btn { padding: 8px 14px; font-size: 16px; min-height: 50px; } [data-geo][data-s] .nav .btn.go { flex: 1; min-width: 0; font-size: 19px; }
+}

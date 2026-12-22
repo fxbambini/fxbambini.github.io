@@ -1,125 +1,64 @@
 <!DOCTYPE html>
-<html lang="fr" data-s="espace" data-play>
+<html lang="fr" data-s="anim" data-geo>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Volume d'une pyramide</title>
+<title>Volume d’une pyramide</title>
 <link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/geometrie.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400;1,7..72,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday: a geometry lesson projected in class, calm and exact
-   IDEA a scientific plate: one solid drawn large with its labelled proof beside it
-   PICTURE the live 3D prism splitting into three coloured pyramids, then a polygonal pyramid cut into triangles
-   COLOUR white ground, ink #10131a, prussian, carmine and ochre for the three pieces
-   TYPE Literata display + Literata text, mathematics in italic
-   LAYOUT laptop: stage two-thirds left, proof column right; phone: title, stage, controls, text */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e9ebf0);--mut:light-dark(#5b6270,#9ba2ae);--pan:light-dark(#f3f5f8,#171b22);--rule:light-dark(#dde2e9,#2b313c);--c1:light-dark(#0b4f8a,#66aaf0);--c2:light-dark(#c1121f,#f2646f);--c3:light-dark(#b37900,#e9b63f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.55 Literata,Georgia,serif;overflow-x:clip}
-.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px;padding:22px max(3vw,16px) 6px;max-width:1440px;margin:0 auto}
-h1{font-size:clamp(30px,3.4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:600}
-.sub{margin:0;color:var(--mut)}
-.app{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:22px;padding:12px max(3vw,16px) 36px;max-width:1440px;margin:0 auto;background:var(--bg)}
-.stage{display:flex;flex-direction:column;gap:10px}
-.fig{position:relative;height:clamp(380px,66vh,700px);border:1px solid var(--rule);border-radius:12px;touch-action:none;cursor:grab;overflow:hidden}
-.fig:active{cursor:grabbing}
-.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
-.hint{position:absolute;left:14px;bottom:10px;font-size:13px;color:var(--mut);pointer-events:none}
-.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-button{font:inherit;font-size:16px;color:var(--ink);background:var(--pan);border:1px solid var(--rule);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
-button:hover{border-color:var(--mut)}
-button:focus-visible,input:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
-#play{background:var(--ink);color:var(--bg);border-color:var(--ink);min-width:110px;font-weight:600}
-.dots{display:flex;flex-wrap:wrap;gap:0;flex:1 1 220px}
-.dots button{background:none;border:0;min-width:28px;min-height:44px;padding:0;display:grid;place-items:center}
-.dots button::before{content:"";width:11px;height:11px;border-radius:50%;border:2px solid var(--mut)}
-.dots button.on::before{background:var(--ink);border-color:var(--ink)}
-.dots button.done::before{background:var(--mut)}
-.chk{display:flex;align-items:center;gap:6px;font-size:15px;color:var(--mut);min-height:44px}
-.chk input{width:20px;height:20px;accent-color:var(--c1)}
-aside{display:flex;flex-direction:column;gap:16px}
-.cap{border-left:3px solid var(--ink);padding:2px 0 2px 16px;min-height:220px}
-.cnt{font-size:14px;color:var(--mut);margin:0}
-.cap h2{font-size:26px;line-height:1.15;letter-spacing:-.01em;margin:2px 0 8px;font-weight:600}
-.cap p{margin:0;font-size:18px}
-.k1,.k2,.k3{font-weight:600;font-style:normal}
-.k1{color:var(--c1)}.k2{color:var(--c2)}.k3{color:var(--c3)}
-.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.8em;line-height:1.05;margin:0 .12em}
-.fr span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
-.big{display:block;font-size:30px;margin:12px 0 6px;white-space:nowrap}
-.panel{background:var(--pan);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
-.panel h3{font-size:17px;margin:0 0 2px;font-weight:600}
-.note{font-size:14px;color:var(--mut);margin:0 0 10px}
+:root{--c1:var(--bleu);--c2:var(--rouge);--c3:var(--ocre)}.k1{color:var(--c1)}.k2{color:var(--c2)}.k3{color:var(--c3)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font:.85em/1.05 "STIX Two Text",Georgia,serif;margin:0 .12em}.fr span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
+.big{display:block;font:28px "STIX Two Text",Georgia,serif;margin:12px 0 6px}.big i{font-size:1em}
+.note{font-size:14px;color:var(--mut)}
 .ed{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:14px;align-items:start}
-#top{width:100%;aspect-ratio:1;border:1px solid var(--rule);border-radius:8px;background:var(--bg);touch-action:none;display:block}
-.ctl{display:flex;flex-direction:column;gap:8px}
-.ctl label{font-size:15px;display:flex;justify-content:space-between;gap:8px}
-.ctl output{font-variant-numeric:tabular-nums;white-space:nowrap}
-input[type=range]{width:100%;accent-color:var(--c1);height:28px}
-.ctl button{font-size:15px;padding:0 10px}
-.nrow{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid var(--rule);font-size:16px}
-.nrow b{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+#top{width:100%;aspect-ratio:1;border:1px solid var(--rule);border-radius:8px;touch-action:none;display:block}
+.ctl{display:flex;flex-direction:column;gap:8px}.ctl label{font-size:15px;display:flex;justify-content:space-between;gap:8px}.ctl output{font-variant-numeric:tabular-nums}.ctl input{width:100%;height:28px}.ctl .btn{font-size:15px;padding:6px 10px}
+.nrow{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid var(--rule);font-size:16px}.nrow b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
-.stk{display:flex;height:16px;border-radius:4px;overflow:hidden;margin:10px 0 4px;background:var(--rule)}
-.stk span{height:100%;border-right:2px solid var(--pan)}
-.stk span:last-child{border-right:0}
-.stkl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:6px}
-.eq{margin:10px 0 0;font-size:17px}
-.app:fullscreen{max-width:none;height:100%;align-content:center;padding:16px}
-.app:fullscreen .fig{height:calc(100vh - 90px)}
-@media(max-width:1100px){.ed{grid-template-columns:minmax(0,1fr)}#top{max-width:300px}}
-@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.fig{height:clamp(330px,60vh,540px)}.cap{min-height:0}.ed{grid-template-columns:minmax(0,200px) minmax(0,1fr)}}
-@media(max-width:520px){.ed{grid-template-columns:minmax(0,1fr)}#top{max-width:280px}.big{font-size:24px}.cap h2{font-size:22px}.cap p{font-size:17px}#fs{display:none}}
+.stk{display:flex;height:16px;border-radius:4px;overflow:hidden;margin:10px 0 4px;background:var(--rule)}.stk span{height:100%;border-right:2px solid var(--c-carte)}.stk span:last-child{border-right:0}
+.stkl{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-bottom:6px}.eq{margin:10px 0 0}
+@media(max-width:1150px) and (min-width:861px),(max-width:420px){.ed{grid-template-columns:minmax(0,1fr)}#top{max-width:260px}}
 </style>
 </head>
 <body>
 <header class="top">
-  <h1>Volume d'une pyramide</h1>
-  <p class="sub">Trois pyramides de même volume remplissent un prisme.</p>
+  <h1>Volume d’une pyramide</h1>
+  <nav class="steps" id="dots" aria-label="Étapes"></nav>
+  <button class="fs" id="fs">Plein écran</button>
 </header>
-<main class="app" id="app">
-  <section class="stage">
-    <div class="fig" id="fig"><canvas id="cv" aria-label="Figure en 3D : un prisme découpé en trois pyramides"></canvas><span class="hint">Glisser pour faire tourner</span></div>
-    <div class="bar">
-      <button id="prev" aria-label="Étape précédente">◀</button>
-      <button id="play">Pause</button>
-      <button id="next" aria-label="Étape suivante">▶</button>
-      <div class="dots" id="dots"></div>
-      <label class="chk"><input type="checkbox" id="rot" checked> Rotation</label>
-      <button id="fs">Plein écran</button>
-    </div>
-  </section>
-  <aside>
-    <div class="cap" aria-live="polite">
-      <p class="cnt" id="cnt"></p>
-      <h2 id="ttl"></h2>
-      <p id="txt"></p>
-    </div>
-    <div class="panel">
+<main class="stage">
+  <div class="fig">
+    <div class="vue" id="fig"><canvas id="cv" aria-label="Figure en 3D : un prisme découpé en trois pyramides"></canvas></div>
+    <div class="outil"><button class="btn" id="play">Lecture auto</button><label class="chip"><input type="checkbox" id="rot" checked> Rotation auto</label><p class="hint">Glissez la figure pour la faire tourner.</p></div>
+  </div>
+  <aside class="panel">
+    <div aria-live="polite"><h2 id="ttl"></h2>
+      <p id="txt"></p><p id="cnt" hidden></p></div>
+    <div class="box neutre">
       <h3>Modifier la figure</h3>
       <p class="note" id="edn">Vue de dessus : déplacez les sommets de la base et le sommet <i>D</i>.</p>
       <div class="ed">
         <canvas id="top" aria-label="Vue de dessus, points déplaçables"></canvas>
         <div class="ctl">
-          <label for="h">Hauteur <i>h</i> <output id="ho"></output></label>
+          <label for="h"><span>Hauteur <i>h</i></span> <output id="ho"></output></label>
           <input type="range" id="h" min="1.5" max="7" step="0.1">
           <div id="nw" hidden>
             <label for="n">Nombre de côtés <output id="no"></output></label>
             <input type="range" id="n" min="3" max="16" step="1">
           </div>
-          <button id="straight">Prisme droit</button>
-          <button id="rnd">Autre base</button>
-          <button id="reset">Réinitialiser</button>
+          <button class="btn" id="straight">Prisme droit</button>
+          <button class="btn" id="rnd">Autre base</button>
+          <button class="btn" id="reset">Réinitialiser</button>
         </div>
       </div>
     </div>
-    <div class="panel" id="nums"></div>
+    <div class="box neutre" id="nums"></div>
   </aside>
 </main>
+<div class="nav"><button class="btn" id="prev">← Précédent</button><button class="btn go" id="next">Suivant →</button></div>
 <div hidden id="pal"><i style="color:var(--ink)"></i><i style="color:var(--bg)"></i><i style="color:var(--mut)"></i><i style="color:var(--rule)"></i><i style="color:var(--c1)"></i><i style="color:var(--c2)"></i><i style="color:var(--c3)"></i></div>
 <script>
 {
@@ -159,11 +98,11 @@ const ST=[
 {sc:'P',col:1,ex:1,op:[1,1,.1],ov:'p12',t:'ABCD et BDEF',x:`<b class=k1>ABCD</b> a pour base <i>ABC</i> et pour sommet <i>D</i>. <b class=k2>BDEF</b> a pour base <i>DEF</i> et pour sommet <i>B</i>. Les deux bases sont superposables (<i>DEF</i> est l'image de <i>ABC</i> par une translation) et les deux hauteurs valent <i>h</i> : même volume.`},
 {sc:'P',col:1,ex:1,op:[.1,1,1],ov:'p23',t:'BDEF et BCDF',x:`Ces deux pyramides ont le même sommet <i>D</i>. Leurs bases <i>BEF</i> et <i>BCF</i> sont les deux moitiés du parallélogramme <i>BCFE</i>, coupé par la diagonale [<i>BF</i>] : même aire. Leur hauteur est la distance de <i>D</i> au plan (<i>BCF</i>) : même volume.`},
 {sc:'P',col:1,ex:1,op:[1,.1,1],ov:'p13',t:'ABCD et BCDF',x:`Même sommet <i>B</i> cette fois. Les bases <i>ACD</i> et <i>CDF</i> sont les deux moitiés du parallélogramme <i>ACFD</i>, coupé par la diagonale [<i>CD</i>]. Même hauteur, la distance de <i>B</i> au plan (<i>ACD</i>) : même volume.`},
-{sc:'P',col:1,t:'Un tiers du prisme',x:`Les trois pyramides ont le même volume et, ensemble, elles remplissent le prisme. Chacune vaut donc le tiers du prisme :<span class=big><i>V</i> = ${F} × <i>B</i> × <i>h</i></span>`},
+{sc:'P',col:1,t:'Un tiers du prisme',x:`Les trois pyramides ont le même volume et, ensemble, elles remplissent le prisme. Chacune vaut donc le tiers du prisme&nbsp;:<span class=big><i>V</i> = ${F} × <i>B</i> × <i>h</i></span>`},
 {sc:'P',col:1,op:[1,.1,.1],wob:1,ov:'p1',t:'Un sommet quelconque',x:`Le sommet <i>D</i> peut être placé n'importe où à la hauteur <i>h</i> : le prisme devient oblique mais le raisonnement ne change pas. Le volume de <b class=k1>ABCD</b> reste ${F}&nbsp;<i>B</i>&nbsp;<i>h</i>.`},
 {sc:'Q',ov:'diag',t:'Base polygonale',x:`Si la base est un polygone, on la découpe en triangles à partir d'un sommet. La pyramide est alors découpée en pyramides à base triangulaire, qui ont toutes la même hauteur <i>h</i>.`},
-{sc:'Q',pcol:1,pex:1,ov:'pieces',t:'On additionne',x:`Chaque morceau a pour volume le tiers de l'aire de sa base fois <i>h</i> :<span class=big style="font-size:22px;white-space:normal"><i>V</i> = ${F}<i>B</i><sub>1</sub><i>h</i> + ${F}<i>B</i><sub>2</sub><i>h</i> + … = ${F}(<i>B</i><sub>1</sub> + <i>B</i><sub>2</sub> + …)<i>h</i> = ${F}<i>Bh</i></span>`},
-{sc:'Q',pcol:1,ov:'polyall',t:'La formule',x:`Pour toute pyramide :<span class=big><i>V</i> = ${F} × <i>B</i> × <i>h</i></span>Avec beaucoup de côtés, la base ressemble à un disque : c'est aussi la formule du volume d'un cône, ${F}&nbsp;π<i>r</i>²<i>h</i>.`}
+{sc:'Q',pcol:1,pex:1,ov:'pieces',t:'On additionne',x:`Chaque morceau a pour volume le tiers de l'aire de sa base fois <i>h</i>&nbsp;:<span class=big style="font-size:22px;white-space:normal"><i>V</i> = ${F}<i>B</i><sub>1</sub><i>h</i> + ${F}<i>B</i><sub>2</sub><i>h</i> + … = ${F}(<i>B</i><sub>1</sub> + <i>B</i><sub>2</sub> + …)<i>h</i> = ${F}<i>Bh</i></span>`},
+{sc:'Q',pcol:1,ov:'polyall',t:'La formule',x:`Pour toute pyramide&nbsp;:<span class=big><i>V</i> = ${F} × <i>B</i> × <i>h</i></span>Avec beaucoup de côtés, la base ressemble à un disque : c'est aussi la formule du volume d'un cône, ${F}&nbsp;π<i>r</i>²<i>h</i>.`}
 ].map(s=>Object.assign({},D0,s));
 const N=ST.length,TR=1300;
 const plain=s=>s.replace(/<[^>]+>/g,'');
@@ -278,7 +217,7 @@ function render(st,alpha,ovs){
   }
   for(const l of o.labs){if(l.a<=.01)continue;const q=P2(l.p),c=P2(l.an);let dx=q[0]-c[0],dy=q[1]-c[1];const m=Math.hypot(dx,dy)||1;label(q[0]+dx/m*15,q[1]+dy/m*15,l.s,C.ink,l.a*alpha,'center')}
 }
-function label(x,y,s,c,a,al,sz=17){ctx.font=`italic 600 ${sz}px Literata, Georgia, serif`;ctx.textAlign=al;ctx.textBaseline='middle';ctx.lineWidth=4;ctx.strokeStyle=rgba(C.bg,a);ctx.strokeText(s,x,y);ctx.fillStyle=rgba(c,a);ctx.fillText(s,x,y)}
+function label(x,y,s,c,a,al,sz=17){ctx.font=`italic 600 ${sz}px "STIX Two Text",Georgia,serif`;ctx.textAlign=al;ctx.textBaseline='middle';ctx.lineWidth=4;ctx.strokeStyle=rgba(C.bg,a);ctx.strokeText(s,x,y);ctx.fillStyle=rgba(c,a);ctx.fillText(s,x,y)}
 
 /* ---------- top view editor ---------- */
 const tp=$('#top'),tx=tp.getContext('2d');let TW=0,handles=[],drag=null;
@@ -290,7 +229,7 @@ function drawTop(sc){
   if(!TW)return;tx.clearRect(0,0,TW,TW);handles=[];
   tx.strokeStyle=rgba(C.rule,1);tx.lineWidth=1;
   for(let i=-4;i<=4;i++){const a=TX([i,-4.5]),b=TX([i,4.5]),c=TX([-4.5,i]),d=TX([4.5,i]);tx.beginPath();tx.moveTo(...a);tx.lineTo(...b);tx.moveTo(...c);tx.lineTo(...d);tx.stroke()}
-  const hd=(p,s,fill,id)=>{const q=TX(p);tx.beginPath();tx.arc(q[0],q[1],7,0,7);tx.fillStyle=fill?rgba(C.ink,1):rgba(C.bg,1);tx.fill();tx.lineWidth=2;tx.strokeStyle=rgba(C.ink,1);tx.stroke();tx.font='italic 600 15px Literata, Georgia, serif';tx.textAlign='left';tx.textBaseline='middle';tx.fillStyle=rgba(C.ink,1);tx.fillText(s,q[0]+10,q[1]-10);handles.push({q,id})};
+  const hd=(p,s,fill,id)=>{const q=TX(p);tx.beginPath();tx.arc(q[0],q[1],7,0,7);tx.fillStyle=fill?rgba(C.ink,1):rgba(C.bg,1);tx.fill();tx.lineWidth=2;tx.strokeStyle=rgba(C.ink,1);tx.stroke();tx.font='italic 600 15px "STIX Two Text",Georgia,serif';tx.textAlign='left';tx.textBaseline='middle';tx.fillStyle=rgba(C.ink,1);tx.fillText(s,q[0]+10,q[1]-10);handles.push({q,id})};
   if(sc==='P'){
     const t=[G.t[0]+curW[0],G.t[1]+curW[1]],top=G.tri.map(p=>[p[0]+t[0],p[1]+t[1]]);
     tx.beginPath();G.tri.forEach((p,i)=>{const q=TX(p);i?tx.lineTo(...q):tx.moveTo(...q)});tx.closePath();tx.fillStyle=rgba(C.c1,.15);tx.fill();
@@ -336,21 +275,21 @@ function nums(sc){
 }
 
 /* ---------- controls ---------- */
-let cur=0,prev=0,tStart=performance.now(),playing=!reduce,lastSc='';
-const dots=$('#dots');dots.innerHTML=ST.map((s,i)=>`<button aria-label="Étape ${i+1} : ${s.t}" data-i=${i}></button>`).join('');
+let cur=0,prev=0,tStart=performance.now(),playing=false,lastSc='';
+const dots=$('#dots');dots.innerHTML=ST.map((s,i)=>`<button aria-label="Étape ${i+1} : ${s.t}" data-i=${i}>${i+1}</button>`).join('');
 dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b){playing=false;go(+b.dataset.i)}});
 function go(i){if(i<0||i>=N)return;prev=cur;cur=i;tStart=performance.now();caption()}
 function caption(){const s=ST[cur];$('#cnt').textContent=`Étape ${cur+1} sur ${N}`;$('#ttl').textContent=s.t;$('#txt').innerHTML=s.x;
-  [...dots.children].forEach((b,i)=>{b.classList.toggle('on',i===cur);b.classList.toggle('done',i<cur);b.toggleAttribute('aria-current',i===cur)});
+  [...dots.children].forEach((b,i)=>{b.classList.toggle('on',i===cur);b.classList.toggle('done',i<cur);i===cur?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});
   if(s.sc!==lastSc){lastSc=s.sc;const P=s.sc==='P';$('#nw').hidden=P;$('#straight').textContent=P?'Prisme droit':'Sommet au-dessus du centre';
     $('#edn').innerHTML=P?'Vue de dessus : déplacez les sommets de la base et le sommet <i>D</i>.':'Vue de dessus : déplacez les sommets de la base et le sommet <i>S</i>.'}
   btn()}
-function btn(){$('#play').textContent=playing?'Pause':(cur===N-1?'Rejouer':'Lecture')}
+function btn(){$('#prev').disabled=cur===0;$('#next').disabled=cur===N-1;$('#play').textContent=playing?'Pause':(cur===N-1?'Rejouer':'Lecture auto')}
 $('#play').addEventListener('click',()=>{if(!playing&&cur===N-1){playing=true;go(0);return}playing=!playing;if(playing)tStart=performance.now()-TR;btn()});
 $('#prev').addEventListener('click',()=>{playing=false;go(cur-1);btn()});
 $('#next').addEventListener('click',()=>{playing=false;go(cur+1);btn()});
-document.addEventListener('keydown',e=>{if(e.target.matches('input,button'))return;if(e.key==='ArrowRight'){playing=false;go(cur+1);btn()}else if(e.key==='ArrowLeft'){playing=false;go(cur-1);btn()}else if(e.key===' '){e.preventDefault();$('#play').click()}});
-$('#fs').addEventListener('click',()=>{try{const p=document.fullscreenElement?document.exitFullscreen():$('#app').requestFullscreen();p&&p.catch&&p.catch(()=>{})}catch(err){}});
+document.addEventListener('keydown',e=>{if(e.target.matches('input')||(e.key===' '&&e.target.matches('button')))return;if(e.key==='ArrowRight'){playing=false;go(cur+1);btn()}else if(e.key==='ArrowLeft'){playing=false;go(cur-1);btn()}else if(e.key===' '){e.preventDefault();$('#play').click()}});
+$('#fs').addEventListener('click',()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p&&p.catch&&p.catch(()=>{})}catch(err){}});
 const hI=$('#h'),nI=$('#n');
 function syncIn(){hI.value=G.h;$('#ho').textContent=fmt(G.h);nI.value=G.poly.length;$('#no').textContent=G.poly.length}
 hI.addEventListener('input',()=>{G.h=+hI.value;syncIn()});
