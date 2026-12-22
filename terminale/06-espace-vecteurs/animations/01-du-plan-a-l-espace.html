@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Du plan à l'espace</title>
+<style>
+  :root{--red:#d62828;--green:#2f8f3a;--blue:#1d4ed8;--orange:#e07a00;--ink:#1c1c1c;--muted:#5b5b5b;--bg:#fafaf7;--card:#fff;--line:#d9d9d2}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:19px}
+  .wrap{display:flex;flex-direction:column;height:100%;padding:14px 22px 16px;gap:12px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  h1{font-size:1.3rem;margin:0}
+  .tabs{display:flex;gap:5px;background:#ecece6;padding:5px;border-radius:12px;flex-wrap:wrap}
+  .tabs:empty{display:none}
+  .tabs button{border:0;background:transparent;padding:8px 14px;border-radius:9px;font-size:.93rem;font-weight:600;color:var(--muted);cursor:pointer}
+  .tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  main{flex:1;display:flex;gap:20px;min-height:0}
+  .stage{flex:1.55;background:var(--card);border:1px solid var(--line);border-radius:14px;position:relative;min-height:320px;touch-action:none;cursor:grab;overflow:hidden}
+  .stage:active{cursor:grabbing}
+  .stage .hint{position:absolute;left:14px;bottom:10px;font-size:.78rem;color:var(--muted);pointer-events:none}
+  .readout{position:absolute;left:14px;top:12px;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:1.22rem;font-family:"Times New Roman",Times,serif;line-height:1.65;pointer-events:none}
+  .readout:empty{display:none}
+  .ctl{position:absolute;right:14px;bottom:10px;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:none;align-items:center;gap:10px;font-family:"Times New Roman",serif;font-size:1.15rem}
+  .ctl input{width:180px}
+  .ctl button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;cursor:pointer;font-size:.95rem}
+  svg{width:100%;height:100%;display:block;user-select:none}
+  .panel{flex:1;display:flex;flex-direction:column;gap:10px;min-width:300px;overflow-y:auto}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+  .def{font-size:.92rem;line-height:1.5;color:#333}
+  .steps{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .steps .lbl{font-size:.85rem;color:var(--muted);margin-right:4px}
+  .steps button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:#fff;font-weight:700;color:var(--muted);cursor:pointer}
+  .steps button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  h2{font-size:1.13rem;margin:0 0 8px}
+  .txt{line-height:1.55;margin:0}
+  .key{margin-top:12px;padding:10px 12px;border-radius:10px;background:#eef3fb;border-left:4px solid var(--blue);font-size:.95rem;line-height:1.5}
+  .key:empty{display:none}
+  .nav{display:flex;gap:8px;flex-wrap:wrap}
+  .nav button{flex:1;min-width:110px;padding:11px 12px;font-size:.95rem;border-radius:10px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:600}
+  .nav button.main{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .nav button:disabled{opacity:.35;cursor:default}
+  .tools{display:flex;gap:8px;flex-wrap:wrap}
+  .tools button{padding:7px 11px;font-size:.84rem;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
+  .m{font-family:"Times New Roman",Times,serif;font-style:italic;font-size:1.06em}
+  .v{font-family:"Times New Roman",Times,serif;font-style:italic;position:relative;display:inline-block;padding:0 .08em;line-height:1;white-space:nowrap;font-size:1.06em}
+  .v::before{content:"";position:absolute;left:.05em;right:.12em;top:-.18em;border-top:.07em solid currentColor}
+  .v::after{content:"";position:absolute;right:-.02em;top:-.3em;border-left:.28em solid currentColor;border-top:.14em solid transparent;border-bottom:.14em solid transparent}
+  .r{color:var(--red)} .g{color:var(--green)} .b{color:var(--blue)} .o{color:var(--orange)}
+  .n{font-style:normal;font-weight:700}
+  .bad{color:#b42318;font-weight:700} .good{color:#2f7d32;font-weight:700}
+  @media (max-width:900px){main{flex-direction:column}.stage{flex:none;height:52vh}.panel{min-width:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Du plan à l'espace</h1>
+    <div class="tabs" id="tabs"></div>
+  </header>
+  <main>
+    <div class="stage" id="stage">
+      <svg id="svg" viewBox="0 0 640 540" preserveAspectRatio="xMidYMid meet"></svg>
+      <div class="readout" id="readout"></div>
+      <div class="ctl" id="ctl"><span class="m">k</span> = <b id="kval">0</b><input type="range" id="kin" min="-2" max="3" step="0.01" value="1"><button id="kplay">▶</button></div>
+      <div class="hint">Glisser pour faire tourner · ← → pour avancer</div>
+    </div>
+    <div class="panel">
+      <div class="card def" id="def"></div>
+      <div class="card"><div class="steps" id="steps"></div></div>
+      <div class="card">
+        <h2 id="title"></h2>
+        <p class="txt" id="text"></p>
+        <div class="key" id="key"></div>
+      </div>
+      <div class="nav">
+        <button id="prev">← Précédent</button>
+        <button id="next" class="main">Suivant →</button>
+      </div>
+      <div class="tools">
+        <button id="resetView">Revenir à la vue de l'étape</button>
+        <button id="spin">Faire tourner</button>
+        <button id="fs">Plein écran</button>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+// ===================== outils communs =====================
+const deg=Math.PI/180;
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]], sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+const mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k], dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const lerp3=(a,b,t)=>add(a,mul(sub(b,a),t)), norm=a=>Math.hypot(a[0],a[1],a[2]);
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const COL={red:'#d62828',green:'#2f8f3a',blue:'#1d4ed8',orange:'#e07a00',ink:'#1c1c1c',gray:'#9a9a9a',purple:'#7b2cbf',plane:'#5f9e2f'};
+const m=s=>'<span class="m">'+s+'</span>';
+const v=(s,c)=>'<span class="v '+(c||'')+'">'+s+'</span>';
+function fmt(x,dec){ // nombres à la française : ½, ¼, entiers, sinon décimal
+  if(!isFinite(x)) return '?';
+  const s=x<-1e-9?'−':''; const a=Math.abs(x);
+  if(Math.abs(a-Math.round(a))<0.005) return s+Math.round(a);
+  let t=a.toFixed(dec==null?2:dec); if(t.indexOf('.')>=0) t=t.replace(/0+$/,'').replace(/\.$/,'');
+  return (t==='0'?'':s)+t.replace('.',',');
+}
+const N=(x,c,dec)=>'<span class="n '+(c||'')+'">'+fmt(x,dec)+'</span>';
+const PL=(x,c,dec)=>(x<-1e-9?' − ':' + ')+N(Math.abs(x),c,dec);   // « + 3 » ou « − 3 »
+const par=(x,c,dec)=>x<-1e-9?'('+N(x,c,dec)+')':N(x,c,dec);         // nombre négatif entre parenthèses
+
+// ---------- caméra ----------
+const cam={theta:25,phi:20};
+let E,R,U;
+function setCam(){const th=cam.theta*deg,ph=cam.phi*deg;
+  E=[Math.cos(ph)*Math.cos(th),Math.cos(ph)*Math.sin(th),Math.sin(ph)];
+  R=[-Math.sin(th),Math.cos(th),0];
+  U=[-Math.sin(ph)*Math.cos(th),-Math.sin(ph)*Math.sin(th),Math.cos(ph)];}
+const W=640,Hh=540; let CX=W/2,CY=Hh/2,SC=80,CEN=[1,1,1];
+const proj=p=>{const q=sub(p,CEN);return [CX+SC*dot(q,R),CY-SC*dot(q,U)];};
+const f=x=>x.toFixed(1);
+
+// ---------- primitives SVG ----------
+function seg(A,B,color,w,op,dash){ if(op<0.01) return ''; const a=proj(A),b=proj(B);
+  return '<line x1="'+f(a[0])+'" y1="'+f(a[1])+'" x2="'+f(b[0])+'" y2="'+f(b[1])+'" stroke="'+color+'" stroke-width="'+w+'" opacity="'+f(op)+'" stroke-linecap="round"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>'; }
+function arrow(A,B,color,w,op,dash){
+  if(op<0.01) return '';
+  const a=proj(A),b=proj(B),dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy); if(L<3) return '';
+  const ux=dx/L,uy=dy/L,nx=-uy,ny=ux,hl=Math.min(15,L*.45),hw=hl*.45;
+  return '<g opacity="'+f(op)+'"><line x1="'+f(a[0])+'" y1="'+f(a[1])+'" x2="'+f(b[0]-ux*hl*.8)+'" y2="'+f(b[1]-uy*hl*.8)+'" stroke="'+color+'" stroke-width="'+w+'" stroke-linecap="round"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/><polygon points="'+f(b[0])+','+f(b[1])+' '+f(b[0]-ux*hl+nx*hw)+','+f(b[1]-uy*hl+ny*hw)+' '+f(b[0]-ux*hl-nx*hw)+','+f(b[1]-uy*hl-ny*hw)+'" fill="'+color+'"/></g>';
+}
+function dotP(p,r,color,op){ if(op!=null&&op<0.01) return ''; const a=proj(p); return '<circle cx="'+f(a[0])+'" cy="'+f(a[1])+'" r="'+r+'" fill="'+color+'" opacity="'+f(op==null?1:op)+'" stroke="#fff" stroke-width="1.5"/>'; }
+function lab(p,html,dx,dy,color,op,size,italic,anchor){ if(op!=null&&op<0.01) return ''; const a=proj(p);
+  return '<text x="'+f(a[0]+(dx||0))+'" y="'+f(a[1]+(dy||0))+'" fill="'+(color||COL.ink)+'" opacity="'+f(op==null?1:op)+'" font-size="'+(size||20)+'" font-family="'+(italic===false?'Helvetica Neue,Arial,sans-serif':'Times New Roman,serif')+'"'+(italic===false?' font-weight="700"':' font-style="italic"')+' text-anchor="'+(anchor||'middle')+'" stroke="#fff" stroke-width="5" paint-order="stroke">'+html+'</text>'; }
+// étiquette de vecteur : lettres surmontées d'une flèche
+function vlab(A,B,letters,color,op,t,side,pre){
+  if(op<0.01||!letters) return '';
+  const a=proj(A),b=proj(B),dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1; t=t==null?.5:t;
+  let nx=-dy/L,ny=dx/L; if((side||1)*ny>0){nx=-nx;ny=-ny;}
+  const x=a[0]+dx*t+nx*20, y=a[1]+dy*t+ny*20+8, w=letters.length*6.5+3;
+  const pr=pre?'<text x="'+f(x-w-4)+'" y="'+f(y)+'" font-family="Times New Roman,serif" font-size="20" fill="'+color+'" text-anchor="end" stroke="#fff" stroke-width="5" paint-order="stroke">'+pre+'</text>':'';
+  return '<g opacity="'+f(op)+'">'+pr+'<text x="'+f(x)+'" y="'+f(y)+'" font-family="Times New Roman,serif" font-style="italic" font-size="22" fill="'+color+'" text-anchor="middle" stroke="#fff" stroke-width="5" paint-order="stroke">'+letters+'</text><line x1="'+f(x-w)+'" y1="'+f(y-19)+'" x2="'+f(x+w-3)+'" y2="'+f(y-19)+'" stroke="'+color+'" stroke-width="1.5"/><polygon points="'+f(x+w+2)+','+f(y-19)+' '+f(x+w-4)+','+f(y-22)+' '+f(x+w-4)+','+f(y-16)+'" fill="'+color+'"/></g>';
+}
+// repère : axes gradués
+function axes(op,len,neg,names){
+  if(op<0.01) return ''; len=len||[3.5,3.5,3]; neg=neg==null?0.8:neg; names=names||['x','y','z']; let s='';
+  const ax=[[1,0,0],[0,1,0],[0,0,1]];
+  for(let k=0;k<3;k++){
+    const A=mul(ax[k],-neg), B=mul(ax[k],len[k]);
+    s+=seg(A,B,'#555',1.4,op);
+    for(let t=1;t<len[k];t++){ s+=dotP(mul(ax[k],t),2.2,'#555',op); }
+    s+=lab(B,names[k],k===0?-12:12,k===2?-8:16,'#333',op,22);
+  }
+  return s;
+}
+// cercle 3D (centre, deux vecteurs orthonormés, rayon)
+function circle3(C,e1,e2,r,color,w,op,dash,hideBack,center){
+  if(op<0.01) return ''; const n=72; let s='';
+  for(let i=0;i<n;i++){const a1=i/n*2*Math.PI,a2=(i+1)/n*2*Math.PI;
+    const P1=add(C,add(mul(e1,r*Math.cos(a1)),mul(e2,r*Math.sin(a1)))), P2=add(C,add(mul(e1,r*Math.cos(a2)),mul(e2,r*Math.sin(a2))));
+    let back=false; if(hideBack){ const mid=lerp3(P1,P2,.5); back=dot(sub(mid,center),E)<0; }
+    s+=seg(P1,P2,color,w,op*(back?0.55:1),back?'4 5':dash);}
+  return s;
+}
+
+// ===================== page =====================
+// ---------- Du plan à l'espace ----------
+SC=78; CEN=[0,0,0.7]; CY=Hh/2+10;
+const VIEW0={theta:-62,phi:24}, VTOP={theta:-90,phi:89};
+const DEF='<b>Du plan à l\'espace.</b> En géométrie plane, tout se passe sur une seule « feuille » : le plan. En géométrie dans l\'espace, il y a une <b>infinité de plans</b>, et dans chacun d\'eux, on retrouve toute la géométrie plane.';
+const BASE={sheet:1,shapes:1,words:0,S:0,pyr:0,stack:0,others:0,pencil:0,tilt:0,cube:0,face:0,faceExt:1,cycle:0,diag:0,up:0};
+const STEPS=[
+ {title:'1. La géométrie plane',view:VTOP,p:{words:1},
+  text:'Jusqu\'ici, toute la géométrie se faisait sur une feuille : le <b>plan</b>.<br>On y trace des <b>points</b>, des <b>droites</b>, des <b>polygones</b>, des <b>cercles</b>…',
+  key:'Un plan est une surface plate et <b>infinie</b> : la feuille n\'en montre qu\'un morceau.'},
+ {title:'2. On regarde la feuille de côté',view:VIEW0,p:{words:1,up:1},
+  text:'Faisons pivoter la feuille : tous les objets restent dessus, à plat.<br>Mais une nouvelle direction apparaît : la <b>hauteur</b>. Bienvenue dans l\'espace !'},
+ {title:'3. Un point hors du plan',view:VIEW0,p:{S:1,pyr:1},
+  text:'Dans l\'espace, un point peut se trouver <b>en dehors</b> du plan, comme le point '+m('S')+'.<br>En le reliant au triangle, on obtient un <b>solide</b> : une pyramide. Un solide ne tient pas dans un plan.'},
+ {title:'4. Une multitude de plans',view:{theta:-50,phi:20},p:{shapes:0.25,stack:1,others:1},
+  text:'Le plan de la feuille n\'est plus le seul : il existe une <b>infinité de plans</b> dans l\'espace.<br>Des plans horizontaux (au-dessus, en dessous), verticaux, inclinés…',
+  key:'Dans l\'espace, le plan devient un <b>objet</b> parmi d\'autres, comme les points et les droites.'},
+ {title:'5. Par une droite passent une infinité de plans',view:VIEW0,live:true,p:{shapes:0.25,pencil:1},
+  text:'La droite '+m('d')+' (en rouge) est contenue dans le plan de la feuille… mais aussi dans tous les plans qui tournent autour d\'elle, comme les pages d\'un livre autour de la reliure.'},
+ {title:'6. Dans chaque plan, la géométrie plane',view:{theta:-70,phi:18},p:{sheet:0.25,shapes:0.15,tilt:1},
+  text:'Prenons un plan incliné : on peut y tracer des points, des droites, un triangle, un cercle… exactement comme sur une feuille.',
+  key:'Tous les théorèmes de géométrie plane (Pythagore, Thalès…) restent vrais <b>dans chaque plan</b> de l\'espace.'},
+ {title:'7. Une face du cube définit un plan',view:VIEW0,live:true,grow:true,p:{sheet:0.12,shapes:0,cube:1,face:1,faceExt:1},
+  text:'La face '+m('ABFE')+' du cube est un carré. Ce carré est un morceau d\'un plan, qui se prolonge bien au-delà du cube : c\'est le plan '+m('(ABF)')+'.',
+  key:'Une face d\'un solide est une <b>partie</b> d\'un plan, qui, lui, est infini.'},
+ {title:'8. Chaque face, un plan',view:VIEW0,live:true,p:{sheet:0.12,shapes:0,cube:1,cycle:1},
+  text:'Chacune des six faces du cube définit ainsi un plan. Les faces opposées définissent des plans parallèles.'},
+ {title:'9. Trois points suffisent',view:VIEW0,p:{sheet:0.12,shapes:0,cube:1,diag:1},
+  text:'Un plan n\'est pas forcément celui d\'une face : par trois points non alignés, comme '+m('A')+', '+m('C')+' et '+m('G')+', passe un unique plan, noté '+m('(ACG)')+'. Il coupe le cube en diagonale.',
+  key:'Trois points non alignés définissent un plan : on le nomme par ces trois points.'}
+];
+// ---------- outils ----------
+function poly(pts,color,fill,stroke,w,dash){
+  if(fill<0.005&&stroke<0.005) return '';
+  const c=pts.map(proj).map(q=>f(q[0])+','+f(q[1])).join(' ');
+  return '<polygon points="'+c+'" fill="'+color+'" fill-opacity="'+f(fill)+'" stroke="'+color+'" stroke-opacity="'+f(stroke)+'" stroke-width="'+(w||1.6)+'" stroke-linejoin="round"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>';
+}
+const rect=(C,e1,e2,a,b)=>[add(add(C,mul(e1,-a)),mul(e2,-b)),add(add(C,mul(e1,a)),mul(e2,-b)),add(add(C,mul(e1,a)),mul(e2,b)),add(add(C,mul(e1,-a)),mul(e2,b))];
+// objets de géométrie plane dans le plan (C ; e1, e2)
+function shapes(C,e1,e2,op,words){
+  if(op<0.01) return ''; const P=(x,y)=>add(C,add(mul(e1,x),mul(e2,y))); let s='';
+  const T=[P(-0.2,-0.3),P(1.3,-0.7),P(0.6,0.5)];
+  s+=poly(T,COL.green,0.25*op,op,2.2);
+  s+=circle3(P(-1.05,-0.45),e1,e2,0.48,COL.blue,2.2,op);
+  s+=seg(P(-2.3,-1.4),P(2.3,0.2),COL.red,2.6,op);
+  s+=dotP(P(-1.3,0.75),5,COL.ink,op)+dotP(P(1.45,1.05),5,COL.ink,op);
+  s+=lab(P(-1.3,0.75),'A',-12,-8,COL.ink,op,20)+lab(P(1.45,1.05),'B',12,-8,COL.ink,op,20)+lab(P(2.25,0.15),'d',8,-10,COL.red,op,22);
+  if(words>0.01){ const w=op*words;
+    s+=lab(P(-1.3,0.75),'point',0,24,COL.ink,w,15,false)+lab(P(1.8,0.05),'droite',0,26,COL.red,w,15,false)+lab(P(0.55,-0.2),'polygone',0,4,COL.green,w,15,false)+lab(P(-1.05,-0.45),'cercle',0,5,COL.blue,w,15,false); }
+  return s;
+}
+// cube
+const s3=1.6, h=s3/2;
+const CB={A:[-h,-h,0],B:[h,-h,0],C:[h,h,0],D:[-h,h,0],E:[-h,-h,s3],F:[h,-h,s3],G:[h,h,s3],H:[-h,h,s3]};
+const FACES=[['A','B','F','E','(ABF)',[0,-1,0]],['B','C','G','F','(BCG)',[1,0,0]],['E','F','G','H','(EFG)',[0,0,1]],['A','D','H','E','(ADH)',[-1,0,0]],['D','C','G','H','(DCG)',[0,1,0]],['A','B','C','D','(ABC)',[0,0,-1]]];
+const FCOL=['#e07a00','#1d4ed8','#2f8f3a','#7b2cbf','#d62828','#0e7c86'];
+function cube(op){
+  if(op<0.01) return ''; let s='';
+  const ctr=[0,0,h], vis=FACES.map(F=>dot(F[5],E)>1e-6);
+  const ed=[['A','B'],['B','C'],['C','D'],['D','A'],['E','F'],['F','G'],['G','H'],['H','E'],['A','E'],['B','F'],['C','G'],['D','H']];
+  for(const [a,b] of ed){ let seen=false; FACES.forEach((F,i)=>{ if(F.slice(0,4).includes(a)&&F.slice(0,4).includes(b)&&vis[i]) seen=true; });
+    s+=seg(CB[a],CB[b],COL.ink,seen?2.2:1.4,op,seen?null:'3 6'); }
+  for(const k in CB){ const pp=CB[k], d=sub(pp,ctr); s+=dotP(pp,3,COL.ink,op); const q=proj(pp),c=proj(ctr),L=Math.hypot(q[0]-c[0],q[1]-c[1])||1;
+    s+='<text x="'+f(q[0]+(q[0]-c[0])/L*17)+'" y="'+f(q[1]+(q[1]-c[1])/L*17+7)+'" font-size="19" font-family="Helvetica Neue,Arial,sans-serif" fill="#1c1c1c" text-anchor="middle" opacity="'+f(op)+'" stroke="#fff" stroke-width="4" paint-order="stroke">'+k+'</text>'; }
+  return s;
+}
+function facePlane(i,ext,op,showName){
+  if(op<0.01) return ''; const F=FACES[i], P=F.slice(0,4).map(k=>CB[k]);
+  const c=mul(P.reduce((a,b)=>add(a,b),[0,0,0]),0.25);
+  const big=P.map(q=>add(c,mul(sub(q,c),ext)));
+  let s=poly(big,FCOL[i],0.16*op,0.75*op,1.6)+poly(P,FCOL[i],0.35*op,op,3);
+  if(showName) s+=lab(big[2],F[4],0,-10,FCOL[i],op,22);
+  return s;
+}
+function draw(p,st,T){
+  let s='';
+  const X=[1,0,0],Y=[0,1,0],Z=[0,0,1];
+  // la feuille (plan z = 0)
+  s+=poly(rect([0,0,0],X,Y,2.6,1.7),'#8a8a8a',0.10*p.sheet,0.8*p.sheet,1.6);
+  if(p.stack>0.01){ s+=poly(rect([0,0,1.2],X,Y,2.6,1.7),COL.blue,0.08*p.stack,0.6*p.stack,1.4)+poly(rect([0,0,-1],X,Y,2.6,1.7),COL.blue,0.08*p.stack,0.6*p.stack,1.4); }
+  if(p.others>0.01){
+    s+=poly(rect([0,1.2,0.6],X,Z,2.4,1.4),COL.purple,0.08*p.others,0.6*p.others,1.4);
+    const e2=[0,0.6,0.8]; s+=poly(rect([0,-0.6,0.9],X,e2,2.4,1.3),COL.orange,0.08*p.others,0.6*p.others,1.4);
+    const e3=[0.7,0,0.71]; s+=poly(rect([-0.6,0,0.6],Y,e3,1.6,1.4),COL.green,0.06*p.others,0.5*p.others,1.4);
+  }
+  // faisceau de plans autour de d
+  if(p.pencil>0.01){
+    const A=[-2.3,-1.4,0],B=[2.3,0.2,0],ud=mul(sub(B,A),1/norm(sub(B,A))),mid=lerp3(A,B,.5);
+    const nIn=[-ud[1],ud[0],0];
+    for(const a of [0,40,80,120,160]){ const w=add(mul(nIn,Math.cos(a*deg)),mul(Z,Math.sin(a*deg))); s+=poly(rect(add(mid,mul(w,0.9)),ud,w,2.4,0.9),COL.blue,0.03*p.pencil,0.25*p.pencil,1); }
+    const ang=(T*35)%180, w=add(mul(nIn,Math.cos(ang*deg)),mul(Z,Math.sin(ang*deg)));
+    s+=poly(rect(add(mid,mul(w,1.0)),ud,w,2.4,1.0),COL.blue,0.18*p.pencil,0.9*p.pencil,2);
+    s+=seg(add(A,mul(ud,-0.3)),add(B,mul(ud,0.3)),COL.red,4.5,p.pencil);
+  }
+  // plan incliné avec sa géométrie plane
+  if(p.tilt>0.01){
+    const e2=[0,Math.cos(42*deg),Math.sin(42*deg)], C=[0,0.2,1.3];
+    s+=poly(rect(C,X,e2,2.6,1.6),COL.purple,0.12*p.tilt,0.8*p.tilt,1.8);
+    s+=shapes(C,X,e2,p.tilt,0);
+  }
+  // objets de la feuille
+  s+=shapes([0,0,0],X,Y,p.shapes,p.words);
+  // flèche « hauteur »
+  if(p.up>0.01){ s+=arrow([2.2,1.3,0],[2.2,1.3,1.6],COL.ink,2.6,p.up)+lab([2.2,1.3,1.6],'hauteur',0,-10,COL.ink,p.up,16,false); }
+  // point S et pyramide
+  if(p.S>0.01){
+    const S=[0.57,-0.17,1.8], Tr=[[-0.2,-0.3,0],[1.3,-0.7,0],[0.6,0.5,0]];
+    s+=seg(S,[S[0],S[1],0],COL.gray,1.4,p.S,'4 5')+dotP([S[0],S[1],0],3,COL.gray,p.S);
+    for(const q of Tr) s+=seg(S,q,COL.green,2,p.pyr);
+    s+=poly([S,Tr[0],Tr[1]],COL.green,0.12*p.pyr,0,1)+poly([S,Tr[1],Tr[2]],COL.green,0.08*p.pyr,0,1);
+    s+=dotP(S,6,COL.ink,p.S)+lab(S,'S',14,-8,COL.ink,p.S,22);
+  }
+  // cube et plans de ses faces
+  if(p.cube>0.01){
+    if(p.face>0.01){ const g=st.grow?Math.max(0,Math.min(1,(T-1.4)/1.6)):0, ext=p.faceExt+2.2*(g<.5?2*g*g:1-Math.pow(-2*g+2,2)/2); s+=facePlane(0,ext,p.face,ext>1.5); }
+    if(p.cycle>0.01){ const per=2.6, i=Math.floor(T/per)%6, t=(T%per)/per, e=t<0.35?t/0.35:(t>0.85?(1-t)/0.15:1);
+      s+=facePlane(i,1+2*Math.min(1,e*1.2),p.cycle*Math.max(0.15,e),true); }
+    if(p.diag>0.01){ const P=['A','C','G','E'].map(k=>CB[k]), c=[0,0,h], big=P.map(q=>add(c,mul(sub(q,c),1.7)));
+      s+=poly(big,'#e07a00',0.14*p.diag,0.7*p.diag,1.6)+poly(P,'#e07a00',0.32*p.diag,p.diag,2.6)+lab(big[2],'(ACG)',0,-10,'#e07a00',p.diag,22);
+      for(const k of ['A','C','G']) s+=dotP(CB[k],7,'#e07a00',p.diag); }
+    s+=cube(p.cube);
+  }
+  return s;
+}
+const readout=null;
+
+
+// ===================== moteur d'étapes =====================
+let ti=0, si=0, p=JSON.parse(JSON.stringify(BASE)), tw=null, twCam=null, raf=null, stepT0=performance.now(), spin=false, playing=false, kVal=1, lastNow=performance.now();
+const DUR=1300, ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function lerpObj(a,b,t){ if(typeof a==='number') return a+(b-a)*t; if(Array.isArray(a)) return a.map((x,i)=>lerpObj(x,b[i],t)); const o={}; for(const k in a) o[k]=lerpObj(a[k],b===undefined||b[k]===undefined?a[k]:b[k],t); return o; }
+const mk=o=>{const r=JSON.parse(JSON.stringify(BASE)); for(const k in o) r[k]=o[k]; return r;};
+const TABS=[...new Set(STEPS.map(s=>s.tab||''))];
+const stepsOf=t=>STEPS.filter(s=>(s.tab||'')===TABS[t]);
+const cur=()=>stepsOf(ti)[si];
+const svg=document.getElementById('svg'), ro=document.getElementById('readout');
+const ctl=document.getElementById('ctl'), kin=document.getElementById('kin'), kv=document.getElementById('kval'), kplay=document.getElementById('kplay');
+
+function render(now){
+  setCam(); const st=cur(); const T=(now-stepT0)/1000;
+  if(playing){ kVal+= (now-lastNow)/1000*0.8; if(kVal>+kin.max){kVal=+kin.min;} kin.value=kVal; }
+  lastNow=now; kv.textContent=fmt(kVal,2);
+  svg.innerHTML=draw(p,st,T,kVal);
+  const r=readout?readout(p,st,T,kVal):''; if(ro.innerHTML!==r) ro.innerHTML=r;
+}
+function frame(){
+  raf=null; const now=performance.now(); let busy=false;
+  if(tw){const t=Math.min(1,(now-tw.t0)/DUR); p=lerpObj(tw.from,tw.to,ease(t)); if(t<1)busy=true; else tw=null;}
+  if(twCam){const t=Math.min(1,(now-twCam.t0)/DUR),e=ease(t); cam.theta=twCam.f.theta+(twCam.t.theta-twCam.f.theta)*e; cam.phi=twCam.f.phi+(twCam.t.phi-twCam.f.phi)*e; if(t<1)busy=true; else twCam=null;}
+  if(spin&&!twCam){ cam.theta+=0.25; busy=true; }
+  const st=cur(); if(st.live||playing) busy=true;
+  render(now); if(busy) raf=requestAnimationFrame(frame);
+}
+const kick=()=>{if(!raf)raf=requestAnimationFrame(frame);};
+function goView(view){ if(!view) return; const dt=((view.theta-cam.theta)%360+540)%360-180; twCam={f:{theta:cam.theta,phi:cam.phi},t:{theta:cam.theta+dt,phi:view.phi},t0:performance.now()}; kick(); }
+
+const tabsEl=document.getElementById('tabs'), stEl=document.getElementById('steps');
+if(TABS.length>1) TABS.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>goT(i,0);tabsEl.appendChild(b);});
+function goT(i,s){
+  ti=i; [...tabsEl.children].forEach((b,k)=>b.classList.toggle('on',k===ti));
+  stEl.innerHTML='<span class="lbl">Étapes</span>';
+  stepsOf(ti).forEach((st,k)=>{const b=document.createElement('button');b.textContent=k+1;b.onclick=()=>goS(k);stEl.appendChild(b);});
+  goS(s);
+}
+function goS(k){
+  const L=stepsOf(ti); si=Math.max(0,Math.min(L.length-1,k)); const st=L[si];
+  [...stEl.querySelectorAll('button')].forEach((b,j)=>b.classList.toggle('on',j===si));
+  document.getElementById('def').innerHTML=st.def||DEF;
+  document.getElementById('title').innerHTML=st.title;
+  document.getElementById('text').innerHTML=st.text;
+  document.getElementById('key').innerHTML=st.key||'';
+  const first=ti===0&&si===0, last=ti===TABS.length-1&&si===L.length-1;
+  document.getElementById('prev').disabled=first; document.getElementById('next').disabled=last;
+  document.getElementById('next').textContent=(si===L.length-1&&!last)?'Partie suivante →':'Suivant →';
+  ctl.style.display=st.slider?'flex':'none';
+  if(st.k!=null){ kVal=st.k; kin.value=kVal; }
+  playing=!!st.play; kplay.textContent=playing?'❚❚':'▶';
+  stepT0=performance.now();
+  tw={from:JSON.parse(JSON.stringify(p)),to:mk(st.p||{}),t0:performance.now()};
+  goView(st.view); kick();
+}
+function next(){const L=stepsOf(ti); if(si<L.length-1) goS(si+1); else if(ti<TABS.length-1) goT(ti+1,0);}
+function prev(){ if(si>0) goS(si-1); else if(ti>0) goT(ti-1,stepsOf(ti-1).length-1); }
+document.getElementById('next').onclick=next; document.getElementById('prev').onclick=prev;
+document.getElementById('resetView').onclick=()=>{spin=false;document.getElementById('spin').textContent='Faire tourner';goView(cur().view||VIEW0);};
+document.getElementById('spin').onclick=e=>{spin=!spin;e.target.textContent=spin?'Arrêter':'Faire tourner';kick();};
+document.getElementById('fs').onclick=()=>{try{if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else document.exitFullscreen().catch(()=>{});}catch(e){}};
+kin.oninput=()=>{kVal=+kin.value;playing=false;kplay.textContent='▶';kick();};
+kplay.onclick=()=>{playing=!playing;kplay.textContent=playing?'❚❚':'▶';lastNow=performance.now();kick();};
+document.addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT') return;
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();next();}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev();}});
+const stage=document.getElementById('stage'); let drag=null;
+stage.addEventListener('pointerdown',e=>{ if(e.target.closest('.ctl')) return; drag={x:e.clientX,y:e.clientY};twCam=null;try{stage.setPointerCapture(e.pointerId);}catch(_){}});
+stage.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag={x:e.clientX,y:e.clientY};cam.theta-=dx*0.45;cam.phi=Math.max(-88,Math.min(88,cam.phi+dy*0.4));if(!raf)render(performance.now());});
+const end=()=>{drag=null;};stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+cam.theta=VIEW0.theta; cam.phi=VIEW0.phi;
+goT(0,0);
+})();
+</script>
+</body>
+</html>

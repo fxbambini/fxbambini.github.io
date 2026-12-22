@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Positions relatives dans l'espace</title>
+<style>
+  :root{
+    --blue:#1d4ed8; --red:#d62828; --ink:#1c1c1c; --muted:#5b5b5b;
+    --bg:#fafaf7; --card:#fff; --line:#d9d9d2; --ok:#2f7d32; --no:#b42318;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:19px}
+  .wrap{display:flex;flex-direction:column;height:100%;padding:14px 22px 16px;gap:12px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  h1{font-size:1.35rem;margin:0}
+  .tabs{display:flex;gap:6px;background:#ecece6;padding:5px;border-radius:12px;flex-wrap:wrap}
+  .tabs button{border:0;background:transparent;padding:9px 16px;border-radius:9px;font-size:.95rem;
+    font-weight:600;color:var(--muted);cursor:pointer}
+  .tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  main{flex:1;display:flex;gap:20px;min-height:0}
+  .stage{flex:1.55;background:var(--card);border:1px solid var(--line);border-radius:14px;position:relative;
+    min-height:320px;touch-action:none;cursor:grab;overflow:hidden}
+  .stage:active{cursor:grabbing}
+  .stage .hint{position:absolute;left:14px;bottom:10px;font-size:.78rem;color:var(--muted);pointer-events:none}
+  svg{width:100%;height:100%;display:block;user-select:none}
+  .panel{flex:1;display:flex;flex-direction:column;gap:10px;min-width:290px;overflow-y:auto;padding-bottom:2px}
+  .m sub,.cal sub{font-style:normal}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .prop{font-size:.92rem;line-height:1.45;color:#333}
+  .prop b{color:var(--ink)}
+  .cases{display:flex;flex-direction:column;gap:7px}
+  .cases button{text-align:left;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:#fff;
+    font-size:.95rem;cursor:pointer;color:var(--ink);display:flex;gap:10px;align-items:center}
+  .cases button .n{width:26px;height:26px;border-radius:50%;background:#ecece6;display:inline-flex;
+    align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex:none}
+  .cases button.on{border-color:var(--ink)}
+  .cases button.on .n{background:var(--ink);color:#fff}
+  h2{font-size:1.15rem;margin:0 0 8px}
+  .txt{line-height:1.5;margin:0}
+  .badge{display:inline-block;margin-top:12px;padding:6px 12px;border-radius:999px;font-weight:700;font-size:.9rem}
+  .badge.ok{background:#e6f3e6;color:var(--ok)} .badge.no{background:#fdecea;color:var(--no)}
+  .nav{display:flex;gap:8px;flex-wrap:wrap}
+  .nav button{flex:1;min-width:96px;padding:10px 12px;font-size:.92rem;border-radius:10px;cursor:pointer;
+    border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:600}
+  .nav button.main{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .nav button.play.on{background:#2f7d32;color:#fff;border-color:#2f7d32}
+  .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .tools button,.tools label{padding:7px 11px;font-size:.84rem;border-radius:8px;border:1px solid var(--line);
+    background:#fff;color:var(--muted);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+  .m{font-family:"Times New Roman",Times,serif;font-style:italic;font-size:1.08em}
+  .b{color:var(--blue);font-weight:700} .r{color:var(--red);font-weight:700}
+  .cal{font-family:"STIX Two Math","Cambria Math","Latin Modern Math","Times New Roman",serif;font-style:normal}
+  .v{font-family:"Times New Roman",Times,serif;font-style:italic;font-weight:700;position:relative;display:inline-block;padding:0 .08em;line-height:1}
+  .v::before{content:"";position:absolute;left:.05em;right:.1em;top:-.2em;border-top:.075em solid currentColor}
+  .v::after{content:"";position:absolute;right:-.02em;top:-.33em;border-left:.3em solid currentColor;border-top:.15em solid transparent;border-bottom:.15em solid transparent}
+  @media (max-width:900px){
+    main{flex-direction:column} .stage{flex:none;height:52vh} .panel{min-width:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Positions relatives dans l'espace</h1>
+    <div class="tabs" id="tabs"></div>
+  </header>
+  <main>
+    <div class="stage" id="stage">
+      <svg id="svg" viewBox="0 0 640 520" preserveAspectRatio="xMidYMid meet"></svg>
+      <div class="hint">Glisser pour faire tourner · ← → pour changer de cas</div>
+    </div>
+    <div class="panel">
+      <div class="card prop" id="prop"></div>
+      <div class="cases" id="cases"></div>
+      <div class="card">
+        <h2 id="title"></h2>
+        <p class="txt" id="text"></p>
+        <span class="badge" id="badge"></span>
+      </div>
+      <div class="nav">
+        <button id="prev">← Précédent</button>
+        <button id="play" class="play">▶ Lecture auto</button>
+        <button id="next" class="main">Suivant →</button>
+      </div>
+      <div class="tools">
+        <label><input type="checkbox" id="vecs" checked> Vecteurs directeurs</label>
+        <button id="resetView">Vue initiale</button>
+        <button id="fs">Plein écran</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+(function(){
+const deg=Math.PI/180;
+const C={blue:'#1d4ed8',red:'#d62828',ink:'#1c1c1c',gray:'#7a7a7a',blueD:'#16379b',redD:'#9e1b1b'};
+const m=s=>'<span class="m">'+s+'</span>';
+const d1='<span class="m b">d<sub>1</sub></span>', d2='<span class="m r">d<sub>2</sub></span>';
+const dd='<span class="m b">d</span>', PP='<span class="m r">P</span>';
+const P1='<span class="cal b">𝒫<sub>1</sub></span>', P2='<span class="cal r">𝒫<sub>2</sub></span>';
+const vu='<span class="v" style="color:#1d4ed8">u</span>';
+
+// ---------- petits outils vectoriels ----------
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]], sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+const mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k], dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const norm=a=>Math.hypot(a[0],a[1],a[2]), unit=a=>mul(a,1/(norm(a)||1));
+const lerpAt=(A,B,t)=>add(A,mul(sub(B,A),t));
+function deepLerp(a,b,t){
+  if (typeof a==='number') return a+(b-a)*t;
+  if (Array.isArray(a)) return a.map((x,i)=>deepLerp(x,b[i],t));
+  const o={}; for(const k in a) o[k]=deepLerp(a[k],b[k],t); return o;
+}
+const clone=o=>JSON.parse(JSON.stringify(o));
+
+// ---------- caméra ----------
+const VIEW0={theta:-62,phi:24};
+const cam={theta:VIEW0.theta,phi:VIEW0.phi};
+let E,R,U; // direction caméra, droite écran, haut écran
+function setCam(){
+  const th=cam.theta*deg, ph=cam.phi*deg;
+  E=[Math.cos(ph)*Math.cos(th),Math.cos(ph)*Math.sin(th),Math.sin(ph)];
+  R=[-Math.sin(th),Math.cos(th),0];
+  U=[-Math.sin(ph)*Math.cos(th),-Math.sin(ph)*Math.sin(th),Math.cos(ph)];
+}
+const W=640,H=520,S=145,CX=W/2,CY=H/2+14;
+const proj=p=>[CX+S*dot(p,R), CY-S*dot(p,U)];
+const f=x=>x.toFixed(1);
+
+// ---------- occultation : un point est-il caché par un plan ? ----------
+function inPoly(pt,poly){
+  let sgn=0;
+  for(let i=0;i<poly.length;i++){
+    const a=poly[i],b=poly[(i+1)%poly.length];
+    const c=(b[0]-a[0])*(pt[1]-a[1])-(b[1]-a[1])*(pt[0]-a[0]);
+    if (Math.abs(c)<1e-9) continue;
+    const s=c>0?1:-1; if(!sgn) sgn=s; else if(s!==sgn) return false;
+  }
+  return true;
+}
+function hidden(p,planes,skip){
+  const X=dot(p,R),Y=dot(p,U),dp=dot(p,E);
+  for(let i=0;i<planes.length;i++){
+    const pl=planes[i]; if(i===skip||!pl.occ) continue;
+    const poly=pl.pts.map(q=>[dot(q,R),dot(q,U)]);
+    if(!inPoly([X,Y],poly)) continue;
+    const n=cross(sub(pl.pts[1],pl.pts[0]),sub(pl.pts[3],pl.pts[0]));
+    const nE=dot(n,E); if(Math.abs(nE)<1e-4*norm(n)) continue;
+    const t=(dot(n,pl.pts[0])-dot(n,add(mul(R,X),mul(U,Y))))/nE;
+    if(t>dp+0.012) return true;
+  }
+  return false;
+}
+// segment avec parties cachées en pointillés
+function seg(A,B,planes,skip,o){
+  const N=180; let s='', runs=[], cur=null;
+  for(let i=0;i<N;i++){
+    const a=lerpAt(A,B,i/N), b=lerpAt(A,B,(i+1)/N), h=hidden(lerpAt(A,B,(i+.5)/N),planes,skip);
+    if(!cur||cur.h!==h){ cur={h,pts:[a]}; runs.push(cur); }
+    cur.pts.push(b);
+  }
+  for(const r of runs){
+    const pts=r.pts.map(proj).map(q=>f(q[0])+','+f(q[1])).join(' ');
+    const dash = r.h ? '7 6' : (o.dash||'');
+    s+='<polyline points="'+pts+'" fill="none" stroke="'+o.color+'" stroke-width="'+(r.h?o.w*0.7:o.w)+'" stroke-linecap="round" stroke-opacity="'+(o.op*(r.h?0.85:1))+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>';
+  }
+  return s;
+}
+function arrow3(A,B,color,op,w){
+  const a=proj(A),b=proj(B); const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);
+  if(L<3||op<0.01) return '';
+  const ux=dx/L,uy=dy/L,nx=-uy,ny=ux,hl=Math.min(15,L*.45),hw=hl*.45;
+  return '<g opacity="'+f(op)+'"><line x1="'+f(a[0])+'" y1="'+f(a[1])+'" x2="'+f(b[0]-ux*hl*.8)+'" y2="'+f(b[1]-uy*hl*.8)+'" stroke="'+color+'" stroke-width="'+(w||3.2)+'" stroke-linecap="round"/>'+
+    '<polygon points="'+f(b[0])+','+f(b[1])+' '+f(b[0]-ux*hl+nx*hw)+','+f(b[1]-uy*hl+ny*hw)+' '+f(b[0]-ux*hl-nx*hw)+','+f(b[1]-uy*hl-ny*hw)+'" fill="'+color+'"/></g>';
+}
+function txt(p,html,color,op,dx,dy,size,family){
+  const q=proj(p);
+  return '<text x="'+f(q[0]+(dx||0))+'" y="'+f(q[1]+(dy||0))+'" fill="'+color+'" opacity="'+f(op)+'" font-size="'+(size||26)+'" font-family="'+(family||'Times New Roman,serif')+'" font-style="italic" text-anchor="middle" stroke="#fff" stroke-width="5" paint-order="stroke" font-weight="600">'+html+'</text>';
+}
+const sb=n=>'<tspan baseline-shift="sub" font-size="65%" font-style="normal">'+n+'</tspan>';
+function vecLabel(p,color,op,dx,dy){
+  const q=proj(p), x=q[0]+dx, y=q[1]+dy;
+  return '<g opacity="'+f(op)+'"><text x="'+f(x)+'" y="'+f(y)+'" fill="'+color+'" font-size="24" font-family="Times New Roman,serif" font-style="italic" font-weight="700" text-anchor="middle" stroke="#fff" stroke-width="5" paint-order="stroke">u</text>'+
+    '<line x1="'+f(x-7)+'" y1="'+f(y-19)+'" x2="'+f(x+5)+'" y2="'+f(y-19)+'" stroke="'+color+'" stroke-width="1.8"/>'+
+    '<polygon points="'+f(x+9)+','+f(y-19)+' '+f(x+3)+','+f(y-22.5)+' '+f(x+3)+','+f(y-15.5)+'" fill="'+color+'"/></g>';
+}
+function dotP(p,color,op,r){const q=proj(p);return '<circle cx="'+f(q[0])+'" cy="'+f(q[1])+'" r="'+(r||5)+'" fill="'+color+'" opacity="'+f(op)+'"/>';}
+function planeFill(pl){
+  const pts=pl.pts.map(proj).map(q=>f(q[0])+','+f(q[1])).join(' ');
+  return '<polygon points="'+pts+'" fill="'+pl.color+'" fill-opacity="'+f(pl.fill)+'" stroke="none"/>';
+}
+function planeEdges(pl,planes,idx){
+  let s=''; for(let i=0;i<4;i++) s+=seg(pl.pts[i],pl.pts[(i+1)%4],planes,idx,{color:pl.color,w:pl.w||2.4,op:pl.op==null?1:pl.op,dash:pl.dash});
+  return s;
+}
+function perp(A,B,k){const a=proj(A),b=proj(B);const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;let nx=-dy/L,ny=dx/L;if(ny>0){nx=-nx;ny=-ny;}return [nx*k,ny*k];}
+function lab(A,B,t,html,color,op,k){const o=perp(A,B,k||18);return txt(lerpAt(A,B,t),html,color,op,o[0],o[1]+8);}
+function rect(c,e1,e2){return [sub(sub(c,e1),e2),add(sub(c,e1),e2),add(add(c,e1),e2),sub(add(c,e1),e2)];}
+
+// =====================================================================
+// SCÈNE 1 : deux droites
+// =====================================================================
+const PL0=rect([0,0,0],[1.65,0,0],[0,1.15,0]); // plan horizontal de référence
+const S1={
+  name:'Deux droites', hash:'droites',
+  prop:'<b>Deux droites sont coplanaires si et seulement si elles sont parallèles ou sécantes.</b> Sinon, elles sont dites non coplanaires.',
+  cases:[
+    {label:'Sécantes', title:'Droites sécantes',
+     text:d1+' et '+d2+' ont un unique point commun. Elles sont contenues dans un même plan.',
+     badge:['ok','Coplanaires'],
+     p:{a1:[-1.5,-0.6,0],b1:[1.5,0.5,0],a2:[-0.5,1.0,0],b2:[0.9,-1.0,0],I:1,Ip:[0.187,0.019,0],K:0,Kp:[-0.6,0.5,0],conf:0}},
+    {label:'Strictement parallèles', title:'Droites strictement parallèles',
+     text:d1+' et '+d2+' ont la même direction et aucun point commun. Elles sont contenues dans un même plan.',
+     badge:['ok','Coplanaires'],
+     p:{a1:[-1.45,-0.95,0],b1:[0.7,1.0,0],a2:[-0.7,-0.95,0],b2:[1.45,1.0,0],I:0,Ip:[0.187,0.019,0],K:0,Kp:[-0.6,0.5,0],conf:0}},
+    {label:'Confondues', title:'Droites confondues',
+     text:d1+' et '+d2+' sont la même droite : elles sont parallèles (confondues), donc dans un même plan.',
+     badge:['ok','Coplanaires'],
+     p:{a1:[-1.1,-0.95,0],b1:[1.1,1.0,0],a2:[-1.1,-0.95,0],b2:[1.1,1.0,0],I:0,Ip:[0.187,0.019,0],K:0,Kp:[-0.6,0.5,0],conf:1}},
+    {label:'Non coplanaires', title:'Droites non coplanaires',
+     text:d1+' traverse le plan qui contient '+d2+' en un point qui n\'est pas sur '+d2+'. Aucun plan ne contient les deux droites : elles ne sont ni parallèles, ni sécantes.<br><i>Faites tourner la figure : sous certains angles, elles semblent se couper !</i>',
+     badge:['no','Non coplanaires'],
+     p:{a1:[-0.99,0.24,-1.3],b1:[-0.21,0.76,1.3],a2:[-1.3,-0.95,0],b2:[1.3,1.0,0],I:0,Ip:[0.187,0.019,0],K:1,Kp:[-0.6,0.5,0],conf:0}}
+  ],
+  build(p){
+    const planes=[{pts:PL0,color:'#555',fill:0.07,occ:true,w:1.6,op:0.9}];
+    let s=planeFill(planes[0])+planeEdges(planes[0],planes,0);
+    s+=seg(p.a2,p.b2,planes,-1,{color:C.red,w:3.4,op:1});
+    s+=seg(p.a1,p.b1,planes,-1,{color:C.blue,w:3.4,op:1,dash:p.conf>0.5?'10 10':''});
+    s+=dotP(p.Ip,C.ink,p.I,5.5)+dotP(p.Kp,C.blue,p.K,4.5);
+    // étiquettes
+    if(p.conf>0.5){
+      s+=lab(p.a1,p.b1,0.7,'d'+sb(1)+'<tspan fill="#1c1c1c"> = </tspan><tspan fill="'+C.red+'">d'+sb(2)+'</tspan>',C.blue,1,22);
+    } else {
+      s+=lab(p.a1,p.b1,0.86,'d'+sb(1),C.blue,1);
+      s+=lab(p.a2,p.b2,0.86,'d'+sb(2),C.red,1);
+    }
+    return s;
+  }
+};
+
+// =====================================================================
+// SCÈNE 2 : une droite et un plan
+// =====================================================================
+const S2={
+  name:'Droite et plan', hash:'droite-plan',
+  prop:'<b>Une droite est parallèle à un plan si et seulement si elle admet un vecteur directeur colinéaire à un vecteur directeur de ce plan.</b>',
+  cases:[
+    {label:'Sécante au plan', title:'Droite sécante au plan',
+     text:dd+' coupe le plan '+PP+' en un unique point. La partie de '+dd+' cachée par le plan est en pointillés.<br>Le vecteur directeur '+vu+' de '+dd+' « sort » du plan : ce n\'est pas un vecteur directeur de '+PP+'.',
+     badge:['no','Non parallèles'],
+     p:{a:[0.74,-0.83,-1.25],b:[-0.14,0.43,1.25],I:1,Ip:[0.3,-0.2,0],sh:0,ut:0.62}},
+    {label:'Incluse dans le plan', title:'Droite incluse dans le plan',
+     text:'Tous les points de '+dd+' sont dans '+PP+'. Son vecteur directeur '+vu+' est un vecteur directeur du plan.<br>C\'est un cas particulier de droite parallèle au plan.',
+     badge:['ok','Parallèles (droite incluse)'],
+     p:{a:[-1.45,-0.75,0],b:[1.35,0.9,0],I:0,Ip:[0.3,-0.2,0],sh:0,ut:0.55}},
+    {label:'Strictement parallèle', title:'Droite et plan strictement parallèles',
+     text:dd+' n\'a aucun point commun avec '+PP+'.<br>Son vecteur directeur '+vu+' dirige aussi la droite en pointillés tracée dans '+PP+' : c\'est un vecteur directeur du plan.',
+     badge:['ok','Strictement parallèles'],
+     p:{a:[-1.45,-0.75,0.95],b:[1.35,0.9,0.95],I:0,Ip:[0.3,-0.2,0],sh:1,ut:0.55}}
+  ],
+  build(p,showV){
+    const planes=[{pts:PL0,color:C.red,fill:0.10,occ:true,w:2.6}];
+    let s=planeFill(planes[0])+planeEdges(planes[0],planes,0);
+    // ombre de d dans le plan
+    const sa=[p.a[0],p.a[1],0], sbb=[p.b[0],p.b[1],0];
+    if(p.sh>0.01){
+      s+=seg(sa,sbb,planes,-1,{color:C.gray,w:2,op:p.sh,dash:'3 6'});
+      s+='<g opacity="'+f(p.sh*0.5)+'">'+seg(lerpAt(p.a,p.b,0.2),lerpAt(sa,sbb,0.2),[],-1,{color:C.gray,w:1.2,op:1,dash:'2 4'})+seg(lerpAt(p.a,p.b,0.85),lerpAt(sa,sbb,0.85),[],-1,{color:C.gray,w:1.2,op:1,dash:'2 4'})+'</g>';
+    }
+    s+=seg(p.a,p.b,planes,-1,{color:C.blue,w:3.4,op:1});
+    s+=dotP(p.Ip,C.ink,p.I,5.5);
+    if(showV){
+      const dir=mul(unit(sub(p.b,p.a)),0.75), o=lerpAt(p.a,p.b,p.ut);
+      const q=perp(o,add(o,dir),20);
+      s+=arrow3(o,add(o,dir),C.blueD,1,3.6)+vecLabel(add(o,mul(dir,0.5)),C.blueD,1,q[0],q[1]+8);
+      if(p.sh>0.01){ const o2=[o[0],o[1],0]; s+=arrow3(o2,add(o2,dir),C.blueD,p.sh*0.75,3.2)+vecLabel(add(o2,mul(dir,0.5)),C.blueD,p.sh*0.75,-q[0],-q[1]+12); }
+    }
+    s+=lab(p.a,p.b,0.93,'d',C.blue,1);
+    s+=txt([1.3,-0.85,0],'P',C.red,1,0,8,28);
+    return s;
+  }
+};
+
+// =====================================================================
+// SCÈNE 3 : deux plans
+// =====================================================================
+const X1=[1.65,0,0];
+const S3={
+  name:'Deux plans', hash:'plans',
+  prop:'<b>Deux plans sont parallèles si et seulement si ils admettent un même couple de vecteurs directeurs.</b>',
+  cases:[
+    {label:'Sécants', title:'Plans sécants selon une droite',
+     text:P1+' et '+P2+' ont en commun une droite <span class="m">d</span>.<br>Les flèches représentent un couple de vecteurs directeurs de chaque plan : ils ne sont pas les mêmes.',
+     badge:['no','Sécants selon une droite'],
+     p:{al:62,L:1.25,cz:0,conf:0}},
+    {label:'Strictement parallèles', title:'Plans strictement parallèles',
+     text:P1+' et '+P2+' n\'ont aucun point commun.<br>'+P2+' est obtenu en translatant '+P1+' : les deux plans ont le même couple de vecteurs directeurs.',
+     badge:['ok','Strictement parallèles'],
+     p:{al:0,L:1.15,cz:1.05,conf:0}},
+    {label:'Confondus', title:'Plans confondus',
+     text:P1+' et '+P2+' sont le même plan. Ils sont parallèles (confondus).',
+     badge:['ok','Confondus'],
+     p:{al:0,L:1.15,cz:0,conf:1}}
+  ],
+  build(p,showV){
+    const e2=[0,p.L*Math.cos(p.al*deg),p.L*Math.sin(p.al*deg)], c2=[0,0,p.cz];
+    const pl1={pts:PL0,color:C.blue,fill:0.10,occ:true,w:2.6};
+    const pl2={pts:rect(c2,X1,e2),color:C.red,fill:0.10,occ:true,w:2.6,dash:p.conf>0.5?'10 10':''};
+    const planes=[pl1,pl2];
+    // remplissages : le plus éloigné d'abord
+    const ctr=pl=>dot(pl.pts.reduce((a,b)=>add(a,b),[0,0,0]),E);
+    let s=[pl1,pl2].sort((a,b)=>ctr(a)-ctr(b)).map(planeFill).join('');
+    s+=planeEdges(pl1,planes,0)+planeEdges(pl2,planes,1);
+    // droite d'intersection
+    if(Math.abs(e2[2])>0.02){
+      const y0=-p.cz*e2[1]/e2[2];
+      const op=Math.max(0,Math.min(1,(1.05-Math.abs(y0))/0.3))*(1-p.conf);
+      if(op>0.01){
+        const A=[-2.2,y0,0],B=[2.2,y0,0];
+        s+=seg(A,B,planes,-1,{color:C.ink,w:3,op:op});
+        s+=txt([1.95,y0,0],'d',C.ink,op,0,-12);
+      }
+    }
+    if(showV){
+      const o1=[-1.65*0.8,-1.15*0.75,0];
+      s+=arrow3(o1,add(o1,[0.8,0,0]),C.blueD,1,3.4)+arrow3(o1,add(o1,[0,0.65,0]),C.blueD,1,3.4);
+      const o2=add(add(c2,mul(X1,-0.8)),mul(e2,-0.75)), ue=unit(e2);
+      s+=arrow3(o2,add(o2,[0.8,0,0]),C.redD,1,2.6)+arrow3(o2,add(o2,mul(ue,0.65)),C.redD,1,2.6);
+    }
+    // étiquettes des plans
+    const fam='STIX Two Math,Cambria Math,Latin Modern Math,Times New Roman,serif';
+    if(p.conf>0.5){
+      s+=txt([1.2,-0.8,0],'𝒫'+sb(1)+'<tspan fill="#1c1c1c"> = </tspan><tspan fill="'+C.red+'">𝒫'+sb(2)+'</tspan>',C.blue,1,0,8,26,fam);
+    } else {
+      s+=txt([1.25,-0.8,0],'𝒫'+sb(1),C.blue,1,0,8,26,fam);
+      s+=txt(add(add(c2,mul(X1,0.75)),mul(e2,0.7)),'𝒫'+sb(2),C.red,1,0,8,26,fam);
+    }
+    return s;
+  }
+};
+
+// =====================================================================
+// Interface
+// =====================================================================
+const SCENES=[S1,S2,S3];
+let si=0, ci=0, params=clone(S1.cases[0].p), tw=null, raf=null, play=null;
+const svg=document.getElementById('svg'), vecs=document.getElementById('vecs');
+const DUR=1500, ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+
+function draw(){ setCam(); svg.innerHTML=SCENES[si].build(params,vecs.checked); }
+function frame(){
+  raf=null; const now=performance.now(); let busy=false;
+  if(tw){ const t=Math.min(1,(now-tw.t0)/DUR); params=deepLerp(tw.from,tw.to,ease(t)); if(t<1)busy=true; else tw=null; }
+  if(twCam){ const t=Math.min(1,(now-twCam.t0)/1100), e=ease(t);
+    cam.theta=twCam.f.theta+(twCam.t.theta-twCam.f.theta)*e; cam.phi=twCam.f.phi+(twCam.t.phi-twCam.f.phi)*e;
+    if(t<1)busy=true; else twCam=null; }
+  draw(); if(busy) raf=requestAnimationFrame(frame);
+}
+const kick=()=>{ if(!raf) raf=requestAnimationFrame(frame); };
+let twCam=null;
+
+const elTabs=document.getElementById('tabs'), elCases=document.getElementById('cases');
+SCENES.forEach((sc,i)=>{ const b=document.createElement('button'); b.textContent=sc.name; b.onclick=()=>{location.hash=sc.hash;}; elTabs.appendChild(b); });
+
+function setScene(i){
+  si=i; ci=0; params=clone(SCENES[i].cases[0].p); tw=null; stopPlay();
+  [...elTabs.children].forEach((b,k)=>b.classList.toggle('on',k===i));
+  document.getElementById('prop').innerHTML=SCENES[i].prop;
+  elCases.innerHTML='';
+  SCENES[i].cases.forEach((c,k)=>{ const b=document.createElement('button');
+    b.innerHTML='<span class="n">'+(k+1)+'</span>'+c.label; b.onclick=()=>{stopPlay();goCase(k);}; elCases.appendChild(b); });
+  goCase(0,true);
+}
+function goCase(k,instant){
+  const cs=SCENES[si].cases; ci=(k+cs.length)%cs.length; const c=cs[ci];
+  document.getElementById('title').innerHTML=c.title;
+  document.getElementById('text').innerHTML=c.text;
+  const bd=document.getElementById('badge'); bd.className='badge '+c.badge[0]; bd.textContent=c.badge[1];
+  [...elCases.children].forEach((b,j)=>b.classList.toggle('on',j===ci));
+  if(instant){ params=clone(c.p); tw=null; draw(); }
+  else { tw={from:clone(params),to:clone(c.p),t0:performance.now()}; kick(); }
+}
+function stopPlay(){ if(play){clearInterval(play);play=null;} document.getElementById('play').classList.remove('on'); document.getElementById('play').textContent='▶ Lecture auto'; }
+document.getElementById('play').onclick=()=>{
+  if(play){stopPlay();return;}
+  const b=document.getElementById('play'); b.classList.add('on'); b.textContent='❚❚ Pause';
+  goCase(ci+1); play=setInterval(()=>goCase(ci+1),3800);
+};
+document.getElementById('prev').onclick=()=>{stopPlay();goCase(ci-1);};
+document.getElementById('next').onclick=()=>{stopPlay();goCase(ci+1);};
+document.getElementById('resetView').onclick=()=>{
+  let dt=((VIEW0.theta-cam.theta)%360+540)%360-180;
+  twCam={f:{theta:cam.theta,phi:cam.phi},t:{theta:cam.theta+dt,phi:VIEW0.phi},t0:performance.now()}; kick();
+};
+vecs.onchange=()=>draw();
+document.getElementById('fs').onclick=()=>{ try{ if(!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{}); else document.exitFullscreen().catch(()=>{}); }catch(e){} };
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT') return;
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();stopPlay();goCase(ci+1);}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();stopPlay();goCase(ci-1);}
+  if(e.key==='1'||e.key==='2'||e.key==='3') location.hash=SCENES[+e.key-1].hash;
+});
+// rotation
+const stage=document.getElementById('stage'); let drag=null;
+stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};twCam=null;try{stage.setPointerCapture(e.pointerId);}catch(_){}});
+stage.addEventListener('pointermove',e=>{ if(!drag)return; const dx=e.clientX-drag.x,dy=e.clientY-drag.y; drag={x:e.clientX,y:e.clientY};
+  cam.theta-=dx*0.45; cam.phi=Math.max(-85,Math.min(85,cam.phi+dy*0.4)); if(!raf) draw(); });
+const endDrag=()=>{drag=null;}; stage.addEventListener('pointerup',endDrag); stage.addEventListener('pointercancel',endDrag);
+
+function route(){ const h=location.hash.slice(1); const i=SCENES.findIndex(s=>s.hash===h); setScene(i<0?0:i); }
+window.addEventListener('hashchange',route);
+route();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Représentation paramétrique d'une droite</title>
+<style>
+  :root{--red:#d62828;--green:#2f8f3a;--blue:#1d4ed8;--orange:#e07a00;--ink:#1c1c1c;--muted:#5b5b5b;--bg:#fafaf7;--card:#fff;--line:#d9d9d2}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:19px}
+  .wrap{display:flex;flex-direction:column;height:100%;padding:14px 22px 16px;gap:12px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  h1{font-size:1.3rem;margin:0}
+  .tabs{display:flex;gap:5px;background:#ecece6;padding:5px;border-radius:12px;flex-wrap:wrap}
+  .tabs:empty{display:none}
+  .tabs button{border:0;background:transparent;padding:8px 14px;border-radius:9px;font-size:.93rem;font-weight:600;color:var(--muted);cursor:pointer}
+  .tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  main{flex:1;display:flex;gap:20px;min-height:0}
+  .stage{flex:1.55;background:var(--card);border:1px solid var(--line);border-radius:14px;position:relative;min-height:320px;touch-action:none;cursor:grab;overflow:hidden}
+  .stage:active{cursor:grabbing}
+  .stage .hint{position:absolute;left:14px;bottom:10px;font-size:.78rem;color:var(--muted);pointer-events:none}
+  .readout{position:absolute;left:14px;top:12px;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:1.22rem;font-family:"Times New Roman",Times,serif;line-height:1.65;pointer-events:none}
+  .readout:empty{display:none}
+  .ctl{position:absolute;right:14px;bottom:10px;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:none;align-items:center;gap:10px;font-family:"Times New Roman",serif;font-size:1.15rem}
+  .ctl input{width:180px}
+  .ctl button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;cursor:pointer;font-size:.95rem}
+  svg{width:100%;height:100%;display:block;user-select:none}
+  .panel{flex:1;display:flex;flex-direction:column;gap:10px;min-width:300px;overflow-y:auto}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+  .def{font-size:.92rem;line-height:1.5;color:#333}
+  .steps{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .steps .lbl{font-size:.85rem;color:var(--muted);margin-right:4px}
+  .steps button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:#fff;font-weight:700;color:var(--muted);cursor:pointer}
+  .steps button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  h2{font-size:1.13rem;margin:0 0 8px}
+  .txt{line-height:1.55;margin:0}
+  .key{margin-top:12px;padding:10px 12px;border-radius:10px;background:#eef3fb;border-left:4px solid var(--blue);font-size:.95rem;line-height:1.5}
+  .key:empty{display:none}
+  .nav{display:flex;gap:8px;flex-wrap:wrap}
+  .nav button{flex:1;min-width:110px;padding:11px 12px;font-size:.95rem;border-radius:10px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:600}
+  .nav button.main{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .nav button:disabled{opacity:.35;cursor:default}
+  .tools{display:flex;gap:8px;flex-wrap:wrap}
+  .tools button{padding:7px 11px;font-size:.84rem;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
+  .m{font-family:"Times New Roman",Times,serif;font-style:italic;font-size:1.06em}
+  .v{font-family:"Times New Roman",Times,serif;font-style:italic;position:relative;display:inline-block;padding:0 .08em;line-height:1;white-space:nowrap;font-size:1.06em}
+  .v::before{content:"";position:absolute;left:.05em;right:.12em;top:-.18em;border-top:.07em solid currentColor}
+  .v::after{content:"";position:absolute;right:-.02em;top:-.3em;border-left:.28em solid currentColor;border-top:.14em solid transparent;border-bottom:.14em solid transparent}
+  .r{color:var(--red)} .g{color:var(--green)} .b{color:var(--blue)} .o{color:var(--orange)}
+  .n{font-style:normal;font-weight:700}
+  .bad{color:#b42318;font-weight:700} .good{color:#2f7d32;font-weight:700}
+  @media (max-width:900px){main{flex-direction:column}.stage{flex:none;height:52vh}.panel{min-width:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Représentation paramétrique d'une droite</h1>
+    <div class="tabs" id="tabs"></div>
+  </header>
+  <main>
+    <div class="stage" id="stage">
+      <svg id="svg" viewBox="0 0 640 540" preserveAspectRatio="xMidYMid meet"></svg>
+      <div class="readout" id="readout"></div>
+      <div class="ctl" id="ctl"><span class="m">k</span> = <b id="kval">0</b><input type="range" id="kin" min="-2" max="3" step="0.01" value="1"><button id="kplay">▶</button></div>
+      <div class="hint">Glisser pour faire tourner · ← → pour avancer</div>
+    </div>
+    <div class="panel">
+      <div class="card def" id="def"></div>
+      <div class="card"><div class="steps" id="steps"></div></div>
+      <div class="card">
+        <h2 id="title"></h2>
+        <p class="txt" id="text"></p>
+        <div class="key" id="key"></div>
+      </div>
+      <div class="nav">
+        <button id="prev">← Précédent</button>
+        <button id="next" class="main">Suivant →</button>
+      </div>
+      <div class="tools">
+        <button id="resetView">Revenir à la vue de l'étape</button>
+        <button id="spin">Faire tourner</button>
+        <button id="fs">Plein écran</button>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+// ===================== outils communs =====================
+const deg=Math.PI/180;
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]], sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+const mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k], dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const lerp3=(a,b,t)=>add(a,mul(sub(b,a),t)), norm=a=>Math.hypot(a[0],a[1],a[2]);
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const COL={red:'#d62828',green:'#2f8f3a',blue:'#1d4ed8',orange:'#e07a00',ink:'#1c1c1c',gray:'#9a9a9a',purple:'#7b2cbf',plane:'#5f9e2f'};
+const m=s=>'<span class="m">'+s+'</span>';
+const v=(s,c)=>'<span class="v '+(c||'')+'">'+s+'</span>';
+function fmt(x,dec){ // nombres à la française : ½, ¼, entiers, sinon décimal
+  if(!isFinite(x)) return '?';
+  const s=x<-1e-9?'−':''; const a=Math.abs(x);
+  if(Math.abs(a-Math.round(a))<0.005) return s+Math.round(a);
+  let t=a.toFixed(dec==null?2:dec); if(t.indexOf('.')>=0) t=t.replace(/0+$/,'').replace(/\.$/,'');
+  return (t==='0'?'':s)+t.replace('.',',');
+}
+const N=(x,c,dec)=>'<span class="n '+(c||'')+'">'+fmt(x,dec)+'</span>';
+const PL=(x,c,dec)=>(x<-1e-9?' − ':' + ')+N(Math.abs(x),c,dec);   // « + 3 » ou « − 3 »
+const par=(x,c,dec)=>x<-1e-9?'('+N(x,c,dec)+')':N(x,c,dec);         // nombre négatif entre parenthèses
+
+// ---------- caméra ----------
+const cam={theta:25,phi:20};
+let E,R,U;
+function setCam(){const th=cam.theta*deg,ph=cam.phi*deg;
+  E=[Math.cos(ph)*Math.cos(th),Math.cos(ph)*Math.sin(th),Math.sin(ph)];
+  R=[-Math.sin(th),Math.cos(th),0];
+  U=[-Math.sin(ph)*Math.cos(th),-Math.sin(ph)*Math.sin(th),Math.cos(ph)];}
+const W=640,Hh=540; let CX=W/2,CY=Hh/2,SC=80,CEN=[1,1,1];
+const proj=p=>{const q=sub(p,CEN);return [CX+SC*dot(q,R),CY-SC*dot(q,U)];};
+const f=x=>x.toFixed(1);
+
+// ---------- primitives SVG ----------
+function seg(A,B,color,w,op,dash){ if(op<0.01) return ''; const a=proj(A),b=proj(B);
+  return '<line x1="'+f(a[0])+'" y1="'+f(a[1])+'" x2="'+f(b[0])+'" y2="'+f(b[1])+'" stroke="'+color+'" stroke-width="'+w+'" opacity="'+f(op)+'" stroke-linecap="round"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>'; }
+function arrow(A,B,color,w,op,dash){
+  if(op<0.01) return '';
+  const a=proj(A),b=proj(B),dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy); if(L<3) return '';
+  const ux=dx/L,uy=dy/L,nx=-uy,ny=ux,hl=Math.min(15,L*.45),hw=hl*.45;
+  return '<g opacity="'+f(op)+'"><line x1="'+f(a[0])+'" y1="'+f(a[1])+'" x2="'+f(b[0]-ux*hl*.8)+'" y2="'+f(b[1]-uy*hl*.8)+'" stroke="'+color+'" stroke-width="'+w+'" stroke-linecap="round"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/><polygon points="'+f(b[0])+','+f(b[1])+' '+f(b[0]-ux*hl+nx*hw)+','+f(b[1]-uy*hl+ny*hw)+' '+f(b[0]-ux*hl-nx*hw)+','+f(b[1]-uy*hl-ny*hw)+'" fill="'+color+'"/></g>';
+}
+function dotP(p,r,color,op){ if(op!=null&&op<0.01) return ''; const a=proj(p); return '<circle cx="'+f(a[0])+'" cy="'+f(a[1])+'" r="'+r+'" fill="'+color+'" opacity="'+f(op==null?1:op)+'" stroke="#fff" stroke-width="1.5"/>'; }
+function lab(p,html,dx,dy,color,op,size,italic,anchor){ if(op!=null&&op<0.01) return ''; const a=proj(p);
+  return '<text x="'+f(a[0]+(dx||0))+'" y="'+f(a[1]+(dy||0))+'" fill="'+(color||COL.ink)+'" opacity="'+f(op==null?1:op)+'" font-size="'+(size||20)+'" font-family="'+(italic===false?'Helvetica Neue,Arial,sans-serif':'Times New Roman,serif')+'"'+(italic===false?' font-weight="700"':' font-style="italic"')+' text-anchor="'+(anchor||'middle')+'" stroke="#fff" stroke-width="5" paint-order="stroke">'+html+'</text>'; }
+// étiquette de vecteur : lettres surmontées d'une flèche
+function vlab(A,B,letters,color,op,t,side,pre){
+  if(op<0.01||!letters) return '';
+  const a=proj(A),b=proj(B),dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1; t=t==null?.5:t;
+  let nx=-dy/L,ny=dx/L; if((side||1)*ny>0){nx=-nx;ny=-ny;}
+  const x=a[0]+dx*t+nx*20, y=a[1]+dy*t+ny*20+8, w=letters.length*6.5+3;
+  const pr=pre?'<text x="'+f(x-w-4)+'" y="'+f(y)+'" font-family="Times New Roman,serif" font-size="20" fill="'+color+'" text-anchor="end" stroke="#fff" stroke-width="5" paint-order="stroke">'+pre+'</text>':'';
+  return '<g opacity="'+f(op)+'">'+pr+'<text x="'+f(x)+'" y="'+f(y)+'" font-family="Times New Roman,serif" font-style="italic" font-size="22" fill="'+color+'" text-anchor="middle" stroke="#fff" stroke-width="5" paint-order="stroke">'+letters+'</text><line x1="'+f(x-w)+'" y1="'+f(y-19)+'" x2="'+f(x+w-3)+'" y2="'+f(y-19)+'" stroke="'+color+'" stroke-width="1.5"/><polygon points="'+f(x+w+2)+','+f(y-19)+' '+f(x+w-4)+','+f(y-22)+' '+f(x+w-4)+','+f(y-16)+'" fill="'+color+'"/></g>';
+}
+// repère : axes gradués
+function axes(op,len,neg,names){
+  if(op<0.01) return ''; len=len||[3.5,3.5,3]; neg=neg==null?0.8:neg; names=names||['x','y','z']; let s='';
+  const ax=[[1,0,0],[0,1,0],[0,0,1]];
+  for(let k=0;k<3;k++){
+    const A=mul(ax[k],-neg), B=mul(ax[k],len[k]);
+    s+=seg(A,B,'#555',1.4,op);
+    for(let t=1;t<len[k];t++){ s+=dotP(mul(ax[k],t),2.2,'#555',op); }
+    s+=lab(B,names[k],k===0?-12:12,k===2?-8:16,'#333',op,22);
+  }
+  return s;
+}
+// cercle 3D (centre, deux vecteurs orthonormés, rayon)
+function circle3(C,e1,e2,r,color,w,op,dash,hideBack,center){
+  if(op<0.01) return ''; const n=72; let s='';
+  for(let i=0;i<n;i++){const a1=i/n*2*Math.PI,a2=(i+1)/n*2*Math.PI;
+    const P1=add(C,add(mul(e1,r*Math.cos(a1)),mul(e2,r*Math.sin(a1)))), P2=add(C,add(mul(e1,r*Math.cos(a2)),mul(e2,r*Math.sin(a2))));
+    let back=false; if(hideBack){ const mid=lerp3(P1,P2,.5); back=dot(sub(mid,center),E)<0; }
+    s+=seg(P1,P2,color,w,op*(back?0.55:1),back?'4 5':dash);}
+  return s;
+}
+
+// ===================== page =====================
+// ---------- Représentation paramétrique d'une droite ----------
+SC=66; CEN=[1.3,1.8,1.3]; CY=Hh/2+10;
+const VIEW0={theta:25,phi:20};
+const A=[1,1,2], u=[1,1.5,-0.5], B=add(A,mul(u,2)), w2=mul(u,2);
+const DEF='<b>Définition (Représentation paramétrique d\'une droite).</b> La droite '+m('d')+' passe par '+m('A')+'('+m('x<sub>A</sub>')+' ; '+m('y<sub>A</sub>')+' ; '+m('z<sub>A</sub>')+') et a pour vecteur directeur '+v('u','o')+'('+m('a')+' ; '+m('b')+' ; '+m('c')+'). On dit que<br>'+
+ '<span class="m">x = x<sub>A</sub> + ka</span>, <span class="m">y = y<sub>A</sub> + kb</span>, <span class="m">z = z<sub>A</sub> + kc</span>, où '+m('k')+' ∈ ℝ, est une représentation paramétrique de '+m('d')+'.';
+document.getElementById('kin').min=-1.8; document.getElementById('kin').max=2.4;
+const BASE={ax:1,aOp:0,uOp:0,pts:0,line:0,mOp:0,alt:0};
+const STEPS=[
+ {title:'1. Un point et une direction',view:VIEW0,p:{aOp:1,uOp:1},
+  text:'La droite '+m('d')+' passe par le point '+m('A')+'(1 ; 1 ; 2) et a pour vecteur directeur '+v('u','o')+'(1 ; 1,5 ; −0,5).'},
+ {title:'2. Quelques points de la droite',view:VIEW0,p:{aOp:1,uOp:1,pts:1},
+  text:'En partant de '+m('A')+' et en ajoutant '+m('k')+' fois '+v('u','o')+', on obtient des points de '+m('d')+' : pour '+m('k')+' = 1, 2, −1…<br>On a '+v('AM')+' = '+m('k')+' '+v('u','o')+'.'},
+ {title:'3. Le paramètre k',view:VIEW0,slider:true,k:1,p:{aOp:1,uOp:1,mOp:1,line:0.3},
+  text:'Faites varier '+m('k')+' avec le curseur. Les coordonnées de '+m('M')+' se calculent avec les trois formules :<br>'+m('x')+' = 1 + '+m('k')+' × 1, '+m('y')+' = 1 + '+m('k')+' × 1,5, '+m('z')+' = 2 + '+m('k')+' × (−0,5).'},
+ {title:'4. Toute la droite',view:VIEW0,slider:true,play:true,k:-1.8,p:{aOp:1,uOp:1,mOp:1,line:1},
+  text:'Quand '+m('k')+' parcourt ℝ, le point '+m('M')+' parcourt toute la droite '+m('d')+'.',
+  key:'À chaque réel '+m('k')+' correspond un point de '+m('d')+', et chaque point de '+m('d')+' est obtenu pour une valeur de '+m('k')+'.'},
+ {title:'5. Pas une seule représentation',view:VIEW0,p:{aOp:1,uOp:1,line:1,alt:1},
+  text:'On peut aussi décrire '+m('d')+' avec un autre point, '+m('B')+'(3 ; 4 ; 1), et un autre vecteur directeur, <span class="v" style="color:#7b2cbf">w</span> = 2'+v('u','o')+'(2 ; 3 ; −1).',
+  key:'Une droite admet une <b>infinité</b> de représentations paramétriques : on peut changer de point et de vecteur directeur.'}
+];
+function draw(p,st,T,k){
+  let s=axes(p.ax,[3.6,4,3],1.3);
+  if(p.line>0.01) s+=seg(add(A,mul(u,-1.9)),add(A,mul(u,2.6)),COL.ink,2.4,p.line)+lab(add(A,mul(u,2.6)),'d',14,-6,COL.ink,p.line,24);
+  if(p.pts>0.01){ for(const kk of [-1,1,2]){ const P=add(A,mul(u,kk)); s+=arrow(A,P,COL.orange,2.2,p.pts*0.7,kk===1?null:'6 5')+dotP(P,5,COL.ink,p.pts)+lab(P,'k = '+fmt(kk),0,-14,COL.ink,p.pts,18,true); } }
+  if(p.mOp>0.01){ const M=add(A,mul(u,k)); s+=arrow(A,M,COL.orange,3.2,p.mOp*0.9)+dotP(M,7,COL.orange,p.mOp)+lab(M,'M',14,-12,COL.orange,p.mOp,23);
+    s+=seg(M,[M[0],M[1],0],'#666',1.2,p.mOp*0.7,'4 5'); }
+  if(p.alt>0.01){ s+=arrow(B,add(B,w2),COL.purple,4,p.alt)+dotP(B,6,COL.purple,p.alt)+lab(B,'B',-14,-10,COL.purple,p.alt,22)+vlab(B,add(B,w2),'w',COL.purple,p.alt,0.6,1); }
+  s+=arrow(A,add(A,u),COL.orange,4.2,p.uOp)+vlab(A,add(A,u),'u',COL.orange,p.uOp,0.55,1);
+  s+=dotP(A,6,COL.ink,p.aOp)+lab(A,'A',4,26,COL.ink,p.aOp,22);
+  s+=dotP([0,0,0],4,COL.ink)+lab([0,0,0],'O',-14,-8,COL.ink,1,20);
+  return s;
+}
+function sys(rows){ // accolade + 3 lignes
+  return '<table style="border-collapse:collapse"><tr><td rowspan="3" style="font-size:3.6em;line-height:1;padding-right:6px;font-weight:200">{</td><td>'+rows[0]+'</td></tr><tr><td>'+rows[1]+'</td></tr><tr><td>'+rows[2]+'</td></tr></table>';
+}
+function readout(p,st,T,k){
+  if(p.alt>0.5) return sys([m('x')+' = 3 + '+m('k')+'′ × 2',m('y')+' = 4 + '+m('k')+'′ × 3',m('z')+' = 1 + '+m('k')+'′ × (−1)'])+'<div style="font-size:.8em;color:#5b5b5b">même droite '+m('d')+', avec '+m('B')+' et <span class="v" style="color:#7b2cbf">w</span></div>';
+  if(p.mOp<0.6) return '';
+  const M=add(A,mul(u,k)), K=N(k,'o',2);
+  const KP=k<-1e-9?'('+K+')':K; return sys([m('x')+' = 1 + '+KP+' × 1 = '+N(M[0],'',2),m('y')+' = 1 + '+KP+' × 1,5 = '+N(M[1],'',2),m('z')+' = 2 + '+KP+' × (−0,5) = '+N(M[2],'',2)]);
+}
+
+
+// ===================== moteur d'étapes =====================
+let ti=0, si=0, p=JSON.parse(JSON.stringify(BASE)), tw=null, twCam=null, raf=null, stepT0=performance.now(), spin=false, playing=false, kVal=1, lastNow=performance.now();
+const DUR=1300, ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function lerpObj(a,b,t){ if(typeof a==='number') return a+(b-a)*t; if(Array.isArray(a)) return a.map((x,i)=>lerpObj(x,b[i],t)); const o={}; for(const k in a) o[k]=lerpObj(a[k],b===undefined||b[k]===undefined?a[k]:b[k],t); return o; }
+const mk=o=>{const r=JSON.parse(JSON.stringify(BASE)); for(const k in o) r[k]=o[k]; return r;};
+const TABS=[...new Set(STEPS.map(s=>s.tab||''))];
+const stepsOf=t=>STEPS.filter(s=>(s.tab||'')===TABS[t]);
+const cur=()=>stepsOf(ti)[si];
+const svg=document.getElementById('svg'), ro=document.getElementById('readout');
+const ctl=document.getElementById('ctl'), kin=document.getElementById('kin'), kv=document.getElementById('kval'), kplay=document.getElementById('kplay');
+
+function render(now){
+  setCam(); const st=cur(); const T=(now-stepT0)/1000;
+  if(playing){ kVal+= (now-lastNow)/1000*0.8; if(kVal>+kin.max){kVal=+kin.min;} kin.value=kVal; }
+  lastNow=now; kv.textContent=fmt(kVal,2);
+  svg.innerHTML=draw(p,st,T,kVal);
+  const r=readout?readout(p,st,T,kVal):''; if(ro.innerHTML!==r) ro.innerHTML=r;
+}
+function frame(){
+  raf=null; const now=performance.now(); let busy=false;
+  if(tw){const t=Math.min(1,(now-tw.t0)/DUR); p=lerpObj(tw.from,tw.to,ease(t)); if(t<1)busy=true; else tw=null;}
+  if(twCam){const t=Math.min(1,(now-twCam.t0)/DUR),e=ease(t); cam.theta=twCam.f.theta+(twCam.t.theta-twCam.f.theta)*e; cam.phi=twCam.f.phi+(twCam.t.phi-twCam.f.phi)*e; if(t<1)busy=true; else twCam=null;}
+  if(spin&&!twCam){ cam.theta+=0.25; busy=true; }
+  const st=cur(); if(st.live||playing) busy=true;
+  render(now); if(busy) raf=requestAnimationFrame(frame);
+}
+const kick=()=>{if(!raf)raf=requestAnimationFrame(frame);};
+function goView(view){ if(!view) return; const dt=((view.theta-cam.theta)%360+540)%360-180; twCam={f:{theta:cam.theta,phi:cam.phi},t:{theta:cam.theta+dt,phi:view.phi},t0:performance.now()}; kick(); }
+
+const tabsEl=document.getElementById('tabs'), stEl=document.getElementById('steps');
+if(TABS.length>1) TABS.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>goT(i,0);tabsEl.appendChild(b);});
+function goT(i,s){
+  ti=i; [...tabsEl.children].forEach((b,k)=>b.classList.toggle('on',k===ti));
+  stEl.innerHTML='<span class="lbl">Étapes</span>';
+  stepsOf(ti).forEach((st,k)=>{const b=document.createElement('button');b.textContent=k+1;b.onclick=()=>goS(k);stEl.appendChild(b);});
+  goS(s);
+}
+function goS(k){
+  const L=stepsOf(ti); si=Math.max(0,Math.min(L.length-1,k)); const st=L[si];
+  [...stEl.querySelectorAll('button')].forEach((b,j)=>b.classList.toggle('on',j===si));
+  document.getElementById('def').innerHTML=st.def||DEF;
+  document.getElementById('title').innerHTML=st.title;
+  document.getElementById('text').innerHTML=st.text;
+  document.getElementById('key').innerHTML=st.key||'';
+  const first=ti===0&&si===0, last=ti===TABS.length-1&&si===L.length-1;
+  document.getElementById('prev').disabled=first; document.getElementById('next').disabled=last;
+  document.getElementById('next').textContent=(si===L.length-1&&!last)?'Partie suivante →':'Suivant →';
+  ctl.style.display=st.slider?'flex':'none';
+  if(st.k!=null){ kVal=st.k; kin.value=kVal; }
+  playing=!!st.play; kplay.textContent=playing?'❚❚':'▶';
+  stepT0=performance.now();
+  tw={from:JSON.parse(JSON.stringify(p)),to:mk(st.p||{}),t0:performance.now()};
+  goView(st.view); kick();
+}
+function next(){const L=stepsOf(ti); if(si<L.length-1) goS(si+1); else if(ti<TABS.length-1) goT(ti+1,0);}
+function prev(){ if(si>0) goS(si-1); else if(ti>0) goT(ti-1,stepsOf(ti-1).length-1); }
+document.getElementById('next').onclick=next; document.getElementById('prev').onclick=prev;
+document.getElementById('resetView').onclick=()=>{spin=false;document.getElementById('spin').textContent='Faire tourner';goView(cur().view||VIEW0);};
+document.getElementById('spin').onclick=e=>{spin=!spin;e.target.textContent=spin?'Arrêter':'Faire tourner';kick();};
+document.getElementById('fs').onclick=()=>{try{if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else document.exitFullscreen().catch(()=>{});}catch(e){}};
+kin.oninput=()=>{kVal=+kin.value;playing=false;kplay.textContent='▶';kick();};
+kplay.onclick=()=>{playing=!playing;kplay.textContent=playing?'❚❚':'▶';lastNow=performance.now();kick();};
+document.addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT') return;
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();next();}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev();}});
+const stage=document.getElementById('stage'); let drag=null;
+stage.addEventListener('pointerdown',e=>{ if(e.target.closest('.ctl')) return; drag={x:e.clientX,y:e.clientY};twCam=null;try{stage.setPointerCapture(e.pointerId);}catch(_){}});
+stage.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag={x:e.clientX,y:e.clientY};cam.theta-=dx*0.45;cam.phi=Math.max(-88,Math.min(88,cam.phi+dy*0.4));if(!raf)render(performance.now());});
+const end=()=>{drag=null;};stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+cam.theta=VIEW0.theta; cam.phi=VIEW0.phi;
+goT(0,0);
+})();
+</script>
+</body>
+</html>
