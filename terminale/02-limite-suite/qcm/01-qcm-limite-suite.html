@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="QCM d'entraînement : limite d'une suite (Terminale spécialité maths).">
+<title>QCM limite d’une suite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calme et scolaire, comme une page du poly de cours.
+   IDEA: la page du poly — chaque question est un encadré gris « ■ Question n (thème) ».
+   PICTURE: la question elle-même, avec le programme Python quand il sert.
+   COLOUR and TYPE: papier blanc, gris des encadrés, bleu des exemples du cours, rouge des « Attention » ; STIX Two Text.
+   LAYOUT: une colonne ; frise des questions par thème en haut, encadré question, correction dessous. */
+:root{color-scheme:light;--bg:#ffffff;--ink:#1a1a1a;--mut:#5f6166;--box:#f4f4f4;--line:#9d9d9d;--bul:#6b6b6b;--blue:#1730c4;--blueb:#eef1ff;--red:#b3261e;--redb:#fcecea;--ok:#1f7a45;--okb:#e8f5ed;--card:#ffffff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#16171a;--ink:#e9e9ec;--mut:#a3a6ad;--box:#202226;--line:#4a4d55;--bul:#9a9ca3;--blue:#8fa2ff;--blueb:#1c2240;--red:#ff8a80;--redb:#3a1f1e;--ok:#7fd3a1;--okb:#17311f;--card:#1b1c20}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#16171a;--ink:#e9e9ec;--mut:#a3a6ad;--box:#202226;--line:#4a4d55;--bul:#9a9ca3;--blue:#8fa2ff;--blueb:#1c2240;--red:#ff8a80;--redb:#3a1f1e;--ok:#7fd3a1;--okb:#17311f;--card:#1b1c20}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "STIX Two Text",Charter,Georgia,serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(18px,4vw,44px) max(4vw,14px) 60px}
+header{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:18px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px}
+h1{font-size:clamp(22px,4vw,30px);line-height:1.1;margin:0;font-variant:small-caps;letter-spacing:.02em;font-weight:600;text-wrap:balance}
+.sub{color:var(--mut);font-size:15px}
+.nav{display:flex;flex-wrap:wrap;gap:14px 22px;margin:0 0 22px}
+.grp{display:flex;flex-direction:column;gap:6px}
+.grp b{font-size:13px;color:var(--mut);font-weight:600}
+.dots{display:flex;flex-wrap:wrap;gap:6px}
+.dot{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px/1 "STIX Two Text",serif;cursor:pointer;padding:0}
+.dot.cur{outline:2px solid var(--blue);outline-offset:2px}
+.dot.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.dot.ko{background:var(--red);border-color:var(--red);color:#fff}
+.box{background:var(--box);border:1px solid var(--line);border-radius:14px;padding:16px clamp(14px,3vw,24px) 18px}
+.bt{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.bt .sq{width:13px;height:13px;border-radius:4px;background:var(--bul);display:inline-block;flex:none;transform:translateY(1px)}
+.bt .k{color:var(--mut);font-weight:700}
+.bt .t{font-weight:700}
+.stem{margin:4px 0 0}
+.qrow{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.qrow .stem{flex:1 1 300px}
+.fig{flex:0 1 250px;margin:0 auto}
+.fig svg{width:100%;height:auto;display:block}
+.opts{display:grid;gap:10px;margin:18px 0 0}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;min-height:52px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt:focus-visible,.btn:focus-visible,.dot:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.opt .l{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:14px}
+.opt .c{flex:1;overflow-x:auto}
+.opt:disabled{cursor:default}
+.opt.good{border-color:var(--ok);background:var(--okb)}.opt.good .l{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--red);background:var(--redb)}.opt.bad .l{background:var(--red);border-color:var(--red);color:#fff}
+.verdict{font-weight:700;margin:18px 0 6px;font-size:18px}
+.verdict.ok{color:var(--ok)}.verdict.ko{color:var(--red)}
+.cor{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:10px;padding:12px 16px;background:var(--blueb)}
+.cor h3{margin:0 0 4px;font-size:16px;color:var(--blue)}
+.cor p{margin:.45em 0}.cor .mjx-chtml{max-width:100%}
+.att{color:var(--red);font-weight:700}
+.bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px "STIX Two Text",serif;cursor:pointer}
+.btn.p{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn[disabled]{opacity:.4;cursor:default}
+pre,code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0 0;overflow-x:auto;line-height:1.5}
+.hint{color:var(--mut);font-size:14px;margin-top:10px}
+.score{font-size:clamp(44px,9vw,64px);line-height:1;font-weight:700}
+.score small{font-size:.45em;color:var(--mut);font-weight:400}
+.th{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:8px 0}
+.th .m{height:10px;border-radius:6px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.th .m i{display:block;height:100%;background:var(--blue)}
+.th span:last-child{text-align:right;white-space:nowrap}
+.miss{margin:10px 0 0;padding-left:1.2em}
+.box a,.miss a{color:var(--blue);cursor:pointer}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+@media(max-width:600px){body{font-size:16px}.dot{width:32px;height:32px}.th{grid-template-columns:minmax(0,1fr) 3.5em}.th .m{grid-column:1/-1;order:3}}
+@media(prefers-reduced-motion:reduce){.opt{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Limite d’une suite — QCM</h1>
+<span class="sub">Terminale spécialité · 30 questions pour préparer le bac blanc</span>
+</header>
+<nav class="nav" id="nav" aria-label="Questions"></nav>
+<main id="main"><p>Chargement des questions…</p></main>
+</div>
+
+<script>
+window.MathJax={
+ tex:{inlineMath:[['$','$']],displayMath:[['\\[','\\]']],
+  macros:{vect:['\\overrightarrow{#1}',1],R:'\\mathbb{R}',limn:'\\displaystyle\\lim_{n\\to+\\infty}',e:'\\mathrm{e}'}},
+ options:{skipHtmlTags:['script','noscript','style','textarea']},
+ chtml:{scale:1.02},
+ startup:{typeset:false,ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{window.mjReady=true;if(window.mjRetype)window.mjRetype()})}}
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" async id="MathJax-script"></script>
+
+<script>
+{
+const R=String.raw;
+const THEMES=['Définitions','Opérations sur les limites','Comparaison et encadrement','Limite monotone','Suites récurrentes','Suites auxiliaires et Python'];
+const MET=[R`l'unicité de la limite et le point fixe`,R`l'unicité de la limite, mais pas le point fixe`,R`le point fixe, mais pas l'unicité de la limite`,R`aucune des deux : la suite diverge`];
+const met=k=>[MET[k],...MET.filter((_,i)=>i!==k)];
+const py=t=>'<pre>'+t+'</pre>';
+
+/* Q : th = thème, ti = titre, s = énoncé, o = options (la 1re est la bonne), c = correction */
+const Q=[
+{th:0,ti:'Limite égale à +∞',
+ s:R`Dire qu'une suite $(u_n)$ a pour limite $+\infty$ signifie que :`,
+ o:[R`quel que soit le réel $A>0$, il existe un rang $N$ à partir duquel $u_n>A$`,R`il existe un réel $A>0$ et un rang $N$ à partir duquel $u_n>A$`,R`quel que soit le réel $A>0$, il existe un entier $n$ tel que $u_n>A$`,R`la suite $(u_n)$ est croissante à partir d'un certain rang`],
+ c:R`<p>C'est la définition du cours : quel que soit le réel $A>0$, il existe un rang $N$ <b>à partir duquel</b> $u_n>A$. Plus $A$ est grand, plus le rang $N$ est grand.</p>
+<p>« Il existe un entier $n$ tel que $u_n>A$ » ne suffit pas : tous les termes suivants doivent aussi dépasser $A$. La suite qui vaut $n$ si $n$ est pair et $0$ si $n$ est impair dépasse tout réel $A$, mais elle revient sans cesse à $0$.</p>
+<p><span class="att">Attention :</span> une suite croissante n'a pas forcément pour limite $+\infty$. Par exemple, la suite de terme général $1-\dfrac{1}{n+1}$ est croissante et converge vers $1$.</p>`},
+
+{th:0,ti:'Limite finie',
+ s:R`On sait que $\limn u_n=2$. Laquelle de ces affirmations est certaine ?`,
+ o:[R`À partir d'un certain rang, $1{,}99\lt u_n\lt 2{,}01$`,R`À partir d'un certain rang, $u_n=2$`,R`Pour tout entier naturel $n$, $u_n\lt 2$`,R`La suite $(u_n)$ est monotone`],
+ c:R`<p>D'après la définition, quel que soit le réel $\varepsilon>0$, il existe un rang à partir duquel tous les termes sont à une distance de $2$ inférieure à $\varepsilon$.</p>
+<p>En prenant $\varepsilon=0{,}005$, on obtient, à partir d'un certain rang, $1{,}995\leqslant u_n\leqslant2{,}005$, donc $1{,}99\lt u_n\lt 2{,}01$.</p>
+<p>La suite de terme général $2+\dfrac{(-1)^n}{n+1}$ est un contre-exemple pour les trois autres réponses : elle converge vers $2$, mais elle n'est jamais égale à $2$, elle passe au-dessus et au-dessous de $2$, et elle n'est pas monotone.</p>`},
+
+{th:0,ti:'Convergente ou divergente',
+ s:R`Parmi ces suites, définies pour tout entier naturel $n$, laquelle est convergente ?`,
+ o:[R`$u_n=(-0{,}9)^n$`,R`$u_n=(-1)^n$`,R`$u_n=\cos(n)$`,R`$u_n=n^2$`],
+ c:R`<p>Une suite est convergente si elle possède une limite <b>finie</b>. Sinon, elle est divergente.</p>
+<p>Comme $-1\lt -0{,}9\lt 1$, on a $\limn(-0{,}9)^n=0$ : cette suite converge vers $0$.</p>
+<p>Les trois autres sont divergentes : $(-1)^n$ et $\cos(n)$ n'ont pas de limite, et $\limn n^2=+\infty$.</p>
+<p><span class="att">Attention :</span> « diverger » ne veut pas dire « tendre vers l'infini ». Une suite sans limite est aussi divergente.</p>`},
+
+{th:1,ti:'Limite d’un quotient',
+ s:R`On sait que $\limn u_n=-2$ et $\limn v_n=0^-$. Alors $\limn\dfrac{u_n}{v_n}$ est égale à :`,
+ o:[R`$+\infty$`,R`$-\infty$`,R`$0$`,R`on ne sait pas : c'est une forme indéterminée`],
+ c:R`<p>Le numérateur tend vers un réel non nul et le dénominateur vers $0$ : la limite est infinie. Ce n'est <b>pas</b> une forme indéterminée.</p>
+<p>J'applique la règle des signes : $u_n$ est négatif à partir d'un certain rang et $v_n$ est négatif (c'est le sens de $0^-$), donc le quotient est positif.</p>
+<p>Conclusion : $\boxed{\limn\frac{u_n}{v_n}=+\infty}$.</p>`},
+
+{th:1,ti:'Reconnaître une forme indéterminée',
+ s:R`On sait que $\limn u_n=0$ et $\limn v_n=+\infty$. Laquelle de ces limites est une forme indéterminée ?`,
+ o:[R`$\limn\left(u_n\times v_n\right)$`,R`$\limn\dfrac{u_n}{v_n}$`,R`$\limn\left(u_n+v_n\right)$`,R`$\limn\left(u_n-v_n\right)$`],
+ c:R`<p>Les quatre formes indéterminées à connaître par cœur sont « $\infty-\infty$ », « $0\times\infty$ », « $\dfrac{\infty}{\infty}$ » et « $\dfrac00$ ».</p>
+<p>Ici, le produit est de la forme « $0\times\infty$ » : c'est une forme indéterminée.</p>
+<p>Les autres limites se calculent directement :</p>
+\[\begin{aligned}\limn\frac{u_n}{v_n}&=0\\ \limn\left(u_n+v_n\right)&=+\infty\\ \limn\left(u_n-v_n\right)&=-\infty\end{aligned}\]`},
+
+{th:1,ti:'Quotient de polynômes',
+ s:R`La limite de la suite de terme général $u_n=\dfrac{2n^2-3n}{5n+1}$ est :`,
+ o:[R`$+\infty$`,R`$\dfrac25$`,R`$0$`,R`$-\infty$`],
+ c:R`<p>Le numérateur contient une forme « $\infty-\infty$ ». Je factorise par le terme de plus haut degré au numérateur et au dénominateur. Pour tout entier naturel $n$ non nul :</p>
+\[u_n=\frac{n^2\left(2-\frac3n\right)}{n\left(5+\frac1n\right)}=n\times\frac{2-\frac3n}{5+\frac1n}\]
+<p>Par somme, $\limn\left(2-\frac3n\right)=2$ et $\limn\left(5+\frac1n\right)=5$, donc par quotient $\limn\dfrac{2-\frac3n}{5+\frac1n}=\dfrac25$.</p>
+<p>Comme $\limn n=+\infty$ et $\frac25>0$, par produit $\boxed{\limn u_n=+\infty}$.</p>
+<p>Si tu as répondu $\frac25$, tu as oublié le facteur $n$ qui reste après simplification.</p>`},
+
+{th:1,ti:'Quotient avec des puissances',
+ s:R`La limite de la suite de terme général $u_n=\dfrac{2\times5^n-3^n}{5^n+4}$ est :`,
+ o:[R`$2$`,R`$+\infty$`,R`$-\infty$`,R`$\dfrac12$`],
+ c:R`<p>Je factorise par la puissance qui l'emporte, $5^n$. Pour tout entier naturel $n$ :</p>
+\[\begin{aligned}u_n&=\frac{5^n\left(2-\left(\frac35\right)^n\right)}{5^n\left(1+4\times\left(\frac15\right)^n\right)}\\[2mm] &=\frac{2-\left(\frac35\right)^n}{1+4\times\left(\frac15\right)^n}\end{aligned}\]
+<p>$\limn\left(\frac35\right)^n=0$ car $-1\lt \frac35\lt 1$, et $\limn\left(\frac15\right)^n=0$ car $-1\lt \frac15\lt 1$.</p>
+<p>Par produit et somme, le numérateur tend vers $2$ et le dénominateur vers $1$. Par quotient, $\boxed{\limn u_n=2}$.</p>`},
+
+{th:1,ti:'Limite de qⁿ',
+ s:R`La suite de terme général $u_n=(-1{,}5)^n$ :`,
+ o:[R`n'a pas de limite`,R`a pour limite $+\infty$`,R`a pour limite $-\infty$`,R`converge vers $0$`],
+ c:R`<p>Ici $q=-1{,}5$, donc $q\leqslant-1$ : d'après le cours, la suite $\left(q^n\right)$ n'a pas de limite.</p>
+<p>Les premiers termes le montrent : $1$ ; $-1{,}5$ ; $2{,}25$ ; $-3{,}375$… Les termes changent de signe à chaque rang en s'éloignant de $0$.</p>
+<p>À retenir : $\limn q^n=+\infty$ si $q>1$, $\limn q^n=0$ si $-1\lt q\lt 1$, et il n'y a pas de limite si $q\leqslant-1$.</p>`},
+
+{th:1,ti:'Somme de termes d’une suite géométrique',
+ s:R`Pour tout entier naturel $n$, on pose $S_n=1+\dfrac13+\left(\dfrac13\right)^2+\cdots+\left(\dfrac13\right)^n$. La suite $(S_n)$ :`,
+ o:[R`converge vers $\dfrac32$`,R`a pour limite $+\infty$`,R`converge vers $\dfrac23$`,R`converge vers $0$`],
+ c:R`<p>$S_n$ est la somme des $n+1$ premiers termes d'une suite géométrique de raison $\frac13\neq1$ et de premier terme $1$ :</p>
+\[\begin{aligned}S_n&=\frac{1-\left(\frac13\right)^{n+1}}{1-\frac13}\\[2mm] &=\frac32\left(1-\left(\frac13\right)^{n+1}\right)\end{aligned}\]
+<p>Comme $-1\lt \frac13\lt 1$, on a $\limn\left(\frac13\right)^{n+1}=0$, donc par somme et produit $\boxed{\limn S_n=\frac32}$.</p>
+<p><span class="att">Attention :</span> on ajoute de plus en plus de termes positifs, mais la somme n'a pas pour autant une limite infinie.</p>`},
+
+{th:2,ti:'Théorème des gendarmes',
+ s:R`On considère la suite de terme général $u_n=\dfrac{3n+\cos(n)}{n+2}$. Cette suite :`,
+ o:[R`converge vers $3$`,R`n'a pas de limite, car $\cos(n)$ n'en a pas`,R`a pour limite $+\infty$`,R`converge vers $\dfrac32$`],
+ c:R`<p>Pour tout entier naturel $n$, $-1\leqslant\cos(n)\leqslant1$ et $n+2>0$, donc :</p>
+\[\frac{3n-1}{n+2}\leqslant u_n\leqslant\frac{3n+1}{n+2}\]
+<p>Pour tout entier naturel $n$ non nul, $\dfrac{3n-1}{n+2}=\dfrac{3-\frac1n}{1+\frac2n}$ et $\dfrac{3n+1}{n+2}=\dfrac{3+\frac1n}{1+\frac2n}$. Par somme et quotient, ces deux suites convergent vers $3$.</p>
+<p>D'après le théorème des gendarmes, $\boxed{\limn u_n=3}$.</p>
+<p>$\cos(n)$ n'a pas de limite, mais on peut l'encadrer : c'est l'idée à avoir dès qu'on voit $\cos(n)$, $\sin(n)$ ou $(-1)^n$.</p>`},
+
+{th:2,ti:'Théorème de comparaison',
+ s:R`On considère la suite de terme général $u_n=n^2+(-1)^n\,n$. Cette suite :`,
+ o:[R`a pour limite $+\infty$, par comparaison`,R`n'a pas de limite, car $(-1)^n$ n'en a pas`,R`converge, d'après le théorème des gendarmes`,R`a pour limite $-\infty$, par comparaison`],
+ c:R`<p>Pour tout entier naturel $n$, $(-1)^n\geqslant-1$ et $n\geqslant0$, donc $(-1)^n\,n\geqslant-n$, puis :</p>
+\[u_n\geqslant n^2-n=n(n-1)\]
+<p>Par produit, $\limn n(n-1)=+\infty$. Par comparaison, $\boxed{\limn u_n=+\infty}$.</p>
+<p>Pour montrer qu'une limite vaut $+\infty$, une seule inégalité suffit : il faut <b>minorer</b> $u_n$.</p>`},
+
+{th:2,ti:'Une inégalité dans le bon sens',
+ s:R`Pour tout entier naturel $n$, on a $u_n\leqslant n^2$. Que peut-on en déduire ?`,
+ o:[R`On ne peut pas conclure sur la limite de $(u_n)$`,R`$\limn u_n=+\infty$, par comparaison`,R`La suite $(u_n)$ est croissante`,R`La suite $(u_n)$ est convergente, car elle est majorée`],
+ c:R`<p>Être plus petit qu'une suite qui tend vers $+\infty$ n'apprend rien. Par exemple, $u_n=n$, $u_n=0$ et $u_n=-n$ vérifient toutes $u_n\leqslant n^2$, mais leurs limites sont $+\infty$, $0$ et $-\infty$.</p>
+<p>Pour conclure par comparaison, il faut $u_n\geqslant m_n$ avec $\limn m_n=+\infty$, ou bien $u_n\leqslant M_n$ avec $\limn M_n=-\infty$.</p>
+<p><span class="att">Attention :</span> une suite est majorée si elle est inférieure à un <b>réel fixe</b>. Ici, $n^2$ dépend de $n$.</p>`},
+
+{th:2,ti:'Encadrement avec une suite géométrique',
+ s:R`Pour tout entier naturel $n$, on a $0\lt u_n\leqslant3\times0{,}8^n$. Laquelle de ces affirmations est certaine ?`,
+ o:[R`La suite $(u_n)$ converge vers $0$`,R`La suite $(u_n)$ est décroissante`,R`La suite $(u_n)$ est géométrique de raison $0{,}8$`,R`La suite $(u_n)$ converge vers un réel strictement positif`],
+ c:R`<p>Comme $-1\lt 0{,}8\lt 1$, on a $\limn0{,}8^n=0$, donc par produit $\limn3\times0{,}8^n=0$.</p>
+<p>La suite $(u_n)$ est encadrée par deux suites qui convergent vers $0$. D'après le théorème des gendarmes, $\boxed{\limn u_n=0}$.</p>
+<p>L'encadrement ne dit rien du sens de variation de $(u_n)$, ni de sa nature.</p>
+<p><span class="att">Attention :</span> tous les termes sont strictement positifs, mais la limite est nulle. À la limite, les inégalités strictes deviennent larges.</p>`},
+
+{th:2,ti:'Encadrer puis diviser',
+ s:R`Pour tout entier naturel $n$ non nul, on a $n^2\leqslant a_n\leqslant n^2+n$. Alors $\limn\dfrac{a_n}{n^2}$ est égale à :`,
+ o:[R`$1$`,R`$+\infty$`,R`$0$`,R`on ne sait pas : c'est une forme indéterminée`],
+ c:R`<p>Pour tout entier naturel $n$ non nul, je divise par $n^2>0$ :</p>
+\[1\leqslant\frac{a_n}{n^2}\leqslant\frac{n^2+n}{n^2}\]
+<p>soit :</p>
+\[1\leqslant\frac{a_n}{n^2}\leqslant1+\frac1n\]
+<p>Par somme, $\limn\left(1+\frac1n\right)=1$. D'après le théorème des gendarmes, $\boxed{\limn\frac{a_n}{n^2}=1}$.</p>
+<p>« $\dfrac{\infty}{\infty}$ » est bien une forme indéterminée, mais cela veut dire qu'il faut travailler davantage, pas qu'il n'y a pas de réponse.</p>`},
+
+{th:3,ti:'Croissante et majorée',
+ s:R`On a démontré par récurrence que, pour tout entier naturel $n$, $1\leqslant u_n\leqslant u_{n+1}\leqslant6$. On en déduit que :`,
+ o:[R`la suite $(u_n)$ converge vers un réel $\ell\in\left[1\,;6\right]$`,R`la suite $(u_n)$ converge vers $6$`,R`la suite $(u_n)$ converge vers $1$`,R`la suite $(u_n)$ est bornée, mais on ne sait pas si elle converge`],
+ c:R`<p>Pour tout entier naturel $n$, $u_n\leqslant u_{n+1}$ : la suite $(u_n)$ est <b>croissante</b>.</p>
+<p>Pour tout entier naturel $n$, $u_n\leqslant6$ : la suite $(u_n)$ est <b>majorée</b> par $6$.</p>
+<p>D'après le théorème de la limite monotone, $(u_n)$ converge vers un réel $\ell$. De plus, $1\leqslant u_n\leqslant6$ pour tout $n$, donc $\ell\in\left[1\,;6\right]$.</p>
+<p><span class="att">Attention :</span> le théorème donne l'existence de la limite, pas sa valeur. Un majorant n'est pas forcément la limite.</p>`},
+
+{th:3,ti:'Vérifier les hypothèses',
+ s:R`Une suite $(u_n)$ est décroissante et, pour tout entier naturel $n$, $u_n\leqslant5$. On en déduit que :`,
+ o:[R`on ne peut pas savoir si elle converge`,R`elle converge, d'après le théorème de la limite monotone`,R`elle converge vers $5$`,R`elle a pour limite $-\infty$`],
+ c:R`<p>Pour une suite <b>décroissante</b>, il faut un <b>minorant</b> pour conclure. Ici, on connaît seulement un majorant, ce qui n'apporte rien : une suite décroissante est toujours majorée par son premier terme.</p>
+<p>Les deux cas sont possibles :</p>
+<p>• $u_n=5-n$ est décroissante, inférieure à $5$, et a pour limite $-\infty$ ;<br>• $u_n=\dfrac{1}{n+1}$ est décroissante, inférieure à $5$, et converge vers $0$.</p>
+<p>À retenir : <b>croissante et majorée</b>, ou bien <b>décroissante et minorée</b>.</p>`},
+
+{th:3,ti:'Décroissante et positive',
+ s:R`Une suite $(u_n)$ est décroissante et tous ses termes sont strictement positifs. On en déduit que :`,
+ o:[R`elle converge vers un réel $\ell\geqslant0$`,R`elle converge vers $0$`,R`elle converge vers un réel $\ell>0$`,R`elle a pour limite $-\infty$`],
+ c:R`<p>La suite est décroissante et minorée par $0$. D'après le théorème de la limite monotone, elle converge vers un réel $\ell\geqslant0$.</p>
+<p>On ne peut pas en dire plus :</p>
+<p>• $u_n=1+\dfrac{1}{n+1}$ est décroissante, à termes strictement positifs, et converge vers $1$ ;<br>• $u_n=\dfrac{1}{n+1}$ est décroissante, à termes strictement positifs, et converge vers $0$.</p>
+<p>Pour trouver $\ell$, il faut un autre argument : une expression de $u_n$ en fonction de $n$, un encadrement, ou une équation vérifiée par $\ell$.</p>`},
+
+{th:4,ti:'Limite de uₙ₊₁',
+ s:R`On sait que $\limn u_n=\ell$, où $\ell$ est un réel. On écrit alors $\limn u_{n+1}=\ell$. Pourquoi ?`,
+ o:[R`Car $(u_{n+1})$ est la suite $(u_n)$ décalée d'un rang`,R`Car $u_{n+1}=u_n$ à partir d'un certain rang`,R`Car la suite $(u_n)$ est monotone`,R`Car la limite d'une suite est unique`],
+ c:R`<p>$(u_{n+1})$ a les mêmes termes que $(u_n)$, avec un rang d'avance : $u_1$, $u_2$, $u_3$… Si les termes de $(u_n)$ se rapprochent de $\ell$, ceux de $(u_{n+1})$ aussi.</p>
+<p>Ce résultat est vrai pour <b>toute</b> suite convergente, monotone ou non.</p>
+<p>L'unicité de la limite sert à l'étape suivante : quand on a calculé la limite de $u_{n+1}$ de <b>deux façons</b>, les deux résultats sont égaux.</p>`},
+
+{th:4,ti:'Hypothèse manquante',
+ s:R`Un élève écrit : « Pour tout entier naturel $n$, $u_{n+1}=f(u_n)$ et la suite $(u_n)$ converge vers un réel $\ell$, donc $f(\ell)=\ell$. » Quelle justification a-t-il oubliée ?`,
+ o:[R`la fonction $f$ est continue en $\ell$`,R`la fonction $f$ est croissante`,R`la suite $(u_n)$ est monotone`,R`l'équation $f(x)=x$ a une seule solution`],
+ c:R`<p>Pour utiliser la méthode du point fixe, il faut justifier <b>trois points</b> :</p>
+<p>1. pour tout entier naturel $n$, $u_{n+1}=f(u_n)$ ;<br>2. la suite $(u_n)$ converge vers un réel $\ell$ ;<br>3. la fonction $f$ est continue en $\ell$.</p>
+<p>Alors $\ell$ est solution de l'équation $f(x)=x$. La continuité permet d'écrire $\limn f(u_n)=f(\ell)$.</p>
+<p>Si l'équation $f(x)=x$ a plusieurs solutions, la méthode reste valable : on choisit ensuite $\ell$ grâce à un encadrement de $(u_n)$.</p>`},
+
+{th:4,ti:'La fonction f existe-t-elle ?',
+ s:R`Laquelle de ces relations, vraies pour tout entier naturel $n$, peut s'écrire $u_{n+1}=f(u_n)$, avec $f$ une fonction ?`,
+ o:[R`$u_{n+1}=\dfrac{u_n}{1+u_n^2}$`,R`$u_{n+1}=3u_n-2n$`,R`$u_{n+1}=u_n+\dfrac{1}{n+1}$`,R`$u_{n+1}=n\,u_n$`],
+ c:R`<p>Le terme $u_{n+1}$ doit dépendre <b>uniquement</b> de $u_n$. C'est le cas de $u_{n+1}=\dfrac{u_n}{1+u_n^2}$ : on remplace $u_n$ par $x$ et on obtient $f(x)=\dfrac{x}{1+x^2}$.</p>
+<p>Dans les trois autres relations, $u_{n+1}$ dépend aussi du rang $n$ : on ne peut pas les écrire $u_{n+1}=f(u_n)$, et la méthode du point fixe ne s'applique pas.</p>`},
+
+{th:4,ti:'Quelle méthode choisir ? (1)',
+ s:R`On considère la suite définie par $u_0=1$ et, pour tout entier naturel $n$, $u_{n+1}=\dfrac12u_n+3$. On a montré que $(u_n)$ converge vers un réel $\ell$. Pour trouver une équation vérifiée par $\ell$, on peut utiliser :`,
+ o:met(0),
+ c:R`<p><b>Unicité de la limite :</b> $(u_{n+1})$ est la suite $(u_n)$ décalée d'un rang, donc $\limn u_{n+1}=\ell$. D'autre part, par opérations sur les limites, $\limn u_{n+1}=\dfrac12\ell+3$. Par unicité de la limite, $\ell=\dfrac12\ell+3$.</p>
+<p><b>Point fixe :</b> $u_{n+1}=f(u_n)$ avec $f(x)=\dfrac12x+3$, la suite $(u_n)$ converge vers $\ell$ et $f$ est continue sur $\R$, donc en $\ell$. Donc $\ell$ est solution de $f(x)=x$.</p>
+<p>Les deux méthodes donnent la même équation : $\ell=\dfrac12\ell+3\iff\dfrac12\ell=3\iff\ell=6$.</p>
+<p>Conclusion : la suite $(u_n)$ converge vers $\boxed{6}$.</p>`},
+
+{th:4,ti:'Quelle méthode choisir ? (2)',
+ s:R`On considère la suite définie par $u_0=1$ et, pour tout entier naturel $n$, $u_{n+1}=\dfrac13u_n+0{,}5^n$. On a montré que $(u_n)$ converge vers un réel $\ell$. Pour trouver une équation vérifiée par $\ell$, on peut utiliser :`,
+ o:met(1),
+ c:R`<p>Le rang $n$ intervient dans la relation : on ne peut pas écrire $u_{n+1}=f(u_n)$, donc la méthode du <b>point fixe</b> ne s'applique pas.</p>
+<p><b>L'unicité de la limite</b> convient. D'une part, par décalage, $\limn u_{n+1}=\ell$. D'autre part, $\limn0{,}5^n=0$ car $-1\lt 0{,}5\lt 1$, donc par opérations sur les limites $\limn u_{n+1}=\dfrac13\ell$.</p>
+<p>Par unicité de la limite, $\ell=\dfrac13\ell$, donc $\boxed{\ell=0}$.</p>`},
+
+{th:4,ti:'Quelle méthode choisir ? (3)',
+ s:R`On considère la suite définie par $u_0=2$ et, pour tout entier naturel $n$, $u_{n+1}=2u_n-1$. On a montré que, pour tout entier naturel $n$, $u_n=2^n+1$. Pour déterminer sa limite, on peut utiliser :`,
+ o:met(3),
+ c:R`<p>$\limn2^n=+\infty$ car $2>1$, donc par somme $\boxed{\limn u_n=+\infty}$ : la suite diverge.</p>
+<p>Les deux méthodes demandent de savoir <b>d'abord</b> que la suite converge. Ici, aucune ne s'applique.</p>
+<p><span class="att">Attention :</span> l'équation $2x-1=x$ a pourtant une solution, $x=1$. Résoudre $f(x)=x$ sans avoir prouvé la convergence peut donc donner un résultat faux.</p>`},
+
+{th:4,ti:'Quelle méthode choisir ? (4)',
+ s:R`On considère la fonction $f$ définie sur $\R$ par $f(x)=\dfrac13x+2$ si $x>3$ et $f(x)=x+2$ si $x\leqslant3$. La suite $(u_n)$ est définie par $u_0=9$ et, pour tout entier naturel $n$, $u_{n+1}=f(u_n)$. On a montré que tous ses termes sont strictement supérieurs à $3$ et qu'elle converge vers un réel $\ell$. Pour trouver une équation vérifiée par $\ell$, on peut utiliser :`,
+ o:met(1),
+ c:R`<p>Pour tout entier naturel $n$, $u_n>3$, donc $u_{n+1}=\dfrac13u_n+2$.</p>
+<p><b>L'unicité de la limite</b> convient : par décalage, $\limn u_{n+1}=\ell$ et, par opérations sur les limites, $\limn u_{n+1}=\dfrac13\ell+2$. Donc $\ell=\dfrac13\ell+2$, d'où $\dfrac23\ell=2$ et $\boxed{\ell=3}$.</p>
+<p>Le <b>point fixe</b> ne s'applique pas : $f$ n'est pas continue en $3$. En effet, $f(3)=5$, alors que $f(x)$ se rapproche de $3$ quand $x$ se rapproche de $3$ avec $x>3$.</p>
+<p>On a bien $f(\ell)=5\neq\ell$ : la limite n'est pas solution de $f(x)=x$.</p>`},
+
+{th:4,ti:'Choisir la bonne solution',
+ s:R`On considère la suite définie par $u_0=0{,}5$ et, pour tout entier naturel $n$, $u_{n+1}=u_n^2$. On a montré que $(u_n)$ est décroissante et que, pour tout entier naturel $n$, $0\leqslant u_n\leqslant0{,}5$. Sa limite est :`,
+ o:[R`$0$`,R`$1$`,R`$0{,}5$`,R`$0$ ou $1$ : on ne peut pas choisir`],
+ c:R`<p>La suite $(u_n)$ est décroissante et minorée par $0$, donc elle converge vers un réel $\ell$. De plus, $0\leqslant u_n\leqslant0{,}5$ pour tout $n$, donc $\ell\in\left[0\,;0{,}5\right]$.</p>
+<p>Par décalage, $\limn u_{n+1}=\ell$. Par opérations sur les limites, $\limn u_{n+1}=\ell^2$. Par unicité de la limite :</p>
+\[\begin{aligned}\ell=\ell^2&\iff\ell^2-\ell=0\\ &\iff\ell(\ell-1)=0\\ &\iff\ell=0\ \text{ ou }\ \ell=1\end{aligned}\]
+<p>Or $\ell\in\left[0\,;0{,}5\right]$, donc $\boxed{\ell=0}$.</p>
+<p>C'est l'encadrement de la suite qui permet de choisir : il faut toujours l'écrire.</p>`},
+
+{th:4,ti:'Un point fixe, mais une limite ?',
+ s:R`On considère la suite définie par $u_0=1$ et, pour tout entier naturel $n$, $u_{n+1}=4-u_n$. La suite $(u_n)$ :`,
+ o:[R`n'a pas de limite`,R`converge vers $2$, car $2$ est solution de $4-x=x$`,R`converge vers $4$`,R`a pour limite $-\infty$`],
+ c:R`<p>Je calcule les premiers termes : $u_0=1$, $u_1=4-1=3$, $u_2=4-3=1$, $u_3=4-1=3$…</p>
+<p>La suite alterne entre $1$ et $3$ : elle n'a <b>pas de limite</b>.</p>
+<p>L'équation $4-x=x$ a bien une solution, $x=2$, mais ce n'est pas la limite, car la suite ne converge pas.</p>
+<p>À retenir : on prouve <b>d'abord</b> la convergence, on cherche $\ell$ <b>ensuite</b>.</p>`},
+
+{th:4,ti:'Déterminer la limite',
+ s:R`On considère la fonction $f$ définie sur $\left]-\infty\,;5\right[$ par $f(x)=\dfrac{6}{5-x}$, et la suite définie par $u_0=2{,}5$ et, pour tout entier naturel $n$, $u_{n+1}=f(u_n)$. On a montré que, pour tout entier naturel $n$, $2\leqslant u_{n+1}\leqslant u_n\leqslant2{,}5$. La limite de $(u_n)$ est :`,
+ o:[R`$2$`,R`$3$`,R`$2{,}5$`,R`$0$`],
+ c:R`<p>$(u_n)$ est décroissante et minorée par $2$, donc elle converge vers un réel $\ell$, avec $\ell\in\left[2\,;2{,}5\right]$.</p>
+<p>De plus, $u_{n+1}=f(u_n)$ pour tout $n$, et $f$ est continue sur $\left]-\infty\,;5\right[$, donc en $\ell$. Donc $\ell$ est solution de l'équation $f(x)=x$.</p>
+<p>Pour tout réel $x\lt 5$, on a $5-x\neq0$, donc :</p>
+\[\begin{aligned}\frac{6}{5-x}=x&\iff6=x(5-x)\\ &\iff x^2-5x+6=0\end{aligned}\]
+<p>$\Delta=(-5)^2-4\times1\times6=1>0$ : les solutions sont $\dfrac{5-1}{2}=2$ et $\dfrac{5+1}{2}=3$.</p>
+<p>Or $\ell\leqslant2{,}5$, donc $\boxed{\ell=2}$.</p>`},
+
+{th:5,ti:'Suite auxiliaire géométrique',
+ s:R`On considère la suite définie par $u_0=1$ et, pour tout entier naturel $n$, $u_{n+1}=\dfrac12u_n+3$. On pose $v_n=u_n-6$. Alors, pour tout entier naturel $n$ :`,
+ o:[R`$u_n=6-5\times\left(\dfrac12\right)^n$`,R`$u_n=6+\left(\dfrac12\right)^n$`,R`$u_n=6+5\times\left(\dfrac12\right)^n$`,R`$u_n=-5\times\left(\dfrac12\right)^n$`],
+ c:R`<p>Pour tout entier naturel $n$ :</p>
+\[\begin{aligned}v_{n+1}&=u_{n+1}-6\\ &=\frac12u_n+3-6\\ &=\frac12u_n-3\\ &=\frac12\left(u_n-6\right)\\ &=\frac12v_n\end{aligned}\]
+<p>$(v_n)$ est donc géométrique de raison $\dfrac12$ et de premier terme $v_0=u_0-6=-5$, d'où $v_n=-5\times\left(\dfrac12\right)^n$.</p>
+<p>Or $u_n=v_n+6$, donc $\boxed{u_n=6-5\times\left(\frac12\right)^n}$. Vérification : $u_0=6-5=1$.</p>
+<p>Comme $-1\lt \frac12\lt 1$, on a $\limn\left(\frac12\right)^n=0$, donc $\limn u_n=6$. On retrouve la limite obtenue avec l'équation $\ell=\frac12\ell+3$.</p>`},
+
+{th:5,ti:'Suite auxiliaire arithmétique',
+ s:R`La suite $(w_n)$ est arithmétique de raison $2$ et de premier terme $w_0=1$. Pour tout entier naturel $n$, on a $u_n=3+\dfrac{1}{w_n}$. La suite $(u_n)$ :`,
+ o:[R`converge vers $3$`,R`a pour limite $+\infty$`,R`converge vers $\dfrac72$`,R`converge vers $0$`],
+ c:R`<p>$(w_n)$ est arithmétique, donc pour tout entier naturel $n$, $w_n=w_0+nr=1+2n$.</p>
+<p>Ainsi $u_n=3+\dfrac{1}{1+2n}$.</p>
+<p>$\limn(1+2n)=+\infty$, donc par quotient $\limn\dfrac{1}{1+2n}=0$, puis par somme $\boxed{\limn u_n=3}$.</p>
+<p>La réponse $\frac72$ vient d'une confusion entre $w_n$, qui dépend de $n$, et la raison $2$.</p>`},
+
+{th:5,ti:'Algorithme de seuil',
+ s:R`On considère la suite définie par $u_0=1$ et, pour tout entier naturel $n$, $u_{n+1}=\dfrac12u_n+3$. Elle est croissante et converge vers $6$. La fonction Python ci-dessous doit renvoyer le plus petit entier $n$ tel que $6-u_n\lt E$, où $E$ est un réel strictement positif. Par quoi faut-il compléter la ligne 4 ?`+py('1  def seuil(E):\n2      u = 1\n3      n = 0\n4      while ............ :\n5          u = 0.5 * u + 3\n6          n = n + 1\n7      return n'),
+ o:['<code>6 - u &gt;= E</code>','<code>6 - u &lt; E</code>','<code>u - 6 &gt;= E</code>','<code>n &lt; E</code>'],
+ c:R`<p>Une boucle <code>while</code> continue <b>tant que</b> la condition est vraie. On veut s'arrêter dès que $6-u_n\lt E$ : il faut donc continuer tant que c'est le contraire, c'est-à-dire $6-u_n\geqslant E$.</p>
+<p>La ligne 4 est donc <code>while 6 - u &gt;= E:</code>.</p>
+<p>Avec <code>6 - u &lt; E</code>, la boucle s'arrêterait trop tôt : pour $E=0{,}1$, on a $6-u_0=5\geqslant0{,}1$ et la fonction renverrait $0$.</p>
+<p>Comme $\limn u_n=6$, la condition $6-u_n\lt E$ finit toujours par être vérifiée : la boucle s'arrête, quel que soit $E>0$.</p>`}
+];
+
+/* ---------- état ---------- */
+const N=Q.length,L='ABCD';
+let order=[],ans=[],cur=0,view='q',pool=null;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function start(only){
+ pool=only||null;
+ Q.forEach((q,i)=>{if(!only||only.includes(i)){order[i]=shuffle([0,1,2,3]);ans[i]=null}});
+ cur=only?only[0]:0;view='q';render();
+}
+const $=id=>document.getElementById(id);
+let mjq=Promise.resolve();
+function typeset(el){
+ if(!window.mjReady)return; /* MathJax pas encore prêt : mjRetype s'en chargera */
+ mjq=mjq.then(()=>{if(!el.isConnected)return;MathJax.typesetClear([el]);return MathJax.typesetPromise([el])}).catch(e=>console.error(e));
+}
+window.mjRetype=()=>typeset(document.getElementById('main'));
+function nav(){
+ let h='';
+ THEMES.forEach((t,k)=>{
+  h+=`<div class="grp"><b>${t}</b><div class="dots">`;
+  Q.forEach((q,i)=>{if(q.th!==k)return;
+   const st=ans[i]==null?'':(ans[i]===0?'ok':'ko');
+   h+=`<button class="dot ${st} ${i===cur&&view==='q'?'cur':''}" data-q="${i}" aria-label="Question ${i+1}">${i+1}</button>`});
+  h+='</div></div>'});
+ $('nav').innerHTML=h;
+}
+function render(){
+ nav();
+ const m=$('main');
+ if(view==='end'){m.innerHTML=endHtml();typeset(m);return}
+ const q=Q[cur],a=ans[cur],done=a!=null;
+ let o='';
+ order[cur].forEach((oi,pos)=>{
+  let cls='';
+  if(done){if(oi===0)cls='good';else if(oi===a)cls='bad'}
+  o+=`<button class="opt ${cls}" data-o="${oi}" ${done?'disabled':''}><span class="l">${L[pos]}</span><span class="c">${q.o[oi]}</span></button>`;
+ });
+ const left=(pool||Q.map((_,i)=>i)).filter(i=>ans[i]==null).length;
+ m.innerHTML=`<section class="box" aria-live="polite">
+  <div class="bt"><span class="sq"></span><span class="k">Question ${cur+1}</span><span class="t">(${q.ti})</span></div>
+  <div class="qrow"><div class="stem">${q.s}</div></div>
+  <div class="opts">${o}</div>
+  ${done?`<p class="verdict ${a===0?'ok':'ko'}">${a===0?'Bonne réponse.':'Ce n’est pas la bonne réponse.'}</p><div class="cor"><h3>Correction</h3>${q.c}</div>`:''}
+ </section>
+ <div class="bar">
+  <button class="btn" id="prev" ${prevIdx()==null?'disabled':''}>← Précédente</button>
+  ${left===0?`<button class="btn p" id="fin">Voir mon bilan</button>`:`<button class="btn p" id="next" ${nextIdx()==null?'disabled':''}>Suivante →</button>`}
+ </div>
+ <p class="hint">Réponds avec les touches A, B, C, D ; passe d'une question à l'autre avec les flèches ← et →.</p>`;
+ typeset(m);
+}
+function seq(){return pool||Q.map((_,i)=>i)}
+function prevIdx(){const s=seq(),k=s.indexOf(cur);return k>0?s[k-1]:null}
+function nextIdx(){const s=seq(),k=s.indexOf(cur);return k<s.length-1?s[k+1]:null}
+function endHtml(){
+ const s=seq(),sc=s.filter(i=>ans[i]===0).length,wrong=s.filter(i=>ans[i]!==0);
+ let th='';
+ THEMES.forEach((t,k)=>{const ids=s.filter(i=>Q[i].th===k);if(!ids.length)return;
+  const g=ids.filter(i=>ans[i]===0).length;
+  th+=`<div class="th"><span>${t}</span><span class="m"><i style="width:${100*g/ids.length}%"></i></span><span>${g} / ${ids.length}</span></div>`});
+ const msg=sc===s.length?'Tout est juste : les méthodes du chapitre sont acquises.':sc>=0.75*s.length?'Bon travail. Relis les corrections des questions manquées.':sc>=0.5*s.length?'Des bases solides, mais plusieurs méthodes sont à revoir dans le cours.':'Reprends le cours (chapitre 2) puis refais le QCM.';
+ return `<section class="box">
+  <div class="bt"><span class="sq"></span><span class="k">Bilan</span>${pool?'<span class="t">(questions revues)</span>':''}</div>
+  <p class="score">${sc}<small> / ${s.length}</small></p>
+  <p>${msg}</p>
+  ${th}
+  ${wrong.length?`<p style="margin-top:16px"><b>Questions à revoir :</b></p><ul class="miss">${wrong.map(i=>`<li><a data-go="${i}">Question ${i+1} — ${Q[i].ti}</a></li>`).join('')}</ul>`:''}
+  <p style="margin-top:16px">Pour revoir les deux méthodes : <a href="https://fxbambini.github.io/terminale/02-limite-suite/animations/01-limite-suite-recurrente.html">l’animation « Limite d’une suite définie par récurrence »</a>.</p>
+ </section>
+ <div class="bar">
+  ${wrong.length?`<button class="btn p" id="redo">Refaire mes erreurs</button>`:''}
+  <button class="btn" id="restart">Recommencer les ${N} questions</button>
+ </div>`;
+}
+function answer(oi){if(view!=='q'||ans[cur]!=null)return;ans[cur]=oi;render()}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,a');if(!t)return;
+ if(t.dataset.q!=null){cur=+t.dataset.q;view='q';if(pool&&!pool.includes(cur))pool=null;render();return}
+ if(t.dataset.o!=null){answer(+t.dataset.o);return}
+ if(t.dataset.go!=null){cur=+t.dataset.go;view='q';pool=null;render();window.scrollTo({top:0});return}
+ if(t.id==='prev'){const p=prevIdx();if(p!=null){cur=p;render()}}
+ if(t.id==='next'){const n=nextIdx();if(n!=null){cur=n;render();window.scrollTo({top:0})}}
+ if(t.id==='fin'){view='end';render();window.scrollTo({top:0})}
+ if(t.id==='redo'){const w=seq().filter(i=>ans[i]!==0);start(w)}
+ if(t.id==='restart'){start()}
+});
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ const k=e.key.toUpperCase();
+ if(view==='q'&&L.includes(k)&&k.length===1){answer(order[cur][L.indexOf(k)]);return}
+ if(e.key==='ArrowRight'){const n=nextIdx();if(view==='q'&&n!=null){cur=n;render()}}
+ if(e.key==='ArrowLeft'){const p=prevIdx();if(view==='q'&&p!=null){cur=p;render()}}
+});
+start();
+}
+</script>
+</body>
+</html>

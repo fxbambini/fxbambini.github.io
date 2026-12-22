@@ -17,6 +17,7 @@ Il suffit de déposer un fichier au bon endroit pour que le bouton s'active :
     terminale/<chapitre>/exercices.pdf
     terminale/<chapitre>/corrections/05.pdf, 01-02-03.pdf… (numéros des exercices)
     terminale/<chapitre>/animations/*.html
+    terminale/<chapitre>/qcm/*.html
 Les QCM (un dépôt chacun) sont rattachés aux chapitres dans chapitres.json.
 """
 
@@ -172,7 +173,8 @@ def deroule(niveau, racine, depots):
             bouton("Cours", fichiers(racine, d, "cours.pdf")),
             bouton("Exercices", fichiers(racine, d, "exercices.pdf")),
             bcor,
-            bouton("QCM", pages(c.get("qcm", [])), False),
+            bouton("QCM", pages(c.get("qcm", []))
+                   + fichiers(racine, d, "qcm/*.html", c.get("noms", {})), False),
             bouton("Animations du cours", pages(c.get("animations", []))
                    + fichiers(racine, d, "animations/*.html", c.get("noms", {})), False),
         ]
