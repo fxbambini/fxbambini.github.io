@@ -431,8 +431,10 @@ def main():
         niveaux="".join(f'<a href="#{r[0][1]}">{html.escape(niveau)}</a>'
                         for niveau, r in rubriques.items()),
         rubriques="\n  ".join(
-            f'<nav class="rubriques{" nombreux" if len(r) > 3 else ""}" aria-label="{html.escape(niveau)}">'
+            f'<div class="defile"><nav class="rubriques{" nombreux" if len(r) > 3 else ""}" aria-label="{html.escape(niveau)}">'
             + "".join(f'<a href="#{i}">{html.escape(t)}</a>' for t, i in r) + "</nav>"
+            '<button class="df g" type="button" aria-label="Onglets précédents" hidden>‹</button>'
+            '<button class="df d" type="button" aria-label="Onglets suivants" hidden>›</button></div>'
             for niveau, r in rubriques.items()),
         sections="\n".join(blocs) or "  <p>Aucune page pour l'instant.</p>",
         maj=date_fr(datetime.now(timezone.utc).isoformat()),
@@ -589,13 +591,19 @@ MODELE = """<!DOCTYPE html>
   .vp {{ left:.7rem; top:calc(50% - 1.5rem); }} .vs {{ right:.7rem; top:calc(50% - 1.5rem); }}
   .vn {{ position:absolute; bottom:.7rem; left:0; right:0; margin:0; text-align:center; font-size:.9rem; color:rgba(255,255,255,.75); }}
   @media (max-width:560px) {{ .galerie {{ --h:150px; gap:.4rem; }} .vi {{ inset:3.6rem .5rem 4.4rem; }} .vp, .vs {{ top:auto; bottom:.6rem; }} .vn {{ bottom:1.4rem; }} }}
-  /* plus de trois onglets sur un petit écran : ils passent à la ligne, celui qui est ouvert devient une pastille */
-  @media (max-width:880px) {{
-    .nombreux {{ flex-wrap:wrap; gap:.2rem .35rem; width:auto; padding-bottom:.9rem; }}
-    .nombreux .glisse {{ display:none; }}
-    .nombreux.nombreux a {{ flex:none; padding:.45rem .8rem; border-radius:8px; }}
-    .nombreux a[aria-current] {{ background:var(--fond); }}
-  }}
+  /* onglets trop nombreux pour l'écran (téléphone) : une seule ligne qui défile, avec une flèche */
+  .defile {{ position:relative; }}
+  .nombreux {{ max-width:100%; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none; }}
+  .nombreux::-webkit-scrollbar {{ display:none; }}
+  .nombreux.apres {{ -webkit-mask:linear-gradient(to left, transparent 2.4rem, #000 4.6rem); mask:linear-gradient(to left, transparent 2.4rem, #000 4.6rem); }}
+  .nombreux.avant {{ -webkit-mask:linear-gradient(to right, transparent 2.4rem, #000 4.6rem); mask:linear-gradient(to right, transparent 2.4rem, #000 4.6rem); }}
+  .nombreux.avant.apres {{ -webkit-mask:linear-gradient(to right, transparent 2.4rem, #000 4.6rem calc(100% - 4.6rem), transparent calc(100% - 2.4rem));
+    mask:linear-gradient(to right, transparent 2.4rem, #000 4.6rem calc(100% - 4.6rem), transparent calc(100% - 2.4rem)); }}
+  .df {{ position:absolute; bottom:0; width:2.9rem; height:3rem; border:0; padding:0; background:none; color:#fff; font:600 1.9rem/1 var(--c-police); cursor:pointer; }}
+  .df[hidden] {{ display:none; }} .df.g {{ left:-.6rem; }} .df.d {{ right:-.6rem; }}
+  .df:focus-visible {{ outline:3px solid #fff; outline-offset:-3px; border-radius:8px; }}
+  @media (max-width:880px) {{ .nombreux.nombreux a {{ flex:none; padding-inline:1rem; }} .defile:has(.nombreux) {{ margin-right:-1.25rem; }} .df.d {{ right:0; }} }}
+  @media (max-width:560px) {{ .bandeau > div {{ padding-top:1.5rem; }} h1 {{ font-size:2rem; }} .bandeau p {{ margin-bottom:1rem; font-size:1rem; }} .rubriques {{ margin-top:.9rem; }} }}
   @media (max-width:350px) {{ .rubriques a {{ padding-inline:.45rem; font-size:.94rem; }} }}
   .n {{ flex:none; width:1.6rem; font-size:1.25rem; line-height:1.3; font-weight:700;
        text-align:right; color:var(--accent); font-variant-numeric:tabular-nums; }}
@@ -655,6 +663,28 @@ MODELE = """<!DOCTYPE html>
         if (a && a.offsetWidth) {{ g.style.width = a.offsetWidth + "px"; g.style.transform = "translateX(" + a.offsetLeft + "px)"; }}
       }});
     }}
+    /* ligne d'onglets qui défile : flèches visibles seulement s'il reste des onglets de ce côté */
+    function fleches() {{
+      navs.forEach(function (n) {{
+        var reste = n.hidden ? 0 : n.scrollWidth - n.clientWidth, g = reste > 4 && n.scrollLeft > 4, d = reste > 4 && n.scrollLeft < reste - 4;
+        n.classList.toggle("avant", g); n.classList.toggle("apres", d);
+        n.parentNode.querySelector(".df.g").hidden = !g; n.parentNode.querySelector(".df.d").hidden = !d;
+      }});
+    }}
+    function centrer(doux) {{
+      navs.forEach(function (n) {{
+        var a = n.querySelector("a[aria-current]");
+        if (n.hidden || !a) return;
+        n.scrollTo({{ left:a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2, behavior:doux ? "smooth" : "instant" }});
+      }});
+      fleches();
+    }}
+    navs.forEach(function (n) {{
+      n.addEventListener("scroll", fleches, {{ passive:true }});
+      [].forEach.call(n.parentNode.querySelectorAll(".df"), function (b) {{
+        b.addEventListener("click", function () {{ n.scrollBy({{ left:(b.classList.contains("d") ? .7 : -.7) * n.clientWidth, behavior:"smooth" }}); }});
+      }});
+    }});
     function sansGlisser(f) {{
       var c = document.documentElement.classList;
       c.add("fixe"); f(); void document.body.offsetWidth; c.remove("fixe");
@@ -674,7 +704,7 @@ MODELE = """<!DOCTYPE html>
         var s = document.getElementById(x);
         if (s) {{ s.hidden = x !== id; if (x === id) rejouer(s); }}
       }});
-      placer(); actuel = id;
+      placer(); centrer(!!actuel); actuel = id;
       try {{ localStorage.setItem("niveau", id); }} catch (e) {{}}
     }}
     function choix() {{
@@ -689,8 +719,8 @@ MODELE = """<!DOCTYPE html>
       }});
     }});
     window.addEventListener("hashchange", function () {{ montrer(choix()); }});
-    window.addEventListener("resize", function () {{ sansGlisser(placer); }});
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {{ sansGlisser(placer); }});
+    window.addEventListener("resize", function () {{ sansGlisser(placer); centrer(); }});
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {{ sansGlisser(placer); centrer(); }});
     sansGlisser(function () {{ montrer(choix()); }});
   }})();
   document.querySelectorAll(".bcor").forEach(function (b) {{
