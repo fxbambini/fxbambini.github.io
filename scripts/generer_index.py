@@ -9,8 +9,7 @@ Classement par niveau : ajouter un « topic » au dépôt de l'animation
 Un dépôt sans topic de niveau va dans « Autres ».
 Topic « masquer » : le dépôt n'apparaît pas dans l'index.
 
-Déroulé de l'année : un bloc par chapitre de terminale/chapitres.json, les premiers
-visibles, la suite derrière un bouton. Pour un autre niveau, créer le même dossier
+Déroulé de l'année : un bloc par chapitre de terminale/chapitres.json. Pour un autre niveau, créer le même dossier
 et l'ajouter à DOSSIERS ci-dessous.
 Couleurs et polices : style/commun.css, utilisé par l'accueil et toutes les pages.
 
@@ -52,7 +51,6 @@ NIVEAUX = {
 }
 # section -> dossier contenant chapitres.json et les fichiers des chapitres
 DOSSIERS = {"Terminale": Path("terminale"), "Troisième": Path("troisieme")}
-VISIBLES = 2  # nombre de chapitres affichés avant le bouton
 AUTRES = "Autres"
 MASQUER = "masquer"
 
@@ -190,9 +188,8 @@ def deroule(niveau, racine, depots):
             bouton("Animations du cours", pages(c.get("animations", []))
                    + fichiers(racine, d, "animations/*.html", c.get("noms", {})), False),
         ]
-        suite = ' class="suite"' if numero > VISIBLES else ""
         blocs.append(
-            f'      <li{suite}><span class="n">{numero}</span><div>'
+            f'      <li><span class="n">{numero}</span><div>'
             f'<h3>{html.escape(c["titre"])}</h3>'
             f'<div class="bs">{"".join(boutons)}</div>{panneau}</div></li>')
 
@@ -202,12 +199,8 @@ def deroule(niveau, racine, depots):
 
     shutil.copytree(racine, Path("_site") / racine, dirs_exist_ok=True,
                     ignore=shutil.ignore_patterns("chapitres.json", ".*"))
-    reste = len(blocs) - VISIBLES
-    plus = (f'\n    <button class="plus" type="button" aria-expanded="false" '
-            f'data-plus="Voir les {reste} chapitres suivants">'
-            f'Voir les {reste} chapitres suivants</button>') if reste > 0 else ""
     return (f'  <section id="{racine}">\n    <h2>{html.escape(niveau)}</h2>\n'
-            f'    <ol class="chapitres">\n' + "\n".join(blocs) + f'\n    </ol>{plus}\n  </section>')
+            f'    <ol class="chapitres">\n' + "\n".join(blocs) + f'\n    </ol>\n  </section>')
 
 
 def main():
@@ -310,7 +303,6 @@ MODELE = """<!DOCTYPE html>
   .chapitres > li {{ display:flex; gap:1rem; padding:1rem 1.1rem;
          background:var(--carte); border:1px solid var(--bord); border-radius:12px; }}
   .chapitres > li > div {{ flex:1; min-width:0; }}
-  .js .chapitres:not(.ouvert) > .suite {{ display:none; }}
   .n {{ flex:none; width:1.6rem; font-size:1.25rem; line-height:1.3; font-weight:700;
        text-align:right; color:var(--accent); font-variant-numeric:tabular-nums; }}
   h3 {{ font-size:1.1rem; line-height:1.45; margin:0 0 .6rem; }}
@@ -333,10 +325,6 @@ MODELE = """<!DOCTYPE html>
   .cor a {{ color:var(--accent); min-width:2.4rem; padding:.3rem .6rem; text-align:center; text-decoration:none; font-size:.92rem;
            border:1px solid var(--bord); border-radius:8px; font-variant-numeric:tabular-nums; }}
   .cor a:hover, .cor a:focus-visible {{ border-color:var(--accent); }}
-  .plus {{ display:none; width:100%; margin-top:.75rem; padding:.7rem 1rem; font:inherit; font-weight:600;
-          color:var(--accent); background:none; border:1px solid var(--bord); border-radius:12px; cursor:pointer; }}
-  .js .plus {{ display:block; }}
-  .plus:hover, .plus:focus-visible {{ border-color:var(--accent); }}
   footer {{ margin-top:3rem; color:var(--doux); font-size:.8rem; }}
 </style>
 <script>document.documentElement.classList.add("js")</script>
@@ -376,14 +364,6 @@ MODELE = """<!DOCTYPE html>
     window.addEventListener("hashchange", function () {{ montrer(choix()); }});
     montrer(choix());
   }})();
-  document.querySelectorAll(".plus").forEach(function (b) {{
-    b.addEventListener("click", function () {{
-      var ouvert = b.previousElementSibling.classList.toggle("ouvert");
-      b.setAttribute("aria-expanded", ouvert);
-      b.textContent = ouvert ? "Réduire" : b.dataset.plus;
-      if (!ouvert) b.parentElement.scrollIntoView();
-    }});
-  }});
   document.querySelectorAll(".bcor").forEach(function (b) {{
     b.addEventListener("click", function () {{
       var p = document.getElementById(b.getAttribute("aria-controls"));
