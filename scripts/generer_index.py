@@ -574,8 +574,8 @@ def parcoursup(dossier):
       {bloc(e(avis["titre"]), f'<p class="source">{e(avis["source"])}</p><dl>{propos}</dl>')}
     </div></details>
     <details class="encart rub"><summary><h3>Écoles d’ingénieurs</h3></summary>{ingenieurs}</details>
-    <details class="encart rub"><summary><h3>{e(but["titre"])}</h3></summary>{buts}</details>
     <details class="encart rub"><summary><h3>{e(lic["titre"])}</h3></summary>{licence(lic)}</details>
+    <details class="encart rub"><summary><h3>{e(but["titre"])}</h3></summary>{buts}</details>
     <details class="encart rub"><summary><h3>Écoles de commerce</h3></summary>{commerce}</details>
     <details class="encart rub"><summary><h3>{e(eco["titre"])}</h3></summary>{licence(eco)}</details>
     </div>
