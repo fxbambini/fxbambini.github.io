@@ -944,6 +944,30 @@ function nOrdre(){ const a=rint(2,5),b=nz(-6,6),u=lin(a,b);
   hint:R`$(v\circ u)(x)=v\left(u(x)\right)$ : remplace $x$ par $u(x)$ dans $v$.`,
   expl:R`<p>Pour tout réel $x$ :</p>$$(v\circ u)(x)=v\left(u(x)\right)=v\left(${u}\right)=\boxed{\left(${u}\right)^2}$$<p><span class="att">Attention :</span> de façon générale, $v\circ u\neq u\circ v$. Ici, $(u\circ v)(x)=u\left(x^2\right)=${a}x^2${sg(b)}$.</p>`}; }
 
+/* ===== Systèmes écrits en entier, avec des équations numérotées ===== */
+const SYN=l=>R`\left\{\begin{array}{ll}${l.map((x,i)=>R`${x}&\quad(${i+1})`).join(R`\\ `)}\end{array}\right.`;
+/* k + c1 e1 + c2 e2… où e est une lettre, un nombre ou une expression */
+const som=(k,...T)=>{let s=k?`${k}`:'';for(const [c,e] of T){if(!c)continue;s+=c<0?'-':s?'+':'';const a=Math.abs(c);
+ s+=typeof e==='number'?(a===1?(s?par(e):e):R`${a}\times${par(e)}`):/^(\\[a-z]+|[a-z])$/.test(e)?(a===1?e:a+e):/^\d+[a-z]$/.test(e)?(a===1?e:R`${a}\times${e}`):R`${a===1?'':a}(${e})`}return s||'0'};
+const egal=(e,v)=>e===`${v}`?e:`${e}=${v}`;
+const etapes=l=>R`$$\begin{aligned}&${l.map(x=>`{${x}}`).join(R`\\&\iff `)}\end{aligned}$$`;
+/* résout p s + q r = c (trois équations) comme dans les corrigés ; n : noms des inconnues ; eq(i,s,r) : écriture de l'équation i.
+   Renvoie {s, r, l : équation restant à vérifier, h : texte} ou null si aucune résolution simple n'existe */
+function resoudre(p,q,c,n,eq){
+ for(const type of [0,1])for(let i=0;i<3;i++)for(let j=0;j<3;j++){ if(i===j)continue; const D=p[i]*q[j]-p[j]*q[i]; if(!D)continue;
+  const s=(c[i]*q[j]-c[j]*q[i])/D,r=(p[i]*c[j]-p[j]*c[i])/D; if(!Number.isInteger(s)||!Number.isInteger(r))continue; const l=3-i-j;
+  for(const inv of [0,1]){ const [P,Q,S,Z,a,b]=inv?[q,p,r,s,n[1],n[0]]:[p,q,s,r,n[0],n[1]], e=(x,y)=>inv?[y,x]:[x,y]; /* a (valeur S) est l'inconnue isolée dans l'équation i */
+   if(type===0){ if(Q[i]||!P[i]||!Q[j])continue;
+    const d=eq(i,...e(a,b)),f=`${a}=${S}`,g=eq(j,...e(S,b));
+    return {s,r,l,h:`<p>${d===f||d===`${S}=${a}`?R`L'équation (${i+1}) donne $${f}$.`:R`Je résous l'équation (${i+1}) : $${d}\iff ${f}$.`}</p><p>Je remplace $${a}$ par $${S}$ dans l'équation (${j+1}) :</p>`+etapes([g,`${b}=${Z}`])}}
+   if(Math.abs(P[i])!==1||!Q[i]||!P[j])continue;
+   const k0=c[i]/P[i]+0,k1=-Q[i]/P[i],x=som(k0,[k1,b]),co=P[j]*k1+Q[j],cst=c[j]-P[j]*k0,st2=[eq(j,...e(x,b))];
+   if(co!==1)st2.push(`${som(0,[co,b])}=${cst||0}`); st2.push(`${b}=${Z}`);
+   return {s,r,l,h:R`<p>Je déduis de l'équation (${i+1}) que $${a}=${x}$.</p><p>Je remplace $${a}$ par $${x}$ dans l'équation (${j+1}) :</p>`+etapes(st2)+`<p>Donc $${a}=${k0||Math.abs(k1)!==1||k1<0||Z<0?`${som(k0,[k1,Z])}=`:''}${S}$.</p>`}; } }
+ return null; }
+/* coordonnées du point de paramètre t : calcul ligne par ligne */
+const coord=(A,u,t,P)=>R`$$\begin{aligned}${['x','y','z'].map((c,i)=>{const e=som(A[i],[u[i],t]);return `${c}&=${u[i]&&e!==`${P[i]}`&&e!==`(${P[i]})`?e+'=':''}${P[i]}`}).join(R`\\ `)}\end{aligned}$$`;
+
 /* ===== Générateurs complémentaires ===== */
 const vc=(n,a)=>R`\vec ${n}\,(${a[0]}\,;${a[1]}\,;${a[2]})`, pt=(n,a)=>R`${n}(${a[0]}\,;${a[1]}\,;${a[2]})`;
 const dot=(u,v)=>u[0]*v[0]+u[1]*v[1]+u[2]*v[2], add=(a,b,k=1)=>a.map((x,i)=>x+k*b[i]), par=x=>x<0?`(${x})`:`${x}`;
@@ -1019,15 +1043,15 @@ const ORT=[[[1,2,-1],[1,0,1]],[[1,-1,1],[1,2,1]],[[2,1,0],[1,-2,1]],[[1,1,-2],[1
 function gDroites(type){ const T=type||pick(['perp','ortho','sec']); let u,v,A,B,s,P,e=[1,1,1];
   for(;;){ [u,v]=pick(T==='sec'?OBL:ORT); if(Math.random()<.5)[u,v]=[v,u]; P=pick3(); const t0=nz(-2,2),k0=nz(-2,2);
     A=add(P,u,-t0);B=add(P,v,-k0); if(T==='ortho'){const w=[[1,0,0],[0,1,0],[0,0,1]][rint(0,2)];B=add(B,w,nz(-2,2))}
-    if([...A,...B].some(x=>Math.abs(x)>6)) continue; s=null;
-    for(const [i,j,l] of [[0,1,2],[0,2,1],[1,2,0]]){ const D=-u[i]*v[j]+u[j]*v[i]; if(!D) continue; const p=B[i]-A[i],q=B[j]-A[j],t=(-p*v[j]+q*v[i])/D,k=(u[i]*q-u[j]*p)/D; if(!Number.isInteger(t)||!Number.isInteger(k)) continue; const g=A[l]+t*u[l],h=B[l]+k*v[l]; s={t,k,l,g,h}; break; }
-    if(!s||(s.g===s.h)===(T==='ortho')) continue; break; }
-  const R1={perp:'perpendiculaires',ortho:'orthogonales, mais non sécantes',sec:'sécantes, mais pas perpendiculaires',par:'parallèles'},ds=dot(u,v),nom=['x','y','z'],au=nom.filter((_,i)=>i!==s.l);
+    if([...A,...B].some(x=>Math.abs(x)>6)) continue;
+    s=resoudre(u,mul(-1,v),add(B,A,-1),['t','k'],(i,t,k)=>`${som(A[i],[u[i],t])}=${som(B[i],[v[i],k])}`); if(!s) continue;
+    s.g=A[s.l]+s.s*u[s.l];s.h2=B[s.l]+s.r*v[s.l]; if((s.g===s.h2)===(T==='ortho')) continue; break; }
+  const R1={perp:'perpendiculaires',ortho:'orthogonales, mais non sécantes',sec:'sécantes, mais pas perpendiculaires',par:'parallèles'},ds=dot(u,v);
   const W={perp:T==='ortho'?R`Des droites perpendiculaires sont orthogonales <b>et sécantes</b> : ici, il n'y a pas de point commun.`:R`$\vec u\cdot\vec v=${ds}\neq0$ : les droites ne sont pas orthogonales.`,ortho:T==='perp'?R`Le système a une solution : les droites ont un point commun.`:R`$\vec u\cdot\vec v=${ds}\neq0$.`,sec:T==='perp'?R`$\vec u\cdot\vec v=0$ : les droites sécantes sont aussi orthogonales.`:R`Le système n'a pas de solution : il n'y a pas de point commun.`,par:R`Les vecteurs directeurs ne sont pas colinéaires.`};
   return { q:R`<p>L'espace est muni d'un repère orthonormé. On considère les droites :</p>$$d:${para(A,u,'t')}$$$$d':${para(B,v,'k')}$$<p>Les droites $d$ et $d'$ sont :</p>`,
   opts:[{t:R1[T],ok:true},...['perp','ortho','sec','par'].filter(x=>x!==T).map(x=>({t:R1[x],why:W[x]}))],
   hint:R`Calcule le produit scalaire des vecteurs directeurs, puis cherche s'il existe un point commun.`,
-  expl:R`<p>$d$ est dirigée par $${vc('u',u)}$ et $d'$ par $${vc('v',v)}$, qui ne sont pas colinéaires.</p>$$\vec u\cdot\vec v=${u.map((x,i)=>`${i?par(x):x}\\times${par(v[i])}`).join('+')}=${ds}$$<p>${ds?R`$\vec u\cdot\vec v\neq0$ : les droites ne sont <b>pas orthogonales</b>.`:R`Les droites sont donc <b>orthogonales</b>. Sont-elles sécantes ?`}</p><p>Je cherche un point commun. Les équations en $${au[0]}$ et en $${au[1]}$ donnent $t=${s.t}$ et $k=${s.k}$. Je vérifie la troisième, en $${nom[s.l]}$ : on obtient $${s.g}$ pour $d$ et $${s.h}$ pour $d'$.</p><p>${s.g===s.h?R`Les trois équations sont vérifiées : les droites sont sécantes au point de coordonnées $(${P[0]}\,;${P[1]}\,;${P[2]})$.`:R`$${s.g}\neq${s.h}$ : le système n'a pas de solution, les droites n'ont pas de point commun.`}</p><p>Conclusion : $d$ et $d'$ sont <b>${R1[T]}</b>.</p>`}; }
+  expl:R`<p>$d$ est dirigée par $${vc('u',u)}$ et $d'$ par $${vc('v',v)}$, qui ne sont pas colinéaires.</p>$$\vec u\cdot\vec v=${u.map((x,i)=>`${i?par(x):x}\\times${par(v[i])}`).join('+')}=${ds}$$<p>${ds?R`$\vec u\cdot\vec v\neq0$ : les droites ne sont <b>pas orthogonales</b>.`:R`Les droites sont donc <b>orthogonales</b>. Sont-elles sécantes ?`}</p><p>Les droites $d$ et $d'$ sont sécantes si, et seulement si, il existe des réels $t$ et $k$ tels que :</p>$$${SYN([0,1,2].map(i=>`${aff(A[i],u[i],'t')}=${aff(B[i],v[i],'k')}`))}$$${s.h}<p>Je vérifie l'équation (${s.l+1}) avec $t=${s.s}$ et $k=${s.r}$ :</p><p>• d'une part, $${egal(som(A[s.l],[u[s.l],s.s]),s.g)}$ ;<br>• d'autre part, $${egal(som(B[s.l],[v[s.l],s.r]),s.h2)}$.</p>${s.g===s.h2?R`<p>L'équation (${s.l+1}) est vérifiée. Le système admet une solution, $t=${s.s}$ et $k=${s.r}$ : les droites sont sécantes.</p><p>Je remplace $t$ par $${s.s}$ dans la représentation paramétrique de $d$ :</p>${coord(A,u,s.s,P)}<p>Le point d'intersection a pour coordonnées $(${P[0]}\,;${P[1]}\,;${P[2]})$.</p>`:R`<p>$${s.g}\neq${s.h2}$ : l'équation (${s.l+1}) n'est pas vérifiée. Le système n'a pas de solution : les droites ne sont pas sécantes.</p>`}<p>Conclusion : $d$ et $d'$ sont <b>${R1[T]}</b>.</p>`}; }
 
 /* plans et distances */
 const N3=[[1,2,2],[2,1,-2],[2,-1,2],[1,-2,2],[2,2,-1],[2,-2,1]];
@@ -1041,7 +1065,7 @@ function gDistPlan(){ const n=pick(N3); let H,k,M,d; do{H=[rint(-2,3),rint(-2,3)
   return { q:R`<p>L'espace est muni d'un repère orthonormé. On considère le plan $\mathcal{P}$ d'équation $${planEq(n,d)}$ et le point $${pt('M',M)}$. La distance du point $M$ au plan $\mathcal{P}$ est égale à :</p>`,
   opts:[{t:m(`${D}`),ok:true},{t:m(`${D*D}`),why:R`C'est $MH^2$ : il ne faut pas oublier la racine carrée.`},{t:m(`${Math.abs(k)}`),why:R`C'est la valeur absolue du paramètre $t$. Il faut encore calculer la distance $MH$.`},{t:m('0'),why:R`Les coordonnées de $M$ ne vérifient pas l'équation de $\mathcal{P}$ : $M\notin\mathcal{P}$.`}],
   hint:R`Cherche le projeté orthogonal $H$ de $M$ sur $\mathcal{P}$ : la distance cherchée est $MH$.`,
-  expl:R`<p>La droite $\Delta$ passant par $M$ et orthogonale à $\mathcal{P}$ est dirigée par le vecteur normal $${vc('n',n)}$ :</p>$$\Delta:${para(M,n,'t')}$$<p>Je remplace $x$, $y$ et $z$ dans l'équation de $\mathcal{P}$ : on obtient $${cx(9,'t')}${sg(9*k)}=0$, donc $t=${t}$.</p><p>Le projeté orthogonal de $M$ sur $\mathcal{P}$ est donc $${pt('H',H)}$, et $\overrightarrow{MH}=${cx(t,R`\,\vec n`)}$.</p>$$MH=\sqrt{${[0,1,2].map(i=>`${par(t*n[i])}^2`).join('+')}}=\sqrt{${D*D}}=${D}$$<p>La distance de $M$ à $\mathcal{P}$ est $\boxed{${D}}$.</p>`}; }
+  expl:R`<p>La droite $\Delta$ passant par $M$ et orthogonale à $\mathcal{P}$ est dirigée par le vecteur normal $${vc('n',n)}$ :</p>$$\Delta:${para(M,n,'t')}$$<p>Le projeté orthogonal $H$ de $M$ sur $\mathcal{P}$ est le point d'intersection de $\Delta$ et de $\mathcal{P}$. Je résous le système :</p>$$${SYN([...['x','y','z'].map((c,i)=>`${c}=${aff(M[i],n[i],'t')}`),planEq(n,d)])}$$<p>Je remplace $x$, $y$ et $z$ dans l'équation (4) :</p>${etapes([som(0,...n.map((c,i)=>[c,aff(M[i],n[i],'t')]))+sg(d)+'=0',R`9t${sg(9*k)}=0`,`t=${t}`])}<p>Je remplace $t$ par $${t}$ dans les équations (1), (2) et (3) :</p>${coord(M,n,t,H)}<p>Donc $${pt('H',H)}$ et $\overrightarrow{MH}${col(...H.map((h,i)=>`${h}-${par(M[i])}`))}$, soit $\overrightarrow{MH}${col(...[0,1,2].map(i=>t*n[i]))}$.</p>$$MH=\sqrt{${[0,1,2].map(i=>`${par(t*n[i])}^2`).join('+')}}=\sqrt{${D*D}}=${D}$$<p>La distance de $M$ à $\mathcal{P}$ est $\boxed{${D}}$.</p>`}; }
 
 /* volumes */
 function gVolO(){ let a,b,c; do{a=rint(1,6);b=rint(1,6);c=rint(1,6)}while(a*b*c%6||a*b*c<12||new Set([a,b,c]).size<3); const V=a*b*c/6;
@@ -1075,13 +1099,13 @@ function gAlign(){ let A,w,k,C,B,o; do{A=pick3();w=pick([[1,2,-1],[2,-1,1],[1,-1
   return { q:R`<p>On considère les points $${pt('A',A)}$, $${pt('B',B)}$ et $C(${C[0]}\,;${C[1]}\,;m)$, où $m$ est un réel. Les points $A$, $B$ et $C$ sont alignés pour :</p>`,
   opts:[{t:m(`m=${o[0]}`),ok:true},{t:m(`m=${o[1]}`),why:R`C'est la cote du vecteur $\vect{AC}$, pas celle du point $C$.`},{t:m(`m=${o[2]}`),why:R`On part du point $A$ : c'est $\vect{AC}$ qui est égal à $${cx(k,R`\vect{AB}`)}$, pas $\vect{BC}$.`},{t:m(`m=${o[3]}`),why:R`Il y a une erreur de signe dans la cote de $\vect{AC}$.`}],
   hint:R`Calcule les coordonnées de $\vect{AB}$ et de $\vect{AC}$, puis cherche le coefficient avec les deux premières coordonnées.`,
-  expl:R`<p>$A$, $B$ et $C$ sont alignés si, et seulement si, $\vect{AB}$ et $\vect{AC}$ sont colinéaires.</p>$$\vect{AB}${CV(w)}\qquad\vect{AC}${col(AC[0],AC[1],'m'+sg(-A[2]))}$$<p>Les deux premières coordonnées donnent $\vect{AC}=${cx(k,R`\vect{AB}`)}$. La troisième doit vérifier la même relation :</p>$$m${sg(-A[2])}=${k}\times${par(w[2])}\iff\boxed{m=${C[2]}}$$`}; }
-function gCopl(){ let a,b,u,v,w,x,y; do{[u,v]=pick(OBL);a=nz(-3,3);b=nz(-3,3);w=add(mul(a,u),mul(b,v))}while(Math.abs(a)===Math.abs(b)||w.includes(0)&&w.filter(t=>!t).length>1);
+  expl:R`<p>$A$, $B$ et $C$ sont alignés si, et seulement si, $\vect{AB}$ et $\vect{AC}$ sont colinéaires.</p>$$\vect{AB}${CV(w)}\qquad\vect{AC}${col(AC[0],AC[1],'m'+sg(-A[2]))}$$<p>c'est-à-dire si, et seulement si, il existe un réel $k$ tel que $\vect{AC}=k\,\vect{AB}$ :</p>$$${SYN([`${AC[0]}=${som(0,[w[0],'k'])}`,`${AC[1]}=${som(0,[w[1],'k'])}`,`m${sg(-A[2])}=${som(0,[w[2],'k'])}`])}$$<p>Les équations (1) et (2) donnent toutes les deux $k=${k}$.</p><p>Je remplace $k$ par $${k}$ dans l'équation (3) :</p>${etapes([`m${sg(-A[2])}=${som(0,[w[2],k])}`,R`\boxed{m=${C[2]}}`])}`}; }
+function gCopl(){ let a,b,u,v,w,s; do{[u,v]=pick([[[1,2,-1],[1,1,1]],[[1,1,2],[2,-1,1]],[[1,-2,1],[1,1,-1]],[[2,1,-1],[1,-1,3]],[[1,3,1],[2,1,-1]],[[3,1,2],[-1,2,1]]]);a=nz(-3,3);b=nz(-3,3);w=add(mul(a,u),mul(b,v))}while(Math.abs(a)===Math.abs(b)||w.filter(t=>!t).length>1||!(s=resoudre(u,v,w,[R`\alpha`,R`\beta`],(i,x,y)=>`${som(0,[u[i],x],[v[i],y])}=${w[i]}`)));
   const cl=(p,q)=>R`\vec w=${cx(p,R`\vec u`)}${st(q,R`\vec v`)}`;
   return { q:R`<p>On considère les vecteurs $${vc('u',u)}$, $${vc('v',v)}$ et $${vc('w',w)}$. Laquelle de ces affirmations est vraie ?</p>`,
   opts:[{t:R`$${cl(a,b)}$, donc $\vec u$, $\vec v$ et $\vec w$ sont coplanaires`,ok:true},{t:R`$${cl(b,a)}$, donc $\vec u$, $\vec v$ et $\vec w$ sont coplanaires`,why:R`Les deux coefficients sont échangés : vérifie avec les coordonnées.`},{t:R`$${cl(a,-b)}$, donc $\vec u$, $\vec v$ et $\vec w$ sont coplanaires`,why:R`Il y a une erreur de signe devant $\vec v$ : vérifie avec les coordonnées.`},{t:R`$\vec u$, $\vec v$ et $\vec w$ ne sont pas coplanaires`,why:R`Il existe bien deux réels $\alpha$ et $\beta$ tels que $\vec w=\alpha\vec u+\beta\vec v$.`}],
   hint:R`Pour chaque égalité proposée, calcule les trois coordonnées du membre de droite.`,
-  expl:R`<p>$\vec u$ et $\vec v$ ne sont pas colinéaires. Les trois vecteurs sont donc coplanaires si, et seulement si, $\vec w$ est une <b>combinaison linéaire</b> de $\vec u$ et $\vec v$.</p>$$${cx(a,R`\vec u`)}${st(b,R`\vec v`)}\ :\quad${col(...u.map((t,i)=>R`${a}\times${par(t)}+${par(b)}\times${par(v[i])}`))}=${CV(w)}$$<p>Conclusion : $\boxed{${cl(a,b)}}$, les vecteurs sont coplanaires.</p><p>Pour trouver les coefficients soi-même, on résout le système avec deux coordonnées, puis on vérifie la troisième.</p>`}; }
+  expl:R`<p>$\vec u$ et $\vec v$ ne sont pas colinéaires. Les trois vecteurs sont donc coplanaires si, et seulement si, $\vec w$ est une <b>combinaison linéaire</b> de $\vec u$ et $\vec v$.</p><p>Je cherche donc deux réels $\alpha$ et $\beta$ tels que $\vec w=\alpha\vec u+\beta\vec v$ :</p>$$${SYN([0,1,2].map(i=>`${som(0,[u[i],R`\alpha`],[v[i],R`\beta`])}=${w[i]}`))}$$${s.h}<p>Je vérifie l'équation (${s.l+1}) : $${som(0,[u[s.l],a],[v[s.l],b])}=${w[s.l]}$. Elle est vérifiée.</p><p>Conclusion : $\boxed{${cl(a,b)}}$, les vecteurs sont coplanaires.</p>`}; }
 function gParal(){ let A,B,C,D,o; do{A=pick3();B=pick3();C=pick3();D=add(add(A,C),B,-1);o=[D,add(add(A,B),C,-1),add(add(B,C),A,-1),add(A,C)];}while(!difs([A,B,C,...o])||(()=>{const a=add(B,A,-1),b=add(C,A,-1);return a[0]*b[1]===a[1]*b[0]&&a[0]*b[2]===a[2]*b[0]&&a[1]*b[2]===a[2]*b[1]})());
   const eq=['x','y','z'].map((t,i)=>R`${C[i]}-${t}=${B[i]-A[i]}`).join(R`\\ `),so=['x','y','z'].map((t,i)=>R`${t}=${D[i]}`).join(R`\\ `);
   return { q:R`<p>On considère les points $${pt('A',A)}$, $${pt('B',B)}$ et $${pt('C',C)}$. Le quadrilatère $ABCD$ est un parallélogramme lorsque :</p>`,

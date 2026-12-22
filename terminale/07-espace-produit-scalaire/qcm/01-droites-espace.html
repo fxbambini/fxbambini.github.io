@@ -39,25 +39,29 @@ return [
 <p>Erreur classique : $y=k$ donne une ordonnée $0$ pour le point et un coefficient $1$ pour le vecteur.</p>`},{ti:'Un point appartient-il à une droite ?',
  s:R`On considère la droite $d$ de représentation paramétrique $`+sys('1+2t','-t','3+t')+R`$ et le point $C(5\,;-2\,;4)$.`,
  o:[R`$C\notin d$ : les deux premières équations donnent $t=2$, la troisième $t=1$`,R`$C\in d$, pour $t=2$`,R`$C\in d$, pour $t=1$`,R`On ne peut pas conclure sans connaître un vecteur directeur`],
- c:R`<p>Je cherche s'il existe <b>une seule</b> valeur de $t$ vérifiant le système :</p>
-\[\left\{\begin{array}{l}5=1+2t\\ -2=-t\\ 4=3+t\end{array}\right.\iff\left\{\begin{array}{l}t=2\\ t=2\\ t=1\end{array}\right.\]
-<p>Les trois équations ne donnent pas la même valeur de $t$, donc $\boxed{C\notin d}$.</p>
+ c:R`<p>$C(5\,;-2\,;4)\in d$ si, et seulement si, il existe un réel $t$ tel que :</p>
+$$`+SYN(['5=1+2t','-2=-t','4=3+t'])+R`$$
+<p>L'équation (1) donne $t=2$, l'équation (2) donne $t=2$ et l'équation (3) donne $t=1$.</p>
+<p>Aucun réel $t$ ne vérifie les trois équations : le système n'a pas de solution, donc $\boxed{C\notin d}$.</p>
 <p>Il faut toujours vérifier les <b>trois</b> équations : deux ne suffisent pas.</p>`}]],
 ['Positions relatives',2,[{ti:'Droites parallèles',
  s:R`On considère les droites $d : `+sys('1+t','2-t','t')+R`$ et $d' : `+sys('3+2k','-2k','1+2k',R`k\in\R`)+R`$. Les droites $d$ et $d'$ sont :`,
  o:[R`strictement parallèles`,R`confondues`,R`sécantes`,R`non coplanaires`],
  c:R`<p>$d$ est dirigée par $\vec u\,(1\,;-1\,;1)$ et $d'$ par $\vec v\,(2\,;-2\,;2)$. Comme $\vec v=2\vec u$, les vecteurs sont colinéaires : les droites sont <b>parallèles</b>.</p>
-<p>Pour savoir si elles sont confondues, je teste un point de $d'$ : $B(3\,;0\,;1)$ (obtenu pour $k=0$).</p>
-\[\left\{\begin{array}{l}3=1+t\\ 0=2-t\\ 1=t\end{array}\right.\iff\left\{\begin{array}{l}t=2\\ t=2\\ t=1\end{array}\right.\]
-<p>Donc $B\notin d$ : les droites sont <b>strictement parallèles</b>.</p>
-<p>Si les vecteurs directeurs n'étaient pas colinéaires, les droites seraient sécantes ou non coplanaires : il faudrait alors résoudre un système pour trancher.</p>`},{ti:'Droites non parallèles',
+<p>Sont-elles confondues ? Je teste un point de $d'$ : pour $k=0$, on obtient $B(3\,;0\,;1)$.</p>
+<p>$B\in d$ si, et seulement si, il existe un réel $t$ tel que :</p>
+$$`+SYN(['3=1+t','0=2-t','1=t'])+R`$$
+<p>Les équations (1) et (2) donnent $t=2$, mais l'équation (3) donne $t=1$ : le système n'a pas de solution, donc $B\notin d$.</p>
+<p>Conclusion : les droites sont <b>strictement parallèles</b>.</p>`},{ti:'Droites non parallèles',
  s:R`Deux droites $d$ et $d'$ de l'espace ont des vecteurs directeurs <b>non colinéaires</b>. On peut en conclure que :`,
  o:[R`elles sont sécantes ou non coplanaires : il faut résoudre un système pour trancher`,R`elles sont sécantes`,R`elles sont non coplanaires`,R`elles sont orthogonales`],
  c:R`<p>Des vecteurs directeurs non colinéaires montrent seulement que les droites ne sont <b>pas parallèles</b>. Dans l'espace, il reste deux possibilités : sécantes ou non coplanaires.</p>
-<p>Pour trancher, je cherche un point commun : j'égalise les deux représentations paramétriques (avec deux paramètres <b>différents</b>, par exemple $t$ et $k$).</p>
-<p>Je trouve $t$ et $k$ avec deux des trois équations, puis je vérifie la troisième :</p>
+<p>Pour trancher, j'écris le système. Par exemple, avec $d:`+sys('1+t','2t','3-t')+R`$ et $d':`+sys('2-k','1+k','k',R`k\in\R`)+R`$, les droites sont sécantes si, et seulement si, il existe des réels $t$ et $k$ tels que :</p>
+$$`+SYN(['1+t=2-k','2t=1+k','3-t=k'])+R`$$
+<p>Je trouve $t$ et $k$ avec deux équations, puis je vérifie la troisième :</p>
 <p>• si elle est vérifiée, les droites sont sécantes et je calcule les coordonnées du point d'intersection ;<br>• sinon, le système n'a pas de solution : les droites sont non coplanaires.</p>
-<p><span class="att">Attention :</span> dans un plan, deux droites non parallèles sont toujours sécantes ; ce n'est plus vrai dans l'espace.</p>`},{ti:'Positions relatives de deux droites',f:'abcg',
+<p>Ici, l'équation (1) donne $t=1-k$ et l'équation (3) donne $t=3-k$ : c'est impossible, donc $d$ et $d'$ sont non coplanaires.</p>
+<p><span class="att">Attention :</span> les deux paramètres doivent porter des noms <b>différents</b>.</p>`},{ti:'Positions relatives de deux droites',f:'abcg',
  s:R`Dans le cube $ABCDEFGH$ ci-contre, les droites $(AB)$ et $(CG)$ sont :`,
  o:[R`non coplanaires`,R`sécantes, car elles sont orthogonales`,R`parallèles`,R`sécantes en $B$`],
  c:R`<p>$(CG)$ est dirigée par $\vect{CG}=\vect{AE}$, qui n'est pas colinéaire à $\vect{AB}$ : les droites ne sont pas parallèles.</p>

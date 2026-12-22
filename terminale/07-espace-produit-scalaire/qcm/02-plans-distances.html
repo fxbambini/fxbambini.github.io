@@ -46,10 +46,13 @@ return [
  s:R`L'espace est muni d'un repère orthonormé. On considère la droite $d : `+sys('1+t','2t','3-t')+R`$ et le plan $\mathcal P : x+y+z-6=0$. La droite $d$ coupe le plan $\mathcal P$ :`,
  o:[R`au point de coordonnées $(2\,;2\,;2)$`,R`au point de coordonnées $(1\,;0\,;3)$`,R`au point de coordonnées $(3\,;4\,;1)$`,R`nulle part : $d$ est parallèle à $\mathcal P$`],
  c:R`<p>$d$ est dirigée par $\vec u\,(1\,;2\,;-1)$ et $\mathcal P$ a pour vecteur normal $\vec n\,(1\,;1\,;1)$. Comme $\vec u\cdot\vec n=1+2-1=2\neq0$, $d$ n'est pas parallèle à $\mathcal P$ : elle le coupe en un unique point.</p>
-<p>Je remplace $x$, $y$ et $z$ dans l'équation du plan :</p>
-\[(1+t)+2t+(3-t)-6=0\iff2t-2=0\iff t=1\]
-<p>Pour $t=1$ : $x=1+1=2$, $y=2\times1=2$, $z=3-1=2$.</p>
-<p>Conclusion : $d$ coupe $\mathcal P$ au point de coordonnées $\boxed{(2\,;2\,;2)}$. Vérification : $2+2+2-6=0$.</p>
+<p>Je résous le système :</p>
+$$`+SYN(['x=1+t','y=2t','z=3-t','x+y+z-6=0'])+R`$$
+<p>Je remplace $x$, $y$ et $z$ dans l'équation (4) :</p>
+`+etapes(['(1+t)+2t+(3-t)-6=0','2t-2=0','t=1'])+R`
+<p>Je remplace $t$ par $1$ dans les équations (1), (2) et (3) :</p>
+$$\begin{aligned}x&=1+1=2\\ y&=2\times1=2\\ z&=3-1=2\end{aligned}$$
+<p>Conclusion : $d$ coupe $\mathcal P$ au point de coordonnées $\boxed{(2\,;2\,;2)}$.</p>
 <p>$(1\,;0\,;3)$ est le point de $d$ obtenu pour $t=0$ : il n'est pas dans $\mathcal P$.</p>`},{ti:'Positions relatives de deux plans',
  s:R`L'espace est muni d'un repère orthonormé. On considère les plans $\mathcal P_1 : x+2y-z+1=0$ et $\mathcal P_2 : 3x-y+z-4=0$. Les plans $\mathcal P_1$ et $\mathcal P_2$ sont :`,
  o:[R`perpendiculaires`,R`strictement parallèles`,R`confondus`,R`sécants, mais pas perpendiculaires`],
@@ -60,9 +63,11 @@ return [
 <p>Rappel : plans parallèles $\iff$ vecteurs normaux colinéaires ; plans perpendiculaires $\iff$ vecteurs normaux orthogonaux.</p>`},{ti:'Projeté orthogonal sur un plan',
  s:R`$M$ est un point de l'espace et $\mathcal P$ un plan de vecteur normal $\vec n$. Pour déterminer les coordonnées du projeté orthogonal $H$ de $M$ sur $\mathcal P$ :`,
  o:[R`je détermine une représentation paramétrique de la droite passant par $M$ et dirigée par $\vec n$, puis je cherche son intersection avec $\mathcal P$`,R`je cherche le point $H$ de $\mathcal P$ tel que $\vect{MH}\cdot\vec n=0$`,R`je garde l'abscisse et l'ordonnée de $M$, et je cherche la cote pour que le point soit dans $\mathcal P$`,R`je cherche le point $H$ de $\mathcal P$ tel que $\vect{OH}$ soit colinéaire à $\vec n$`],
- c:R`<p>Le projeté orthogonal $H$ de $M$ sur $\mathcal P$ est le point d'intersection de $\mathcal P$ avec <b>la perpendiculaire à $\mathcal P$ passant par $M$</b>.</p>
-<p>Cette droite est dirigée par un vecteur normal $\vec n$ : j'écris sa représentation paramétrique, puis je remplace $x$, $y$ et $z$ dans l'équation de $\mathcal P$ pour trouver $t$, et donc $H$.</p>
-<p>La distance $MH$ est alors la distance du point $M$ au plan $\mathcal P$ (comme $FL$ dans l'exercice 13).</p>
+ c:R`<p>Le projeté orthogonal $H$ de $M$ sur $\mathcal P$ est le point d'intersection de $\mathcal P$ avec <b>la droite passant par $M$ et orthogonale à $\mathcal P$</b>.</p>
+<p>Si $\mathcal P$ a pour équation $ax+by+cz+d=0$, cette droite est dirigée par $\vec n\,(a\,;b\,;c)$. Je résous donc le système :</p>
+$$`+SYN(['x=x_M+a\\,t','y=y_M+b\\,t','z=z_M+c\\,t','ax+by+cz+d=0'])+R`$$
+<p>Je remplace $x$, $y$ et $z$ dans l'équation (4) pour trouver $t$, puis je remplace $t$ dans les équations (1), (2) et (3) pour trouver les coordonnées de $H$.</p>
+<p>La distance $MH$ est alors la distance du point $M$ au plan $\mathcal P$.</p>
 <p><span class="att">Attention :</span> $\vect{MH}$ est <b>colinéaire</b> à $\vec n$, pas orthogonal.</p>`}]],
 ['Distances',2,[['Distance d’un point à un plan',gDistPlan],{une:[{ti:'Distance entre deux points',
  s:R`L'espace est muni d'un repère orthonormé. On considère $A(1\,;2\,;-1)$ et $B(3\,;0\,;0)$. La distance $AB$ vaut :`,
