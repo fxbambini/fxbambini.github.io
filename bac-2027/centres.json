@@ -1,0 +1,14 @@
+{
+  "titre": "Bac 2027",
+  "intro": "Les sujets de spécialité mathématiques du bac 2027 seront publiés ici au fur et à mesure, en commençant par ceux tombés à l’étranger. Chaque sujet sera accompagné d’un corrigé détaillé.",
+  "sujets": 2,
+  "centres": [
+    {"dossier": "amerique-du-nord", "titre": "Amérique du Nord"},
+    {"dossier": "asie", "titre": "Asie"},
+    {"dossier": "centres-etrangers", "titre": "Centres étrangers"},
+    {"dossier": "antilles-guyane", "titre": "Antilles-Guyane"},
+    {"dossier": "polynesie", "titre": "Polynésie"},
+    {"dossier": "metropole", "titre": "Métropole"},
+    {"dossier": "amerique-du-sud", "titre": "Amérique du Sud"}
+  ]
+}

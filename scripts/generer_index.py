@@ -20,6 +20,8 @@ Il suffit de déposer un fichier au bon endroit pour que le bouton s'active :
     terminale/<chapitre>/animations/*.html
     terminale/<chapitre>/qcm/*.html
         (style/qcm.js : moteur commun des QCM de Terminale, questions tirées au sort)
+Sujets du bac : bac-2027/<centre>/sujet-1.pdf, corrige-1.pdf, sujet-2.pdf, corrige-2.pdf
+(centres et texte d'introduction dans bac-2027/centres.json).
 Dans chapitres.json, « encarts » décrit les rubriques hors chapitres (rappels, Python) ; « noms » donne le titre affiché d'un fichier. Un QCM commun à deux
 chapitres est rangé dans un seul ; l'autre y renvoie avec {"fichier": …, "nom": …}.
 """
@@ -53,6 +55,8 @@ NIVEAUX = {
 }
 # section -> dossier contenant chapitres.json et les fichiers des chapitres
 DOSSIERS = {"Terminale": Path("terminale"), "Troisième": Path("troisieme")}
+# page des sujets du bac : bac-2027/centres.json, puis bac-2027/<centre>/sujet-1.pdf, corrige-1.pdf…
+BAC = Path("bac-2027")
 AUTRES = "Autres"
 MASQUER = "masquer"
 
@@ -222,6 +226,33 @@ def deroule(niveau, racine, depots):
             f'{encarts(racine, conf)}    <ol class="chapitres">\n' + "\n".join(blocs) + f'\n    </ol>\n  </section>')
 
 
+def sujets_bac():
+    """Section des sujets du bac : un bloc par centre, boutons grisés tant que le fichier manque."""
+    conf = json.loads((BAC / "centres.json").read_text(encoding="utf-8"))
+
+    def lien(libelle, f, nom):
+        if not f.exists():
+            return bouton(libelle, [])
+        return (f'<a class="b" href="{html.escape(urllib.parse.quote(f.as_posix()))}" '
+                f'aria-label="{html.escape(nom)}">{libelle}</a>')
+
+    blocs = []
+    for c in conf["centres"]:
+        paires = "".join(
+            '<span class="paire">'
+            + lien(f"Sujet {i}", BAC / c["dossier"] / f"sujet-{i}.pdf", f'{c["titre"]}, sujet {i}')
+            + lien("Corrigé", BAC / c["dossier"] / f"corrige-{i}.pdf", f'{c["titre"]}, corrigé du sujet {i}')
+            + "</span>"
+            for i in range(1, conf["sujets"] + 1))
+        blocs.append(f'      <li><div><h3>{html.escape(c["titre"])}</h3>'
+                     f'<div class="bs sujets">{paires}</div></div></li>')
+    shutil.copytree(BAC, Path("_site") / BAC, dirs_exist_ok=True,
+                    ignore=shutil.ignore_patterns("*.json", ".*"))
+    return (f'  <section id="{BAC}">\n    <h2>{html.escape(conf["titre"])}</h2>\n'
+            f'    <p class="encart">{html.escape(conf["intro"])}</p>\n'
+            f'    <ul class="chapitres">\n' + "\n".join(blocs) + "\n    </ul>\n  </section>")
+
+
 def versionner_style(sortie):
     """Ajoute ?v=<empreinte> aux liens vers style/ : quand un fichier commun change,
     son adresse change aussi et le navigateur ne peut pas garder l'ancienne version."""
@@ -280,11 +311,16 @@ def main():
             f'  <section>\n    <h2>{html.escape(niveau)}</h2>\n'
             f'    <ul>\n{cartes}\n    </ul>\n  </section>')
 
+    onglets = [(niveau, dossier) for niveau, dossier in DOSSIERS.items()]
+    if (BAC / "centres.json").exists():  # juste après la Terminale
+        blocs.append(sujets_bac())
+        onglets.insert(1, ("Bac 2027", BAC))
+
     total = sum(len(v) for v in sections.values())
     page = MODELE.format(
         titre=html.escape(TITRE_PAGE),
         onglets="".join(f'<a href="#{dossier}">{html.escape(niveau)}</a>'
-                        for niveau, dossier in DOSSIERS.items()),
+                        for niveau, dossier in onglets),
         sections="\n".join(blocs) or "  <p>Aucune page pour l'instant.</p>",
         maj=date_fr(datetime.now(timezone.utc).isoformat()),
     )
@@ -331,12 +367,12 @@ MODELE = """<!DOCTYPE html>
   .js section[id] {{ margin-top:1.5rem; }}
   h2 {{ font-size:1.25rem; margin:2.25rem 0 .75rem; padding-bottom:.35rem;
        border-bottom:2px solid var(--accent); }}
-  section > ul {{ list-style:none; margin:0; padding:0; display:grid; gap:.75rem;
+  section > ul:not(.chapitres) {{ list-style:none; margin:0; padding:0; display:grid; gap:.75rem;
        grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); }}
-  section > ul a {{ display:flex; flex-direction:column; gap:.2rem; height:100%; padding:1rem 1.1rem;
+  section > ul:not(.chapitres) a {{ display:flex; flex-direction:column; gap:.2rem; height:100%; padding:1rem 1.1rem;
          background:var(--carte); border:1px solid var(--bord); border-radius:12px;
          color:inherit; text-decoration:none; transition:border-color .15s, transform .15s; }}
-  section > ul a:hover, section > ul a:focus-visible {{ border-color:var(--accent); transform:translateY(-2px); }}
+  section > ul:not(.chapitres) a:hover, section > ul:not(.chapitres) a:focus-visible {{ border-color:var(--accent); transform:translateY(-2px); }}
   .t {{ font-weight:600; color:var(--accent); }}
   .d {{ color:var(--texte); font-size:.95rem; }}
   .m {{ color:var(--doux); font-size:.8rem; margin-top:auto; padding-top:.35rem; }}
@@ -349,6 +385,12 @@ MODELE = """<!DOCTYPE html>
   .encart {{ padding:1rem 1.1rem; border-radius:12px; background:var(--c-encart); }}
   .encart .b:not(.vide):not(:hover):not(:focus-visible) {{ background:var(--carte); border-color:transparent; }}
   @media (max-width:640px) {{ .encarts {{ grid-template-columns:1fr; }} }}
+  p.encart {{ margin:0 0 .75rem; }}
+  .bs.sujets {{ gap:.5rem 1.5rem; }}
+  .paire {{ display:flex; gap:.5rem; }}
+  .onglets a {{ white-space:nowrap; }}
+  @media (max-width:400px) {{ .onglets a {{ padding:.5rem .8rem; }} }}
+  @media (max-width:350px) {{ .onglets a {{ padding:.5rem .55rem; font-size:.92rem; }} }}
   .n {{ flex:none; width:1.6rem; font-size:1.25rem; line-height:1.3; font-weight:700;
        text-align:right; color:var(--accent); font-variant-numeric:tabular-nums; }}
   h3 {{ font-size:1.1rem; line-height:1.45; margin:0 0 .6rem; }}
