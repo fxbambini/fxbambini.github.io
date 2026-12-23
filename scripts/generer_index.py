@@ -409,17 +409,16 @@ def grand_oral(dossier):
 
     alerte = (f'<div class="alerte" role="note"><h4>{e(conf["alerte"]["titre"])}</h4>'
               + "".join(f"<p>{e(x)}</p>" for x in conf["alerte"]["texte"]) + "</div>")
-    themes = ""
-    for t in conf["themes"]:
-        items = "".join(
-            f'<li><h4>{e(x["question"])}{marque(x["avis"])}</h4>'
-            f'<ul class="notions" aria-label="Notions">{"".join(f"<li>{e(y)}</li>" for y in x.get("notions", []))}</ul><p>{e(x["texte"])}</p>'
-            + ('<p class="ex">' + " · ".join(lien(y) for y in x["liens"]) + "</p>" if x["liens"] else "") + "</li>" for x in t["questions"])
-        themes += partie(t["titre"], (alerte if t.get("proba") else "") + f'<ul class="idees">{items}</ul>')
+    # toutes les questions à la suite, sans titre de thème : les notions suffisent
+    items = "".join(
+        f'<li><h4>{e(x["question"])}{marque(x["avis"])}</h4>'
+        f'<ul class="notions" aria-label="Notions">{"".join(f"<li>{e(y)}</li>" for y in x.get("notions", []))}</ul><p>{e(x["texte"])}</p>'
+        + ('<p class="ex">' + " · ".join(lien(y) for y in x["liens"]) + "</p>" if x["liens"] else "") + "</li>"
+        for t in conf["themes"] for x in t["questions"])
     ressources = '<div class="ecoles">' + "".join(
         f'<a href="{html.escape(x["url"])}" rel="noreferrer"><b>{e(x["nom"])}</b><small>{e(x["info"])}</small></a>' for x in conf["ressources"]) + "</div>"
     pistes = (f'<div class="parties"><div class="bloc"><h4>Une bonne question</h4>{puces(conf["bonne"])}</div>'
-              f'<div class="bloc"><h4>Les pièges</h4>{puces(conf["pieges"])}</div></div>{themes}'
+              f'<div class="bloc"><h4>Les pièges</h4>{puces(conf["pieges"])}</div></div>{alerte}<div class="bloc"><ul class="idees">{items}</ul></div>'
               + partie("Où chercher des idées", ressources))
 
     travaux = f'<p class="travaux">{e(conf["travaux"])}</p>' if conf.get("travaux") else ""
