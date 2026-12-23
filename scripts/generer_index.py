@@ -746,7 +746,7 @@ MODELE = """<!DOCTYPE html>
   .motif {{ position:absolute; right:0; top:0; height:100%; width:auto; pointer-events:none;
            -webkit-mask:linear-gradient(#000 62%, rgb(0 0 0/.15) 82%); mask:linear-gradient(#000 62%, rgb(0 0 0/.15) 82%); }}
   @media (min-width:561px) {{ .bandeau picture {{ position:absolute; inset:0; overflow:hidden; --g:calc(max(0px, (100% - 1060px) / 2) + 1.25rem);
-    -webkit-mask:linear-gradient(90deg, transparent calc(var(--g) + 235px), rgb(0 0 0/.7) calc(var(--g) + 360px), #000 calc(var(--g) + 620px)); mask:linear-gradient(90deg, transparent calc(var(--g) + 235px), rgb(0 0 0/.7) calc(var(--g) + 360px), #000 calc(var(--g) + 620px)); }} }}
+    -webkit-mask:linear-gradient(90deg, transparent calc(var(--g) + 300px), rgb(0 0 0/.25) calc(var(--g) + 560px), rgb(0 0 0/.65) calc(var(--g) + 900px), #000 100%); mask:linear-gradient(90deg, transparent calc(var(--g) + 300px), rgb(0 0 0/.25) calc(var(--g) + 560px), rgb(0 0 0/.65) calc(var(--g) + 900px), #000 100%); }} }}
   .bandeau > div {{ position:relative; max-width:1060px; margin:0 auto; padding:.9rem 1.25rem 0; }}
   /* titre en écriture cursive de l'école française (police libre, fournie avec le site) */
   @font-face {{ font-family:"Playwrite FR"; src:url(style/playwrite-fr-trad.woff2) format("woff2"); font-display:swap; }}
