@@ -377,11 +377,11 @@ def grand_oral(dossier):
     def lien(x, classe=""):
         return f'<a{classe} href="{html.escape(x[1])}" rel="noreferrer">{e(x[0])}</a>'
 
-    plan = []  # le sommaire : (repère, titre, sous-partie ?)
+    def partie(titre, contenu):  # toujours dépliée
+        return f'<div class="bloc"><h3>{e(titre)}</h3>{contenu}</div>'
 
-    def section(repere, titre, contenu, court="", sous=False):
-        plan.append((repere, court or titre, sous))
-        return f'<div class="partie" id="go-{repere}"><h3>{e(titre)}</h3>{contenu}</div>'
+    def rubrique(titre, contenu, ouvert=False):
+        return f'<details class="encart rub"{" open" if ouvert else ""}><summary><h3>{titre}</h3></summary><div class="contenu">{contenu}</div></details>'
 
     def puces(points):
         return "<ul>" + "".join(f"<li>{e(x)}</li>" for x in points) + "</ul>"
@@ -409,26 +409,23 @@ def grand_oral(dossier):
 
     alerte = (f'<div class="alerte" role="note"><h4>{e(conf["alerte"]["titre"])}</h4>'
               + "".join(f"<p>{e(x)}</p>" for x in conf["alerte"]["texte"]) + "</div>")
-    themes = []
-    for n, t in enumerate(conf["themes"], 1):
+    themes = ""
+    for t in conf["themes"]:
         items = "".join(
-            f'<li class="bloc"><h4>{e(x["question"])}{marque(x["avis"])}</h4><p>{e(x["texte"])}</p>'
+            f'<li><h4>{e(x["question"])}{marque(x["avis"])}</h4>'
+            f'<ul class="notions" aria-label="Notions">{"".join(f"<li>{e(y)}</li>" for y in x.get("notions", []))}</ul><p>{e(x["texte"])}</p>'
             + ('<p class="ex">' + " · ".join(lien(y) for y in x["liens"]) + "</p>" if x["liens"] else "") + "</li>" for x in t["questions"])
-        themes.append((f"theme-{n}", t["titre"], (alerte if t.get("proba") else "") + f'<ul class="idees">{items}</ul>', t.get("court", ""), True))
+        themes += partie(t["titre"], (alerte if t.get("proba") else "") + f'<ul class="idees">{items}</ul>')
     ressources = '<div class="ecoles">' + "".join(
         f'<a href="{html.escape(x["url"])}" rel="noreferrer"><b>{e(x["nom"])}</b><small>{e(x["info"])}</small></a>' for x in conf["ressources"]) + "</div>"
-    parties = "".join([
-        section("epreuve", "Déroulement de l’épreuve", deroulement, "Déroulement"),
-        section("jury", "Rôle des examinateurs et grille de notation", jury, "Jury et grille"),
-        section("question", "Trouver une question",
-                f'<div class="parties"><div class="bloc"><h4>Une bonne question</h4>{puces(conf["bonne"])}</div>'
-                f'<div class="bloc"><h4>Les pièges</h4>{puces(conf["pieges"])}</div></div>'),
-        *[section(*x) for x in themes],
-        section("eviter", "Sujets à éviter", f'<div class="bloc">{paires(conf["eviter"])}</div>'),
-        section("chercher", "Où chercher des idées", ressources, "Où chercher")])
-    sommaire = "".join(f'<button type="button" data-va="go-{a}"{" class=sous" if c else ""}>{e(b)}</button>' for a, b, c in plan)
+    pistes = (f'<div class="parties"><div class="bloc"><h4>Une bonne question</h4>{puces(conf["bonne"])}</div>'
+              f'<div class="bloc"><h4>Les pièges</h4>{puces(conf["pieges"])}</div></div>{themes}'
+              + partie("Sujets à éviter", paires(conf["eviter"])) + partie("Où chercher des idées", ressources))
+
     travaux = f'<p class="travaux">{e(conf["travaux"])}</p>' if conf.get("travaux") else ""
-    return (travaux + tete + f'<div class="lecture"><nav class="sommaire" aria-label="Sommaire">{sommaire}</nav><div class="suite">{parties}</div></div>')
+    return (travaux + tete + '<div class="rubs">' + rubrique("Déroulement de l’épreuve", deroulement)
+            + rubrique("Rôle des examinateurs et grille de notation", jury)
+            + rubrique("Idées de questions", pistes, ouvert=True) + "</div>")
 
 
 def parcoursup(dossier):
@@ -1020,21 +1017,10 @@ MODELE = """<!DOCTYPE html>
   .rouge {{ color:var(--c-faux); }}
   .dedans p.alerte {{ margin:0 0 1rem; padding:.6rem 1rem; border-width:1px; font-size:.95rem; }}
   .contenu > .bloc.rub + .bloc.rub {{ margin-top:.5rem; }} .contenu > p + .bloc {{ margin-top:.9rem; }} .risque > summary h3 {{ color:var(--c-faux); }}
-  /* Grand Oral : tout est ouvert, avec un sommaire qui suit la lecture */
-  .lecture {{ display:grid; grid-template-columns:13.5rem minmax(0,1fr); gap:1.6rem; align-items:start; margin-top:1.4rem; }}
-  .partie {{ scroll-margin-top:1rem; }} .partie + .partie {{ margin-top:2rem; }} .partie > h3 {{ margin:0 0 .7rem; font-size:1.25rem; }}
-  .suite :is(.ex, dd, li, p, .ecoles) a {{ color:var(--accent); }} .suite .bloc > ul {{ margin:0; padding-left:1.1rem; font-size:.95rem; }} .suite sup {{ font-size:.72em; line-height:0; }}
-  .suite .bloc {{ border:1px solid var(--c-bord); }} .suite .bloc h4 {{ margin-top:0; }} .suite .parties {{ margin-top:0; }}
-  .sommaire {{ position:sticky; top:1rem; display:grid; }}
-  .sommaire button {{ padding:.42rem .9rem; border:0; border-left:3px solid var(--c-trait); background:none; color:var(--c-doux); font:inherit; font-size:.95rem; line-height:1.35; text-align:left; cursor:pointer; }}
-  .sommaire .sous {{ padding-left:1.7rem; font-size:.9rem; }} .sommaire button:hover {{ color:var(--accent); }}
-  .sommaire button[aria-current] {{ border-color:var(--accent); color:var(--accent); font-weight:600; }}
-  .sommaire button:focus-visible {{ outline:2px solid var(--accent); outline-offset:-2px; }}
-  .suite .idees {{ list-style:none; margin:0; padding:0; display:grid; gap:.6rem; }} .idees li.bloc {{ margin:0; padding:.9rem 1.15rem; }}
+  .contenu > .bloc > h3 {{ margin:0 0 .6rem; font-size:1.15rem; }}
+  .contenu .notions.notions {{ list-style:none; display:flex; flex-wrap:wrap; gap:.3rem; margin:.3rem 0 .35rem; padding:0; }} .contenu .notions.notions li {{ margin:0; padding:.08rem .55rem; border:0; border-radius:6px; background:var(--c-encart); font-size:.82rem; }}
+  .contenu .idees.idees {{ list-style:none; margin:0; padding:0; }} .idees li {{ margin:0; padding:.8rem 0; border-top:1px solid var(--c-trait); }} .idees li:first-child {{ border:0; padding-top:.2rem; }}
   .idees h4 {{ margin:0 0 .15rem; font-size:1rem; line-height:1.4; }} .idees p {{ margin:0; font-size:.95rem; }} .idees .ex {{ margin-top:.2rem; font-size:.9rem; }}
-  @media (max-width:880px) {{ .lecture {{ grid-template-columns:minmax(0,1fr); gap:1rem; }} .partie {{ scroll-margin-top:4rem; }}
-    .sommaire {{ top:0; z-index:5; display:flex; overflow-x:auto; scrollbar-width:none; margin-inline:-1.25rem; padding-inline:.6rem; background:var(--fond); border-bottom:1px solid var(--c-trait); }} .sommaire::-webkit-scrollbar {{ display:none; }}
-    .sommaire button {{ flex:none; padding:.75rem .7rem .6rem; border-left:0; border-bottom:3px solid transparent; font-size:.92rem; white-space:nowrap; }} }}
   .avis {{ display:inline-block; margin-left:.35rem; padding:.05rem .5rem; border-radius:6px; background:var(--c-encart); font-size:.8rem; font-weight:500; white-space:nowrap; }}
   .avis.non {{ background:var(--c-faux-fond); color:var(--c-faux); }}
   .dedans dl + h4 {{ margin:1.2rem 0 .3rem; }} .contenu sup {{ font-size:.7em; line-height:0; }}
@@ -1178,26 +1164,6 @@ MODELE = """<!DOCTYPE html>
     var d = new Date(), auj = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
     tous("[data-date]").forEach(function (l) {{ if (l.dataset.date < auj) l.classList.add("passee"); }});
     var choix = tous(".filieres [data-f]"), familles = tous(".familles [data-g]"), niveaux = tous(".niveaux [data-n]"), lignes = tous(".lycees li"), compte = document.querySelector(".compte");
-    /* Grand Oral : le sommaire mène à une partie et montre celle qu'on lit */
-    (function () {{
-      var nav = document.querySelector(".sommaire"); if (!nav) return;
-      var bs = [].slice.call(nav.children), ps = bs.map(function (b) {{ return document.getElementById(b.dataset.va); }}), ici = null, vise = 0;
-      function marque(b) {{
-        if (b === ici) return; if (ici) ici.removeAttribute("aria-current"); ici = b; b.setAttribute("aria-current", "true");
-        nav.scrollTo({{ left:b.offsetLeft - (nav.clientWidth - b.offsetWidth) / 2, behavior:"smooth" }});
-      }}
-      function suit() {{
-        if (!nav.offsetParent || Date.now() < vise) return;
-        var n = 0, bas = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
-        ps.forEach(function (p, i) {{ if (p.getBoundingClientRect().top < innerHeight * .3) n = i; }});
-        marque(bs[bas ? bs.length - 1 : n]);
-      }}
-      bs.forEach(function (b, i) {{ b.addEventListener("click", function () {{
-        marque(b); vise = Date.now() + 900;
-        ps[i].scrollIntoView({{ behavior:matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }});
-      }}); }});
-      addEventListener("scroll", suit, {{ passive:true }}); addEventListener("hashchange", function () {{ setTimeout(suit, 60); }}); marque(bs[0]);
-    }})();
     var volets = tous(".frise [aria-controls]");
     volets.forEach(function (b) {{ b.addEventListener("click", function () {{
       var ouvre = b.getAttribute("aria-expanded") !== "true";

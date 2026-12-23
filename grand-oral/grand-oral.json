@@ -47,6 +47,7 @@
    "questions": [
     {
      "question": "Une somme infinie peut-elle être finie ?",
+     "notions": ["Suites géométriques", "Limites"],
      "avis": "",
      "texte": "Zénon, Achille et la tortue, somme des termes d’une suite géométrique.",
      "liens": [
@@ -55,6 +56,7 @@
     },
     {
      "question": "Comment calculait-on les racines carrées avant la calculatrice ?",
+     "notions": ["Suites", "Récurrence", "Limites"],
      "avis": "",
      "texte": "Méthode de Héron : une suite récurrente, sa convergence, et une comparaison avec la dichotomie.",
      "liens": [
@@ -64,12 +66,14 @@
     },
     {
      "question": "Pourquoi la longueur d’un littoral n’a-t-elle pas de sens ?",
+     "notions": ["Suites géométriques", "Limites"],
      "avis": "",
      "texte": "Flocon de Koch : périmètre infini, aire finie.",
      "liens": []
     },
     {
      "question": "Peut-on prouver que π = 2 ?",
+     "notions": ["Suites", "Limites"],
      "avis": "",
      "texte": "Des demi-cercles de plus en plus petits s’écrasent sur un segment. La limite des longueurs n’est pas la longueur de la limite.",
      "liens": [
@@ -78,18 +82,21 @@
     },
     {
      "question": "Pourquoi un piano est-il toujours un peu faux ?",
+     "notions": ["Suites géométriques", "Logarithme"],
      "avis": "",
      "texte": "Gammes et suites géométriques : le demi-ton tempéré est de raison 2^(1/12). Le logarithme explique ce que l’oreille perçoit.",
      "liens": []
     },
     {
      "question": "Pourquoi sous-estime-t-on la croissance exponentielle ?",
+     "notions": ["Suites géométriques", "Exponentielle", "Logarithme"],
      "avis": "",
      "texte": "L’échiquier de Sissa est un bon départ, trop court à lui seul : il faut aller vers les limites et le logarithme.",
      "liens": []
     },
     {
      "question": "Pourquoi personne ne sait démontrer la conjecture de Syracuse ?",
+     "notions": ["Suites", "Récurrence"],
      "avis": "",
      "texte": "Facile à énoncer, non résolue : choisissez un résultat partiel que vous savez démontrer.",
      "liens": [
@@ -98,12 +105,14 @@
     },
     {
      "question": "Comment calculer π avec des polygones, ou des carrés ?",
+     "notions": ["Suites", "Limites", "Trigonométrie"],
      "avis": "",
      "texte": "Encadrement d’Archimède, ou somme des inverses des carrés. Prenez une seule méthode et démontrez-la.",
      "liens": []
     },
     {
      "question": "Peut-on démontrer une infinité d’énoncés en deux étapes ?",
+     "notions": ["Récurrence"],
      "avis": "",
      "texte": "Le raisonnement par récurrence et son histoire. À appuyer sur un exemple surprenant.",
      "liens": [
@@ -114,16 +123,17 @@
   },
   {
    "titre": "Fonctions, logarithme, équations différentielles",
-   "court": "Fonctions et logarithme",
    "questions": [
     {
      "question": "Peut-on retrouver l’heure d’un décès ?",
+     "notions": ["Équations différentielles", "Exponentielle"],
      "avis": "",
      "texte": "Loi de refroidissement de Newton.",
      "liens": []
     },
     {
      "question": "Pourquoi une échelle linéaire ne suffit-elle pas toujours ?",
+     "notions": ["Logarithme"],
      "avis": "",
      "texte": "Décibels, séismes, pH.",
      "liens": [
@@ -132,6 +142,7 @@
     },
     {
      "question": "Comment voir qu’une épidémie ralentit ?",
+     "notions": ["Logarithme", "Exponentielle"],
      "avis": "",
      "texte": "Si le nombre de cas est de la forme Ce^(kt), son logarithme est ln C + kt : on obtient une droite. Quand la courbe passe sous cette droite, l’épidémie ralentit. Le temps de doublement est (ln 2)/k.",
      "liens": [
@@ -140,18 +151,21 @@
     },
     {
      "question": "Une population peut-elle croître indéfiniment ?",
+     "notions": ["Équations différentielles", "Exponentielle", "Limites"],
      "avis": "",
      "texte": "Modèle de Malthus, puis de Verhulst : deux équations différentielles.",
      "liens": []
     },
     {
      "question": "Quelle courbe dessine une chaîne suspendue ?",
+     "notions": ["Exponentielle", "Dérivation", "Convexité"],
      "avis": "",
      "texte": "Pas une parabole : f(x) = (a/2)(e^(x/a) + e^(−x/a)). On vérifie que f″ = f/a², puis on regarde les ponts et les arches.",
      "liens": []
     },
     {
      "question": "Pourquoi s’assurer, alors qu’on y perd en moyenne ?",
+     "notions": ["Espérance", "Logarithme", "Convexité"],
      "avis": "",
      "texte": "Pour l’assuré, l’espérance du gain est négative. Mais si l’on mesure la satisfaction avec la fonction ln, qui est concave, une petite perte certaine peut être préférable au risque d’une grosse perte.",
      "liens": [
@@ -160,12 +174,14 @@
     },
     {
      "question": "Un parachutiste accélère-t-il jusqu’au sol ?",
+     "notions": ["Équations différentielles", "Limites"],
      "avis": "",
      "texte": "Chute avec frottements : y′ = ay + b et vitesse limite.",
      "liens": []
     },
     {
      "question": "Pourquoi les fusées ont-elles plusieurs étages ?",
+     "notions": ["Logarithme", "Primitives"],
      "avis": "",
      "texte": "La vitesse gagnée est proportionnelle au logarithme du quotient des masses avant et après la poussée. Embarquer deux fois plus de carburant ne donne pas deux fois plus de vitesse, d’où l’intérêt d’abandonner les réservoirs vides.",
      "liens": [
@@ -174,6 +190,7 @@
     },
     {
      "question": "Comment prévoir le pic d’une épidémie ?",
+     "notions": ["Équations différentielles", "Dérivation"],
      "avis": "",
      "texte": "Modèle SIR. Limitez-vous à ce que vous savez démontrer, par exemple le seuil d’immunité.",
      "liens": [
@@ -183,6 +200,7 @@
     },
     {
      "question": "Peut-on perdre de l’argent en changeant de tranche d’impôt ?",
+     "notions": ["Continuité", "Dérivation"],
      "avis": "",
      "texte": "L’impôt est une fonction continue, affine par morceaux ; c’est sa dérivée qui saute.",
      "liens": [
@@ -191,12 +209,14 @@
     },
     {
      "question": "Peut-on être sûr qu’une solution existe sans la calculer ?",
+     "notions": ["Continuité"],
      "avis": "",
      "texte": "Théorème des valeurs intermédiaires, dichotomie. Trouvez une situation concrète frappante.",
      "liens": []
     },
     {
      "question": "Pourquoi a-t-on inventé les logarithmes ?",
+     "notions": ["Logarithme"],
      "avis": "",
      "texte": "Autre formulation : « Comment multiplier de grands nombres avec une simple addition ? » Napier voulait simplifier les calculs des astronomes. Risque de pur récit : démontrez la propriété fondamentale.",
      "liens": [
@@ -207,18 +227,21 @@
     },
     {
      "question": "Comment un condensateur se charge-t-il ?",
+     "notions": ["Équations différentielles", "Exponentielle"],
      "avis": "",
      "texte": "Circuit RC et équation y′ = ay + b. Il faut dépasser le cours de physique.",
      "liens": []
     },
     {
      "question": "À quelle vitesse un planeur va-t-il le plus loin ?",
+     "notions": ["Dérivation"],
      "avis": "",
      "texte": "Optimisation avec une dérivée, ou une tangente bien choisie.",
      "liens": []
     },
     {
      "question": "Pourquoi ne peut-on pas diviser par zéro ?",
+     "notions": ["Limites"],
      "avis": "",
      "texte": "Court : à relier aux limites et aux asymptotes.",
      "liens": []
@@ -230,36 +253,42 @@
    "questions": [
     {
      "question": "Peut-on remplir un objet qu’on ne pourrait jamais peindre ?",
+     "notions": ["Intégrales", "Limites", "Logarithme"],
      "avis": "",
      "texte": "La trompette de Torricelli : volume fini, surface infinie. Intégrales et limites de ln.",
      "liens": []
     },
     {
      "question": "Comment Archimède a-t-il calculé une aire sans intégrale ?",
+     "notions": ["Suites géométriques", "Intégrales"],
      "avis": "",
      "texte": "Quadrature de la parabole : une somme géométrique de raison 1/4, à comparer avec l’intégrale.",
      "liens": []
     },
     {
      "question": "Comment connaître le contenu d’un tonneau sans l’ouvrir ?",
+     "notions": ["Intégrales"],
      "avis": "",
      "texte": "Volume par une intégrale, et précision des anciennes règles de jauge.",
      "liens": []
     },
     {
      "question": "Pourquoi une feuille A4 et une canette ont-elles cette forme ?",
+     "notions": ["Dérivation"],
      "avis": "",
      "texte": "Le format A4 et √2 ; la canette qui utilise le moins de métal, avec une dérivée. Un seul des deux suffit.",
      "liens": []
     },
     {
      "question": "Comment un jeu vidéo affiche-t-il la 3D sur un écran plat ?",
+     "notions": ["Géométrie dans l’espace"],
      "avis": "",
      "texte": "Droites et plans de l’espace : l’image d’un point est l’intersection d’une droite et d’un plan.",
      "liens": []
     },
     {
      "question": "Comment un ordinateur dessine-t-il une lettre bien lisse ?",
+     "notions": ["Vecteurs", "Dérivation"],
      "avis": "",
      "texte": "Les courbes de Bézier : quelques points, des vecteurs et des polynômes. La dérivée donne les tangentes, qui permettent de raccorder deux courbes sans angle.",
      "liens": [
@@ -269,12 +298,14 @@
     },
     {
      "question": "Comment mesurer la Terre avec un bâton ?",
+     "notions": ["Trigonométrie"],
      "avis": "",
      "texte": "Ératosthène reste du niveau collège : il faut y ajouter une étude de la précision, ou une autre méthode.",
      "liens": []
     },
     {
      "question": "Comment calculer une intégrale qu’on ne sait pas calculer ?",
+     "notions": ["Intégrales", "Suites"],
      "avis": "",
      "texte": "Pour e^(−x²), pas de primitive simple : rectangles, trapèzes, Monte-Carlo.",
      "liens": []
@@ -286,18 +317,21 @@
    "questions": [
     {
      "question": "Y a-t-il plus de nombres réels que d’entiers ?",
+     "notions": ["Ensembles de nombres"],
      "avis": "",
      "texte": "Autre formulation : « L’infini peut-il avoir différentes tailles ? » Cantor et l’argument de la diagonale : une démonstration courte et spectaculaire.",
      "liens": []
     },
     {
      "question": "Existe-t-il un mode de scrutin parfait ?",
+     "notions": ["Raisonnement"],
      "avis": "",
      "texte": "Le paradoxe de Condorcet se démontre ; le théorème d’Arrow est difficile.",
      "liens": []
     },
     {
      "question": "Ramanujan : peut-on avoir raison sans démontrer ?",
+     "notions": ["Raisonnement"],
      "avis": "",
      "texte": "Choisissez une seule formule, et sachez la justifier au moins en partie.",
      "liens": []
@@ -310,6 +344,7 @@
    "questions": [
     {
      "question": "Les mathématiques rendent-elles la justice plus juste ?",
+     "notions": ["Probabilités conditionnelles"],
      "avis": "Très vu",
      "texte": "Dreyfus, Sally Clark, Collins.",
      "liens": [
@@ -320,12 +355,14 @@
     },
     {
      "question": "Un test positif veut-il dire qu’on est malade ?",
+     "notions": ["Probabilités conditionnelles"],
      "avis": "Très vu",
      "texte": "Formule de Bayes, entendue partout. Un angle un peu plus neuf : le sportif accusé à tort de dopage.",
      "liens": []
     },
     {
      "question": "Peut-on repérer une fraude grâce au premier chiffre ?",
+     "notions": ["Probabilités", "Logarithme"],
      "avis": "Très vu",
      "texte": "Loi de Benford. Son intérêt : elle fait intervenir le logarithme.",
      "liens": [
@@ -334,6 +371,7 @@
     },
     {
      "question": "Combien miser à un jeu dont le gain moyen est infini ?",
+     "notions": ["Espérance", "Suites"],
      "avis": "",
      "texte": "Paradoxe de Saint-Pétersbourg.",
      "liens": [
@@ -342,6 +380,7 @@
     },
     {
      "question": "Peut-on calculer π en lançant des aiguilles ?",
+     "notions": ["Probabilités", "Intégrales"],
      "avis": "",
      "texte": "L’aiguille de Buffon : le calcul repose sur une intégrale.",
      "liens": [
@@ -350,6 +389,7 @@
     },
     {
      "question": "Que mesure le classement Elo ?",
+     "notions": ["Probabilités", "Exponentielle"],
      "avis": "",
      "texte": "Échecs, jeux en ligne : une fonction exponentielle derrière une probabilité.",
      "liens": [
@@ -358,6 +398,7 @@
     },
     {
      "question": "Comment compter des animaux qu’on ne voit pas tous ?",
+     "notions": ["Échantillonnage"],
      "avis": "",
      "texte": "Capture et recapture, échantillonnage.",
      "liens": [
