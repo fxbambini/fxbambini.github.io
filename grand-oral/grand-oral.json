@@ -312,7 +312,7 @@
      "question": "Y a-t-il plus de nombres réels que d’entiers ?",
      "notions": ["Ensembles de nombres"],
      "avis": "",
-     "texte": "Autre formulation : « L’infini peut-il avoir différentes tailles ? » Cantor et l’argument de la diagonale : une démonstration courte et spectaculaire.",
+     "texte": "Autre formulation : « L’infini peut-il avoir différentes tailles ? » L’hôtel de Hilbert est complet, et pourtant il peut encore accueillir une infinité de clients. Mais pas autant qu’il y a de nombres réels : c’est ce qu’a démontré Cantor.",
      "liens": []
     },
     {
