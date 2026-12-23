@@ -580,6 +580,12 @@ def parcoursup(dossier):
     <dialog class="visionneuse film" aria-label="Vidéo"><button class="vf" aria-label="Fermer">✕</button><div class="vi"></div></dialog>""")
 
 
+ICONES = """
+<link rel="icon" href="/style/favicon.ico" sizes="32x32">
+<link rel="icon" href="/style/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/style/apple-touch-icon.png">"""
+
+
 def versionner_style(sortie):
     """Ajoute ?v=<empreinte> aux liens vers style/ : quand un fichier commun change,
     son adresse change aussi et le navigateur ne peut pas garder l'ancienne version."""
@@ -592,7 +598,10 @@ def versionner_style(sortie):
         return f"{m[1]}{m[2]}?v={v}{m[3]}" if v else m[0]
     for page in sortie.rglob("*.html"):
         texte = page.read_bytes().decode("utf-8")
-        nouveau = motif.sub(lien, texte)
+        nouveau = texte
+        if 'rel="icon"' not in nouveau:  # la même icône d'onglet sur toutes les pages
+            nouveau = re.sub(r"<head[^>]*>", lambda m: m[0] + ICONES, nouveau, count=1)
+        nouveau = motif.sub(lien, nouveau)
         if "noindex" not in nouveau:  # toutes les pages restent hors des moteurs de recherche
             nouveau = re.sub(r"<head[^>]*>", r'\g<0>\n<meta name="robots" content="noindex, nofollow, noarchive">', nouveau, count=1)
         if nouveau != texte:
@@ -673,6 +682,7 @@ def main():
     sortie = Path("_site")
     sortie.mkdir(exist_ok=True)
     shutil.copytree("style", sortie / "style", dirs_exist_ok=True)
+    shutil.copy("style/favicon.ico", sortie / "favicon.ico")  # demandée d'office par les navigateurs, y compris pour les PDF
     shutil.copy("404.html", sortie / "404.html")  # affichée pour une adresse qui n'existe plus
     (sortie / "index.html").write_text(page, encoding="utf-8")
     # Moteurs de recherche : l'accueil reste lisible pour que « noindex » soit vu,
