@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="anim" data-geo data-etapes>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Cosinus, sinus, tangente : d’où ça vient</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/geometrie.css">
+<link rel="stylesheet" href="../../../style/etapes.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+.tb{border-collapse:collapse;margin:14px 0;font-family:"STIX Two Text",Georgia,serif;font-size:1.12em;width:100%;max-width:480px}
+.tb :is(td,th){border:1px solid var(--line);padding:7px 10px;text-align:center;font-weight:400}.tb th{background:var(--c-carte)}
+.tb tr.on td{background:var(--c-accent-fond)}.tb .k{font-weight:700}
+.rap{display:grid;gap:12px;margin:16px 0;font-size:1.22em}.rap div{display:flex;align-items:center;gap:.35em;flex-wrap:wrap}
+.table{height:min(36svh,330px);overflow-y:auto;border:1.5px solid var(--line);border-radius:8px;max-width:440px;background:var(--c-carte);scrollbar-width:thin}
+.table table{width:100%;border-collapse:collapse;font-family:"STIX Two Text",Georgia,serif;font-variant-numeric:tabular-nums}
+.table :is(td,th){padding:3px 8px;text-align:center;border-bottom:1px solid var(--line)}.table th{position:sticky;top:0;background:var(--c-accent);color:var(--c-carte);font-weight:600}
+.table :is(td,th).col{background:var(--c-accent-fond)}.table th.col{background:var(--orange);color:var(--c-carte)}
+.table td.lu{background:var(--orange);color:var(--c-carte);font-weight:700}
+.moy{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0;font-size:1.1em;font-weight:700;letter-spacing:.06em}
+#outil label{display:flex;align-items:center;gap:12px;font-weight:600;flex-wrap:wrap;justify-content:center}#outil input{width:min(340px,60vw);height:34px}
+.box .frac{margin-top:3px;margin-bottom:3px}
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="fig"><div class="vue"><svg id="g" role="img" aria-label="Triangle rectangle dont un angle est fixé"></svg></div><div class="outil" id="outil"></div></div>
+  <aside class="panel" id="texte" aria-live="polite"></aside>
+</main>
+<script src="../../../style/etapes.js"></script>
+<script src="../../../style/triangle.js"></script>
+<script>
+{
+const it = s => `<i>${s}</i>`, rad = a => a * Math.PI / 180;
+const st = { i: 0, s: 0, h: 5, a: 37, vus: [], ex: null };
+const C = { adj: 'r', opp: 'v', hyp: 'b' }, mot = k => `<span class="c-${C[k]}">${{ adj: 'adjacent', opp: 'opposé', hyp: 'hypoténuse' }[k]}</span>`;
+const len = () => ({ adj: st.h * Math.cos(rad(st.a)), opp: st.h * Math.sin(rad(st.a)), hyp: st.h });
+const val = (k, x) => `<span class="c-${C[k]}">${vf(x)}</span>`;
+const FN = { cos: ['adj', 'hyp'], sin: ['opp', 'hyp'], tan: ['opp', 'adj'] }, NF = { cos: 'cosinus', sin: 'sinus', tan: 'tangente' };
+const f = { cos: Math.cos, sin: Math.sin, tan: Math.tan };
+let W, H;
+function trace() {
+  const b = $('#g').getBoundingClientRect(); W = b.width; H = b.height; if (!W) return;
+  const t = W < 500 ? 16 : 21, i = st.i, x0 = t * 2.6, y0 = H - t * 3;
+  if (i === 6) {      /* le triangle dont on cherche l'angle */
+    const e = st.ex, m = Math.min((W - t * 6) / Math.cos(e.a), (H - t * 6) / Math.sin(e.a), 520), p = pose([W / 2, H / 2], m, e.a);
+    const v = {}, x = {}; e.cles.forEach(k => { v[k] = 1; x[k] = vf(e[k]) + ' cm'; });
+    return void ($('#g').innerHTML = triangle(...p, { noms: ['A', 'B', 'C'], marque: true, angle: st.s > 2 ? e.lu + '°' : '?', vif: v, texte: x, taille: t }));
+  }
+  const maxA = i === 4 ? 6.4 : 8.1, maxO = i === 4 ? 6.4 : 6.2, u = Math.min((W - t * 5.5) / maxA, (H - t * 5.4) / maxO), a = rad(st.a);
+  const P = [Math.max(x0, (W - maxA * u) / 2), Math.min(y0, H / 2 + maxO * u / 2)], tri = h => [P, [P[0] + h * Math.cos(a) * u, P[1]], [P[0] + h * Math.cos(a) * u, P[1] - h * Math.sin(a) * u]];
+  const L = len(), texte = i === 5 ? NOM : { adj: vf(L.adj) + ' cm', opp: vf(L.opp) + ' cm', hyp: vf(L.hyp) + ' cm' };
+  let s = '';
+  if (i !== 4) { const g = 10.6; s += `<path d="M${P[0] + g * Math.cos(a) * u} ${P[1] - g * Math.sin(a) * u}L${P[0]} ${P[1]}H${P[0] + 8.5 * u}" fill="none" stroke="${col('line')}" stroke-width="2" stroke-dasharray="6 6"/>`; }
+  if (i === 3) {
+    const p = tri(5), q = tri(10);
+    s += triangle(...q, { vif: { adj: 1, opp: 1, hyp: 1 }, texte: { adj: '8 cm', opp: '6 cm' }, taille: t, marque: true });
+    s += triangle(...p, { vif: { adj: 1, opp: 1, hyp: 1 }, texte: { opp: '3 cm' }, taille: t, marque: true, angle: '37°', fond: 'orange' });
+    const o = (h, d, y) => { const x = P[0] + d * Math.cos(a) * u, z = P[1] - d * Math.sin(a) * u; return `<text x="${x}" y="${z}" transform="rotate(${-st.a} ${x} ${z}) translate(0 ${-t * 1.05})" text-anchor="middle" dominant-baseline="central" font-size="${t}" font-weight="600" style="fill:${col('blue')}">${y}</text>`; };
+    s += o(5, 2.7, '5 cm') + o(10, 7.4, '10 cm en tout') + `<text x="${P[0] + 1.9 * u}" y="${P[1] - t * .75}" text-anchor="middle" dominant-baseline="central" font-size="${t}" font-weight="600" style="fill:${col('red')}">${u > 45 ? '4 cm' : ''}</text>`;
+  } else s += triangle(...tri(st.h), { vif: { adj: 1, opp: 1, hyp: 1 }, texte, marque: true, angle: st.a + '°', taille: t, noms: i === 5 ? ['A', 'B', 'C'] : null });
+  $('#g').innerHTML = s;
+}
+const rapport = (n, d) => { const L = len(); return `<div>${fraction(mot(n), mot(d))} = ${fraction(val(n, L[n]), val(d, L[d]))} ≈ <b>${vf(L[n] / L[d], 2)}</b></div>`; };
+const lignes = L => `<table class="tb"><tr><th>${mot('adj')}</th><th>${mot('hyp')}</th><th>${fraction(mot('adj'), mot('hyp'))}</th></tr>${L.map(h => { const a = h * Math.cos(rad(37)); return `<tr class="${h === st.h ? 'on' : ''}"><td>${vf(a)} cm</td><td>${vf(h)} cm</td><td class="k">${vf(a / h, 2)}</td></tr>`; }).join('')}</table>`;
+const formule = k => `<div><span><b>${k}</b>(${chapeau('BAC')})</span> = ${fraction(mot(FN[k][0]), mot(FN[k][1]))}</div>`;
+
+/* ----- la table ----- */
+function exemple() {
+  for (;;) {
+    const k = ['sin', 'cos', 'tan'][hasard(0, 2)], [n, d] = FN[k], e = { k, cles: [n, d] };
+    e[d] = hasard(4, 10); e[n] = hasard(4, 2 * e[d] + (k === 'tan' ? 6 : -1)) / 2;
+    const q = e[n] / e[d]; e.a = k === 'sin' ? Math.asin(q) : k === 'cos' ? Math.acos(q) : Math.atan(q);
+    const D = e.a * 180 / Math.PI; e.lu = Math.round(D); e.q = q;
+    if (D > 24 && D < 62 && Math.abs(D % 1 - .5) > .15) return e;
+  }
+}
+const premier = () => ({ k: 'sin', cles: ['opp', 'hyp'], opp: 3, hyp: 5, q: .6, a: Math.asin(.6), lu: 37 });
+const TAB = () => `<div class="table" tabindex="0" aria-label="Table de trigonométrie"><table><thead><tr><th>angle</th>${['sin', 'cos', 'tan'].map(k => `<th class="${st.s > 1 && k === st.ex.k ? 'col' : ''}">${k}</th>`).join('')}</tr></thead><tbody>${Array.from({ length: 89 }, (_, j) => j + 1).map(d => `<tr data-d="${d}"><td class="${st.s > 2 && d === st.ex.lu ? 'lu' : ''}">${d}°</td>${['sin', 'cos', 'tan'].map(k => `<td class="${k !== st.ex.k || st.s < 2 ? '' : st.s > 2 && d === st.ex.lu ? 'lu' : 'col'}">${vf(f[k](rad(d)), 3)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const le = { cos: 'le cosinus', sin: 'le sinus', tan: 'la tangente' };
+function pageTable() {
+  const e = st.ex, [n, d] = e.cles, q = Number.isInteger(+(e.q * 1000).toFixed(6)) ? `= ${String(+e.q.toFixed(3)).replace('.', ',')}` : `≈ ${vf(e.q, 3)}`;
+  const t = [`<p>Des mathématiciens ont calculé ces rapports pour tous les angles, et les ont rangés dans une <b>table</b>. Autrefois, on s’en servait à la place de la calculatrice.</p><p>Si on connaît <b>deux longueurs</b>, la table permet de trouver l’angle.</p>`,
+    `<p>1. On connaît le côté ${mot(n)}${n === 'opp' ? '' : ''} et ${d === 'hyp' ? 'l’' + mot(d) : 'le côté ' + mot(d)} : on calcule ${le[e.k]}.</p><p style="font-size:1.2em">${e.k}(${chapeau('BAC')}) = ${fraction(val(n, e[n]), val(d, e[d]))} ${q}</p>`];
+  const li = st.s < 1 ? t[0] : t[1] + (st.s > 1 ? `<p>2. On regarde la colonne <b class="c-o">${e.k}</b>.</p>` : '') + (st.s > 2 ? `<p>3. On cherche le nombre le plus proche de ${vf(e.q, 3)}, et on lit l’angle : ${chapeau('BAC')} ≈ <b class="c-o">${e.lu}°</b>.</p>` : '');
+  return `<h2>La table de trigonométrie</h2>${li}${TAB()}${st.s > 2 ? `<div class="box"><p>Aujourd’hui, la table est dans la calculatrice. La touche <b>Arc${e.k}</b> (ou ${e.k}<sup>−1</sup>) fait cette recherche : Arc${e.k}(${vf(e[n])} ÷ ${vf(e[d])}) ≈ ${e.lu}°.</p></div>` : ''}`;
+}
+const TEXTES = [
+  () => `<h2>On fixe l’angle</h2><p>Voici un triangle rectangle avec un angle de 37°.</p><p>On mesure le côté ${mot('adj')} et l’${mot('hyp')}, puis on calcule leur rapport.</p><div class="rap">${rapport('adj', 'hyp')}</div>`,
+  () => `<h2>On agrandit le triangle</h2><p>L’angle reste égal à 37°. Les longueurs changent. Et le rapport ?</p>${lignes(st.vus)}<div class="box"><p>Le rapport ne change pas : il vaut toujours environ <b>0,80</b>. Essaie avec le curseur.</p></div>`,
+  () => `<h2>Les trois rapports</h2><p>C’est la même chose avec les autres côtés. Déplace le curseur : les longueurs changent, <b>pas les rapports</b>.</p><div class="rap">${rapport('adj', 'hyp')}${rapport('opp', 'hyp')}${rapport('opp', 'adj')}</div>`,
+  () => `<h2>Pourquoi ?</h2><p>Les deux triangles sont rectangles et ont le même angle de 37° : ils ont donc les mêmes angles. Ils sont <b>semblables</b>, et leurs côtés sont proportionnels.</p><p>Ici, toutes les longueurs sont multipliées par 2 :</p><p style="font-size:1.25em">${fraction('<span class="c-r">8</span>', '<span class="c-b">10</span>')} = ${fraction('2 × <span class="c-r">4</span>', '2 × <span class="c-b">5</span>')} = ${fraction('<span class="c-r">4</span>', '<span class="c-b">5</span>')}</p><div class="box"><p>Quand on agrandit, le numérateur et le dénominateur sont multipliés par le même nombre : la fraction reste la même.</p></div>`,
+  () => `<h2>On change l’angle</h2><p>Cette fois, on garde la même hypoténuse et on change l’angle : les rapports changent.</p><div class="rap">${rapport('adj', 'hyp')}${rapport('opp', 'hyp')}${rapport('opp', 'adj')}</div><div class="box"><p>Ces rapports <b>ne dépendent que de l’angle</b>. À chaque angle correspondent ses trois nombres.</p></div>`,
+  () => `<h2>On leur donne un nom</h2><p>Ces trois rapports s’appellent le <b>cosinus</b>, le <b>sinus</b> et la <b>tangente</b> de l’angle.</p><div class="rap">${formule('cos')}${formule('sin')}${formule('tan')}</div><div class="box"><p>Pour s’en souvenir :</p><div class="moy"><span>C<span class="c-r">A</span><span class="c-b">H</span></span><span>S<span class="c-v">O</span><span class="c-b">H</span></span><span>T<span class="c-v">O</span><span class="c-r">A</span></span></div></div>`,
+  pageTable,
+];
+function texte() {
+  const el = $('#texte'), y = $('.table') ? $('.table').scrollTop : null; el.innerHTML = TEXTES[st.i]();
+  const T = $('.table'); if (!T) return;
+  if (y != null) T.scrollTop = y;
+  if (st.s > 2) { const l = $(`tr[data-d="${st.ex.lu}"]`), a = T.scrollTop, z = l.offsetTop - T.clientHeight / 2 + 10; anime(1.4, t => { T.scrollTop = a + (z - a) * doux(t); }); }
+}
+function curseur(lab, min, max, pas, v, fn) { $('#outil').innerHTML = `<label>${lab} <input type="range" min="${min}" max="${max}" step="${pas}" value="${v}"></label>`; $('#outil input').oninput = e => { cancelAnimationFrame(_image); fn(+e.target.value); texte(); trace(); }; }
+function outils() {
+  const i = st.i; $('#outil').innerHTML = '';
+  if (i === 1 || i === 2) curseur('Agrandir', 2.5, 10, .5, st.h, v => { st.h = v; if (i === 1 && !st.vus.includes(v)) st.vus = [...st.vus, v].slice(-4); });
+  if (i === 4) curseur('Angle', 15, 75, 1, st.a, v => { st.a = v; });
+  if (i === 6) { $('#outil').innerHTML = '<button class="chip" type="button">Autre exemple</button>'; $('#outil button').onclick = autre; }
+}
+const autre = () => { st.ex = exemple(); E.va(6, 1); };
+const E = Etapes({ n: 7, pas: i => i === 6 ? 4 : 1, dessine(i, s) {
+  cancelAnimationFrame(_image);
+  Object.assign(st, { i, s, a: 37, h: i === 4 ? 6 : i === 5 ? 9 : 5 }); if (!st.ex) st.ex = premier();
+  if (i === 1) {
+    st.vus = [5]; outils(); texte();
+    return anime(3, t => { const v = t < .5 ? 5 + 2.5 * doux(t * 2) : 7.5 + 2.5 * doux(t * 2 - 1); st.h = v; if (t >= .5 && st.vus.length < 2) { st.vus = [5, 7.5]; texte(); } if (t === 1) { st.h = 10; st.vus = [5, 7.5, 10]; texte(); $('#outil input').value = 10; } trace(); });
+  }
+  outils(); texte();
+  if (i === 4) return anime(2.4, t => { st.a = Math.round(37 + 25 * Math.sin(t * Math.PI * 1.5) * (t < 1 ? 1 : 0) + (t < 1 ? 0 : 23)); if (t === 1) $('#outil input').value = st.a; $$('.rap').forEach(r => { r.innerHTML = rapport('adj', 'hyp') + rapport('opp', 'hyp') + rapport('opp', 'adj'); }); trace(); });
+  trace();
+}, fin: { texte: 'Autre exemple', action: autre } });
+new ResizeObserver(trace).observe($('#g'));
+E.va(0);
+}
+</script>
+</body>
+</html>

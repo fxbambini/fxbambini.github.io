@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="anim" data-geo data-etapes>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Repérer les côtés d’un triangle rectangle</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/geometrie.css">
+<link rel="stylesheet" href="../../../style/etapes.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+.leg{list-style:none;margin:14px 0;padding:0;display:grid;gap:8px}.leg li{display:flex;gap:10px;align-items:baseline}
+.leg li::before{content:"";flex:none;width:26px;height:6px;border-radius:3px;background:currentColor;transform:translateY(-4px)}
+.leg span{color:var(--ink)}.leg .off{visibility:hidden}
+.dit{font-weight:700;min-height:1.5em}.dit.oui{color:var(--c-juste)}.dit.non{color:var(--c-faux)}
+.vue svg{touch-action:manipulation}
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="fig"><div class="vue"><svg id="g" role="img" aria-label="Triangle rectangle"></svg></div><div class="outil" id="outil"></div></div>
+  <aside class="panel" id="texte" aria-live="polite"></aside>
+</main>
+<script src="../../../style/etapes.js"></script>
+<script src="../../../style/triangle.js"></script>
+<script>
+{
+const it = s => `<i>${s}</i>`, A0 = Math.atan(3 / 4.4);
+/* i : étape ; t : avancement ; x : angle étudié, 'A' ou 'C' ; r : rotation */
+const st = { i: 0, t: 1, x: 'A', r: 0 }, jeu = {};
+let W, H;
+function trace() {
+  const b = $('#g').getBoundingClientRect(); W = b.width; H = b.height; if (!W) return;
+  const c = [W / 2, H / 2], h = Math.min(W * .74, H * .84, 560), f = W < 500 ? 17 : 22, { i, t } = st;
+  if (i === 6) {
+    const [P, R, Q] = pose(c, h * .92, jeu.a, jeu.r, jeu.m), v = {}, x = {};
+    jeu.ok.forEach(k => { v[k] = 1; x[k] = NOM[k]; });
+    return void ($('#g').innerHTML = triangle(P, R, Q, { noms: jeu.noms, marque: true, vif: v, texte: x, taille: f, clic: true }));
+  }
+  const [A, B, C] = pose(c, h, A0, st.r), surC = st.x === 'C', vif = {}, texte = {}, T = borne(t * 2 - 1);
+  const met = (k, v) => { vif[k] = v; texte[k] = NOM[k]; };
+  if (i === 1) met('hyp', T); if (i > 1) met('hyp', 1);
+  if (i === 2) met('opp', T); if (i > 2) met('opp', i === 4 ? T : 1);
+  if (i === 3) met('adj', T); if (i > 3) met('adj', i === 4 ? T : 1);
+  const o = { vif, texte, taille: f, marque: i > 1, droitVif: i < 2, regard: i === 1 ? ['R', borne(t * 2)] : i === 2 || i === 4 ? ['P', borne(t * 2)] : null };
+  $('#g').innerHTML = surC ? triangle(C, B, A, { ...o, noms: ['C', 'B', 'A'] }) : triangle(A, B, C, { ...o, noms: ['A', 'B', 'C'] });
+}
+const seg = (k, s) => `<b class="c-${{ hyp: 'b', opp: 'v', adj: 'r' }[k]}">[${it(s)}]</b>`;
+const legende = (...L) => `<ul class="leg">${L.map(([k, s]) => `<li class="c-${{ hyp: 'b', opp: 'v', adj: 'r' }[k]}"><span>${seg(k, s)} : ${{ hyp: 'hypoténuse', opp: 'côté opposé', adj: 'côté adjacent' }[k]}</span></li>`).join('')}</ul>`;
+const cotes = () => st.x === 'A' ? [['hyp', 'AC'], ['opp', 'BC'], ['adj', 'AB']] : [['hyp', 'AC'], ['opp', 'AB'], ['adj', 'BC']];
+const TEXTES = [
+  () => `<h2>Un triangle rectangle</h2><p>Le triangle ${it('ABC')} est rectangle en ${it('B')} : le petit carré marque l’<b>angle droit</b>.</p><div class="box"><p>Dans ce chapitre, on commence toujours par vérifier que le triangle est rectangle.</p></div>`,
+  () => `<h2>L’hypoténuse</h2><p>L’hypoténuse est le côté <b>en face de l’angle droit</b>.</p><p>C’est aussi le plus long des trois côtés.</p>${legende(['hyp', 'AC'])}`,
+  () => `<h2>Le côté opposé</h2><p>On choisit maintenant un angle aigu, par exemple ${chapeau('BAC')}.</p><p>Son côté opposé est le côté <b>en face de cet angle</b>.</p>${legende(['hyp', 'AC'], ['opp', 'BC'])}`,
+  () => `<h2>Le côté adjacent</h2><p>L’angle ${chapeau('BAC')} a deux côtés : ${it('[AC]')} et ${it('[AB]')}.</p><p>${it('[AC]')} est déjà l’hypoténuse. <b>L’autre côté de l’angle</b> est le côté adjacent.</p>${legende(...cotes())}<div class="box"><p>« Adjacent » veut dire « juste à côté ».</p></div>`,
+  () => `<h2>Et si on change d’angle ?</h2><p>On regarde maintenant l’angle ${st.x === 'A' ? chapeau('BAC') : chapeau('ACB')}.</p>${legende(...cotes())}<div class="box"><p>Le côté opposé et le côté adjacent <b>dépendent de l’angle choisi</b>. L’hypoténuse ne change pas.</p></div>`,
+  () => `<h2>Et si on tourne la figure ?</h2><p>La position du triangle sur la feuille ne change rien.</p>${legende(...cotes())}<div class="box"><p>On ne cherche pas le côté « en bas » ou « penché ». On cherche ce qui est <b>en face de l’angle droit</b>, puis ce qui est <b>en face de l’angle choisi</b>.</p></div>`,
+  () => { const k = jeu.ordre[jeu.ok.length]; return `<h2>À toi</h2><p>L’angle étudié est ${chapeau(jeu.noms[1] + jeu.noms[0] + jeu.noms[2])}, marqué en orange.</p>${k ? `<p style="font-size:1.2em">Clique sur <b>${{ hyp: 'l’hypoténuse', opp: 'le côté opposé', adj: 'le côté adjacent' }[k]}</b>.</p>` : '<p style="font-size:1.2em"><b class="fini">Les trois côtés sont trouvés.</b></p>'}<p class="dit ${jeu.dit[0]}">${jeu.dit[1]}</p>`; },
+];
+const texte = () => { $('#texte').innerHTML = TEXTES[st.i](); };
+function neuf() {
+  const n = melange(['DEF', 'GHK', 'KLM', 'MNP', 'PQR', 'RST', 'TUV', 'XYZ', 'EFG', 'BCD'])[0];
+  Object.assign(jeu, { noms: melange([...n]), a: hasard(26, 64) * Math.PI / 180, r: hasard(0, 359) * Math.PI / 180, m: Math.random() < .5 ? 1 : -1, ordre: ['hyp', ...melange(['opp', 'adj'])], ok: [], dit: ['', ''] });
+}
+function reponse(k) {
+  const v = jeu.ordre[jeu.ok.length]; if (!v || jeu.ok.includes(k)) return;
+  if (k === v) { jeu.ok.push(k); jeu.dit = ['oui', 'Oui.']; }
+  else jeu.dit = ['non', v === 'hyp' ? 'Ce côté touche l’angle droit. L’hypoténuse est en face.' : v === 'opp' ? 'Ce côté touche l’angle orange. Le côté opposé est en face.' : 'Ce côté est en face de l’angle orange. Le côté adjacent le touche.'];
+  texte(); trace();
+}
+$('#g').addEventListener('click', e => { const k = e.target.dataset && e.target.dataset.cote; if (k) reponse(k); });
+function outils() {
+  const o = $('#outil'); o.innerHTML = '';
+  const bouton = (t, f) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.innerHTML = t; b.onclick = f; o.append(b); };
+  if (st.i === 4) bouton('Changer d’angle', () => { st.x = st.x === 'A' ? 'C' : 'A'; texte(); joue(); });
+  if (st.i === 5) { bouton('Tourner', () => tourne(st.r + 1.9)); bouton('Changer d’angle', () => { st.x = st.x === 'A' ? 'C' : 'A'; texte(); trace(); }); }
+  if (st.i === 6) bouton('Autre triangle', () => { neuf(); texte(); trace(); });
+}
+const joue = () => anime(1.6, t => { st.t = t; trace(); });
+function tourne(r) { const a = st.r; st.t = 1; anime(1.6, t => { st.r = a + (r - a) * doux(t); trace(); }); }
+const E = Etapes({ n: 7, noms: i => i === 6 ? 'À toi' : i + 1, dessine(i, s, avant) {
+  st.i = i; st.x = i < 4 ? 'A' : 'C'; if (i < 5) st.r = 0; if (i === 6 && !jeu.noms) neuf();
+  texte(); outils(); if (i === 5) return tourne(2.3); if (i === 6) { st.t = 1; anime(0, trace); return; } joue();
+}, fin: { texte: 'Autre triangle', action() { neuf(); texte(); trace(); } } });
+new ResizeObserver(trace).observe($('#g'));
+E.va(0);
+}
+</script>
+</body>
+</html>

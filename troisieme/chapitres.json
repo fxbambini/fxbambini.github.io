@@ -23,9 +23,9 @@
       "titre": "Calcul littéral",
       "qcm": [],
       "noms": {
-        "01-developper-reduire.html": "Interro blanche : développer et réduire",
-        "02-entrainement-factorisation.html": "Entraînement factorisation",
-        "03-identites-remarquables.html": "Identités remarquables",
+        "01-identites-remarquables.html": "QCM : identités remarquables",
+        "02-developper-reduire.html": "QCM : développer et réduire",
+        "03-factoriser.html": "QCM : factoriser",
         "01-factorisation-pas-a-pas.html": "Factorisation pas à pas",
         "02-factoriser-a2-b2.html": "Factoriser avec a² − b²"
       }
@@ -35,8 +35,11 @@
       "titre": "Trigonométrie : cosinus, sinus et tangente d’un angle aigu",
       "qcm": [],
       "noms": {
-        "01-calculer-longueur.html": "Calculer une longueur, pas à pas",
-        "02-calculer-angle.html": "Calculer un angle, pas à pas"
+        "01-calculer-longueur.html": "QCM : calculer une longueur",
+        "02-calculer-angle.html": "QCM : calculer un angle",
+        "01-reperer-les-cotes.html": "Repérer les côtés : hypoténuse, opposé, adjacent",
+        "02-rapports-constants.html": "Cosinus, sinus, tangente : d’où ça vient",
+        "03-exemples-du-cours.html": "Les deux exemples du cours, pas à pas"
       }
     },
     {
@@ -44,6 +47,9 @@
       "titre": "Équations et inéquations",
       "qcm": [],
       "noms": {
+        "01-premier-degre.html": "QCM : équations du premier degré",
+        "02-produit-nul.html": "QCM : équations produit nul",
+        "03-problemes.html": "QCM : problèmes",
         "01-equation-premier-degre.html": "Résoudre une équation du premier degré",
         "02-produit-nul-ou-pas.html": "Équation produit nul ou pas ?"
       }

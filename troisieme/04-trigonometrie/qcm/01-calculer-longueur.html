@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calculer la mesure d’un angle, pas à pas</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>QCM : calculer une longueur</title>
 <link rel="stylesheet" href="../../../style/commun.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +14,7 @@
 :root{
   --bg:#f2f5f9; --panel:#ffffff; --ink:#16233b; --muted:#5b6880; --line:#d5dce8;
   --accent:#2350c4; --accent-soft:#e3eafb;
-  --adj:#0a7f72; --opp:#c2500f; --hyp:#7a3cc0;
+  --adj:#c62828; --opp:#1f7a45; --hyp:#2457c5;
   --good:#1b7f3b; --good-soft:#e2f4e7; --bad:#b3261e; --bad-soft:#fbe6e4;
   --ui:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
   --math:"STIX Two Text","Cambria Math",Cambria,Georgia,serif;
@@ -23,7 +24,7 @@
     color-scheme:dark;
     --bg:#111724; --panel:#1a2233; --ink:#e8edf6; --muted:#9ba8be; --line:#33405a;
     --accent:#86a6ff; --accent-soft:#24335a;
-    --adj:#4fd0bf; --opp:#ff9a5c; --hyp:#c29bff;
+    --adj:#ff8a80; --opp:#7fd3a1; --hyp:#7ea6ff;
     --good:#6fd08a; --good-soft:#1c3a27; --bad:#ff8f86; --bad-soft:#47221f;
   }
 }
@@ -31,7 +32,7 @@
   color-scheme:dark;
   --bg:#111724; --panel:#1a2233; --ink:#e8edf6; --muted:#9ba8be; --line:#33405a;
   --accent:#86a6ff; --accent-soft:#24335a;
-  --adj:#4fd0bf; --opp:#ff9a5c; --hyp:#c29bff;
+  --adj:#ff8a80; --opp:#7fd3a1; --hyp:#7ea6ff;
   --good:#6fd08a; --good-soft:#1c3a27; --bad:#ff8f86; --bad-soft:#47221f;
 }
 *{box-sizing:border-box}
@@ -64,32 +65,26 @@ h1{font-size:1.35rem;margin:0;font-weight:700;text-wrap:balance}
 .len.current{fill:var(--accent);font-weight:600}
 .len.adj{fill:var(--adj);font-weight:600}.len.opp{fill:var(--opp);font-weight:600}.len.hyp{fill:var(--hyp);font-weight:600}
 .wedge{fill:var(--ink)}
-.qm{font-family:var(--math);font-size:20px;fill:var(--ink)}
+.deg{font-family:var(--math);font-size:18px;fill:var(--ink)}
 .sq{fill:none;stroke:var(--ink);stroke-width:1.3}
 .sq.found{stroke:var(--accent);stroke-width:2.6}
 
 /* question */
 .stepline{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.85rem;color:var(--muted);font-weight:600;margin-bottom:10px}
 .dots{display:flex;gap:5px}
-.dots span{width:22px;height:5px;border-radius:3px;background:var(--line)}
+.dots span{width:20px;height:5px;border-radius:3px;background:var(--line)}
 .dots span.on{background:var(--accent)}
 .q{font-size:1.25rem;font-weight:600;margin:0 0 14px;text-wrap:balance}
-.q .m,.fb .m{font-family:var(--math);font-weight:400}
+.m{font-family:var(--math);font-weight:400}
 .opts{display:flex;flex-wrap:wrap;gap:10px}
 .opt{font:inherit;font-weight:600;font-size:1.05rem;padding:11px 18px;border-radius:10px;border:1.5px solid var(--line);
   background:var(--panel);color:var(--ink);cursor:pointer;transition:background .12s,border-color .12s}
 .opt:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
 .opt:disabled{cursor:default}
-.opt.wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--bad);text-decoration:line-through}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--bad);opacity:.75}
+.opt.wrong:not(.expr){text-decoration:line-through}
 .opt.math{font-family:var(--math);font-style:italic;font-size:1.3rem;min-width:58px}
-.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:420px}
-.key{display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 6px;border-radius:9px}
-.key small{font-weight:500;font-size:.78rem;color:var(--muted)}
-.key.wrong small{color:var(--bad)}
-.entry{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.entry input{font:inherit;font-size:1.2rem;width:110px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);
-  background:var(--panel);color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
-.entry .unit{font-family:var(--math);font-size:1.3rem}
+.opt.expr{font-family:var(--math);font-weight:400;font-size:1.3rem;padding:8px 16px}
 .primary{font:inherit;font-weight:700;font-size:1.05rem;padding:11px 20px;border-radius:10px;border:1.5px solid var(--accent);
   background:var(--accent);color:var(--panel);cursor:pointer}
 .ghost{font:inherit;font-size:.9rem;font-weight:600;background:none;border:none;color:var(--muted);cursor:pointer;padding:6px 4px;text-decoration:underline}
@@ -103,17 +98,20 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 
 /* rédaction */
 .redac h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 10px;font-weight:700}
-.lines{display:flex;flex-direction:column;gap:6px;font-family:var(--math);font-size:1.5rem;min-height:15.5rem}
-.ln{min-height:3.6rem;display:block;line-height:3.4rem}
-.ln.wait{border-bottom:2px dashed var(--line);margin-right:25%}
-.ln.new{animation:pop .45s ease-out}
+.lines{display:grid;grid-template-columns:auto auto 1fr;column-gap:.3em;row-gap:2px;align-items:center;
+  font-family:var(--math);font-size:1.45rem;overflow-x:auto}
+.full{grid-column:1 / -1;min-height:3.2rem;line-height:3.2rem}
+.lhs{text-align:right;justify-self:end;min-height:3.4rem;display:flex;align-items:center;padding-left:1.2em}
+.sym{min-height:3.4rem;display:flex;align-items:center}
+.rhs{min-height:3.4rem;display:flex;align-items:center}
+.wait{grid-column:1 / -1;min-height:3.4rem;border-bottom:2px dashed var(--line);margin-right:25%}
+.new{animation:pop .45s ease-out}
 @keyframes pop{from{opacity:.15;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.ln.new{animation:none}.opt{transition:none}}
+@media (prefers-reduced-motion:reduce){.new{animation:none}.opt{transition:none}}
 .it{font-style:italic}
 .frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;line-height:1.12;margin:0 .18em;font-size:.92em}
 .frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .28em .04em}
 .frac>span:last-child{padding:.04em .28em 0}
-.bp{display:inline-block;transform:scaleY(2.1);font-weight:400;margin:0 .02em}
 .sp{display:inline-block;transform:scaleY(1.35)}
 .hat{position:relative;display:inline-block;font-style:italic;padding:.26em .06em 0}
 .hat svg{position:absolute;left:0;top:.02em;width:100%;height:.3em;overflow:visible}
@@ -124,7 +122,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 <body>
 <div class="wrap">
   <header>
-    <h1>Calculer la mesure d’un angle, pas à pas</h1>
+    <h1>QCM : calculer une longueur</h1>
     <nav class="tabs" id="tabs" aria-label="Choix du triangle"></nav>
   </header>
   <div class="grid">
@@ -147,7 +145,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 </div>
 
 <script>
-// R : sommet de l'angle droit, P : sommet de l'angle cherché, Q : troisième sommet.
+// R : sommet de l'angle droit, P : sommet de l'angle connu, Q : troisième sommet.
 // adj = [RP], opp = [RQ], hyp = [PQ]
 const hasard = (a,b) => a + Math.floor(Math.random()*(b-a+1));
 const melange = t => { t = [...t]; for (let i = t.length-1; i > 0; i--){ const j = hasard(0,i); [t[i],t[j]] = [t[j],t[i]]; } return t; };
@@ -160,54 +158,63 @@ function pose(){
 }
 const dixieme = (a,b) => hasard(a*10,b*10)/10;
 let TRIS = [], state = [], cur = 0;
-const neuf = () => ({step:0, wrong:[], msg:null, fresh:-1});
-/* cas : les deux côtés connus, dans l'ordre des questions ; toujours un cosinus, un sinus et une tangente dans une série */
-const CAS = [['adj','hyp'],['opp','hyp'],['adj','opp']];
-function triangle(cles){
+/* cas : [côté connu, côté cherché] ; une série contient toujours un cosinus, un sinus et une tangente */
+const CAS = [['hyp','adj'],['adj','hyp'],['hyp','opp'],['opp','hyp'],['adj','opp'],['opp','adj']];
+function triangle([connu, cherche]){
   for (;;){
-    const g = {}; for (const k of melange(cles)) g[k] = dixieme(2,12);
-    if (g.hyp && g.hyp < (g.adj || g.opp) + .5) continue;
-    const t = {...pose(), given:g}; prepare(t);
-    if (t.exact > 22 && t.exact < 68 && Math.abs(t.exact % 1 - .5) > .05) return t;
+    const t = {...pose(), deg:hasard(24,66), known:{key:connu, val:dixieme(2.5,12)}, unknown:cherche};
+    prepare(t);
+    const reste = Math.abs(t.exact*10 % 1 - .5);
+    if (t.exact > 1.5 && t.exact < 18 && reste > .05 && Math.abs(t.radVal - t.exact) > .5 && t.deg !== 45) return t;
   }
 }
-function serie(){ TRIS = melange([...CAS, ...melange(CAS).slice(0,2)]).map(triangle); state = TRIS.map(neuf); cur = 0; render(); }
+function serie(){ TRIS = melange(CAS).slice(0,5).map(triangle); state = TRIS.map(fresh); cur = 0; render(); }
 const TYPE = {adj:'le côté adjacent', opp:'le côté opposé', hyp:'l’hypoténuse'};
 const SHORT = {adj:'adjacent', opp:'opposé', hyp:'hypoténuse'};
 const FN = {
-  cos:{nom:'le cosinus', court:'cos', arc:'Arccos', num:'adj', den:'hyp'},
-  sin:{nom:'le sinus',   court:'sin', arc:'Arcsin', num:'opp', den:'hyp'},
-  tan:{nom:'la tangente',court:'tan', arc:'Arctan', num:'opp', den:'adj'}
+  cos:{nom:'le cosinus', court:'cos', num:'adj', den:'hyp', f:Math.cos},
+  sin:{nom:'le sinus',   court:'sin', num:'opp', den:'hyp', f:Math.sin},
+  tan:{nom:'la tangente',court:'tan', num:'opp', den:'adj', f:Math.tan}
 };
-const NSTEPS = 6;
+const nombres = (bon, faux, n) => { const L = [bon]; for (const x of faux) if (L.length < 4 && x > 0 && !L.includes(x)) L.push(x); return melange(L); };
+const NSTEPS = 7;
 const fr = n => String(n).replace('.', ',');
 const seg = (a,b) => [a,b].sort().join('');
-
-function prepare(t){
-  const g = t.given;
-  t.len = {...g};
-  if (!('opp' in g)) t.len.opp = Math.sqrt(g.hyp*g.hyp - g.adj*g.adj);
-  if (!('adj' in g)) t.len.adj = Math.sqrt(g.hyp*g.hyp - g.opp*g.opp);
-  if (!('hyp' in g)) t.len.hyp = Math.hypot(g.adj, g.opp);
-  t.segName = {adj:seg(t.R,t.P), opp:seg(t.R,t.Q), hyp:seg(t.P,t.Q)};
-  t.order = Object.keys(g);                       // ordre des questions sur les côtés
-  t.fn = ('hyp' in g) ? (('adj' in g) ? 'cos' : 'sin') : 'tan';
-  const f = FN[t.fn];
-  t.exact = Math.atan2(t.len.opp, t.len.adj) * 180 / Math.PI;
-  t.answer = Math.round(t.exact);
-  t.num = f.num; t.den = f.den;
-}
-
-
-/* ---------- fragments mathématiques ---------- */
 const hat = s => `<span class="hat"><svg viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><polyline points="1,19 50,2 99,19"/></svg>${s}</span>`;
 const frac = (a,b) => `<span class="frac"><span>${a}</span><span>${b}</span></span>`;
 const it = s => `<span class="it">${s}</span>`;
 
+function prepare(t){
+  t.segName = {adj:seg(t.R,t.P), opp:seg(t.R,t.Q), hyp:seg(t.P,t.Q)};
+  const pair = [t.known.key, t.unknown].sort().join();
+  t.fn = pair === 'adj,hyp' ? 'cos' : pair === 'hyp,opp' ? 'sin' : 'tan';
+  const f = FN[t.fn], v = f.f(t.deg*Math.PI/180), rad = f.f(t.deg);
+  t.unkNum = (f.num === t.unknown);
+  t.exact = t.unkNum ? v*t.known.val : t.known.val/v;
+  t.radVal = t.unkNum ? rad*t.known.val : t.known.val/rad;
+  t.answer = Math.round(t.exact*10)/10;
+  const dix = x => Math.round(x*10)/10, autres = [Math.sin, Math.cos, Math.tan].filter(g => g !== f.f).map(g => g(t.deg*Math.PI/180));
+  t.rad = dix(Math.abs(t.radVal)); t.inv = dix(t.unkNum ? t.known.val/v : v*t.known.val);
+  t.valeurs = nombres(t.answer, [t.rad < 100 ? t.rad : 0, t.inv, ...autres.map(w => dix(t.unkNum ? w*t.known.val : t.known.val/w)), dix(t.answer + 1.3)]);
+  t.x = it(t.segName[t.unknown]);
+  t.k = fr(t.known.val);
+  t.a = `${f.court}(${t.deg}°)`;
+  const disp = key => key === t.unknown ? t.x : t.k;
+  t.N = disp(f.num); t.D = disp(f.den);
+  // expressions proposées pour le produit en croix (la bonne en premier)
+  t.exprs = t.unkNum
+    ? [frac(`${t.a} × ${t.D}`, '1'), frac(`1 × ${t.D}`, t.a), frac(`${t.a} × 1`, t.D)]
+    : [frac(`${t.N} × 1`, t.a), frac(`${t.a} × ${t.N}`, '1'), frac(`${t.a} × 1`, t.N)];
+  t.exprOrder = melange([0,1,2]);
+  t.subOrder = melange(['ok','swap']);
+}
+
+const fresh = () => ({step:0, wrong:[], msg:null, fresh:-1});
+
 /* ---------- figure ---------- */
 function drawFigure(t, s){
   const W = 460, H = 360, pad = 70;
-  let pts = {R:[0,0], P:[t.len.adj,0], Q:[0,t.len.opp]};
+  let pts = {R:[0,0], P:[1,0], Q:[0,Math.tan(t.deg*Math.PI/180)]};
   const a = t.rot * Math.PI/180, c = Math.cos(a), sn = Math.sin(a);
   for (const k in pts){
     let [x,y] = pts[k]; if (t.flip) y = -y;
@@ -222,42 +229,41 @@ function drawFigure(t, s){
   const G = [(R[0]+P[0]+Q[0])/3, (R[1]+P[1]+Q[1])/3];
   const unit = (u,v) => { const d = Math.hypot(v[0]-u[0], v[1]-u[1]); return [(v[0]-u[0])/d, (v[1]-u[1])/d]; };
 
-  // statut de chaque côté
   const status = {};
-  t.order.forEach((key,i) => {
-    if (s.step > i+1) status[key] = key;
-    else if (s.step === i+1) status[key] = 'current';
-  });
+  if (s.step === 1) status[t.known.key] = 'current';
+  if (s.step > 1) status[t.known.key] = t.known.key;
+  if (s.step === 2) status[t.unknown] = 'current';
+  if (s.step > 2) status[t.unknown] = t.unknown;
+
   const ends = {adj:[R,P,Q], opp:[R,Q,P], hyp:[P,Q,R]};
   let out = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Triangle ${t.name} rectangle en ${t.R}">`;
 
-  // angle cherché
-  const d1 = unit(P,R), d2 = unit(P,Q), r = 34;
+  // angle connu
+  const d1 = unit(P,R), d2 = unit(P,Q), r = 32;
   const sweep = (d1[0]*d2[1] - d1[1]*d2[0]) > 0 ? 1 : 0;
   out += `<path class="wedge" d="M${P[0]},${P[1]} L${P[0]+r*d1[0]},${P[1]+r*d1[1]} A${r},${r} 0 0 ${sweep} ${P[0]+r*d2[0]},${P[1]+r*d2[1]} Z"/>`;
   const bl = Math.hypot(d1[0]+d2[0], d1[1]+d2[1]), bis = [(d1[0]+d2[0])/bl, (d1[1]+d2[1])/bl];
-  out += `<text class="qm" x="${P[0]+52*bis[0]}" y="${P[1]+52*bis[1]}" text-anchor="middle" dominant-baseline="central">?</text>`;
+  out += `<text class="deg" x="${P[0]+62*bis[0]}" y="${P[1]+62*bis[1]}" text-anchor="middle" dominant-baseline="central">${t.deg}°</text>`;
 
   // angle droit
   const u = unit(R,P), v = unit(R,Q), q = 15;
   out += `<path class="sq${s.step>0?' found':''}" d="M${R[0]+q*u[0]},${R[1]+q*u[1]} L${R[0]+q*(u[0]+v[0])},${R[1]+q*(u[1]+v[1])} L${R[0]+q*v[0]},${R[1]+q*v[1]}"/>`;
 
-  // côtés et longueurs
   for (const key of ['adj','opp','hyp']){
     const [A,B,C] = ends[key], st = status[key] || '';
     out += `<line class="side ${st}" x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}"/>`;
-    if (key in t.given){
+    if (key === t.known.key || key === t.unknown){
       const m = [(A[0]+B[0])/2, (A[1]+B[1])/2], d = unit(A,B);
       let n = [-d[1], d[0]];
       if (n[0]*(m[0]-C[0]) + n[1]*(m[1]-C[1]) < 0) n = [-n[0], -n[1]];
       let ang = Math.atan2(d[1], d[0])*180/Math.PI;
       if (ang > 90) ang -= 180; if (ang < -90) ang += 180;
       const lx = m[0]+22*n[0], ly = m[1]+22*n[1];
-      const label = fr(t.given[key]) + ' cm' + (st && st!=='current' ? ' · ' + SHORT[key] : '');
+      const base = key === t.known.key ? fr(t.known.val) + ' cm' : '?';
+      const label = base + (st && st!=='current' ? ' · ' + SHORT[key] : '');
       out += `<text class="len ${st}" x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="central" transform="rotate(${ang} ${lx} ${ly})">${label}</text>`;
     }
   }
-  // sommets
   for (const [nm,p] of [[t.R,R],[t.P,P],[t.Q,Q]]){
     const d = unit(G,p);
     out += `<text class="vtx" x="${p[0]+22*d[0]}" y="${p[1]+22*d[1]}" text-anchor="middle" dominant-baseline="central">${nm}</text>`;
@@ -268,19 +274,22 @@ function drawFigure(t, s){
 /* ---------- rédaction ---------- */
 function drawLines(t, s){
   const f = FN[t.fn];
-  const num = fr(t.given[t.num]), den = fr(t.given[t.den]);
-  const arc = `${f.arc}<span class="bp">(</span>${frac(num,den)}<span class="bp">)</span>`;
-  const L = [
-    {from:1, html:`Le triangle ${it(t.name)} est rectangle en ${it(t.R)}.`},
-    {from:4, html:`${f.court}<span class="sp">(</span>${hat(t.angle)}<span class="sp">)</span>&nbsp;=${frac(it(t.segName[t.num]), it(t.segName[t.den]))}=${frac(num,den)}.`},
-    {from:5, html: s.step >= 6
-        ? `D’après la calculatrice ${arc}&nbsp;≈ ${t.answer}°.`
-        : `D’après la calculatrice ${arc}&nbsp;≈&nbsp;<span class="todo">…</span>`},
-    {from:6, html:`Donc, ${hat(t.angle)}&nbsp;≈ ${t.answer}°.`}
-  ];
-  return L.map(l => s.step >= l.from
-    ? `<div class="ln${(s.fresh === l.from || (s.fresh===6 && l.from===5)) ? ' new' : ''}">${l.html}</div>`
-    : `<div class="ln wait" aria-hidden="true"></div>`).join('');
+  const row = (from, l, sym, r) => {
+    if (s.step < from) return `<div class="wait" aria-hidden="true"></div>`;
+    const nw = (s.fresh === from || (from === 6.5 && s.fresh === 7)) ? ' new' : '';
+    return `<div class="lhs${nw}">${l}</div><div class="sym${nw}">${sym}</div><div class="rhs${nw}">${r}</div>`;
+  };
+  const shown = (from) => s.step >= from;
+  let h = shown(1)
+    ? `<div class="full${s.fresh===1?' new':''}">Le triangle ${it(t.name)} est rectangle en ${it(t.R)}.</div>`
+    : `<div class="wait" aria-hidden="true"></div>`;
+  h += row(4, `${f.court}<span class="sp">(</span>${hat(t.angle)}<span class="sp">)</span>`, '=', frac(it(t.segName[f.num]), it(t.segName[f.den])));
+  h += row(5, t.a, '=', frac(t.N, t.D));
+  h += row(5, frac(t.a, '1'), '=', frac(t.N, t.D));
+  h += row(6, t.x, '=', t.exprs[0]);
+  if (s.step >= 6) h += row(6.5, t.x, '≈', s.step >= 7 ? fr(t.answer) : '<span class="todo">…</span>');
+  else h += `<div class="wait" aria-hidden="true"></div>`;
+  return h;
 }
 
 /* ---------- questions ---------- */
@@ -295,34 +304,33 @@ function question(t, s){
   if (s.step === 0){
     h += `<p class="q">Le triangle <span class="m">${it(t.name)}</span> est rectangle en…</p>
       <div class="opts">${t.name.split('').map(l => btn(l, l, 'math')).join('')}</div>`;
-  } else if (s.step === 1 || s.step === 2){
-    const key = t.order[s.step-1];
-    h += `<p class="q">Pour l’angle ${ang}, le côté <span class="m">[${it(t.segName[key])}]</span>, qui mesure ${fr(t.given[key])} cm, est…</p>
+  } else if (s.step === 1){
+    h += `<p class="q">Pour l’angle ${ang}, le côté connu <span class="m">[${it(t.segName[t.known.key])}]</span>, qui mesure ${t.k} cm, est…</p>
+      <div class="opts">${['adj','opp','hyp'].map(k => btn(k, TYPE[k])).join('')}</div>`;
+  } else if (s.step === 2){
+    h += `<p class="q">Pour l’angle ${ang}, le côté cherché <span class="m">[${t.x}]</span> est…</p>
       <div class="opts">${['adj','opp','hyp'].map(k => btn(k, TYPE[k])).join('')}</div>`;
   } else if (s.step === 3){
-    const [k1,k2] = t.order;
-    h += `<p class="know">Je connais <b class="${k1}">${TYPE[k1]}</b> et <b class="${k2}">${TYPE[k2]}</b>.</p>
-      <p class="q">Je connais donc… de l’angle ${ang}.</p>
+    h += `<p class="know">Je connais l’angle, <b class="${t.known.key}">${TYPE[t.known.key]}</b>, et je cherche <b class="${t.unknown}">${TYPE[t.unknown]}</b>.</p>
+      <p class="q">J’utilise donc… de l’angle ${ang}.</p>
       <div class="opts">${['cos','sin','tan'].map(k => btn(k, FN[k].nom)).join('')}</div>`;
   } else if (s.step === 4){
-    const key = (k, big, small) => `<button type="button" class="opt key${s.wrong.includes(k)?' wrong':''}" data-val="${k}" ${s.wrong.includes(k)?'disabled':''}>${big}<small>${small}</small></button>`;
-    h += `<p class="know">Je connais ${f.nom} de l’angle et je cherche l’angle.</p>
-      <p class="q">Sur la calculatrice, j’utilise la touche…</p>
-      <div class="keys">
-        ${['cos','sin','tan'].map(k => key(k, k, 'touche directe')).join('')}
-        ${['cos','sin','tan'].map(k => key('a'+k, FN[k].arc, k+'⁻¹')).join('')}
-      </div>`;
+    const opt = {
+      ok:   `${t.a} = ${frac(t.N, t.D)}`,
+      swap: `${t.a} = ${frac(t.D, t.N)}`
+    };
+    h += `<p class="q">Je remplace par les valeurs connues. Quelle égalité est juste ?</p>
+      <div class="opts">${t.subOrder.map(k => btn(k, opt[k], 'expr')).join('')}</div>`;
   } else if (s.step === 5){
-    h += `<p class="q">Tape ${f.arc}(${fr(t.given[t.num])} ÷ ${fr(t.given[t.den])}) sur ta calculatrice. Quelle mesure obtiens-tu, arrondie au degré ?</p>
-      <form class="entry" id="valform" autocomplete="off">
-        <label for="val" class="m">${hat(t.angle)}&nbsp;≈</label>
-        <input id="val" name="val" type="text" inputmode="decimal" aria-label="Mesure de l’angle en degrés">
-        <span class="unit">°</span>
-        <button class="primary" type="submit">Valider</button>
-      </form>`;
+    h += `<p class="know">J’écris <span class="m">${t.a}</span> sous la forme <span class="m">${frac(t.a,'1')}</span> pour faire un produit en croix.</p>
+      <p class="q">Le produit en croix donne…</p>
+      <div class="opts">${t.exprOrder.map(j => btn('e'+j, `${t.x} = ${t.exprs[j]}`, 'expr')).join('')}</div>`;
+  } else if (s.step === 6){
+    h += `<p class="q">Fais le calcul à la calculatrice, en mode degrés. Quelle est la longueur, arrondie au dixième ?</p>
+      <div class="opts">${t.valeurs.map(x => btn(x, `${t.x} ≈ ${fr(x)} cm`, 'expr')).join('')}</div>`;
   } else {
     const last = cur === TRIS.length-1;
-    h += `<p class="q">Rédaction complète : ${ang} mesure environ ${t.answer}°.</p>
+    h += `<p class="q">Rédaction complète : <span class="m">${t.x}</span> mesure environ ${fr(t.answer)} cm.</p>
       <div class="endrow">
         <button type="button" class="primary" id="next">${last ? 'Cinq nouveaux triangles' : 'Triangle suivant'}</button>
         <button type="button" class="ghost" id="redo">Refaire ce triangle</button>
@@ -334,39 +342,40 @@ function question(t, s){
 }
 
 /* ---------- vérification ---------- */
+function sideHint(key, val){
+  const ang = `l’angle de ${TRIS[cur].deg}°`;
+  if (val === 'hyp') return 'L’hypoténuse est en face de l’angle droit. Ce côté-ci touche l’angle droit.';
+  if (key === 'hyp') return 'Regarde où se trouve ce côté par rapport à l’angle droit.';
+  if (val === 'adj') return `Le côté adjacent touche ${ang}. Celui-ci est en face.`;
+  return `Le côté opposé est en face de ${ang}. Celui-ci le touche.`;
+}
 function check(val){
   const t = TRIS[cur], s = state[cur], f = FN[t.fn];
-  const ang = `<span class="m">${hat(t.angle)}</span>`;
   let ok = false, text = '';
   if (s.step === 0){
     ok = val === t.R;
     text = ok ? `Oui, le petit carré marque l’angle droit en <span class="m">${it(t.R)}</span>.`
               : 'Cherche le petit carré sur la figure : il marque l’angle droit.';
-  } else if (s.step <= 2){
-    const key = t.order[s.step-1];
+  } else if (s.step === 1 || s.step === 2){
+    const key = s.step === 1 ? t.known.key : t.unknown;
+    const name = t.segName[key];
     ok = val === key;
-    if (ok) text = `Oui, <span class="m">[${it(t.segName[key])}]</span> est ${TYPE[key]}.`;
-    else if (val === 'hyp') text = 'L’hypoténuse est en face de l’angle droit. Ce côté-ci touche l’angle droit.';
-    else if (key === 'hyp') text = 'Regarde où se trouve ce côté par rapport à l’angle droit.';
-    else if (val === 'adj') text = `Le côté adjacent touche l’angle ${ang}. Celui-ci est en face.`;
-    else text = `Le côté opposé est en face de l’angle ${ang}. Celui-ci le touche.`;
+    text = ok ? `Oui, <span class="m">[${it(name)}]</span> est ${TYPE[key]}.` : sideHint(key, val);
   } else if (s.step === 3){
     ok = val === t.fn;
-    text = ok ? `Oui : ${f.nom} = ${SHORT[t.num]} ÷ ${SHORT[t.den]}.`
+    text = ok ? `Oui : ${f.nom} = ${SHORT[f.num]} ÷ ${SHORT[f.den]}.`
               : 'Rappel : cosinus = adjacent ÷ hypoténuse, sinus = opposé ÷ hypoténuse, tangente = opposé ÷ adjacent.';
   } else if (s.step === 4){
-    ok = val === 'a'+t.fn;
-    if (ok) text = `Oui, ${f.arc} donne l’angle à partir de son ${f.nom.replace(/^l[ea] /,'')}.`.replace('de son tangente','de sa tangente');
-    else if (val.length === 3) text = `La touche ${val} sert quand on connaît l’angle. Ici, on cherche l’angle.`;
-    else text = `On connaît ${f.nom} de l’angle : quelle touche lui correspond ?`;
+    ok = val === 'ok';
+    text = ok ? 'Oui, chaque longueur est à sa place.'
+              : `Dans ${f.nom}, le côté ${SHORT[f.num]} est au numérateur et ${f.den==='hyp'?'l’hypoténuse':'le côté adjacent'} au dénominateur.`;
   } else if (s.step === 5){
-    const x = parseFloat(String(val).replace(',', '.').replace('°',''));
-    if (isNaN(x)) { text = 'Écris un nombre, par exemple 37.'; }
-    else if (x === t.answer) { ok = true; text = 'Exact.'; }
-    else if (Math.abs(x - t.exact) < 1) text = 'Presque : arrondis au degré le plus proche.';
-    else if (Math.abs(x - t.exact*Math.PI/180) < 0.06) text = 'Ta calculatrice est en radians. Passe-la en mode degrés.';
-    else text = 'Ce n’est pas ça. Vérifie ta saisie et le mode degrés de la calculatrice.';
-    if (!ok) { s.msg = {ok:false, text}; render(); return; }
+    ok = val === 'e0';
+    text = ok ? 'Oui : on multiplie les deux nombres en diagonale, puis on divise par le troisième.'
+              : 'Dans un produit en croix, on multiplie les deux nombres placés en diagonale, puis on divise par le nombre restant.';
+  } else if (s.step === 6){
+    const x = +val; val = x; ok = x === t.answer;
+    text = ok ? 'Exact.' : x === t.rad ? 'Ta calculatrice est en radians. Passe-la en mode degrés.' : x === t.inv ? 'Attention à l’opération : relis la dernière ligne de ta rédaction.' : 'Ce n’est pas ça. Vérifie ta saisie et le mode degrés de la calculatrice.';
   }
   if (ok){ s.step++; s.wrong = []; s.msg = {ok:true, text}; s.fresh = s.step; }
   else { s.wrong.push(val); s.msg = {ok:false, text}; s.fresh = -1; }
@@ -384,13 +393,8 @@ function render(){
   q.innerHTML = question(t, s);
   s.fresh = -1;
   q.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => check(b.dataset.val)));
-  const form = document.getElementById('valform');
-  if (form){
-    form.addEventListener('submit', e => { e.preventDefault(); check(document.getElementById('val').value); });
-    document.getElementById('val').focus({preventScroll:true});
-  }
   const redo = document.getElementById('redo');
-  if (redo) redo.addEventListener('click', () => { state[cur] = {step:0, wrong:[], msg:null, fresh:-1}; render(); });
+  if (redo) redo.addEventListener('click', () => { state[cur] = fresh(); render(); });
   const next = document.getElementById('next');
   if (next) next.addEventListener('click', () => { if (cur === TRIS.length-1) return serie(); cur++; state[cur].msg = null; render(); });
 }

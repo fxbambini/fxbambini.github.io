@@ -25,3 +25,9 @@
   [data-etapes] .steps { flex-wrap: wrap; }
   [data-etapes] .steps button { flex: none; min-width: 36px; padding: 0 8px; max-width: none; }
 }
+
+/* trigonométrie : angle avec un chapeau, grandes parenthèses */
+[data-etapes] .chap { position: relative; display: inline-block; padding-top: .2em; line-height: 1.1; }
+[data-etapes] .chap svg { position: absolute; left: 0; top: 0; width: 100%; height: .28em; overflow: visible; }
+[data-etapes] .chap path { fill: none; stroke: currentColor; stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+[data-etapes] .gp { display: inline-block; transform: scaleY(1.9); font-weight: 400; margin: 0 .04em; }

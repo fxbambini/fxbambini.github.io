@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="qcm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Développer et réduire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/qcm.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Développer et réduire</h1>
+<span class="sub">Troisième · calcul littéral</span>
+</header>
+<div class="serie"><span id="serie"></span><button class="btn" data-new>Nouvelle série</button><span>Les nombres changent à chaque série.</span></div>
+<nav class="nav" id="nav" aria-label="Questions"></nav>
+<main id="main"><p>Chargement des questions…</p></main>
+</div>
+<script src="../../../style/qcm.js"></script>
+<script src="../../../style/qcm-3e.js"></script>
+<script>
+const T=QCM3;
+QCM({chap:'(chapitre 3)',serie:()=>[
+['Développer',3,[['Distributivité simple',T.gDist],['Double distributivité',T.gDouble],['Avec des fractions',T.gDevFrac]]],
+['Avec un signe − devant',3,[['Parenthèse précédée de −',T.gMoins],['Différence de deux carrés à développer',T.gCarres],['Différence de deux produits',T.gDeuxProd]]]
+]});
+</script>
+</body>
+</html>

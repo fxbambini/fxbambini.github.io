@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="anim" data-geo data-etapes>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Les deux exemples du cours, pas à pas</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/geometrie.css">
+<link rel="stylesheet" href="../../../style/etapes.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+.copie{margin:18px 0 0;border:1.5px solid var(--line);border-radius:10px;background:var(--c-carte);padding:14px 18px;font-family:"STIX Two Text",Georgia,serif;font-size:1.25em;line-height:1.5;min-height:18em;overflow-x:auto}
+.copie h3{font-family:var(--c-police)}
+.copie .l{margin:0 0 10px}.copie .eq{display:grid;grid-template-columns:auto auto 1fr;column-gap:.35em;row-gap:10px;align-items:center;width:max-content}
+.copie .eq>:nth-child(3n+1){justify-self:end}
+.neuf{background:var(--c-accent-fond);border-radius:4px;box-shadow:0 0 0 4px var(--c-accent-fond)}
+.copie .eq>.neuf{align-self:stretch;display:flex;align-items:center}
+.idee{min-height:9.5em}.moy{display:flex;gap:10px;font-weight:700;letter-spacing:.08em;font-size:1.15em;margin:4px 0 0}
+.moy span{padding:3px 10px;border-radius:8px;border:1.5px solid var(--line);color:var(--mut)}.moy .on{border-color:var(--orange);color:var(--orange)}
+.croix{color:var(--orange)}
+@media(max-width:860px){html[data-geo] .vue{height:clamp(220px,62vw,340px)}.idee{min-height:0}.copie{min-height:0;font-size:1.12em;padding:12px}}
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="fig"><div class="vue"><svg id="g" role="img" aria-label="Figure de l’exemple"></svg></div></div>
+  <aside class="panel"><div class="idee" id="idee" aria-live="polite"></div><div class="copie" id="copie"></div></aside>
+</main>
+<script src="../../../style/etapes.js"></script>
+<script src="../../../style/triangle.js"></script>
+<script>
+{
+const it = s => `<i>${s}</i>`, r = s => `<span class="c-r">${s}</span>`, v = s => `<span class="c-v">${s}</span>`, b = s => `<span class="c-b">${s}</span>`, o = s => `<span class="c-o">${s}</span>`;
+const gp = s => `<span class="gp">(</span>${s}<span class="gp">)</span>`;
+const moyen = on => `<div class="moy">${['CAH', 'SOH', 'TOA'].map(m => `<span class="${m === on ? 'on' : ''}">${m}</span>`).join('')}</div>`;
+/* chaque pas : [titre, explication, lignes de la rédaction qui apparaissent] ; une ligne est une phrase ou [gauche, signe, droite] */
+const EX = [
+  { a: Math.asin(1.3 / 2), rot: Math.PI, miroir: -1, h: 2, noms: ['A', 'O', 'L'], qui: { opp: '1,3 cm', hyp: '2 cm' }, ang: ['?', '41°', 6], cotes: 2,
+    pas: [
+    ['Ce qu’on cherche', `On connaît ${it('OL')} = 1,3 cm et ${it('AL')} = 2 cm. On cherche la mesure de l’angle ${chapeau('LAO')}.`],
+    ['Le triangle est-il rectangle ?', `Oui : le petit carré marque l’angle droit en ${it('O')}. On l’écrit en premier.`, `Le triangle ${it('LOA')} est rectangle en ${it('O')}.`],
+    ['On nomme les côtés connus', `Pour l’angle ${chapeau('LAO')} :<br>${v('[<i>OL</i>]')} est en face, c’est le côté ${v('opposé')} ;<br>${b('[<i>AL</i>]')} est en face de l’angle droit, c’est l’${b('hypoténuse')}.`],
+    ['On choisit la formule', `On connaît l’${v('opposé')} et l’${b('hypoténuse')} : c’est le <b>sinus</b>.${moyen('SOH')}`],
+    ['On écrit le sinus de l’angle', `Le côté ${v('opposé')} au numérateur, l’${b('hypoténuse')} au dénominateur. Puis on remplace par les longueurs.`, `sin${gp(chapeau('LAO'))} = ${fraction(v('<i>OL</i>'), b('<i>AL</i>'))} = ${fraction(v('1,3'), b('2'))}.`],
+    ['On retrouve l’angle', `On connaît le sinus et on cherche l’angle : c’est la touche <b>Arcsin</b> (ou sin<sup>−1</sup>). La calculatrice doit être en degrés.`, `D’après la calculatrice Arcsin${gp(fraction('1,3', '2'))} ≈ 41°.`],
+    ['On conclut', `On vérifie que c’est possible : un angle aigu mesure moins de 90°.`, `Donc, ${chapeau('LAO')} ≈ ${o('41°')}.`]] },
+  { a: 63 * Math.PI / 180, rot: -.14, miroir: -1, h: 4.6, noms: ['T', 'S', 'R'], qui: { opp: '4,1 cm', hyp: '?' }, fin: { hyp: '≈ 4,6 cm' }, ang: ['63°', '63°', 0], cotes: 2, rs: true,
+    pas: [
+    ['Ce qu’on cherche', `On connaît l’angle ${chapeau('RTS')} = 63° et ${it('RS')} = 4,1 cm. On cherche la longueur ${it('RT')}.`],
+    ['Le triangle est-il rectangle ?', `Oui : le petit carré marque l’angle droit en ${it('S')}.`, `Le triangle ${it('RST')} est rectangle en ${it('S')}.`],
+    ['On nomme les deux côtés utiles', `Pour l’angle ${chapeau('RTS')} :<br>${v('[<i>RS</i>]')}, qu’on connaît, est en face : c’est le côté ${v('opposé')} ;<br>${b('[<i>RT</i>]')}, qu’on cherche, est en face de l’angle droit : c’est l’${b('hypoténuse')}.`],
+    ['On choisit la formule', `${v('Opposé')} et ${b('hypoténuse')} : c’est le <b>sinus</b>.${moyen('SOH')}`],
+    ['On écrit le sinus de l’angle', `Le côté ${v('opposé')} au numérateur, l’${b('hypoténuse')} au dénominateur.`, [`sin${gp(chapeau('RTS'))}`, '=', fraction(v('<i>RS</i>'), b('<i>RT</i>'))]],
+    ['On remplace', `On remplace l’angle et la longueur connue. ${b('<i>RT</i>')} est l’inconnue.`, ['sin(63°)', '=', fraction(v('4,1'), b('<i>RT</i>'))]],
+    ['On fait apparaître deux fractions', `Un nombre ne change pas quand on le divise par 1. On peut alors utiliser l’égalité des produits en croix.`, [fraction('sin(63°)', '1'), '=', fraction('4,1', '<i>RT</i>')]],
+    ['On calcule ' + it('RT'), `On multiplie les deux nombres placés en diagonale, ${o('4,1')} et ${o('1')}, puis on divise par le troisième, sin(63°).`, ['<i>RT</i>', '=', fraction('4,1 × 1', 'sin(63°)')]],
+    ['On utilise la calculatrice', `On tape 4,1 ÷ sin(63), en degrés. On vérifie : l’hypoténuse est bien plus longue que 4,1 cm.`, ['<i>RT</i>', '≈', o('4,6')]]] },
+];
+let st = { e: 0, s: 0, t: 1 };
+function trace() {
+  const q = $('#g').getBoundingClientRect(), W = q.width, H = q.height; if (!W) return;
+  const X = EX[st.e], { s, t } = st, f = W < 500 ? 17 : 22, dernier = s === X.pas.length - 1;
+  const h = Math.min(W * .74, (H - f * 6) / (st.e ? .92 : .72), 560), p = pose([W / 2, H / 2], h, X.a, X.rot, X.miroir), T = borne(t * 1.4);
+  const vif = {}, texte = { ...X.qui }; for (const k in X.qui) if (s >= 2) vif[k] = s === 2 ? Math.max(.01, k === 'opp' ? borne(t * 2.4) : borne(t * 2.4 - 1.2)) : 1;
+  if (dernier && X.fin) Object.assign(texte, X.fin);
+  $('#g').innerHTML = triangle(...p, { noms: X.noms, marque: true, angle: X.ang[2] && s >= X.ang[2] - 1 ? X.ang[1] : X.ang[0], droitVif: s === 1, vif, texte, taille: f, regard: s === 2 ? ['P', T * (t < .55 ? 1 : 0)] : null });
+}
+function texte() {
+  const X = EX[st.e], [t, x] = X.pas[st.s];
+  $('#idee').innerHTML = `<h2>${t}</h2><p>${x}</p>`;
+  let h = '', eq = false; X.pas.slice(0, st.s + 1).forEach(([, , l], k) => {
+    if (!l) return; const n = k === st.s ? 'neuf arrive' : '';
+    if (Array.isArray(l)) { if (!eq) { h += '<div class="eq">'; eq = true; }
+      if (k === 6 && st.s === 7) l = [fraction('sin(63°)', '<span class="croix">1</span>'), '=', fraction('<span class="croix">4,1</span>', '<i>RT</i>')];
+      h += l.map(c => `<div class="${n}">${c}</div>`).join(''); }
+    else h += `<p class="l"><span class="${n}">${l}</span></p>`;
+  });
+  $('#copie').innerHTML = `<h3>Ce qu’on écrit</h3>${h}${eq ? '</div>' : ''}`;
+  const n = $$('#copie .neuf').pop();   /* sur téléphone, la nouvelle ligne reste visible */
+  if (n && innerWidth <= 860) scrollTo(0, Math.max(0, n.getBoundingClientRect().bottom + scrollY - innerHeight + 100));
+}
+const E = Etapes({ n: 2, noms: i => ['Calculer un angle', 'Calculer une longueur'][i], pas: i => EX[i].pas.length, suite: 'Second exemple →', dessine(e, s) {
+  st = { e, s, t: 1 }; texte(); anime(s === 2 ? 2.2 : 0, t => { st.t = t; trace(); });
+} });
+new ResizeObserver(trace).observe($('#g'));
+E.va(0);
+}
+</script>
+</body>
+</html>
