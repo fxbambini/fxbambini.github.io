@@ -67,7 +67,7 @@
         {
           "titre": "Interrogation 6",
           "themes": "Programme à venir",
-          "date": "Date à confirmer",
+          "date": "17 mars",
           "fichier": "interrogation-6"
         },
         {
@@ -77,28 +77,22 @@
           "fichier": "brevet-blanc-2"
         },
         {
-          "titre": "Interrogation 7",
-          "themes": "Programme à venir",
-          "date": "21 avril",
-          "fichier": "interrogation-7"
-        },
-        {
           "titre": "DST 3",
           "themes": "Programme à venir",
           "date": "5 mai",
           "fichier": "dst-3"
         },
         {
-          "titre": "Interrogation 8",
+          "titre": "Interrogation 7",
           "themes": "Programme à venir",
           "date": "19 mai",
-          "fichier": "interrogation-8"
+          "fichier": "interrogation-7"
         },
         {
-          "titre": "Interrogation 9",
+          "titre": "Interrogation 8",
           "themes": "Programme à venir",
           "date": "2 juin",
-          "fichier": "interrogation-9"
+          "fichier": "interrogation-8"
         }
       ]
     }
