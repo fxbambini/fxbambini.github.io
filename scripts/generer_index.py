@@ -710,6 +710,7 @@ MODELE = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="preload" href="style/playwrite-fr-trad.woff2" as="font" type="font/woff2" crossorigin>
 <title>{titre}</title>
 <link rel="stylesheet" href="style/commun.css">
 <style>
@@ -727,25 +728,27 @@ MODELE = """<!DOCTYPE html>
   .motif {{ position:absolute; right:0; top:0; width:760px; height:100%; object-fit:cover; object-position:right bottom; pointer-events:none; }}
   @media (max-width:900px) {{ .motif {{ width:62%; -webkit-mask:linear-gradient(90deg, transparent, #000 90%); mask:linear-gradient(90deg, transparent, #000 90%); }} }}
   @media (max-width:560px) {{ .motif {{ width:50%; opacity:.75; }} }}
-  .bandeau > div {{ position:relative; max-width:1060px; margin:0 auto; padding:1.25rem 1.25rem 0; }}
-  h1 {{ font-size:2.1rem; line-height:1.15; margin:0 0 .7rem; }}
+  .bandeau > div {{ position:relative; max-width:1060px; margin:0 auto; padding:.9rem 1.25rem 0; }}
+  /* titre en écriture cursive de l'école française (police libre, fournie avec le site) */
+  @font-face {{ font-family:"Playwrite FR"; src:url(style/playwrite-fr-trad.woff2) format("woff2"); font-display:swap; }}
+  h1 {{ font:400 1.75rem/1.7 "Playwrite FR", cursive; margin:0 0 1rem; }}
   .onglets, .rubriques {{ position:relative; display:flex; width:fit-content; }}
   .onglets a, .rubriques a {{ position:relative; font-weight:600; color:#fff; text-decoration:none; white-space:nowrap; transition:color .25s; }}
-  .onglets {{ gap:.25rem; padding:.25rem; border-radius:10px; background:rgba(255,255,255,.14); }}
-  .onglets a {{ padding:.4rem 1.1rem; border-radius:7px; }}
+  .onglets {{ padding:.2rem; border-radius:999px; background:rgba(255,255,255,.16); box-shadow:inset 0 0 0 1px rgba(255,255,255,.16), inset 0 1px 3px rgba(0,0,0,.18); }}  /* une capsule, comme dans les réglages d'un téléphone */
+  .onglets a {{ padding:.3rem 1.3rem; min-width:7.2rem; text-align:center; border-radius:999px; }}
   .onglets a[aria-current] {{ color:var(--c-bandeau); }}
   /* rubriques du niveau : des onglets posés sur la page, celui qui est ouvert en a la couleur */
   .rubriques {{ margin-top:.8rem; }}
   .rubriques[hidden] {{ display:none; }}
-  .rubriques a {{ padding:.6rem 1.3rem .65rem; border-radius:10px 10px 0 0; }}
+  .rubriques a {{ padding:.42rem 1.3rem .48rem; border-radius:10px 10px 0 0; }}
   .rubriques a:not([aria-current]) {{ color:rgba(255,255,255,.82); }}
   .rubriques a[aria-current] {{ color:var(--texte); }}
-  .onglets a:not([aria-current]):hover, .rubriques a:not([aria-current]):hover {{ color:#fff; background:rgba(255,255,255,.12); }}
+  .rubriques a:not([aria-current]):hover {{ color:#fff; background:rgba(255,255,255,.12); }}
   .onglets a:focus-visible, .rubriques a:focus-visible {{ outline:3px solid #fff; outline-offset:-3px; }}
   .rubriques a[aria-current]:focus-visible {{ outline-color:var(--accent); }}
   /* fond de l'onglet actif : une seule pièce, qui glisse d'un onglet à l'autre */
   .glisse {{ position:absolute; left:0; background:#fff; border-radius:7px; transition:transform .32s cubic-bezier(.3,.8,.3,1), width .32s cubic-bezier(.3,.8,.3,1); }}
-  .onglets .glisse {{ top:.25rem; bottom:.25rem; }}
+  .onglets .glisse {{ top:.2rem; bottom:.2rem; border-radius:999px; box-shadow:0 1px 2px rgba(0,0,0,.18), 0 3px 8px rgba(0,0,0,.2); }}
   .rubriques .glisse {{ top:0; bottom:0; background:var(--fond); border-radius:10px 10px 0 0; }}
   .fixe .glisse {{ transition:none; }}
   @keyframes arrivee {{ from {{ opacity:0; transform:translateY(10px); }} }}
@@ -949,7 +952,6 @@ MODELE = """<!DOCTYPE html>
   .df[hidden] {{ display:none; }} .df.g {{ left:-.6rem; }} .df.d {{ right:-.6rem; }}
   .df:focus-visible {{ outline:3px solid #fff; outline-offset:-3px; border-radius:8px; }}
   @media (max-width:880px) {{ .nombreux.nombreux a {{ flex:none; padding-inline:1rem; }} .defile:has(.nombreux) {{ margin-right:-1.25rem; }} .df.d {{ right:0; }} }}
-  @media (max-width:560px) {{ h1 {{ font-size:1.9rem; }} }}
   @media (max-width:350px) {{ .rubriques a {{ padding-inline:.45rem; font-size:.94rem; }} }}
   .n {{ flex:none; width:1.6rem; font-size:1.25rem; line-height:1.3; font-weight:700;
        text-align:right; color:var(--accent); font-variant-numeric:tabular-nums; }}
