@@ -1,19 +1,105 @@
 {
   "tableaux": [
     {
-      "titre": "DST et brevet blanc",
-      "fond": true,
+      "titre": "1er trimestre",
+      "fin": "jusqu’au 27 novembre",
       "lignes": [
-        {"titre": "DST 1", "themes": "Arithmétique, Thalès, Pythagore", "date": "23 septembre", "fichier": "dst-1"},
-        {"titre": "Brevet blanc 1", "themes": "Arithmétique, calcul littéral, géométrie, Scratch", "date": "8 décembre", "fichier": "brevet-blanc-1"}
+        {
+          "titre": "DST 1",
+          "themes": "Arithmétique, Thalès, Pythagore",
+          "date": "23 septembre",
+          "fichier": "dst-1"
+        },
+        {
+          "titre": "Interrogation 1",
+          "themes": "Arithmétique, fractions, Thalès, Pythagore",
+          "date": "7 octobre",
+          "fichier": "interrogation-1"
+        },
+        {
+          "titre": "Interrogation 2",
+          "themes": "Calcul littéral, Thalès, Pythagore",
+          "date": "4 novembre",
+          "fichier": "interrogation-2"
+        },
+        {
+          "titre": "Interrogation 3",
+          "themes": "Calcul littéral, trigonométrie",
+          "date": "25 novembre",
+          "fichier": "interrogation-3"
+        }
       ]
     },
     {
-      "titre": "Interrogations en classe",
+      "titre": "2e trimestre",
+      "fin": "jusqu’au 5 mars",
       "lignes": [
-        {"titre": "Interrogation 1", "themes": "Arithmétique, fractions, Thalès, Pythagore", "date": "7 octobre", "fichier": "interrogation-1"},
-        {"titre": "Interrogation 2", "themes": "Calcul littéral, Thalès, Pythagore", "date": "4 novembre", "fichier": "interrogation-2"},
-        {"titre": "Interrogation 3", "themes": "Calcul littéral, trigonométrie", "date": "25 novembre", "fichier": "interrogation-3"}
+        {
+          "titre": "Brevet blanc 1",
+          "themes": "Arithmétique, calcul littéral, géométrie, Scratch",
+          "date": "8 décembre",
+          "fichier": "brevet-blanc-1"
+        },
+        {
+          "titre": "Interrogation 4",
+          "themes": "Programme à venir",
+          "date": "6 janvier",
+          "fichier": "interrogation-4"
+        },
+        {
+          "titre": "Interrogation 5",
+          "themes": "Programme à venir",
+          "date": "20 janvier",
+          "fichier": "interrogation-5"
+        },
+        {
+          "titre": "DST 2",
+          "themes": "Programme à venir",
+          "date": "24 février",
+          "fichier": "dst-2"
+        }
+      ]
+    },
+    {
+      "titre": "3e trimestre",
+      "fin": "jusqu’au 4 juin",
+      "lignes": [
+        {
+          "titre": "Interrogation 6",
+          "themes": "Programme à venir",
+          "date": "Date à confirmer",
+          "fichier": "interrogation-6"
+        },
+        {
+          "titre": "Brevet blanc 2",
+          "themes": "Programme à venir",
+          "date": "2 avril",
+          "fichier": "brevet-blanc-2"
+        },
+        {
+          "titre": "Interrogation 7",
+          "themes": "Programme à venir",
+          "date": "21 avril",
+          "fichier": "interrogation-7"
+        },
+        {
+          "titre": "DST 3",
+          "themes": "Programme à venir",
+          "date": "5 mai",
+          "fichier": "dst-3"
+        },
+        {
+          "titre": "Interrogation 8",
+          "themes": "Programme à venir",
+          "date": "19 mai",
+          "fichier": "interrogation-8"
+        },
+        {
+          "titre": "Interrogation 9",
+          "themes": "Programme à venir",
+          "date": "2 juin",
+          "fichier": "interrogation-9"
+        }
       ]
     }
   ]
