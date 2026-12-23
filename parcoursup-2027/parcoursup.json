@@ -206,7 +206,7 @@
    "nom": "Charlemagne", "lieu": "Paris 4e", "filieres": [ "MPSI", "PCSI" ], "jpo": [
     { "date": "2027-01-23", "heure": "matin" }
    ], "selectivite": {
-    "MPSI": [ "Ultra sélectif", 18, 86 ],
+    "MPSI": [ "Très sélectif", 18, 86 ],
     "PCSI": [ "Très sélectif", 27, 79 ]
    }
   },
