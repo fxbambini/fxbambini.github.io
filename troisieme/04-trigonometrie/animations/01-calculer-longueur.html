@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trigonométrie</title>
+<title>Calculer une longueur, pas à pas</title>
 <link rel="stylesheet" href="../../../style/commun.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -151,13 +151,28 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 <script>
 // R : sommet de l'angle droit, P : sommet de l'angle connu, Q : troisième sommet.
 // adj = [RP], opp = [RQ], hyp = [PQ]
-const TRIS = [
-  {name:'DEF', angle:'DFE', R:'E', P:'F', Q:'D', deg:38, known:{key:'hyp', val:9},   unknown:'adj', rot:-20,  flip:false},
-  {name:'GHK', angle:'KGH', R:'H', P:'G', Q:'K', deg:29, known:{key:'hyp', val:6.5}, unknown:'opp', rot:160,  flip:true },
-  {name:'LMN', angle:'NLM', R:'M', P:'L', Q:'N', deg:41, known:{key:'adj', val:5.2}, unknown:'opp', rot:35,   flip:false},
-  {name:'PQR', angle:'PRQ', R:'Q', P:'R', Q:'P', deg:52, known:{key:'opp', val:3.8}, unknown:'hyp', rot:-110, flip:true },
-  {name:'UVW', angle:'WUV', R:'V', P:'U', Q:'W', deg:35, known:{key:'opp', val:4.4}, unknown:'adj', rot:195,  flip:false}
-];
+const hasard = (a,b) => a + Math.floor(Math.random()*(b-a+1));
+const melange = t => { t = [...t]; for (let i = t.length-1; i > 0; i--){ const j = hasard(0,i); [t[i],t[j]] = [t[j],t[i]]; } return t; };
+/* noms, place de l'angle droit, position sur la feuille : tout est tiré au hasard */
+const LETTRES = melange(['ABC','DEF','GHK','KLM','MNP','PQR','RST','TUV','UVW','XYZ','EFG','LMN','BCD','JKL']);
+let nomsVus = 0;
+function pose(){
+  const nom = LETTRES[nomsVus++ % LETTRES.length], [R,P,Q] = melange([...nom]);
+  return {name:melange([...nom]).join(''), R, P, Q, angle: Math.random() < .5 ? R+P+Q : Q+P+R, rot:hasard(0,359), flip:Math.random() < .5};
+}
+const dixieme = (a,b) => hasard(a*10,b*10)/10;
+let TRIS = [], state = [], cur = 0;
+/* cas : [côté connu, côté cherché] ; une série contient toujours un cosinus, un sinus et une tangente */
+const CAS = [['hyp','adj'],['adj','hyp'],['hyp','opp'],['opp','hyp'],['adj','opp'],['opp','adj']];
+function triangle([connu, cherche]){
+  for (;;){
+    const t = {...pose(), deg:hasard(24,66), known:{key:connu, val:dixieme(2.5,12)}, unknown:cherche};
+    prepare(t);
+    const reste = Math.abs(t.exact*10 % 1 - .5);
+    if (t.exact > 1.5 && t.exact < 18 && reste > .05 && Math.abs(t.radVal - t.exact) > .5 && t.deg !== 45) return t;
+  }
+}
+function serie(){ TRIS = melange(CAS).slice(0,5).map(triangle); state = TRIS.map(fresh); cur = 0; render(); }
 const TYPE = {adj:'le côté adjacent', opp:'le côté opposé', hyp:'l’hypoténuse'};
 const SHORT = {adj:'adjacent', opp:'opposé', hyp:'hypoténuse'};
 const FN = {
@@ -172,7 +187,7 @@ const hat = s => `<span class="hat"><svg viewBox="0 0 100 20" preserveAspectRati
 const frac = (a,b) => `<span class="frac"><span>${a}</span><span>${b}</span></span>`;
 const it = s => `<span class="it">${s}</span>`;
 
-TRIS.forEach((t,i) => {
+function prepare(t){
   t.segName = {adj:seg(t.R,t.P), opp:seg(t.R,t.Q), hyp:seg(t.P,t.Q)};
   const pair = [t.known.key, t.unknown].sort().join();
   t.fn = pair === 'adj,hyp' ? 'cos' : pair === 'hyp,opp' ? 'sin' : 'tan';
@@ -190,13 +205,11 @@ TRIS.forEach((t,i) => {
   t.exprs = t.unkNum
     ? [frac(`${t.a} × ${t.D}`, '1'), frac(`1 × ${t.D}`, t.a), frac(`${t.a} × 1`, t.D)]
     : [frac(`${t.N} × 1`, t.a), frac(`${t.a} × ${t.N}`, '1'), frac(`${t.a} × 1`, t.N)];
-  t.exprOrder = [[0,1,2],[1,0,2],[2,0,1],[1,2,0],[0,2,1]][i];
-  t.subOrder = i % 2 ? ['swap','ok'] : ['ok','swap'];
-});
+  t.exprOrder = melange([0,1,2]);
+  t.subOrder = melange(['ok','swap']);
+}
 
 const fresh = () => ({step:0, wrong:[], msg:null, fresh:-1});
-const state = TRIS.map(fresh);
-let cur = 0;
 
 /* ---------- figure ---------- */
 function drawFigure(t, s){
@@ -324,7 +337,7 @@ function question(t, s){
     const last = cur === TRIS.length-1;
     h += `<p class="q">Rédaction complète : <span class="m">${t.x}</span> mesure environ ${fr(t.answer)} cm.</p>
       <div class="endrow">
-        <button type="button" class="primary" id="next">${last ? 'Revenir au triangle 1' : 'Triangle suivant'}</button>
+        <button type="button" class="primary" id="next">${last ? 'Cinq nouveaux triangles' : 'Triangle suivant'}</button>
         <button type="button" class="ghost" id="redo">Refaire ce triangle</button>
       </div>`;
   }
@@ -383,7 +396,7 @@ function check(val){
 function render(){
   const t = TRIS[cur], s = state[cur];
   document.getElementById('tabs').innerHTML = TRIS.map((_,i) =>
-    `<button type="button" class="tab${state[i].step>=NSTEPS?' done':''}" data-i="${i}" aria-current="${i===cur}">${state[i].step>=NSTEPS?'✓ ':''}Triangle ${i+1}</button>`).join('');
+    `<button type="button" aria-label="Triangle ${i+1}" class="tab rond${state[i].step>=NSTEPS?' done':''}" data-i="${i}" aria-current="${i===cur}">${i+1}</button>`).join('') + '<button type="button" class="tab" id="autres">↻ Autres triangles</button>';
   document.getElementById('fig').innerHTML = drawFigure(t, s);
   document.getElementById('lines').innerHTML = drawLines(t, s);
   const q = document.getElementById('question');
@@ -398,13 +411,13 @@ function render(){
   const redo = document.getElementById('redo');
   if (redo) redo.addEventListener('click', () => { state[cur] = fresh(); render(); });
   const next = document.getElementById('next');
-  if (next) next.addEventListener('click', () => { cur = (cur+1) % TRIS.length; state[cur].msg = null; render(); });
+  if (next) next.addEventListener('click', () => { if (cur === TRIS.length-1) return serie(); cur++; state[cur].msg = null; render(); });
 }
 document.getElementById('tabs').addEventListener('click', e => {
-  const b = e.target.closest('.tab'); if (!b) return;
+  const b = e.target.closest('.tab'); if (!b) return; if (b.id === 'autres') return serie();
   cur = +b.dataset.i; state[cur].msg = null; render();
 });
-render();
+serie();
 </script>
 </body>
 </html>

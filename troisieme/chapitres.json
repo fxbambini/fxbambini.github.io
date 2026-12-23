@@ -5,12 +5,18 @@
     {
       "dossier": "01-arithmetique",
       "titre": "Arithmétique et calculs",
-      "qcm": []
+      "qcm": [],
+      "noms": {
+        "01-plus-petit-multiple-commun.html": "Trouver le plus petit multiple commun"
+      }
     },
     {
       "dossier": "02-thales-pythagore",
       "titre": "Théorèmes de Thalès et de Pythagore",
-      "qcm": []
+      "qcm": [],
+      "noms": {
+        "01-reciproque-thales.html": "Réciproque de Thalès : l’ordre des points"
+      }
     },
     {
       "dossier": "03-calcul-litteral",
@@ -36,14 +42,19 @@
     {
       "dossier": "05-equations",
       "titre": "Équations et inéquations",
-      "qcm": []
+      "qcm": [],
+      "noms": {
+        "01-equation-premier-degre.html": "Résoudre une équation du premier degré",
+        "02-produit-nul-ou-pas.html": "Équation produit nul ou pas ?"
+      }
     },
     {
       "dossier": "06-fonctions",
       "titre": "Fonction numérique",
       "qcm": [],
       "noms": {
-        "01-qcm-fonctions.html": "QCM fonctions"
+        "01-qcm-fonctions.html": "QCM fonctions",
+        "01-lire-image-antecedents.html": "Lire une image, lire des antécédents"
       }
     },
     {

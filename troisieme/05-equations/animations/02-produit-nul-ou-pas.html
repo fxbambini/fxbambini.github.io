@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="anim" data-geo data-etapes>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Équation produit nul ou pas ?</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/geometrie.css">
+<link rel="stylesheet" href="../../../style/etapes.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+.tableau{gap:1em}
+.eq{display:flex;align-items:flex-start;justify-content:center;gap:.45em;font-size:clamp(23px,4.4vw,46px);margin:.6em 0 .2em;line-height:1.6}
+.mb{display:flex;flex-direction:column;align-items:center}
+.eq f,.eq t{display:inline-block;border-radius:.2em;padding:0 .12em;border:2px solid transparent;transition:background .4s,border-color .4s,color .4s}
+.vu.eq f{background:var(--c-accent-fond);border-color:var(--blue);color:var(--blue);margin:0 .06em}
+.vu.eq t{border-color:var(--orange);color:var(--orange);border-style:dashed}
+.sous{font:600 clamp(14px,1.7vw,19px)/1.3 var(--c-police);min-height:2.7em;text-align:center;margin-top:.35em;padding:.3em .3em 0;border-top:3px solid currentColor;width:100%;min-width:5em;opacity:0}
+.vu .sous{opacity:1}
+.sous.oui{color:var(--c-juste)}.sous.non{color:var(--c-faux)}
+.rep{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+[data-geo][data-s] .rep .btn{font-size:19px;min-height:56px;padding:10px 22px}
+[data-geo][data-s] .rep .btn.ok{background:var(--c-juste);border-color:var(--c-juste);color:var(--c-carte);opacity:1}
+[data-geo][data-s] .rep .btn.ko{background:var(--c-faux);border-color:var(--c-faux);color:var(--c-carte);opacity:1}
+.exp{font-size:clamp(17px,2vw,21px);max-width:46em;text-align:center;line-height:1.55}
+.exp p{margin:.4em 0}.exp .gd{font-size:1.25em}
+.score{color:var(--mut);font-size:17px;font-weight:600}
+</style>
+</head>
+<body>
+<main class="tableau" id="t" aria-live="polite"></main>
+<script src="../../../style/etapes.js"></script>
+<script>
+{
+/* g : premier membre (f = facteur, t = terme), d : second membre, p : le premier membre est-il un produit ? */
+const EQS = [
+  { g: '<f>(x + 3)</f><f>(x - 2)</f>', d: '0', p: 1, s: 'x + 3 = 0 <o/> x - 2 = 0' },
+  { g: '<t>(x + 3)</t> + <t>(x - 2)</t>', d: '0', p: 0, n: 'Attention au signe + entre les parenthèses : c’est une somme. En réduisant, on trouve une équation du premier degré.', s: '2x + 1 = 0' },
+  { g: '<f>(x + 3)</f><f>(x - 2)</f>', d: '5', p: 1, n: 'La propriété parle d’un produit <b>nul</b>. Quand un produit vaut 5, on ne sait rien sur chaque facteur.' },
+  { g: '<f>4x</f><f>(x - 7)</f>', d: '0', p: 1, s: '4x = 0 <o/> x - 7 = 0' },
+  { g: '<t>4x^2</t> - <t>9</t>', d: '0', p: 0, n: 'C’est une différence. Mais on peut la factoriser, et on obtient alors une équation produit nul :', s: '(2x - 3)(2x + 3) = 0' },
+  { g: '<t>(2x + 1)(x - 5)</t> + <t>3</t>', d: '0', p: 0, n: 'Il y a bien un produit, mais on lui ajoute 3 : le premier membre est une somme.' },
+  { g: '<f>(x - 6)</f>^2', d: '0', p: 1, n: 'Un carré est un produit : ' + maths('(x - 6)^2 = (x - 6) * (x - 6)') + '.', s: 'x - 6 = 0' },
+  { g: '<f>(x + 1)</f><f>(x + 2)</f>', d: 'x + 1', p: 1, n: 'On regroupe tout dans le premier membre, puis on factorise :', s: '(x + 1)(x + 1) = 0' },
+  { g: '<f>5</f><f>(x - 3)</f><f>(2x + 8)</f>', d: '0', p: 1, n: 'Le facteur 5 n’est jamais nul.', s: 'x - 3 = 0 <o/> 2x + 8 = 0' },
+  { g: '<t>x^2</t> + <t>3x</t>', d: '0', p: 0, n: 'C’est une somme. Mais on peut la factoriser, et on obtient alors une équation produit nul :', s: 'x(x + 3) = 0' },
+];
+const ec = s => maths(s).replace(/<<i>o<\/i>\/>|<o\/>/g, '</span> &ensp;ou&ensp; <span class="mt">');
+let Q, R;
+const depart = () => { Q = [EQS[0], EQS[1], ...melange(EQS.slice(2))]; R = Q.map(() => null); };
+depart();
+const vraie = q => !!q.p && q.d === '0';
+function equation(q, vu) {
+  const nul = q.d === '0';
+  return `<div class="eq${vu ? ' vu' : ''}"><div class="mb">${maths(q.g)}<div class="sous ${q.p ? 'oui' : 'non'}">${q.p ? '✓ un produit' : '✗ pas un produit'}</div></div><div>=</div><div class="mb">${maths(q.d)}<div class="sous ${nul ? 'oui' : 'non'}">${nul ? '✓ nul' : '✗ pas nul'}</div></div></div>`;
+}
+const E = Etapes({
+  n: 11, noms: i => i ? i : 'Le modèle', suite: 'Suivante →',
+  dessine(i) {
+    if (!i) return $('#t').innerHTML = `<div class="exp"><p>Une <b>équation produit nul</b> est une équation dont le premier membre est un <b class="c-b">produit</b> et le second membre est <b class="c-v">nul</b>.</p></div>` + equation({ g: '<f>(3x - 7)</f><f>(2x + 5)</f>', d: '0', p: 1 }, 1) + `<div class="exp"><p>Il faut donc vérifier <b>deux choses</b> : à gauche, un produit ; à droite, zéro.</p></div>`;
+    const q = Q[i - 1], r = R[i - 1], ok = vraie(q), vu = r !== null;
+    $('#t').innerHTML = `<div class="score">Réussies : ${R.filter((x, j) => x !== null && x === vraie(Q[j])).length} / 10</div>` + equation(q, vu)
+      + `<div class="rep"><button class="btn" data-r="1" type="button">Équation produit nul</button><button class="btn" data-r="0" type="button">Pas une équation produit nul</button></div>`
+      + (vu ? `<div class="exp arrive"><p><b class="${r === ok ? 'c-v' : 'c-r'}">${r === ok ? 'Oui.' : 'Non.'}</b> ${ok ? 'Le premier membre est un produit et le second membre est nul.' : !q.p ? 'Le premier membre n’est pas un produit.' : 'Le premier membre est un produit, mais le second membre n’est pas nul.'}</p>${q.n ? `<p>${q.n}</p>` : ''}${q.s ? `<p class="gd">${ec(q.s)}</p>` : ''}</div>` : '');
+    $$('.rep .btn').forEach(b => {
+      const v = !!+b.dataset.r;
+      if (!vu) return b.onclick = () => { R[i - 1] = v; E.refait(); };
+      b.disabled = true; if (v === ok) b.classList.add('ok'); else if (v === r) b.classList.add('ko');
+    });
+  },
+  fin: { texte: 'Recommencer', action() { depart(); E.va(1); } },
+});
+E.va(0);
+}
+</script>
+</body>
+</html>

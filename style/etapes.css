@@ -1,0 +1,27 @@
+/* Animations de Troisième : s'ajoute à geometrie.css (bandeau, figure, texte, barre du bas), avec etapes.js. */
+[data-etapes] .vue { cursor: default; touch-action: auto; }
+[data-etapes] .vue:active { cursor: default; }
+[data-etapes] .steps button { white-space: nowrap; }
+[data-etapes] .fini { color: var(--c-juste); }
+[data-etapes] .vue svg text { font-family: "STIX Two Text", Georgia, serif; }
+[data-etapes] .mt { white-space: nowrap; }
+[data-etapes] .mt i { font-size: 1em; }
+[data-etapes] .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.15; margin: 0 .15em; font-size: .88em; }
+[data-etapes] .frac > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 .25em .05em; }
+[data-etapes] .frac > span:last-child { padding: .05em .25em 0; }
+[data-etapes] .arrive { animation: arrive .45s ease both; }
+@keyframes arrive { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) { [data-etapes] .arrive { animation: none; } }
+
+/* couleurs du texte, sans changer de police */
+[data-etapes] .c-b { color: var(--blue); } [data-etapes] .c-r { color: var(--red); } [data-etapes] .c-v { color: var(--green); } [data-etapes] .c-o { color: var(--orange); } [data-etapes] .c-d { color: var(--mut); }
+[data-etapes] :is(.c-b, .c-r, .c-v, .c-o) { font-weight: 600; }
+[data-etapes] .cadre { display: inline-block; border: 2px solid currentColor; border-radius: 6px; padding: 0 .35em; }
+
+/* tableau : une seule grande zone de calcul, centrée */
+[data-etapes] .tableau { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: clamp(24px, 5vh, 56px) 16px; font-size: clamp(19px, 2.5vw, 30px); display: flex; flex-direction: column; align-items: center; }
+[data-etapes] .tableau .mt { font-size: 1em; }
+@media (max-width: 860px) {
+  [data-etapes] .steps { flex-wrap: wrap; }
+  [data-etapes] .steps button { flex: none; min-width: 36px; padding: 0 8px; max-width: none; }
+}

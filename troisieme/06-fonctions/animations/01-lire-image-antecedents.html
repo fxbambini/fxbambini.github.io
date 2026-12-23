@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="anim" data-geo data-etapes>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Lire une image, lire des antécédents</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/geometrie.css">
+<link rel="stylesheet" href="../../../style/etapes.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+.lect{list-style:none;margin:0;padding:0}
+.lect li{padding:9px 0 9px 14px;border-left:4px solid var(--line);margin:0 0 8px;color:var(--mut);transition:color .3s,border-color .3s}
+.lect li.la{color:var(--ink)}.lect.im li.la{border-color:var(--red)}.lect.an li.la{border-color:var(--green)}
+.lect li.futur{opacity:.35}
+[data-geo][data-s] .outil .chip{min-width:46px;padding:8px 10px}
+.outil b{font-weight:600;color:var(--mut);font-size:15px;margin-right:4px}
+@media(max-width:860px){.lect li:not(.la){display:none}.outil b{display:none}[data-geo][data-s] .outil.outil .chip{min-width:40px;padding:6px 4px}}
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="fig"><div class="vue"><svg id="g" role="img" aria-label="Courbe de la fonction f"></svg></div><div class="outil" id="outil"></div></div>
+  <aside class="panel" id="texte" aria-live="polite"></aside>
+</main>
+<script src="../../../style/etapes.js"></script>
+<script>
+{
+const f = x => (x - 1) ** 2 - 3;                              /* la courbe du cours */
+const antecedents = y => y < -3 ? [] : y === -3 ? [1] : [1 - Math.sqrt(y + 3), 1 + Math.sqrt(y + 3)];
+const CH = [[4, 3, 2, 1, 0, -1, -2], [1, 6, -2, -3, -4]], st = { v: [4, 1], i: 0, s: 0, t: 1 };
+const c = k => `var(--${k})`, nb = n => String(n).replace('-', '−'), m = s => maths(String(s));
+let W, H, out, ux, uy, ox, oy;
+const X = x => ox + x * ux, Y = y => oy - y * uy;
+const ligne = (x1, y1, x2, y2, k, e, o = '') => out.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c(k)}" stroke-width="${e}" ${o}/>`);
+const txt = (x, y, t, o = {}) => out.push(`<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" font-size="${o.z || 18}" font-weight="${o.g || 400}" style="fill:${c(o.c || 'ink')}">${t}</text>`);
+const rond = (x, y, k, r = 7) => out.push(`<circle cx="${x}" cy="${y}" r="${r}" fill="${c(k)}"/>`);
+/* flèche en pointillés, tracée jusqu'à la proportion p */
+function fl(x1, y1, x2, y2, k, p) {
+  if (p <= 0) return; let d = Math.hypot(x2 - x1, y2 - y1); if (d < 3) return;
+  const a = Math.atan2(y2 - y1, x2 - x1); if (d > 24) { x2 -= 7 * Math.cos(a); y2 -= 7 * Math.sin(a); d -= 7; }
+  const xe = x1 + (x2 - x1) * p, ye = y1 + (y2 - y1) * p, q = r => `${xe - 13 * Math.cos(a + r)} ${ye - 13 * Math.sin(a + r)}`;
+  ligne(x1, y1, xe - 8 * Math.cos(a), ye - 8 * Math.sin(a), k, 3.6, 'stroke-dasharray="10 7"');
+  if (d * p > 14) out.push(`<path d="M${xe} ${ye}L${q(.42)}L${q(-.42)}Z" fill="${c(k)}"/>`);
+}
+function trace() {
+  const r = $('#g').getBoundingClientRect(); W = r.width; H = r.height; if (!W) return; out = [];
+  ux = Math.min((W - 24) / 7.1, 118); uy = Math.min((H - 24) / 11, ux * 1.05); ox = W / 2 - 1 * ux; oy = H / 2 + 1.25 * uy;
+  const z = W < 500 ? 15 : 19;
+  for (let i = -5; i <= 9; i++) ligne(X(i / 2), Y(6.7), X(i / 2), Y(-4.3), 'line', i % 2 ? .5 : 1);
+  for (let j = -4; j <= 6; j++) ligne(X(-2.5), Y(j), X(4.5), Y(j), 'line', 1);
+  const fl0 = (d) => out.push(`<path d="${d}" fill="${c('ink')}"/>`);
+  ligne(X(-2.5), Y(0), X(4.55), Y(0), 'ink', 2); ligne(X(0), Y(-4.3), X(0), Y(6.75), 'ink', 2);
+  fl0(`M${X(4.6) + 5} ${Y(0)}l-13 -6v12z`); fl0(`M${X(0)} ${Y(6.8) - 5}l-6 13h12z`);
+  const i = st.i, s = st.s, t = doux(st.t), v = st.v[i], k = i ? 'green' : 'red', A = i ? antecedents(v) : [v];
+  for (let x = -2; x <= 4; x++) if (x) { ligne(X(x), Y(0) - 5, X(x), Y(0) + 5, 'ink', 1.6); txt(X(x), Y(0) + z + 8, nb(x), { z }); }
+  for (let y = -4; y <= 6; y++) if (y) { ligne(X(0) - 5, Y(y), X(0) + 5, Y(y), 'ink', 1.6); txt(X(0) - 11, Y(y) + z * .34, nb(y), { z, a: 'end' }); }
+  txt(X(0) - 11, Y(0) + z + 6, '0', { z, a: 'end' });
+  let d = ''; for (let x = -2.08; x <= 4.081; x += .04) d += `${d ? 'L' : 'M'}${X(x).toFixed(1)} ${Y(f(x)).toFixed(1)}`;
+  if (i && s > 0) ligne(X(-2.5), Y(v), X(-2.5) + 7 * ux * (s === 1 ? t : 1), Y(v), k, 2.4, 'stroke-dasharray="9 6"');
+  out.push(`<path d="${d}" fill="none" stroke="${c('blue')}" stroke-width="3.6"/>`);
+  txt(X(-2.2), Y(4.2), '<tspan font-style="italic">C</tspan><tspan font-style="italic" dy="5" font-size=".7em">f</tspan>', { z: z * 1.25, c: 'blue', g: 600 });
+  if (!i) {
+    const y = f(v);
+    if (s > 0) fl(X(v), Y(0), X(v), Y(y), k, s === 1 ? t : 1);
+    if (s > 1) fl(X(v), Y(y), X(0), Y(y), k, s === 2 ? t : 1);
+    rond(X(v), Y(0), k, s ? 6 : 6 + 5 * Math.sin(Math.PI * st.t));
+    if (s > 1 || (s === 1 && t > .98)) rond(X(v), Y(y), k);
+    if (s > 1 && t > .98) { rond(X(0), Y(y), k, 8); }
+    if (s > 1) txt(X(v || .9) + (v > 2 ? -ux * .75 : v ? 0 : ux * .3), Y(y) - 14, `Image de ${nb(v)}`, { z, c: k, g: 600 });
+  } else {
+    rond(X(0), Y(v), k, s ? 6 : 6 + 5 * Math.sin(Math.PI * st.t));
+    if (s > 0) A.forEach(x => { if (s > 1 || (x + 2.5) / 7 < t) rond(X(x), Y(v), k); });
+    if (s > 1) { A.forEach(x => { fl(X(x), Y(v), X(x), Y(0), k, t); if (t > .98) rond(X(x), Y(0), k, 8); }); if (A.length) txt(X(1.5), Y(v) - 12, `${A.length > 1 ? 'Antécédents' : 'Antécédent'} de ${nb(v)}`, { z, c: k, g: 600 }); }
+  }
+  $('#g').innerHTML = out.join('');
+}
+const li = (T, s, cl) => `<ul class="lect ${cl}">${T.map((x, j) => `<li class="${j < s ? 'fait' : j === s ? 'la' : 'futur'}">${x}</li>`).join('')}</ul>`;
+function texte() {
+  const s = st.s, v = st.v[st.i];
+  if (!st.i) return `<h2>Lire graphiquement l’<span class="c-r">image</span> de ${m(v)} par ${m('f')}</h2>` + li([`Je me place sur l’axe des <b>abscisses</b> et je cherche ${m(v)}.`, `Je cherche <b>le</b> point de la courbe d’abscisse ${m(v)}.`, `Je lis son <b>ordonnée</b> pour connaître l’image de ${m(v)}.`], s, 'im')
+    + (s > 1 ? `<div class="box arrive"><p>L’image de ${m(v)} par ${m('f')} est <b class="c-r">${m(f(v))}</b>.</p><p style="font-size:1.15em">${maths(`f(${v}) = ${f(v)}`)}</p></div>` : '');
+  const A = antecedents(v).map(x => `<b class="c-v">${m(x)}</b>`);
+  return `<h2>Lire graphiquement les <span class="c-v">antécédents</span> de ${m(v)} par ${m('f')}</h2>` + li([`Je me place sur l’axe des <b>ordonnées</b> et je cherche ${m(v)}.`, `Je cherche <b>tous</b> les points de la courbe qui ont pour ordonnée ${m(v)}. Pour cela, je trace une droite horizontale passant par l’ordonnée ${m(v)}.`, `Je lis les <b>abscisses</b> des points d’intersection de cette droite et de la courbe.`], s, 'an')
+    + (s > 1 ? `<div class="box arrive"><p>${A.length > 1 ? `Les antécédents de ${m(v)} par ${m('f')} sont ${A.join(' et ')}.` : A.length ? `${m(v)} a un seul antécédent par ${m('f')} : ${A[0]}.` : `La droite ne rencontre pas la courbe : ${m(v)} n’a pas d’antécédent par ${m('f')}.`}</p></div>` : '');
+}
+const E = Etapes({
+  n: 2, noms: i => i ? 'Antécédents' : 'Image', pas: () => 3, suite: 'Les antécédents →',
+  dessine(i, s) {
+    st.i = i; st.s = s; $('#texte').innerHTML = texte();
+    $('#outil').innerHTML = `<b>${i ? 'Antécédents de' : 'Image de'}</b>` + CH[i].map(v => `<button class="chip" type="button" data-v="${v}" aria-pressed="${v === st.v[i]}">${nb(v)}</button>`).join('');
+    $$('#outil .chip').forEach(b => b.onclick = () => { st.v[i] = +b.dataset.v; E.va(i, 0); });
+    anime([.8, 1.3, 1.3][s], t => { st.t = t; trace(); });
+  },
+});
+new ResizeObserver(trace).observe($('#g'));
+E.va(0);
+}
+</script>
+</body>
+</html>

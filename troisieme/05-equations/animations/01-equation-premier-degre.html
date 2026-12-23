@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="anim" data-geo data-etapes>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Résoudre une équation du premier degré</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/geometrie.css">
+<link rel="stylesheet" href="../../../style/etapes.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+.grille{display:grid;grid-template-columns:auto auto auto minmax(0,1fr);column-gap:.55em;row-gap:.32em;align-items:center;width:max-content;max-width:100%}
+.com{scroll-margin-bottom:110px}
+.ga{text-align:right}.e{text-align:center}
+.fo{color:var(--red);font-size:.8em;font-weight:600}
+.fo .mt{font-weight:600}
+.fl{display:inline-block;width:.75em;height:1.35em;vertical-align:middle;margin:0 .3em;overflow:visible}
+.fl path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;animation:trace .7s ease both}
+@keyframes trace{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+.com{font-size:clamp(16px,.62em,19px);color:var(--mut);padding-left:1.4em;line-height:1.35}
+.neuf{color:var(--red);font-weight:600}
+.tableau{font-size:clamp(18px,min(2.5vw,3.5vh),30px)}
+.fin{display:inline-block;border:2px solid var(--ink);border-radius:8px;padding:.4em .9em;color:var(--ink);font-size:clamp(17px,.75em,21px)}
+@media(prefers-reduced-motion:reduce){.fl path{animation:none}}
+@media(max-width:700px){.grille{grid-template-columns:auto auto auto}.com{grid-column:1/-1;padding:0 0 .35em;text-align:center;width:min(330px,88vw);justify-self:center;margin-inline:-100px}.com:empty{display:none}}
+</style>
+</head>
+<body>
+<main class="tableau"><div class="grille" id="grille" aria-live="polite"></div></main>
+<script src="../../../style/etapes.js"></script>
+<script>
+{
+/* équation ax + b = cx + d */
+const COURS = [1, 7, -2, -2];
+const pgcd = (x, y) => y ? pgcd(y, x % y) : Math.abs(x);
+const X = k => k === 1 ? 'x' : k === -1 ? '-x' : k + 'x';
+const plus = (t, prem) => prem ? t : t[0] === '-' ? ' - ' + t.slice(1) : ' + ' + t;      /* un terme, avec son signe */
+const neuf = t => `<span class="neuf">${plus(t)}</span>`;
+const signe = t => t[0] === '-' ? '-' + t.slice(1) : '+' + t;
+function tirage() {
+  for (;;) {
+    const c = hasard(-5, 5), k = Math.random() < .75 ? hasard(2, 7) : -hasard(2, 5), a = k + c, b = hasard(-9, 9), s = Math.random() < .7 ? hasard(-6, 6) : null;
+    const e = s === null ? hasard(-9, 9) : k * s, d = e + b;
+    if (!c || !b || !d || !e || !a || Math.abs(a) > 9 || Math.abs(d) > 25 || Math.abs(k) < 2) continue;
+    return [a, b, c, d];
+  }
+}
+function lignes([a, b, c, d]) {
+  const k = a - c, e = d - b, mc = X(-c), mb = String(-b), L = [];
+  const eg = (g, h) => ({ g: maths(g), d: maths(h) }), op = (o, com) => ({ o, com });
+  L.push([eg(X(a) + plus(String(b)), X(c) + plus(String(d)))]);
+  L.push([op(signe(mc), c < 0 ? `On ajoute ${maths(X(-c))} aux deux membres pour regrouper les ${maths('x')}` : `On soustrait ${maths(X(c))} aux deux membres pour regrouper les ${maths('x')}`)]);
+  L.push([eg(X(a) + plus(String(b)) + neuf(mc), String(d)), eg(X(k) + plus(String(b)), String(d))]);
+  L.push([op(signe(mb), `On ${b < 0 ? 'ajoute' : 'soustrait'} ${Math.abs(b)} aux deux membres pour regrouper les sans ${maths('x')}`)]);
+  L.push([eg(X(k), d + neuf(mb)), eg(X(k), String(e))]);
+  L.push([op('÷' + (k < 0 ? `(${k})` : k), `On divise par ${maths(String(k))} les deux membres pour isoler ${maths('x')}`)]);
+  const g = pgcd(e, k), num = Math.abs(e) / g, den = Math.abs(k) / g, s = e * k < 0 ? '-' : '', sol = s + (den === 1 ? num : `{${num}/${den}}`);
+  const brut = k < 0 ? `{${e}/${k}}` : (e < 0 ? '-' : '') + `{${Math.abs(e)}/${k}}`;
+  const der = [eg('x', brut)]; if (brut !== sol) der.push(eg('x', sol));
+  L.push(der);
+  return { L, sol };
+}
+const fleche = '<svg class="fl" viewBox="0 0 14 26" aria-hidden="true"><path d="M7 2V23M2 17L7 23.5L12 17"/></svg>';
+let EQ;
+const serie = () => { EQ = [COURS, tirage(), tirage(), tirage(), tirage()].map(lignes); };
+serie();
+const E = Etapes({
+  n: 5, pas: () => 8, suite: 'Autre équation →',
+  dessine(i, s, avant) {
+    const { L, sol } = EQ[i];
+    $('#grille').innerHTML = L.slice(0, Math.min(s, 6) + 1).map((bloc, j) => bloc.map(r => {
+      const n = avant && j === s ? ' arrive' : '';
+      return r.o ? `<div class="ga fo${n}">${maths(r.o)}${fleche}</div><div></div><div class="fo${n}">${fleche}${maths(r.o)}</div><div class="com${n}">${r.com}</div>`
+        : `<div class="ga${n}">${r.g}</div><div class="e${n}">=</div><div class="${n}">${r.d}</div><div class="com">${s === 7 && r === L[6][L[6].length - 1] ? `<div class="fin arrive">La solution de l’équation proposée est ${maths(sol)}.</div>` : ''}</div>`;
+    }).join('')).join('');
+    if (avant && s) $('#grille').lastElementChild.scrollIntoView({ block: 'nearest', behavior: calme ? 'auto' : 'smooth' });
+  },
+  fin: { texte: 'Nouvelles équations', action() { serie(); E.va(1); scrollTo(0, 0); } },
+});
+E.va(0);
+}
+</script>
+</body>
+</html>

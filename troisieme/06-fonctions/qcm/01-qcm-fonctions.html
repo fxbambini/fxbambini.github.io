@@ -142,6 +142,7 @@ table.val th:first-child{width:17%}
 </style>
 </head>
 <body>
+<div class="haut"><h1>QCM fonctions</h1></div>
 <main class="page" id="app"></main>
 <noscript><p>Ce QCM a besoin de JavaScript pour fonctionner.</p></noscript>
 
@@ -544,8 +545,8 @@ function accueil() {
   app.innerHTML = `
   <section class="accueil">
     <div>
-      <h1 tabindex="-1">Fonctions</h1>
-      <p class="intro">QCM de révision pour la classe de 3e : images, antécédents, calculs et lectures graphiques. Une seule réponse est exacte à chaque question. Prends un brouillon.</p>
+      <h2 tabindex="-1">Réviser les fonctions</h2>
+      <p class="intro">Images, antécédents, calculs et lectures graphiques. Une seule réponse est exacte à chaque question. Prends un brouillon.</p>
       <button class="btn" id="tout">Commencer les ${QUESTIONS.length} questions</button>
     </div>
     <div class="demo">

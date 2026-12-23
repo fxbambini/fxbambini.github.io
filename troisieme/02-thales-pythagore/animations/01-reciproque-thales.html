@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="anim" data-geo data-etapes>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Réciproque de Thalès : l’ordre des points</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/geometrie.css">
+<link rel="stylesheet" href="../../../style/etapes.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+.rang{display:flex;align-items:center;gap:6px;margin:6px 0;font-family:"STIX Two Text",Georgia,serif;font-style:italic;font-size:1.3em}
+.rang span{width:1.9em;height:1.9em;display:grid;place-items:center;border-radius:50%;border:2.5px solid currentColor;background:var(--c-carte)}
+.rang::before{content:attr(data-d);font:600 .72em var(--c-police);color:var(--mut);width:4.8em;white-space:nowrap}
+.rang .pA{color:var(--ink)}.rang .pM{color:var(--orange)}.rang .pB{color:var(--blue)}
+.verdict{font-weight:700;margin:10px 0}.verdict.oui{color:var(--c-juste)}.verdict.non{color:var(--c-faux)}
+.copie{list-style:none;margin:0;padding:0}.copie li{margin:0 0 12px}
+mark{background:var(--c-juste-fond);color:var(--c-juste);font-weight:700;border-radius:4px;padding:0 .2em}
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="fig"><div class="vue"><svg id="g" role="img" aria-label="Figure"></svg></div><div class="outil" id="outil"><button class="chip" type="button" id="bM">Changer M de côté</button><button class="chip" type="button" id="bN">Changer N de côté</button></div></div>
+  <aside class="panel" id="texte" aria-live="polite"></aside>
+</main>
+<script src="../../../style/etapes.js"></script>
+<script>
+{
+/* AB = 5, AC = 4, BC = 3,5 ; AM = 3 et AN = 2,4 (exercice 12) : les deux rapports valent toujours 0,6 */
+const AB = 5, AC = 4, BC = 3.5, AM = 3, AN = 2.4;
+const alpha = Math.acos((AB * AB + AC * AC - BC * BC) / (2 * AB * AC)), dB = Math.PI / 2 + alpha / 2, dC = Math.PI / 2 - alpha / 2;
+const st = { m: 1, n: 1, M: 1, N: 1, i: 0, t: 1 };   /* m, n : position dessinée (de -1 à 1) ; M, N : côté visé */
+const c = k => `var(--${k})`;
+let out, W, H, u, O;
+const P = (d, r) => [O[0] + Math.cos(d) * r * u, O[1] + Math.sin(d) * r * u];
+const seg = (p, q, k, e = 2, o = '') => out.push(`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${c(k)}" stroke-width="${e}" stroke-linecap="round" ${o}/>`);
+const point = (p, nom, k, dx, dy, op = 1) => out.push(`<g opacity="${op}"><circle cx="${p[0]}" cy="${p[1]}" r="6" fill="${c(k)}"/><text x="${p[0] + dx}" y="${p[1] + dy + 8}" text-anchor="middle" font-size="25" font-style="italic" font-weight="600" style="fill:${c(k)}">${nom}</text></g>`);
+function droite(p, q, k, e, o) { const d = Math.hypot(q[0] - p[0], q[1] - p[1]), v = [(q[0] - p[0]) / d, (q[1] - p[1]) / d], l = 1.1 * u; seg([p[0] - v[0] * l, p[1] - v[1] * l], [q[0] + v[0] * l, q[1] + v[1] * l], k, e, o); }
+const paral = () => st.M === st.N;
+
+function trace() {
+  const r = $('#g').getBoundingClientRect(); W = r.width; H = r.height; if (!W) return;
+  u = Math.min(H / 9.9, W / 7.4); O = [W / 2, H * .5 - .95 * u]; out = [];
+  const A = O, B = P(dB, AB), C = P(dC, AC), M = P(dB, AM * st.m), N = P(dC, AN * st.n), i = st.i, t = st.t;
+  seg(P(dB, -3.9), P(dB, 5.9), 'line', 2); seg(P(dC, -3.9), P(dC, 5.6), 'line', 2);
+  if (i < 3) { seg(B, C, 'blue', 3); seg(A, B, 'blue', 3); seg(A, C, 'blue', 3); }
+  if (i === 0 || i === 1) {      /* le compas */
+    const R = (i ? AN : AM) * u, d = i ? dC : dB;
+    out.push(`<circle cx="${A[0]}" cy="${A[1]}" r="${R}" fill="none" stroke="${c('orange')}" stroke-width="2" stroke-dasharray="7 7" opacity="${.8 * borne(t * 3)}"/>`);
+    if (t > .5) { point(P(d, i ? AN : AM), i ? 'N' : 'M', 'orange', i ? 26 : -26, 4, borne(t * 2 - 1)); point(P(d, -(i ? AN : AM)), (i ? 'N' : 'M') + ' ?', 'orange', i ? -34 : 34, 0, borne(t * 2 - 1)); }
+    if (i) point(P(dB, AM), 'M', 'orange', -26, 4), point(P(dB, -AM), 'M ?', 'orange', 34, 0);
+  }
+  if (i >= 2) {
+    const k = i === 2 ? 'orange' : Math.abs(st.m - st.M) + Math.abs(st.n - st.N) > .01 ? 'orange' : paral() ? 'c-juste' : 'c-faux';
+    if (i > 2) { droite(B, C, 'blue', 3); seg(A, B, 'line', 2); }
+    if (Math.hypot(M[0] - N[0], M[1] - N[1]) > 4) droite(M, N, k, 4);
+    point(M, 'M', 'orange', st.m > 0 ? -20 : 24, st.m > 0 ? -22 : 20); point(N, 'N', 'orange', st.n > 0 ? 20 : -24, st.n > 0 ? -26 : -14);
+  }
+  point(A, 'A', 'ink', i > 2 && st.M < st.N ? -28 : 28, -2); point(B, 'B', 'blue', i > 2 ? -10 : -26, i > 2 ? 26 : 6); point(C, 'C', 'blue', i > 2 ? 18 : 26, i > 2 ? 24 : 6);
+  $('#g').innerHTML = out.join('');
+}
+const rang = (d, m, x, y, b) => `<div class="rang" data-d="${d}">${(m > 0 ? [['A', 'A'], ['M', x], ['B', b]] : [['M', x], ['A', 'A'], ['B', b]]).map(([k, l]) => `<span class="p${k}">${l}</span>`).join('')}</div>`;
+const rapports = `<p style="font-size:1.2em">${maths('{AM/AB} = {3/5} = 0,6')} &emsp; ${maths('{AN/AC} = {2,4/4} = 0,6')}</p>`;
+const ordre = () => rang('Sur (AB)', st.M, 'M', 0, 'B') + rang('Sur (AC)', st.N, 'N', 0, 'C');
+const verdict = () => paral() ? '<p class="verdict oui">Même ordre sur les deux droites : (MN) et (BC) sont parallèles.</p>' : '<p class="verdict non">Pas le même ordre : (MN) et (BC) ne sont pas parallèles.</p>';
+const it = s => `<i>${s}</i>`;
+const TEXTES = [
+  () => `<h2>Placer le point ${it('M')}</h2><p>${maths('ABC')} est un triangle avec ${maths('AB = 5')} cm et ${maths('AC = 4')} cm.</p><p>On place ${it('M')} sur la <b>droite</b> ${maths('(AB)')} avec ${maths('AM = 3')} cm.</p><div class="box"><p>Il y a <b>deux</b> positions possibles : une de chaque côté de ${it('A')}.</p></div>`,
+  () => `<h2>Placer le point ${it('N')}</h2><p>On place ${it('N')} sur la <b>droite</b> ${maths('(AC)')} avec ${maths('AN = 2,4')} cm.</p><div class="box"><p>Là aussi, il y a <b>deux</b> positions possibles. Cela fait donc plusieurs figures avec les mêmes longueurs.</p></div>`,
+  () => `<h2>Les rapports sont égaux</h2>${rapports}<p>Les longueurs ne changent pas quand on change ${it('M')} ou ${it('N')} de côté. Les rapports restent donc <b>toujours égaux</b>.</p><div class="box"><p>Est-ce que cela suffit pour dire que ${maths('(MN)')} et ${maths('(BC)')} sont parallèles ? On essaie avec les boutons.</p></div>`,
+  () => `<h2>On regarde l’ordre des points</h2>${ordre()}${verdict()}${rapports}${paral() ? `<p>Les couleurs se suivent de la même façon sur les deux lignes.</p>` : `<p>Les rapports sont pourtant égaux. <b>L’égalité des rapports ne suffit pas.</b></p>`}`,
+  () => `<h2>Dans la rédaction</h2><ol class="copie"><li>Les points ${maths(st.M > 0 ? 'A, M, B' : 'M, A, B')} et les points ${maths(st.N > 0 ? 'A, N, C' : 'N, A, C')} sont alignés <mark>dans le même ordre</mark>.</li><li>${maths('{AM/AB} = {3/5} = 0,6')} et ${maths('{AN/AC} = {2,4/4} = 0,6')}<br>donc ${maths('{AM/AB} = {AN/AC}')}.</li><li>D’après la réciproque du théorème de Thalès, les droites ${maths('(MN)')} et ${maths('(BC)')} sont parallèles.</li></ol><div class="box"><p>Sans « dans le même ordre », la figure pourrait être celle où ${maths('(MN)')} et ${maths('(BC)')} ne sont pas parallèles.</p></div>`,
+];
+/* étapes 4, 5, 6 : les trois figures ; les boutons permettent de passer de l'une à l'autre */
+const FIG = [null, null, [1, 1], [1, 1], [-1, 1], [-1, -1], [1, 1]];
+const texte = () => { $('#texte').innerHTML = TEXTES[st.i < 3 ? st.i : st.i === 6 ? 4 : 3](); };
+function glisse(M, N) { const m0 = st.m, n0 = st.n; st.M = M; st.N = N; texte(); anime(m0 === M && n0 === N ? 0 : 1.1, t => { const f = doux(t); st.m = m0 + (M - m0) * f; st.n = n0 + (N - n0) * f; trace(); }); }
+const E = Etapes({ n: 7, dessine(i) {
+  st.i = i; $('#outil').style.visibility = i < 2 || i === 6 ? 'hidden' : '';
+  if (i < 2) { st.m = st.M = st.n = st.N = 1; texte(); return anime(1.4, t => { st.t = t; trace(); }); }
+  glisse(...FIG[i]);
+} });
+$('#bM').onclick = () => glisse(-st.M, st.N); $('#bN').onclick = () => glisse(st.M, -st.N);
+new ResizeObserver(trace).observe($('#g'));
+E.va(0);
+}
+</script>
+</body>
+</html>

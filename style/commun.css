@@ -57,27 +57,50 @@
 :root[data-s=anim] .top button:is([aria-current=step], [aria-selected=true]) { background: var(--c-accent); color: var(--c-carte); border-color: var(--c-accent); }
 :root[data-s=anim] :is(.btn, .chip, .nav .btn, .flip, .lien) { border-radius: 8px; font-family: var(--c-police); }
 
+/* Troisième : le même bandeau que les animations, en haut de chaque page */
+:root[data-s]:is([data-s=pas], [data-s=entrainement], [data-s=questions]) body { margin: 0; overflow-x: clip; }
+:root[data-s]:is([data-s=pas], [data-s=entrainement]) .wrap { padding-top: 0; }
+:root[data-s]:is([data-s=pas], [data-s=entrainement]) .wrap > header, :root[data-s=questions] .haut {
+  margin: 0 calc(50% - 50vw) 8px; padding: 12px max(3vw, 16px); min-height: 66px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 26px;
+  background: var(--c-fond); border-bottom: 2px solid var(--c-accent); }
+:root[data-s][data-s]:is([data-s=pas], [data-s=entrainement], [data-s=questions]) :is(header, .haut) h1 { margin: 0; font-size: clamp(1.2rem, 2.2vw, 1.7rem); }
+
 /* entraînements de calcul littéral */
 :root[data-s=entrainement][data-s][data-s] { --paper: var(--c-fond); --surface: var(--c-carte); --ink: var(--c-texte); --muted: var(--c-doux); --line: var(--c-trait);
-  --rest: var(--c-accent); --display: var(--c-police); --body: var(--c-police); }
-:root[data-s=entrainement] .eyebrow { color: var(--c-doux); }
+  --rest: var(--c-accent); --rest-soft: var(--c-accent-fond); --cf: var(--c-faux); --cf-soft: var(--c-faux-fond); --ok: var(--c-juste); --ok-soft: var(--c-juste-fond);
+  --warn: var(--c-accent); --warn-soft: var(--c-accent-fond); --display: var(--c-police); --body: var(--c-police); }
 :root[data-s=entrainement] :is(.btn, .opt, .key, .lv, input) { border-radius: 8px; }
+:root[data-s=entrainement] :is(.card, .step, .qbox, .panel, .brouillon) { border-radius: 12px; border-style: solid; }
+:root[data-s=entrainement] .fb { border-radius: 8px; border-left-width: 0; }
+:root[data-s=entrainement] .card { background-image: none; } :root[data-s=entrainement] .card::before { display: none; } :root[data-s=entrainement] .card-in { padding-left: 22px; }
+:root[data-s=entrainement] :is(.lab, .panel h3, .tag) { text-transform: none; letter-spacing: 0; font-size: .95rem; }
+:root[data-s=entrainement] .step h2 .n, :root[data-s=entrainement] .prompt .n, :root[data-s=entrainement] .score .hot strong { color: var(--c-accent); }
 :root[data-s=entrainement] .opt, :root[data-s=entrainement] .key, :root[data-s=entrainement] .exbtn { font-family: var(--math); }
-:root[data-s=entrainement] :is(.btn.primary, .lv[aria-pressed="true"]) { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-carte); }
+:root[data-s=entrainement] :is(.btn.primary, .btn.go, .lv[aria-pressed="true"]) { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-carte); }
 
 /* animations pas à pas (trigonométrie, a² − b²) */
-:root[data-s=pas][data-s][data-s] { --bg: var(--c-fond); --panel: var(--c-carte); --ink: var(--c-texte); --muted: var(--c-doux); --line: var(--c-trait);
-  --accent: var(--c-accent); --accent-soft: var(--c-accent-fond); --ui: var(--c-police); }
-:root[data-s=pas][data-s][data-s] h1 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
+:root[data-s=pas][data-s][data-s] { --bg: var(--c-carte); --panel: var(--c-carte); --ink: var(--c-texte); --muted: var(--c-doux); --line: var(--c-trait);
+  --accent: var(--c-accent); --accent-soft: var(--c-accent-fond); --good: var(--c-juste); --good-soft: var(--c-juste-fond); --bad: var(--c-faux); --bad-soft: var(--c-faux-fond); --ui: var(--c-police); }
+:root[data-s=pas] .card { border-radius: 12px; }
+:root[data-s=pas] .right .card { background: var(--c-fond); }
+:root[data-s=pas] .card h2 { text-transform: none; letter-spacing: 0; font-size: 1rem; color: var(--c-accent); }
 :root[data-s=pas] :is(.tab, .opt, .primary) { border-radius: 8px; }
-:root[data-s=pas] :is(.opt.math, .opt.expr), :root[data-s=pas][data-maths] .opt { font-family: var(--math); }
+:root[data-s=pas] .tab { min-height: 42px; padding: 0 14px; color: var(--c-accent); border: 1px solid var(--c-accent); }
+:root[data-s=pas] .tab:hover:not([aria-current=true]) { background: var(--c-accent-fond); }
+:root[data-s=pas] .tab.rond { border-radius: 22px; min-width: 42px; padding: 0 10px; } :root[data-s=pas] .tab.done:not([aria-current=true]) { border-color: var(--good); color: var(--good); background: var(--good-soft); }
+:root[data-s=pas] .tab[aria-current=true] { color: var(--c-carte); }
+:root[data-s=pas] :is(.opt.math, .opt.expr), :root[data-s=pas][data-maths] .opt.opt { font-family: var(--math); }
+@media (max-width: 860px) { :root[data-s=pas] .tab { min-height: 38px; padding: 0 11px; }  }
 
 /* QCM fonctions de 3e */
-:root[data-s=questions][data-s][data-s] { --papier: var(--c-fond); --encre: var(--c-texte); --gris: var(--c-doux); --filet: var(--c-trait);
-  --lecture: var(--c-accent); --lecture-fond: var(--c-accent-fond); --bouton: var(--c-accent); --bouton-texte: var(--c-carte); }
-:root[data-s=questions] body { font-family: var(--c-police); }
-:root[data-s=questions] .btn { border-radius: 8px; }
+:root[data-s=questions][data-s][data-s] { --papier: var(--c-carte); --encre: var(--c-texte); --gris: var(--c-doux); --filet: var(--c-trait); --carreau: var(--c-bord);
+  --courbe: var(--c-accent); --lecture: light-dark(#c2470a, #ff9d52); --lecture-fond: light-dark(#fdf0e6, #3a2616); --juste: var(--c-juste); --juste-fond: var(--c-juste-fond); --faux: var(--c-faux); --faux-fond: var(--c-faux-fond);
+  --bouton: var(--c-accent); --bouton-texte: var(--c-carte); }
+:root[data-s=questions] body { font-family: var(--c-police); background: var(--c-fond); }
+:root[data-s=questions] :is(.btn, .rep) { border-radius: 8px; }
+:root[data-s=questions] .rep:not(:disabled):hover, :root[data-s=questions] .parties button:hover { border-color: var(--c-accent); background: var(--c-accent-fond); }
 :root[data-s=questions] svg text { font-family: var(--c-maths); }
+:root[data-s=questions] :is(.accueil, .question, .parties, .bilan) { background: var(--c-carte); border: 1px solid var(--c-bord); border-radius: 12px; padding: 22px; margin-top: 16px; }
 
 /* tests de 3e (pourcentages, probabilités) */
 :root[data-s=test] body { background: var(--c-fond); }

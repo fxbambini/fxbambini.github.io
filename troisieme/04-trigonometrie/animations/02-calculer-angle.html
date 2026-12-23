@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trigonométrie</title>
+<title>Calculer la mesure d’un angle, pas à pas</title>
 <link rel="stylesheet" href="../../../style/commun.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -149,13 +149,29 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 <script>
 // R : sommet de l'angle droit, P : sommet de l'angle cherché, Q : troisième sommet.
 // adj = [RP], opp = [RQ], hyp = [PQ]
-const TRIS = [
-  {name:'MNP', angle:'NMP', R:'N', P:'M', Q:'P', given:{adj:4,   hyp:7},   rot:-18,  flip:false},
-  {name:'RST', angle:'STR', R:'S', P:'T', Q:'R', given:{opp:2.5, hyp:6},   rot:165,  flip:true },
-  {name:'EFG', angle:'EGF', R:'E', P:'G', Q:'F', given:{opp:5,   adj:3.2}, rot:32,   flip:false},
-  {name:'KLM', angle:'KML', R:'L', P:'M', Q:'K', given:{hyp:8.5, adj:4},   rot:-115, flip:true },
-  {name:'ABC', angle:'ABC', R:'C', P:'B', Q:'A', given:{adj:6.3, opp:2.7}, rot:200,  flip:false}
-];
+const hasard = (a,b) => a + Math.floor(Math.random()*(b-a+1));
+const melange = t => { t = [...t]; for (let i = t.length-1; i > 0; i--){ const j = hasard(0,i); [t[i],t[j]] = [t[j],t[i]]; } return t; };
+/* noms, place de l'angle droit, position sur la feuille : tout est tiré au hasard */
+const LETTRES = melange(['ABC','DEF','GHK','KLM','MNP','PQR','RST','TUV','UVW','XYZ','EFG','LMN','BCD','JKL']);
+let nomsVus = 0;
+function pose(){
+  const nom = LETTRES[nomsVus++ % LETTRES.length], [R,P,Q] = melange([...nom]);
+  return {name:melange([...nom]).join(''), R, P, Q, angle: Math.random() < .5 ? R+P+Q : Q+P+R, rot:hasard(0,359), flip:Math.random() < .5};
+}
+const dixieme = (a,b) => hasard(a*10,b*10)/10;
+let TRIS = [], state = [], cur = 0;
+const neuf = () => ({step:0, wrong:[], msg:null, fresh:-1});
+/* cas : les deux côtés connus, dans l'ordre des questions ; toujours un cosinus, un sinus et une tangente dans une série */
+const CAS = [['adj','hyp'],['opp','hyp'],['adj','opp']];
+function triangle(cles){
+  for (;;){
+    const g = {}; for (const k of melange(cles)) g[k] = dixieme(2,12);
+    if (g.hyp && g.hyp < (g.adj || g.opp) + .5) continue;
+    const t = {...pose(), given:g}; prepare(t);
+    if (t.exact > 22 && t.exact < 68 && Math.abs(t.exact % 1 - .5) > .05) return t;
+  }
+}
+function serie(){ TRIS = melange([...CAS, ...melange(CAS).slice(0,2)]).map(triangle); state = TRIS.map(neuf); cur = 0; render(); }
 const TYPE = {adj:'le côté adjacent', opp:'le côté opposé', hyp:'l’hypoténuse'};
 const SHORT = {adj:'adjacent', opp:'opposé', hyp:'hypoténuse'};
 const FN = {
@@ -167,7 +183,7 @@ const NSTEPS = 6;
 const fr = n => String(n).replace('.', ',');
 const seg = (a,b) => [a,b].sort().join('');
 
-TRIS.forEach(t => {
+function prepare(t){
   const g = t.given;
   t.len = {...g};
   if (!('opp' in g)) t.len.opp = Math.sqrt(g.hyp*g.hyp - g.adj*g.adj);
@@ -180,10 +196,8 @@ TRIS.forEach(t => {
   t.exact = Math.atan2(t.len.opp, t.len.adj) * 180 / Math.PI;
   t.answer = Math.round(t.exact);
   t.num = f.num; t.den = f.den;
-});
+}
 
-const state = TRIS.map(() => ({step:0, wrong:[], msg:null, fresh:-1}));
-let cur = 0;
 
 /* ---------- fragments mathématiques ---------- */
 const hat = s => `<span class="hat"><svg viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><polyline points="1,19 50,2 99,19"/></svg>${s}</span>`;
@@ -310,7 +324,7 @@ function question(t, s){
     const last = cur === TRIS.length-1;
     h += `<p class="q">Rédaction complète : ${ang} mesure environ ${t.answer}°.</p>
       <div class="endrow">
-        <button type="button" class="primary" id="next">${last ? 'Revenir au triangle 1' : 'Triangle suivant'}</button>
+        <button type="button" class="primary" id="next">${last ? 'Cinq nouveaux triangles' : 'Triangle suivant'}</button>
         <button type="button" class="ghost" id="redo">Refaire ce triangle</button>
       </div>`;
   }
@@ -363,7 +377,7 @@ function check(val){
 function render(){
   const t = TRIS[cur], s = state[cur];
   document.getElementById('tabs').innerHTML = TRIS.map((_,i) =>
-    `<button type="button" class="tab${state[i].step>=NSTEPS?' done':''}" data-i="${i}" aria-current="${i===cur}">${state[i].step>=NSTEPS?'✓ ':''}Triangle ${i+1}</button>`).join('');
+    `<button type="button" aria-label="Triangle ${i+1}" class="tab rond${state[i].step>=NSTEPS?' done':''}" data-i="${i}" aria-current="${i===cur}">${i+1}</button>`).join('') + '<button type="button" class="tab" id="autres">↻ Autres triangles</button>';
   document.getElementById('fig').innerHTML = drawFigure(t, s);
   document.getElementById('lines').innerHTML = drawLines(t, s);
   const q = document.getElementById('question');
@@ -378,13 +392,13 @@ function render(){
   const redo = document.getElementById('redo');
   if (redo) redo.addEventListener('click', () => { state[cur] = {step:0, wrong:[], msg:null, fresh:-1}; render(); });
   const next = document.getElementById('next');
-  if (next) next.addEventListener('click', () => { cur = (cur+1) % TRIS.length; state[cur].msg = null; render(); });
+  if (next) next.addEventListener('click', () => { if (cur === TRIS.length-1) return serie(); cur++; state[cur].msg = null; render(); });
 }
 document.getElementById('tabs').addEventListener('click', e => {
-  const b = e.target.closest('.tab'); if (!b) return;
+  const b = e.target.closest('.tab'); if (!b) return; if (b.id === 'autres') return serie();
   cur = +b.dataset.i; state[cur].msg = null; render();
 });
-render();
+serie();
 </script>
 </body>
 </html>
