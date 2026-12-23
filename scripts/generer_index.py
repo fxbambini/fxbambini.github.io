@@ -741,11 +741,10 @@ MODELE = """<!DOCTYPE html>
          font:17px/1.45 var(--c-police); }}
   main {{ max-width:1060px; margin:0 auto; padding:.25rem 1.25rem 4rem; }}
   .bandeau {{ background:linear-gradient(100deg, var(--c-bandeau) 35%, var(--c-bandeau-clair)); color:#fff; }}
-  /* pavage de triangles, calé sur le bord droit et fondu vers le titre (dessin : style/entete.svg) */
+  /* signature f(x) = b, dans l'écriture du titre, au bord droit de la colonne (dessin : style/entete.svg) */
   .bandeau {{ position:relative; overflow:hidden; }}
-  .motif {{ position:absolute; right:0; top:0; width:760px; height:100%; object-fit:cover; object-position:right bottom; pointer-events:none; }}
-  @media (max-width:900px) {{ .motif {{ width:62%; -webkit-mask:linear-gradient(90deg, transparent, #000 90%); mask:linear-gradient(90deg, transparent, #000 90%); }} }}
-  @media (max-width:560px) {{ .motif {{ width:50%; opacity:.75; }} }}
+  .motif {{ position:absolute; top:.45rem; right:max(1.25rem, calc((100% - 1060px) / 2 + 1.25rem)); height:4.6rem; width:auto; opacity:.42; pointer-events:none; }}
+  @media (max-width:560px) {{ .motif {{ top:4.7rem; height:2.5rem; opacity:.5; }} }}
   .bandeau > div {{ position:relative; max-width:1060px; margin:0 auto; padding:.9rem 1.25rem 0; }}
   /* titre en écriture cursive de l'école française (police libre, fournie avec le site) */
   @font-face {{ font-family:"Playwrite FR"; src:url(style/playwrite-fr-trad.woff2) format("woff2"); font-display:swap; }}
@@ -997,7 +996,7 @@ MODELE = """<!DOCTYPE html>
   .cor a {{ color:var(--accent); min-width:2.4rem; padding:.3rem .6rem; text-align:center; text-decoration:none; font-size:.92rem;
            border:1px solid var(--bord); border-radius:8px; font-variant-numeric:tabular-nums; }}
   .cor a:hover, .cor a:focus-visible {{ border-color:var(--accent); }}
-  footer {{ margin-top:3rem; text-align:center; color:var(--doux); font-size:.8rem; }} footer p {{ margin:.2rem 0; }}
+  footer {{ margin-top:3rem; text-align:center; color:var(--doux); font-size:.8rem; }} footer p {{ margin:.2rem 0; }} footer p:first-child {{ margin-bottom:.8rem; }} .sig {{ margin-right:.25em; font-family:"Playwrite FR", cursive; font-size:1.1em; }}
   /* Grand Oral */
   .travaux {{ margin:0 0 1rem; padding:.7rem 1.1rem; border-left:4px solid light-dark(#d98a00, #f0b84a); border-radius:0 8px 8px 0; background:light-dark(#fff6e0, #33290f); font-weight:600; }}
   .frise .temps {{ grid-template-columns:repeat(3, 1fr); gap:.75rem; margin-bottom:1rem; }}
@@ -1034,7 +1033,7 @@ MODELE = """<!DOCTYPE html>
 </div></header>
 <main>
 {sections}
-  <footer><p>fxb · {annee} · développé avec Claude</p><p>Cours, exercices et animations : toute réutilisation sans autorisation ou à des fins commerciales est interdite.</p><p>Mis à jour le {maj}</p></footer>
+  <footer><p><span class="sig">f(x) = b</span> · {annee} · développé avec Claude</p><p>Cours, exercices et animations : toute réutilisation sans autorisation ou à des fins commerciales est interdite.</p><p>Mis à jour le {maj}</p></footer>
 </main>
 <script>
   /* Un niveau, puis une rubrique de ce niveau. L'adresse …/#bac-2027 ouvre directement la bonne page ;
