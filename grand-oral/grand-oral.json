@@ -197,8 +197,9 @@
     {
      "question": "Pourquoi a-t-on inventé les logarithmes ?",
      "avis": "",
-     "texte": "Napier voulait simplifier les calculs des astronomes. Risque de pur récit : démontrez la propriété fondamentale.",
+     "texte": "Autre formulation : « Comment multiplier de grands nombres avec une simple addition ? » Napier voulait simplifier les calculs des astronomes. Risque de pur récit : démontrez la propriété fondamentale.",
      "liens": [
+      [ "Animation : les tables de logarithmes", "terminale/08-logarithme/animations/02-tables-de-logarithmes.html" ],
       [ "L’invention de Napier", "https://accromath.uqam.ca/2019/10/emergence-logarithmique-la-mirifique-invention-de-napier/" ],
       [ "Histoire des logarithmes (PDF)", "https://bibnum.publimath.fr/AAA/AAA17039.pdf" ]
      ]
