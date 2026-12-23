@@ -113,6 +113,11 @@
 .retour + h1 { margin-right: auto !important; }
 [data-geo] .retour + h1 { margin-right: 0 !important; }
 .retour.seul { position: absolute; z-index: 5; left: max(3vw, 16px); top: 4px; border-right: 0; }
+/* écrans moyens (tablette) : le lien passe au-dessus du titre, pour laisser la place aux étapes */
+@media (min-width: 561px) and (max-width: 1240px) {
+  :not(:fullscreen) > body > .top:has(> .retour) { position: relative; padding-top: 30px !important; }
+  .top > .retour { position: absolute; left: max(3vw, 16px); top: 5px; min-height: 26px; padding: 0; border: 0; font-size: 14px; }
+}
 @media (max-width: 560px) { .retour:not(.seul) { flex-basis: 100%; min-height: 32px; border-right: 0; } }
 @media print { .retour { display: none; } }
 :fullscreen .retour { display: none; }
