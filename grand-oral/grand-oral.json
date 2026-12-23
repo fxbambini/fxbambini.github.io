@@ -238,13 +238,6 @@
      "avis": "",
      "texte": "Optimisation avec une dérivée, ou une tangente bien choisie.",
      "liens": []
-    },
-    {
-     "question": "Pourquoi ne peut-on pas diviser par zéro ?",
-     "notions": ["Limites"],
-     "avis": "",
-     "texte": "Court : à relier aux limites et aux asymptotes.",
-     "liens": []
     }
    ]
   },
