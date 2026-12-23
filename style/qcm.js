@@ -1038,6 +1038,90 @@ function gInflex(){ const k=nz(-3,3),c=nz(-9,9),d=nz(-9,9),a=-k,P=`x^3${st(3*k,'
   hint:R`Calcule $f''(x)$ : en quel réel s'annule-t-elle en changeant de signe ?`,
   expl:R`<p>Pour tout réel $x$, $f'(x)=3x^2${st(6*k)}${sg(c)}$ et $f''(x)=6x${sg(6*k)}$.</p><p>$6x${sg(6*k)}\geqslant0\iff x\geqslant${a}$ : $f''$ s'annule <b>en changeant de signe</b> en $${a}$.</p><p>$f$ est concave sur $\left]-\infty\,;${a}\right]$ et convexe sur $\left[${a}\,;+\infty\right[$. $\mathcal{C}_f$ admet un unique point d'inflexion, d'abscisse $\boxed{${a}}$.</p>`}; }
 
+/* convexité : lecture graphique, avec des tangentes qui traversent la courbe ou non.
+   f(x) = b + p(x - a) + k(x - a)^3 sur [u ; v] : inflexion en a, tangente de pente p en ce point. */
+function mkConv(o={}){
+  for(;;){
+    const a=rint(-2,2),b=rint(-2,3),k=pick([1,-1])*pick([0.17,0.2,0.25,0.3]),p=o.p??pick([-2,-1,1,2,0]),u=a-pick(p?[3,3,4]:[2,3]),v=a+pick(p?[3,3,4]:[2,3]);
+    const t={a,b,k,p,u,v,f:x=>b+p*(x-a)+k*(x-a)**3,d:x=>p+3*k*(x-a)**2};
+    if(u<-5||v>5||!a&&!b)continue;
+    let ok=true;for(let i=0;i<=60;i++){const y=t.f(u+(v-u)*i/60);if(y<-4.3||y>5.2)ok=false}
+    if(ok)return t;
+  }
+}
+/* pts : [{x, n, l}] où n est le nom du point et l la demi-longueur de la tangente tracée (toute la droite si l est absent) */
+function svgConv(t,pts){
+  const W=440,x0=-5.4,x1=5.4,y0=-4.7,y1=5.6,H=W*(y1-y0)/(x1-x0),X=x=>((x-x0)/(x1-x0)*W).toFixed(1),Y=y=>(H-(y-y0)/(y1-y0)*H).toFixed(1);
+  let g='',d='',s='';
+  for(let i=-5;i<=5;i++)g+=`<line x1="${X(i)}" y1="0" x2="${X(i)}" y2="${H}"/><line x1="0" y1="${Y(i)}" x2="${W}" y2="${Y(i)}"/>`;
+  for(let i=0;i<=200;i++){const x=t.u+(t.v-t.u)*i/200;d+=(i?'L':'M')+X(x)+' '+Y(t.f(x))}
+  for(const q of pts){const y=t.f(q.x),c=t.d(q.x),e=q.l?q.l/Math.hypot(1,c):20;s+=`<line x1="${X(q.x-e)}" y1="${Y(y-c*e)}" x2="${X(q.x+e)}" y2="${Y(y+c*e)}" stroke="var(--ok)" stroke-width="2"/>`}
+  let l='';
+  for(const q of pts){const y=t.f(q.x),c=t.d(q.x),w=t.k*(q.x-t.a),z=w>0?1:-1,n=Math.hypot(1,c),px=+X(q.x)+z*17*c/n,py=+Y(y)+z*17/n+5;   /* le nom, de l'autre côté de la tangente */
+    l+=`<circle cx="${X(q.x)}" cy="${Y(y)}" r="4.5" fill="var(--ink)"/><text x="${px.toFixed(1)}" y="${py.toFixed(1)}" text-anchor="middle" stroke="var(--box)" stroke-width="4" paint-order="stroke">${q.n}</text>`}
+  const bout=x=>`<circle cx="${X(x)}" cy="${Y(t.f(x))}" r="3.4" fill="var(--margin)"/>`;
+  return `<svg viewBox="-6 -6 ${W+12} ${(H+12).toFixed(0)}" style="width:100%;max-width:440px;display:block;margin:6px 0" role="img" aria-label="Courbe de f et tangentes en ${pts.map(q=>q.n).join(', ')}"><defs><clipPath id="clipcv"><rect width="${W}" height="${H}"/></clipPath><marker id="arrcv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink)"/></marker></defs><g stroke="var(--line)">${g}</g><line x1="0" y1="${Y(0)}" x2="${W}" y2="${Y(0)}" stroke="var(--ink)" stroke-width="1.3" marker-end="url(#arrcv)"/><line x1="${X(0)}" y1="${H}" x2="${X(0)}" y2="0" stroke="var(--ink)" stroke-width="1.3" marker-end="url(#arrcv)"/><g fill="var(--muted)" font-size="13"><text x="${X(1)}" y="${+Y(0)+16}" text-anchor="middle">1</text><text x="${+X(0)-7}" y="${+Y(1)+4}" text-anchor="end">1</text><text x="${+X(0)-7}" y="${+Y(0)+16}" text-anchor="end">0</text></g><g clip-path="url(#clipcv)"><path d="${d}" fill="none" stroke="var(--margin)" stroke-width="2.8"/>${s}</g>${bout(t.u)}${bout(t.v)}<g fill="var(--ink)" font-size="17" font-weight="700">${l}</g></svg>`;
+}
+const introC=(t,x)=>R`<p>On a tracé la courbe $\mathcal{C}_f$ d'une fonction $f$ deux fois dérivable sur $${crochet(t.u,t.v)}$, ${x}.</p>`;
+const crochet=(x,y)=>R`\left[${x}\,;${y}\strut\right]`;
+/* la courbe traverse-t-elle sa tangente en A ? (trav : oui ou non) */
+function gTrav(trav){
+  let t,x; do{t=mkConv(trav?{p:pick([-2,-1,1,2,0,0])}:{});x=trav?t.a:t.a+pick([-2,-1,1,2])}while(x<=t.u||x>=t.v);
+  const s=t.k*(x-t.a)>0,c=t.d(x),hor=Math.abs(c)<.01,re=t.a-2*(x-t.a),recoupe=!trav&&re>=t.u&&re<=t.v,
+    dit=s?'au-dessus':'en dessous';
+  const non=R`A n'est pas un point d'inflexion : près de A, $\mathcal{C}_f$ reste du même côté de sa tangente`,oui=R`A est un point d'inflexion : $\mathcal{C}_f$ traverse sa tangente en A`;
+  return { q:introC(t,`et sa tangente au point A d'abscisse $${x}$`)+svgConv(t,[{x,n:'A'}])+`<p>Quelle affirmation est vraie ?</p>`,
+    opts:trav?[{t:oui,ok:true},{t:non,why:R`Regarde de part et d'autre de A : à gauche, $\mathcal{C}_f$ est ${t.k>0?'en dessous':'au-dessus'} de la tangente ; à droite, elle est ${t.k>0?'au-dessus':'en dessous'}.`},
+        {t:hor?R`A n'est pas un point d'inflexion, car la tangente est parallèle à l'axe des abscisses`:R`A n'est pas un point d'inflexion, car $f'(${x})\neq0$`,why:R`La valeur de $f'(${x})$ ne dit rien sur l'inflexion : on regarde si la courbe traverse sa tangente.`},
+        {t:R`$f$ est convexe sur $${crochet(t.u,t.v)}$`,why:R`Une fonction convexe a sa courbe au-dessus de toutes ses tangentes. Ici, $\mathcal{C}_f$ passe d'un côté à l'autre de la tangente en A.`}]
+      :[{t:non,ok:true},{t:oui,why:R`Près de A, $\mathcal{C}_f$ est ${dit} de la tangente <b>des deux côtés</b> : elle la touche sans la traverser.`},
+        recoupe?{t:R`A est un point d'inflexion, car la tangente recoupe $\mathcal{C}_f$ en un autre point`,why:R`Que la tangente recoupe la courbe plus loin ne compte pas : on regarde ce qui se passe <b>en A</b>.`}:{t:R`A est un point d'inflexion, car toute tangente touche $\mathcal{C}_f$ en un seul point`,why:R`Il faut que la courbe <b>traverse</b> la tangente en A, pas seulement qu'elle la touche.`},
+        {t:R`$f''(${x})=0$`,why:R`Près de A, $\mathcal{C}_f$ est ${dit} de sa tangente : $f$ y est ${s?'convexe':'concave'}, et la convexité ne change pas en $${x}$.`}],
+    hint:R`Suis la courbe de gauche à droite en passant par A : change-t-elle de côté par rapport à la tangente ?`,
+    expl:trav?R`<p>À gauche de A, $\mathcal{C}_f$ est ${t.k>0?'en dessous':'au-dessus'} de la tangente ; à droite de A, elle est ${t.k>0?'au-dessus':'en dessous'}. $\mathcal{C}_f$ <b>traverse sa tangente</b> en A : A est un point d'inflexion.</p>${hor?R`<p>La tangente est parallèle à l'axe des abscisses, donc $f'(${x})=0$, mais $f$ n'a pas d'extremum en $${x}$.</p>`:''}`
+      :R`<p>Près de A, $\mathcal{C}_f$ est ${dit} de la tangente, à gauche comme à droite : elle ne la traverse pas en A. Donc A n'est pas un point d'inflexion.</p>${recoupe?R`<p><span class="att">Attention :</span> la tangente recoupe $\mathcal{C}_f$ plus loin, mais cela ne concerne pas le point A.</p>`:''}<p>Le point d'inflexion de $\mathcal{C}_f$ a pour abscisse $${t.a}$.</p>` };
+}
+/* trois tangentes : laquelle est traversée par la courbe ? */
+function gTroisT(){
+  let t,X; do{t=mkConv();X=[t.a-pick([1.5,2]),t.a,t.a+pick([1.5,2])]}while(t.v-t.u<6||X.some(x=>Math.abs(t.d(x))>3.2)||t.p===0&&Math.random()<.5);
+  const N=['A','B','C'],aucun=Math.random()<.2,P=aucun?[t.a-2.2,t.a-1.1,t.a+1.7]:X,n=shuffle(N),pts=P.map((x,i)=>({x,n:n[i],l:x===t.a?2.7:1.8})),i=aucun?-1:1;
+  const cote=x=>t.k*(x-t.a)>0?'au-dessus':'en dessous';
+  return { q:introC(t,`et ses tangentes aux points A, B et C`)+svgConv(t,pts)+R`<p>En lequel de ces points $\mathcal{C}_f$ traverse-t-elle sa tangente ?</p>`,
+    opts:[...pts.map((q,j)=>j===i?{t:`En ${q.n}`,ok:true}:{t:`En ${q.n}`,why:R`Près de ${q.n}, $\mathcal{C}_f$ est ${cote(q.x)} de la tangente des deux côtés.`}),
+      aucun?{t:`En aucun de ces trois points`,ok:true}:{t:`En aucun de ces trois points`,why:R`Regarde le point ${pts[1].n} : à gauche, $\mathcal{C}_f$ est ${t.k>0?'en dessous':'au-dessus'} de la tangente, et à droite elle est ${t.k>0?'au-dessus':'en dessous'}.`}],
+    hint:R`Pour chaque point, compare la position de la courbe par rapport à la tangente juste avant et juste après le point.`,
+    expl:pts.map((q,j)=>j===i?R`<p>En ${q.n}, $\mathcal{C}_f$ passe d'un côté à l'autre de la tangente : elle la <b>traverse</b>. ${q.n} est un point d'inflexion.</p>`:R`<p>Près de ${q.n}, $\mathcal{C}_f$ est ${cote(q.x)} de la tangente : elle ne la traverse pas.</p>`).join('') };
+}
+/* convexe, concave : intervalles */
+function gConvLire(){
+  const t=mkConv(),G=crochet(t.u,t.a),D=crochet(t.a,t.v),T=crochet(t.u,t.v),[cv,cc]=t.k>0?[D,G]:[G,D],dir=t.f(t.v)>t.f(t.u);
+  return { q:introC(t,`et sa tangente au point A d'abscisse $${t.a}$, qu'elle traverse en A`)+svgConv(t,[{x:t.a,n:'A'}])+`<p>Que peut-on lire sur la convexité de $f$ ?</p>`,
+    opts:[{t:R`$f$ est concave sur $${cc}$ et convexe sur $${cv}$`,ok:true},{t:R`$f$ est convexe sur $${cc}$ et concave sur $${cv}$`,why:R`Sur $${cv}$, $\mathcal{C}_f$ est au-dessus de ses tangentes : $f$ y est convexe.`},
+      {t:R`$f$ est convexe sur $${T}$`,why:R`$\mathcal{C}_f$ traverse sa tangente en A : la convexité change en $${t.a}$.`},{t:R`$f$ est concave sur $${T}$`,why:R`$\mathcal{C}_f$ traverse sa tangente en A : la convexité change en $${t.a}$.`}],
+    hint:R`$f$ est convexe là où $\mathcal{C}_f$ est au-dessus de ses tangentes, et concave là où elle est en dessous.`,
+    expl:R`<p>Sur $${cc}$, $\mathcal{C}_f$ est <b>en dessous</b> de ses tangentes : $f$ est concave.</p><p>Sur $${cv}$, $\mathcal{C}_f$ est <b>au-dessus</b> de ses tangentes : $f$ est convexe.</p><p>La convexité change en $${t.a}$ : A est un point d'inflexion, et c'est là que $\mathcal{C}_f$ traverse sa tangente.</p>` };
+}
+/* plusieurs tangentes, toutes du même côté de la courbe */
+function gToutesT(){
+  const w=Math.random()<.5,s=w?1:-1,h=pick([0.3,0.4,0.5]),l=h>.45?2:h>.35?3:3,e=pick([0,1,-1]),c0=rint(-1,1),u=c0-l,v=c0+l+(h<.35?1:0),y=w?rint(-3,-1):rint(2,4),
+    K={u,v,k:s,a:-99,f:x=>y+s*h*(x-c0)**2,d:x=>2*s*h*(x-c0)},m=(v-u)/4,pts=[u+m*.8,u+m*(2+.25*e),u+m*3.2].map((x,i)=>({x,n:'ABC'[i],l:2.4})),J=crochet(u,v),mot=w?'convexe':'concave',autre=w?'concave':'convexe';
+  return { q:introC(K,`et ses tangentes aux points A, B et C`)+svgConv(K,pts)+`<p>Que peut-on lire sur ce graphique ?</p>`,
+    opts:[{t:R`$f$ est ${mot} sur $${J}$ : $\mathcal{C}_f$ est ${w?'au-dessus':'en dessous'} de ses tangentes`,ok:true},{t:R`$f$ est ${autre} sur $${J}$ : $\mathcal{C}_f$ est ${w?'au-dessus':'en dessous'} de ses tangentes`,why:R`La position est bien lue, mais une courbe ${w?'au-dessus':'en dessous'} de ses tangentes est celle d'une fonction ${mot}.`},
+      {t:R`$f$ est ${autre} sur $${J}$ : $\mathcal{C}_f$ est ${w?'en dessous':'au-dessus'} de ses tangentes`,why:R`Relis la figure : en A, en B et en C, $\mathcal{C}_f$ est ${w?'au-dessus':'en dessous'} de la tangente.`},{t:R`B est un point d'inflexion de $\mathcal{C}_f$`,why:R`En B, $\mathcal{C}_f$ ne traverse pas sa tangente : elle reste ${w?'au-dessus':'en dessous'}.`}],
+    hint:R`En A, en B et en C, la courbe est-elle au-dessus ou en dessous de la tangente ?`,
+    expl:R`<p>$\mathcal{C}_f$ est ${w?'au-dessus':'en dessous'} de chacune de ses tangentes et n'en traverse aucune : $\boxed{f\text{ est ${mot} sur }${J}}$.</p>` };
+}
+/* au point d'inflexion : lire f'(a) et f''(a) */
+function gInfLire(){
+  const t=mkConv({p:pick([-2,-1,1,2])}),{a,b,p}=t,y=[b,-p,3].find(v=>v&&v!==p);
+  return { q:introC(t,`et sa tangente au point A$\\left(${a}\\,;${b}\\right)$, qu'elle traverse en A`)+svgConv(t,[{x:a,n:'A'}])+R`<p>Lire graphiquement $f'(${a})$ et $f''(${a})$.</p>`,
+    opts:[{t:R`$f'(${a})=${p}$ et $f''(${a})=0$`,ok:true},{t:R`$f'(${a})=0$ et $f''(${a})=${p}$`,why:R`C'est $f'(${a})$ qui est le coefficient directeur de la tangente. L'inflexion donne $f''(${a})=0$.`},
+      {t:R`$f'(${a})=${y}$ et $f''(${a})=0$`,why:y===b?R`$${b}$ est l'ordonnée de A, c'est-à-dire $f(${a})$. $f'(${a})$ est le coefficient directeur de la tangente.`:R`Relis le coefficient directeur de la tangente : quand $x$ augmente de $1$, de combien varie $y$ ?`},
+      {t:R`$f'(${a})=0$ et $f''(${a})=0$`,why:R`La tangente en A n'est pas parallèle à l'axe des abscisses : $f'(${a})\neq0$.`}],
+    hint:R`$f'(${a})$ est le coefficient directeur de la tangente en A. Que vaut $f''$ en un point d'inflexion ?`,
+    expl:R`<p>Quand $x$ augmente de $1$, l'ordonnée du point de la tangente ${p>0?'augmente':'diminue'} de $${Math.abs(p)}$ : son coefficient directeur est $${p}$, donc $f'(${a})=${p}$.</p><p>$\mathcal{C}_f$ traverse sa tangente en A : A est un point d'inflexion, donc $f''$ s'annule en changeant de signe en $${a}$, et $f''(${a})=0$.</p>` };
+}
+
 /* droites de l'espace */
 const ORT=[[[1,2,-1],[1,0,1]],[[1,-1,1],[1,2,1]],[[2,1,0],[1,-2,1]],[[1,1,-2],[1,1,1]],[[0,1,1],[2,1,-1]],[[3,1,1],[1,-2,-1]]],OBL=[[[1,2,-1],[1,1,1]],[[1,0,1],[1,1,0]],[[2,-1,1],[1,0,1]],[[1,1,2],[2,-1,1]],[[1,-2,1],[1,1,-1]]];
 function gDroites(type){ const T=type||pick(['perp','ortho','sec']); let u,v,A,B,s,P,e=[1,1,1];

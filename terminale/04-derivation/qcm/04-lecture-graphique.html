@@ -14,7 +14,7 @@
 <div class="wrap">
 <header>
 <h1>Lecture graphique</h1>
-<span class="sub">Terminale spécialité · dérivée, tangente et variations</span>
+<span class="sub">Terminale spécialité · dérivée, tangentes et convexité</span>
 </header>
 <div class="serie"><span id="serie"></span><button class="btn" data-new>Nouvelle série</button><span>Les questions changent à chaque série.</span></div>
 <nav class="nav" id="nav" aria-label="Questions"></nav>
@@ -24,7 +24,10 @@
 <script>
 QCM({chap:'(chapitre 4)',serie(){
 const t=mkTang(),h=Math.random()<1/3;
-return [['Lecture graphique',4,[['Une fonction et sa dérivée',gFFF],['Lire un nombre dérivé',()=>h?gTangH(t):gTangS(t)],['Équation d’une tangente',gTangEq],['Variations à partir de f′',gVarFp]]]];
+return [
+['Dérivée et tangente',4,[['Une fonction et sa dérivée',gFFF],['Lire un nombre dérivé',()=>h?gTangH(t):gTangS(t)],['Équation d’une tangente',gTangEq],['Variations à partir de f′',gVarFp]]],
+['Convexité et tangentes',6,[['La courbe traverse-t-elle sa tangente ?',()=>gTrav(true)],['Point d’inflexion ou non ?',()=>gTrav(false)],['Trois tangentes',gTroisT],['Convexe ou concave ?',gConvLire],['Position par rapport aux tangentes',gToutesT],['Lire f′(a) et f″(a)',gInfLire]]]
+];
 }});
 </script>
 </body>
