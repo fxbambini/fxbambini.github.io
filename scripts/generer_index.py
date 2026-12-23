@@ -701,7 +701,12 @@ MODELE = """<!DOCTYPE html>
          font:17px/1.45 var(--c-police); }}
   main {{ max-width:1060px; margin:0 auto; padding:.25rem 1.25rem 4rem; }}
   .bandeau {{ background:linear-gradient(100deg, var(--c-bandeau) 35%, var(--c-bandeau-clair)); color:#fff; }}
-  .bandeau > div {{ max-width:1060px; margin:0 auto; padding:2.4rem 1.25rem 0; }}
+  /* pavage de triangles, calé sur le bord droit et fondu vers le titre (dessin : style/entete.svg) */
+  .bandeau {{ position:relative; overflow:hidden; }}
+  .motif {{ position:absolute; right:0; top:0; width:760px; height:100%; object-fit:cover; object-position:right; pointer-events:none; }}
+  @media (max-width:900px) {{ .motif {{ width:62%; -webkit-mask:linear-gradient(90deg, transparent, #000 90%); mask:linear-gradient(90deg, transparent, #000 90%); }} }}
+  @media (max-width:560px) {{ .motif {{ width:50%; opacity:.75; }} }}
+  .bandeau > div {{ position:relative; max-width:1060px; margin:0 auto; padding:2.4rem 1.25rem 0; }}
   h1 {{ font-size:2.4rem; line-height:1.15; margin:0; }}
   .bandeau p {{ margin:.35rem 0 1.3rem; font-size:1.05rem; opacity:.85; }}
   .onglets, .rubriques {{ position:relative; display:flex; width:fit-content; }}
@@ -973,7 +978,7 @@ MODELE = """<!DOCTYPE html>
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-<header class="bandeau"><div>
+<header class="bandeau"><img class="motif" src="style/entete.svg" alt=""><div>
   <h1>Mathématiques</h1>
   <p>Au lycée et au collège</p>
   <nav class="onglets" aria-label="Niveau">{niveaux}</nav>
