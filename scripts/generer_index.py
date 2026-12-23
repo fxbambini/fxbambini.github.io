@@ -420,7 +420,7 @@ def grand_oral(dossier):
         f'<a href="{html.escape(x["url"])}" rel="noreferrer"><b>{e(x["nom"])}</b><small>{e(x["info"])}</small></a>' for x in conf["ressources"]) + "</div>"
     pistes = (f'<div class="parties"><div class="bloc"><h4>Une bonne question</h4>{puces(conf["bonne"])}</div>'
               f'<div class="bloc"><h4>Les pièges</h4>{puces(conf["pieges"])}</div></div>{themes}'
-              + partie("Sujets à éviter", paires(conf["eviter"])) + partie("Où chercher des idées", ressources))
+              + partie("Où chercher des idées", ressources))
 
     travaux = f'<p class="travaux">{e(conf["travaux"])}</p>' if conf.get("travaux") else ""
     return (travaux + tete + '<div class="rubs">' + rubrique("Déroulement de l’épreuve", deroulement)
