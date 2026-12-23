@@ -186,7 +186,7 @@ def encarts(racine, conf):
             boutons += bouton(html.escape(b["nom"]),
                               [(b["nom"], urllib.parse.quote(f.as_posix()))] if f.exists() else [])
         blocs.append(f'      <details class="encart rub"><summary><h3>{html.escape(e["titre"])}</h3></summary>'
-                     f'<div class="bs">{boutons}</div></details>')
+                     f'<div class="bs">{boutons or "Contenu à venir"}</div></details>')
     return '    <div class="encarts">\n' + "\n".join(blocs) + "\n    </div>\n" if blocs else ""
 
 

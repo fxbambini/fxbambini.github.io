@@ -1,6 +1,29 @@
 {
   "titre": "Troisième",
   "annee": "2026-2027",
+  "encarts": [
+    {
+      "titre": "Rappels de géométrie",
+      "boutons": [
+        {
+          "nom": "Triangles",
+          "fichier": "rappels/01-triangles.pdf"
+        },
+        {
+          "nom": "Droites parallèles",
+          "fichier": "rappels/02-droites-paralleles.pdf"
+        },
+        {
+          "nom": "Quadrilatères particuliers",
+          "fichier": "rappels/03-quadrilateres-particuliers.pdf"
+        }
+      ]
+    },
+    {
+      "titre": "Algorithmie avec Scratch",
+      "boutons": []
+    }
+  ],
   "chapitres": [
     {
       "dossier": "01-arithmetique",
