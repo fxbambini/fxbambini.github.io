@@ -356,14 +356,6 @@
      ]
     },
     {
-     "question": "Comment Enigma a-t-elle été vaincue ?",
-     "avis": "",
-     "texte": "Dénombrement des réglages. Le récit prend vite toute la place.",
-     "liens": [
-      [ "La machine Enigma", "https://images.math.cnrs.fr/freeze/La-machine-Enigma.html" ]
-     ]
-    },
-    {
      "question": "Comment compter des animaux qu’on ne voit pas tous ?",
      "avis": "",
      "texte": "Capture et recapture, échantillonnage.",
@@ -379,7 +371,7 @@
   [ "Mythes ou numérologie", "Nombre d’or en architecture, pyramides." ],
   [ "Trop vastes ou hors programme", "IA, réseaux de neurones et algorithmes de recommandation, cryptomonnaies, loi normale, géométrie projective." ],
   [ "Trop court", "Acheter ou louer, prêts immobiliers." ],
-  [ "Trop peu de mathématiques", "Technologies de guerre, Rubik’s Cube, trajectoires en sport automobile, transformation au rugby (c’est un exercice)." ]
+  [ "Trop peu de mathématiques", "Technologies de guerre, machine Enigma, Rubik’s Cube, trajectoires en sport automobile, transformation au rugby (c’est un exercice)." ]
  ],
  "ressources": [
   { "nom": "Voyages au pays des maths", "info": "Série animée d’Arte", "url": "https://www.youtube.com/playlist?list=PLCwXWOyIR22veT31gK5JwmqxuVc0Uoy8a" }
