@@ -269,10 +269,12 @@ def evaluations(niveau, racine, ident):
 
     conf = json.loads(f.read_text(encoding="utf-8"))
     groupes = conf.get("groupes", {})  # sans groupes : une seule date et un seul sujet par ligne
-    entete = "".join(f"<b>{e(g)}</b>" for g in groupes)
-    legende = "".join(f"<span><b>{e(g)}</b> : {e(t)}</span>" for g, t in groupes.items())
+    noms = "".join(f"<b>{e(g)}</b>" for g in groupes)
+    # le premier tableau précise à qui correspond chaque groupe
+    legende = "".join(f"<b>{e(g)}<small>{e(t)}</small></b>" for g, t in groupes.items())
     tableaux = []
-    for t in conf["tableaux"]:
+    for i, t in enumerate(conf["tableaux"]):
+        entete = noms if i else legende
         lignes = []
         for v in t["lignes"]:  # une ligne par évaluation, une colonne par groupe
             commun = v.get("commun")  # même sujet, même jour : une seule cellule sur toute la largeur
@@ -288,7 +290,7 @@ def evaluations(niveau, racine, ident):
         tableaux.append(f'    <div class="tableau{" communs" if t.get("fond") else ""}{"" if groupes else " seul"}">'
                         f'<div class="entete"><h3>{exposants(t["titre"])}{fin}</h3>{entete}</div>\n      <ul>\n'
                         + "\n".join(lignes) + "\n      </ul></div>")
-    return debut + (f'    <p class="groupes">{legende}</p>\n' if groupes else "") + "\n".join(tableaux) + "\n  </section>"
+    return debut + "\n".join(tableaux) + "\n  </section>"
 
 
 def sujets_examen(racine, conf):
@@ -791,14 +793,13 @@ MODELE = """<!DOCTYPE html>
   p.encart {{ margin:0 0 .75rem; }}
   .bs.sujets {{ gap:.5rem 1.5rem; }}
   .paire {{ display:flex; gap:.5rem; }}
-  /* évaluations : l'encadré des groupes, puis des tableaux (une ligne par évaluation, une colonne par groupe) */
-  .groupes {{ display:flex; flex-wrap:wrap; gap:.3rem 2.5rem; margin:0 0 1.1rem; padding:.85rem 1.5rem; border:1px solid var(--accent); border-radius:12px; }}
+  /* évaluations : des tableaux (une ligne par évaluation, une colonne par groupe) */
   .tableau {{ padding:1.4rem 1.5rem .5rem; border-radius:12px; background:var(--carte); border:1px solid var(--bord); }}
   .tableau.communs {{ margin-bottom:1.1rem; background:var(--c-encart); border-color:transparent; }}
   .tableau h3 {{ margin:0; font-size:1.25rem; }}
   .tableau ul {{ list-style:none; margin:.9rem 0 0; padding:0; }}
   .entete, .tableau li {{ display:grid; grid-template-columns:1fr 16rem 16rem; column-gap:1.75rem; align-items:center; }}
-  .entete {{ align-items:baseline; }}
+  .entete {{ align-items:baseline; }} .entete b small {{ display:block; margin-top:.1rem; font-size:.85rem; font-weight:400; line-height:1.3; color:var(--doux); }}
   .tableau li {{ padding:1.15rem 0; border-top:1px solid var(--c-trait); }}
   .int {{ display:grid; grid-template-columns:8.4rem 1fr; column-gap:.75rem; align-items:center; }}
   .tableau h4 {{ margin:0; font-size:1.05rem; font-weight:600; line-height:1.35; }}
@@ -818,8 +819,8 @@ MODELE = """<!DOCTYPE html>
   .cel.une {{ grid-column:2 / -1; }} .meme {{ flex:1; text-align:center; font-size:.94rem; color:var(--c-doux); }}
   .seul .entete, .seul li {{ grid-template-columns:1fr 17rem; }}
   @media (max-width:900px) {{
-    .groupes, .tableau {{ padding-inline:1.1rem; }}
-    .entete {{ grid-template-columns:1fr; }} .entete b {{ display:none; }}
+    .tableau {{ padding-inline:1.1rem; }}
+    .entete {{ grid-template-columns:1fr; }} .entete b {{ display:none; }} .entete b:has(small) {{ display:block; margin-top:.35rem; font-size:.95rem; }} .entete b small {{ display:inline; margin:0 0 0 .5rem; }}
     .tableau li {{ grid-template-columns:1fr; row-gap:.7rem; padding:1rem 0; }}
     .cel {{ display:grid; grid-template-columns:4.8rem 1fr auto; }}
     .gr {{ display:block; font-size:.95rem; }}
