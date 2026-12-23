@@ -13,7 +13,7 @@
 <style>
 .tableau{justify-content:center}
 .inner{position:relative;max-width:100%;padding:10px 4px 30px}
-.lines{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:.4em;row-gap:.8em;align-items:baseline;font-family:"STIX Two Text",Georgia,serif;font-size:clamp(17px,4.1vw,42px);white-space:nowrap;line-height:1.35}
+.lines{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:.4em;row-gap:.8em;align-items:baseline;font-family:"STIX Two Text",Georgia,serif;font-size:clamp(17px,3vw,40px);white-space:nowrap;line-height:1.35}
 .lines i{font-size:1em}
 .l2{margin-top:1.3em}
 svg.arrows{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
@@ -27,10 +27,19 @@ svg.arrows{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
 .fondu{animation:fondu .5s ease both}@keyframes fondu{from{opacity:0}}
 .final{display:inline-block;box-shadow:0 0 0 2.5px var(--c-juste);border-radius:.2em;padding:.02em .3em;background:var(--c-juste-fond)}
 @media(max-width:860px){.lines{font-size:min(4.6vw,34px)}}
+[data-geo] main.stage{grid-template-columns:minmax(0,1fr) minmax(290px,25vw);max-width:none}
+.steps{display:none!important}[data-geo] .top .steps + .fs{margin-left:auto}
+.liste{display:flex;flex-direction:column;gap:4px}
+.liste button{font:400 clamp(15px,1.35vw,19px)/1.3 var(--c-police);text-align:left;color:var(--ink);background:none;border:1.5px solid transparent;border-radius:8px;padding:6px 10px;cursor:pointer}
+.liste button:hover{border-color:var(--c-accent)}
+.liste button[aria-current]{background:var(--c-accent);color:var(--c-carte)}
+@media(max-width:860px){[data-geo] main.stage{grid-template-columns:minmax(0,1fr)}.stage .tableau{min-height:330px}.liste button{font-size:17px}}
 </style>
 </head>
 <body>
-<main class="tableau"><div class="inner" id="inner"><div class="lines" id="lines" aria-live="polite"></div><svg class="arrows" id="arrows" aria-hidden="true"></svg></div></main>
+<main class="stage"><div class="tableau"><div class="inner" id="inner"><div class="lines" id="lines" aria-live="polite"></div><svg class="arrows" id="arrows" aria-hidden="true"></svg></div></div>
+  <aside class="panel"><h2>Expressions à factoriser</h2><div class="liste" id="liste"></div></aside>
+</main>
 <script src="../../../style/etapes.js"></script>
 <script>
 {
@@ -62,6 +71,7 @@ function devant(x) {
 const E = Etapes({
   n: EX.length, pas: i => 4 + EX[i].red.length, suite: 'Suivante →',
   dessine(i, s, avant) {
+    $$('#liste button').forEach((b, k) => k === i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
     const x = EX[i], R = [[fm(x.e), 0]];
     if (s >= 1) R.push([produits(x, s), 1]);
     if (s >= 3) R.push([devant(x), 3]);
@@ -82,6 +92,7 @@ function fleches(s, anim) {
   };
   anime(anim ? .9 : 0, trait);
 }
+EX.forEach((x, i) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = fm(x.e); b.onclick = () => { E.va(i); if (innerWidth <= 860) scrollTo({ top: 0, behavior: calme ? 'auto' : 'smooth' }); }; $('#liste').append(b); });
 addEventListener('resize', () => fleches(E.ou()[1]));
 if (document.fonts) document.fonts.ready.then(() => fleches(E.ou()[1]));
 E.va(0);
