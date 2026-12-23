@@ -283,7 +283,7 @@ def evaluations(niveau, racine, ident):
                 f'<div class="bs">{boutons(x["fichier"], f'{v["titre"]} {g}'.strip())}</div></div>'
                 for g, x in v.get("groupes", {"": v}).items()))
             themes = f'<p class="th">{e(v["themes"])}</p>' if v.get("themes") else ""
-            lignes.append(f'        <li{" class=" + chr(34) + "fort" + chr(34) if v.get("fort") else ""}><div class="int"><h4>{e(v["titre"])}</h4>{themes}</div>{cellules}</li>')
+            lignes.append(f'        <li><div class="int"><h4>{e(v["titre"])}</h4>{themes}</div>{cellules}</li>')
         fin = f'<small>{e(t["fin"])}</small>' if t.get("fin") else ""
         tableaux.append(f'    <div class="tableau{" communs" if t.get("fond") else ""}{"" if groupes else " seul"}">'
                         f'<div class="entete"><h3>{exposants(t["titre"])}{fin}</h3>{entete}</div>\n      <ul>\n'
@@ -811,15 +811,11 @@ MODELE = """<!DOCTYPE html>
   .communs .cel .b:not(.vide):not(:hover):not(:focus-visible) {{ background:var(--carte); border-color:transparent; }}
   .communs .vide, .communs .vide:hover {{ border-color:var(--doux); opacity:.6; }}
   .gr {{ display:none; }}
-  /* par trimestre ; DST et bacs blancs sur fond teinté, sujet commun fusionné sur les deux colonnes */
+  /* par trimestre ; sujet commun fusionné sur les deux colonnes */
   .tableau + .tableau {{ margin-top:1.1rem; }}
   .tableau h3 small {{ margin-left:.7rem; font-size:.93rem; font-weight:400; color:var(--doux); }} .tableau h3 sup {{ font-size:.62em; line-height:0; }}
-  .tableau li.fort {{ margin-inline:-.9rem; padding-inline:.9rem; border-top-color:transparent; border-radius:10px; background:var(--c-encart); }}
-  .tableau li.fort + li {{ border-top-color:transparent; }} .tableau li:last-child {{ margin-bottom:.6rem; }}
-  .fort :is(.quand, .th) {{ color:inherit; opacity:.85; }}
-  .fort .cel .b:not(.vide):not(:hover):not(:focus-visible) {{ background:var(--carte); border-color:transparent; }}
-  .fort .vide, .fort .vide:hover {{ border-color:var(--doux); opacity:.6; }}
-  .cel.une {{ grid-column:2 / -1; }} .meme {{ flex:1; text-align:center; font-size:.94rem; opacity:.85; }}
+  .tableau li:last-child {{ margin-bottom:.6rem; }}
+  .cel.une {{ grid-column:2 / -1; }} .meme {{ flex:1; text-align:center; font-size:.94rem; color:var(--c-doux); }}
   .seul .entete, .seul li {{ grid-template-columns:1fr 17rem; }}
   @media (max-width:900px) {{
     .groupes, .tableau {{ padding-inline:1.1rem; }}
@@ -827,7 +823,7 @@ MODELE = """<!DOCTYPE html>
     .tableau li {{ grid-template-columns:1fr; row-gap:.7rem; padding:1rem 0; }}
     .cel {{ display:grid; grid-template-columns:4.8rem 1fr auto; }}
     .gr {{ display:block; font-size:.95rem; }}
-    .cel.une {{ grid-column:1; grid-template-columns:auto 1fr auto; }} .meme {{ text-align:left; }} .tableau li.fort {{ margin-inline:-.6rem; padding-inline:.6rem; }}
+    .cel.une {{ grid-column:1; grid-template-columns:auto 1fr auto; }} .meme {{ text-align:left; }}
     .seul .entete, .seul li {{ grid-template-columns:1fr; }} .seul .cel {{ grid-template-columns:1fr auto; }}
   }}
   @media (max-width:480px) {{ .int {{ display:block; }} .cel {{ grid-template-columns:1fr auto; gap:0 .6rem; line-height:1.3; }} .cel .bs {{ grid-area:1/2/3/3; }} .seul .cel .bs {{ grid-row:1; }} .cel.une {{ grid-template-columns:1fr auto; }} }}

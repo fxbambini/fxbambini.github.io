@@ -53,7 +53,6 @@
         {
           "titre": "DST 1",
           "themes": "Suites, Python",
-          "fort": true,
           "commun": {
             "date": "6 novembre",
             "fichier": "communs/dst-1"
@@ -104,8 +103,7 @@
               "date": "14 janvier",
               "fichier": "maths4/bac-blanc-1"
             }
-          },
-          "fort": true
+          }
         },
         {
           "titre": "Interrogation 6",
@@ -143,7 +141,6 @@
       "lignes": [
         {
           "titre": "Bac blanc 2",
-          "fort": true,
           "groupes": {
             "MATHS2": {
               "date": "26 mars",
