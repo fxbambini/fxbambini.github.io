@@ -58,7 +58,8 @@
      "avis": "",
      "texte": "Méthode de Héron : une suite récurrente, sa convergence, et une comparaison avec la dichotomie.",
      "liens": [
-      [ "Calcul de racines, D. Perrin (PDF)", "https://www.imo.universite-paris-saclay.fr/~perrin/CAPES/analyse/Suites/calcul-de-racine%282%29.pdf" ]
+      [ "Calcul de racines, D. Perrin (PDF)", "https://www.imo.universite-paris-saclay.fr/~perrin/CAPES/analyse/Suites/calcul-de-racine%282%29.pdf" ],
+      [ "Méthode de Héron, S. Clément, IREM d’Aix-Marseille (PDF)", "grand-oral/racine-carree-methode-de-heron.pdf" ]
      ]
     },
     {
@@ -137,6 +138,14 @@
      ]
     },
     {
+     "question": "Comment voir qu’une épidémie ralentit ?",
+     "avis": "",
+     "texte": "Si le nombre de cas est de la forme Ce^(kt), son logarithme est ln C + kt : on obtient une droite. Quand la courbe passe sous cette droite, l’épidémie ralentit. Le temps de doublement est (ln 2)/k.",
+     "liens": [
+      [ "Aplatir les exponentielles, É. Ghys (PDF)", "https://perso.ens-lyon.fr/ghys/chroniques/mars2020.pdf" ]
+     ]
+    },
+    {
      "question": "Une population peut-elle croître indéfiniment ?",
      "avis": "",
      "texte": "Modèle de Malthus, puis de Verhulst : deux équations différentielles.",
@@ -149,11 +158,25 @@
      "liens": []
     },
     {
+     "question": "Pourquoi s’assurer, alors qu’on y perd en moyenne ?",
+     "avis": "",
+     "texte": "Pour l’assuré, l’espérance du gain est négative. Mais si l’on mesure la satisfaction avec la fonction ln, qui est concave, une petite perte certaine peut être préférable au risque d’une grosse perte.",
+     "liens": [
+      [ "L’idée de Bernoulli", "https://accromath.uqam.ca/2022/02/le-paradoxe-de-saint-petersbourg/" ]
+     ]
+    },
+    {
      "question": "Un parachutiste accélère-t-il jusqu’au sol ?",
      "avis": "",
      "texte": "Chute avec frottements : y′ = ay + b et vitesse limite.",
+     "liens": []
+    },
+    {
+     "question": "Pourquoi les fusées ont-elles plusieurs étages ?",
+     "avis": "",
+     "texte": "La vitesse gagnée est proportionnelle au logarithme du quotient des masses avant et après la poussée. Embarquer deux fois plus de carburant ne donne pas deux fois plus de vitesse, d’où l’intérêt d’abandonner les réservoirs vides.",
      "liens": [
-      [ "La chute des corps", "https://accromath.uqam.ca/2016/10/la-chute-des-corps/" ]
+      [ "L’équation de Tsiolkovski", "https://fr.wikipedia.org/wiki/%C3%89quation_de_Tsiolkovski" ]
      ]
     },
     {
@@ -240,6 +263,15 @@
      "avis": "",
      "texte": "Droites et plans de l’espace : l’image d’un point est l’intersection d’une droite et d’un plan.",
      "liens": []
+    },
+    {
+     "question": "Comment un ordinateur dessine-t-il une lettre bien lisse ?",
+     "avis": "",
+     "texte": "Les courbes de Bézier : quelques points, des vecteurs et des polynômes. La dérivée donne les tangentes, qui permettent de raccorder deux courbes sans angle.",
+     "liens": [
+      [ "Bézier et les polices de caractères (PDF)", "https://sancy.iut.uca.fr/~iso/docs/bezier/FicheScientifiqueBezier.pdf" ],
+      [ "Maths et modélisation 3D, pages 770 à 775 (PDF)", "https://bibnum.publimath.fr/AAA/AAA09094.pdf" ]
+     ]
     },
     {
      "question": "Comment mesurer la Terre avec un bâton ?",
@@ -348,7 +380,9 @@
      "question": "Comment compter des animaux qu’on ne voit pas tous ?",
      "avis": "À creuser",
      "texte": "Capture et recapture, échantillonnage.",
-     "liens": []
+     "liens": [
+      [ "Comment compter les cerfs ? (PDF)", "https://accromath.uqam.ca/wp-content/uploads/2013/04/cerfs.pdf" ]
+     ]
     }
    ]
   }

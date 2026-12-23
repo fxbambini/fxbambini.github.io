@@ -368,6 +368,8 @@ def grand_oral(dossier):
     if not source.exists():
         return ""
     conf = json.loads(source.read_text(encoding="utf-8"))
+    shutil.copytree(dossier, Path("_site") / dossier, dirs_exist_ok=True,
+                    ignore=shutil.ignore_patterns("*.json", ".*"))
 
     def e(texte):  # 2^(1/12) devient un exposant
         return re.sub(r"\^\(([^()]*)\)|\^(\w)", lambda m: f"<sup>{m[1] or m[2]}</sup>", html.escape(texte))
