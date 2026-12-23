@@ -618,7 +618,7 @@ def versionner_style(sortie):
     son adresse change aussi et le navigateur ne peut pas garder l'ancienne version."""
     versions = {f.name: hashlib.sha256(f.read_bytes()).hexdigest()[:8]
                 for f in (sortie / "style").iterdir() if f.is_file()}
-    motif = re.compile(r'((?:href|src)="[^":]*style/)([\w.-]+)(")')
+    motif = re.compile(r'((?:href|src|srcset)="[^":]*style/)([\w.-]+)(")')
 
     def lien(m):
         v = versions.get(m[2])
@@ -740,11 +740,11 @@ MODELE = """<!DOCTYPE html>
   body {{ margin:0; background:var(--fond); color:var(--texte);
          font:17px/1.45 var(--c-police); }}
   main {{ max-width:1060px; margin:0 auto; padding:.25rem 1.25rem 4rem; }}
-  .bandeau {{ background:linear-gradient(100deg, var(--c-bandeau) 35%, var(--c-bandeau-clair)); color:#fff; }}
-  /* signature f(x) = b, dans l'écriture du titre, au bord droit de la colonne (dessin : style/entete.svg) */
+  .bandeau {{ background:linear-gradient(100deg, var(--c-bandeau) 30%, #2f4fa8); color:#fff; }}
+  /* motif f(x) = b, dans l'écriture du titre, fondu vers la gauche et derrière les onglets (dessins : style/entete.svg et entete-petit.svg) */
   .bandeau {{ position:relative; overflow:hidden; }}
-  .motif {{ position:absolute; top:.45rem; right:max(1.25rem, calc((100% - 1060px) / 2 + 1.25rem)); height:4.6rem; width:auto; opacity:.42; pointer-events:none; }}
-  @media (max-width:560px) {{ .motif {{ top:4.7rem; height:2.5rem; opacity:.5; }} }}
+  .motif {{ position:absolute; right:0; top:0; height:100%; width:auto; pointer-events:none;
+           -webkit-mask:linear-gradient(#000 62%, rgb(0 0 0/.25) 82%); mask:linear-gradient(#000 62%, rgb(0 0 0/.25) 82%); }}
   .bandeau > div {{ position:relative; max-width:1060px; margin:0 auto; padding:.9rem 1.25rem 0; }}
   /* titre en écriture cursive de l'école française (police libre, fournie avec le site) */
   @font-face {{ font-family:"Playwrite FR"; src:url(style/playwrite-fr-trad.woff2) format("woff2"); font-display:swap; }}
@@ -996,7 +996,7 @@ MODELE = """<!DOCTYPE html>
   .cor a {{ color:var(--accent); min-width:2.4rem; padding:.3rem .6rem; text-align:center; text-decoration:none; font-size:.92rem;
            border:1px solid var(--bord); border-radius:8px; font-variant-numeric:tabular-nums; }}
   .cor a:hover, .cor a:focus-visible {{ border-color:var(--accent); }}
-  footer {{ margin-top:3rem; text-align:center; color:var(--doux); font-size:.8rem; }} footer p {{ margin:.2rem 0; }} footer p:first-child {{ margin-bottom:.8rem; }} .sig {{ margin-right:.25em; font-family:"Playwrite FR", cursive; font-size:1.1em; }}
+  footer {{ margin-top:3rem; text-align:center; color:var(--doux); font-size:.8rem; }} footer p {{ margin:.2rem 0; }} footer p:first-child {{ margin-bottom:.8rem; }} .sig {{ display:inline-block; width:4.1em; height:2.35em; margin:0 .2em -.95em 0; background:currentColor; -webkit-mask:url(style/signature.svg) center/contain no-repeat; mask:url(style/signature.svg) center/contain no-repeat; }}
   /* Grand Oral */
   .travaux {{ margin:0 0 1rem; padding:.7rem 1.1rem; border-left:4px solid light-dark(#d98a00, #f0b84a); border-radius:0 8px 8px 0; background:light-dark(#fff6e0, #33290f); font-weight:600; }}
   .frise .temps {{ grid-template-columns:repeat(3, 1fr); gap:.75rem; margin-bottom:1rem; }}
@@ -1026,14 +1026,14 @@ MODELE = """<!DOCTYPE html>
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-<header class="bandeau"><img class="motif" src="style/entete.svg" alt=""><div>
+<header class="bandeau"><picture><source media="(max-width:560px)" srcset="style/entete-petit.svg"><img class="motif" src="style/entete.svg" alt=""></picture><div>
   <h1>Mathématiques</h1>
   <nav class="onglets" aria-label="Niveau">{niveaux}</nav>
   {rubriques}
 </div></header>
 <main>
 {sections}
-  <footer><p><span class="sig">f(x) = b</span> · {annee} · développé avec Claude</p><p>Cours, exercices et animations : toute réutilisation sans autorisation ou à des fins commerciales est interdite.</p><p>Mis à jour le {maj}</p></footer>
+  <footer><p><span class="sig" role="img" aria-label="f(x) = b"></span> · {annee} · développé avec Claude</p><p>Cours, exercices et animations : toute réutilisation sans autorisation ou à des fins commerciales est interdite.</p><p>Mis à jour le {maj}</p></footer>
 </main>
 <script>
   /* Un niveau, puis une rubrique de ce niveau. L'adresse …/#bac-2027 ouvre directement la bonne page ;
