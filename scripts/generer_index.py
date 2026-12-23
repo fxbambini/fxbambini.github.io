@@ -710,7 +710,6 @@ MODELE = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<link rel="preload" href="style/playwrite-fr-trad.woff2" as="font" type="font/woff2" crossorigin>
 <title>{titre}</title>
 <link rel="stylesheet" href="style/commun.css">
 <style>
