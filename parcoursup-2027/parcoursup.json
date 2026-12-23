@@ -206,7 +206,7 @@
    "nom": "Charlemagne", "lieu": "Paris 4e", "filieres": [ "MPSI", "PCSI" ], "jpo": [
     { "date": "2027-01-23", "heure": "matin" }
    ], "selectivite": {
-    "MPSI": [ "Très sélectif", 18, 86 ],
+    "MPSI": [ "Ultra sélectif", 18, 86 ],
     "PCSI": [ "Très sélectif", 27, 79 ]
    }
   },
@@ -286,8 +286,8 @@
    ], "jpo": [
     { "date": "2027-01-23" }
    ], "selectivite": {
-    "MPSI": [ "Très sélectif", 14, 95 ],
-    "PCSI": [ "Très sélectif", 18, 93 ],
+    "MPSI": [ "Ultra sélectif", 14, 95 ],
+    "PCSI": [ "Ultra sélectif", 18, 93 ],
     "ECG": [ "Très sélectif", 18, 88 ],
     "B/L": [ "Sélectif", 24, 69 ]
    }
@@ -404,7 +404,7 @@
    "nom": "Buffon", "lieu": "Paris 15e", "filieres": [ "MPSI", "PCSI" ], "jpo": [
     { "date": "2027-01-30" }
    ], "selectivite": {
-    "MPSI": [ "Sélectif", 18, 72 ],
+    "MPSI": [ "Très sélectif", 18, 72 ],
     "PCSI": [ "Sélectif", 24, 69 ]
    }
   },
@@ -446,7 +446,7 @@
    ], "selectivite": {
     "PCSI": [ "Sélectif", 29, 68 ],
     "BCPST": [ "Moins sélectif", 41, 29 ],
-    "PTSI": [ "Très sélectif", 13, 91 ]
+    "PTSI": [ "Ultra sélectif", 13, 91 ]
    }
   },
   {
@@ -460,7 +460,7 @@
    "nom": "Saint-Louis-de-Gonzague (privé)", "lieu": "Paris 16e", "filieres": [
     [ "ECG", "approfondies et appliquées; ESH" ]
    ], "selectivite": {
-    "ECG": [ "Très sélectif", 12, 84 ]
+    "ECG": [ "Ultra sélectif", 12, 84 ]
    }
   },
   {
@@ -519,8 +519,8 @@
     { "date": "2027-01-23" }
    ], "selectivite": {
     "MPSI": [ "Ultra sélectif", 10, 92 ],
-    "MP2I": [ "Très sélectif", 11, 92 ],
-    "PCSI": [ "Très sélectif", 16, 90 ],
+    "MP2I": [ "Ultra sélectif", 11, 92 ],
+    "PCSI": [ "Ultra sélectif", 16, 90 ],
     "BCPST": [ "Sélectif", 41, 53 ],
     "ECG": [ "Très sélectif", 19, 75 ]
    }
@@ -530,7 +530,7 @@
     { "date": "2027-02-03" },
     { "date": "2027-02-27" }
    ], "selectivite": {
-    "MPSI": [ "Sélectif", 24, 74 ],
+    "MPSI": [ "Très sélectif", 24, 74 ],
     "PCSI": [ "Très sélectif", 25, 81 ]
    }
   },
@@ -553,7 +553,7 @@
    "nom": "Daniélou (privé)", "lieu": "Rueil-Malmaison (92)", "filieres": [
     [ "ECG", "appliquées; ESH" ]
    ], "selectivite": {
-    "ECG": [ "Très sélectif", 11, 88 ]
+    "ECG": [ "Ultra sélectif", 11, 88 ]
    }
   },
   {
@@ -598,7 +598,7 @@
     { "date": "2027-01-23" },
     { "date": "2027-01-27" }
    ], "selectivite": {
-    "PTSI": [ "Sélectif", 21, 71 ]
+    "PTSI": [ "Très sélectif", 21, 71 ]
    }
   },
   {
