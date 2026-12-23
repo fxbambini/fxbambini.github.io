@@ -768,7 +768,7 @@ MODELE = """<!DOCTYPE html>
   /* fond de l'onglet actif : une seule pièce, qui glisse d'un onglet à l'autre */
   .glisse {{ position:absolute; left:0; background:#fff; border-radius:7px; transition:transform .32s cubic-bezier(.3,.8,.3,1), width .32s cubic-bezier(.3,.8,.3,1); }}
   .onglets .glisse {{ top:.2rem; bottom:.2rem; border-radius:999px; box-shadow:0 1px 2px rgba(0,0,0,.18), 0 3px 8px rgba(0,0,0,.2); }}
-  .rubriques .glisse {{ top:0; bottom:0; background:var(--fond); border-radius:10px 10px 0 0;box-shadow:0 -1px 6px rgb(5 12 45/.45), 0 0 2px rgb(5 12 45/.3), inset 0 1px 0 light-dark(#fff, rgb(255 255 255/.28)); }}
+  .rubriques .glisse {{ top:0; bottom:0; background:var(--fond); border-radius:10px 10px 0 0;box-shadow:inset 0 1px 0 light-dark(#fff, rgb(255 255 255/.28)); }}
   /* ombre légère au bas du bandeau : la page passe devant */
   .bandeau {{ box-shadow:inset 0 -9px 10px -8px rgb(5 12 45/.6); }}
   .fixe .glisse {{ transition:none; }}
@@ -965,9 +965,6 @@ MODELE = """<!DOCTYPE html>
   .defile {{ position:relative; }}
   .nombreux {{ max-width:100%; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none; }}
   .nombreux::-webkit-scrollbar {{ display:none; }}
-  /* place pour l'ombre de l'onglet ouvert, que le défilement couperait net */
-  @media (min-width:881px) {{ .nombreux {{ overflow:visible; }} }}
-  @media (max-width:880px) {{ .rubriques.nombreux {{ width:auto; max-width:none; margin:calc(.8rem - 12px) 0 0 -12px; padding:12px 0 0 12px; }} .rubriques.nombreux .glisse {{ top:12px; }} }}
   .nombreux.apres {{ -webkit-mask:linear-gradient(to left, transparent 2.4rem, #000 4.6rem); mask:linear-gradient(to left, transparent 2.4rem, #000 4.6rem); }}
   .nombreux.avant {{ -webkit-mask:linear-gradient(to right, transparent 2.4rem, #000 4.6rem); mask:linear-gradient(to right, transparent 2.4rem, #000 4.6rem); }}
   .nombreux.avant.apres {{ -webkit-mask:linear-gradient(to right, transparent 2.4rem, #000 4.6rem calc(100% - 4.6rem), transparent calc(100% - 2.4rem));
