@@ -375,7 +375,8 @@ def grand_oral(dossier):
         return "<ul>" + "".join(f"<li>{e(x)}</li>" for x in points) + "</ul>"
 
     def paires(liste):
-        return "<dl>" + "".join(f"<dt>{e(a)}</dt><dd>{e(b)}</dd>" for a, b in liste) + "</dl>"
+        return "<dl>" + "".join(f"<dt>{e(a)}</dt><dd>" + "".join(f'<strong class="rouge">{e(x)}</strong> ' for x in rouge) + f"{e(b)}</dd>"
+                                 for a, b, *rouge in liste) + "</dl>"  # un 3e texte s'affiche en rouge, en premier
 
     bouton = ' class="b"'
     temps = "".join(f"<li><b>{e(a)}</b><h4>{e(b)}</h4><p>{e(c)}</p></li>" for a, b, c in conf["temps"])
@@ -954,6 +955,7 @@ MODELE = """<!DOCTYPE html>
   .grille tbody th {{ width:12rem; padding-left:0; }} .grille thead th:first-child {{ padding-left:0; }} .grille .plus {{ color:var(--c-juste); }} .grille .moins {{ color:var(--c-faux); }}
   .alerte {{ margin:.75rem 0; padding:1rem 1.25rem; border:2px solid var(--c-faux); border-radius:10px; background:var(--c-faux-fond); }}
   .alerte h4 {{ margin:0 0 .3rem; font-size:1.15rem; color:var(--c-faux); }} .alerte p {{ margin:.35rem 0 0; }}
+  .rouge {{ color:var(--c-faux); }}
   .dedans p.alerte {{ margin:0 0 1rem; padding:.6rem 1rem; border-width:1px; font-size:.95rem; }}
   .contenu > .bloc.rub + .bloc.rub {{ margin-top:.5rem; }} .contenu > p + .bloc {{ margin-top:.9rem; }} .risque > summary h3 {{ color:var(--c-faux); }}
   .dedans .idees {{ list-style:none; margin:0; padding:0; }} .idees li {{ margin:0; padding:.8rem 0; border-top:1px solid var(--c-trait); }} .idees li:first-child {{ border:0; padding-top:.2rem; }}
