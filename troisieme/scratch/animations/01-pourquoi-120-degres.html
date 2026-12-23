@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="anim">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triangle équilatéral : pourquoi tourner de 120° ?</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5;overflow-x:clip}
+.top{padding:12px max(3vw,16px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 26px}
+.top h1{margin:0}
+.top button{min-height:42px;padding:0 14px;font-size:16px;font-weight:600;cursor:pointer}
+.stage{flex:1;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);width:100%;max-width:1440px;margin:0 auto}
+.fig{display:grid;place-items:center;padding:14px max(1vw,8px)}
+.fig svg{display:block;width:100%;max-height:calc(100svh - 110px)}
+.panel{padding:22px max(2.2vw,16px);background:var(--panel);border-left:1px solid var(--line)}
+.choix{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.choix button{min-height:42px;padding:6px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:16px;cursor:pointer}
+.choix button[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:var(--bg);font-weight:600}
+.prog{margin:0 0 18px;padding:0;list-style:none}
+.prog li{width:max-content;max-width:100%;padding:5px 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg)}
+.prog li+li{margin:3px 0 0 22px}
+.prog li.on{border-color:var(--navy);box-shadow:inset 4px 0 0 var(--navy)}
+.reg{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.reg input{flex:1;height:42px;accent-color:var(--navy)}
+#pp{flex:none;width:46px;height:42px;padding:0;border:1px solid var(--navy);border-radius:8px;background:var(--bg);color:var(--navy);cursor:pointer}
+#pp svg{display:block;margin:auto;width:18px;height:18px;fill:currentColor}
+#dit{min-height:9em;margin:0;font-size:1.15rem}
+.dev{color:var(--c-faux);font-weight:700}.int{color:var(--navy);font-weight:700}
+.trace{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.droit{stroke:var(--c-faux);stroke-width:2.5;stroke-dasharray:9 7}
+.vue{stroke:var(--navy);stroke-width:2.5;stroke-dasharray:3 6}
+.adev{fill:none;stroke:var(--c-faux);stroke-width:4}
+.aint{fill:var(--navy);fill-opacity:.16;stroke:var(--navy);stroke-width:2.5}
+.lutin{fill:var(--navy);stroke:var(--bg);stroke-width:1.5}
+svg text{font-family:var(--c-police);font-weight:700;font-size:21px;text-anchor:middle;dominant-baseline:central}
+.tdev{fill:var(--c-faux)}.tint{fill:var(--navy)}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}.panel{border-left:0;border-top:1px solid var(--line)}.fig svg{max-height:46svh}}
+</style>
+</head>
+<body>
+<header class="top"><h1>Triangle équilatéral : pourquoi tourner de 120° ?</h1><button type="button" class="fs" id="fs">Plein écran</button></header>
+<main class="stage">
+<div class="fig" id="fig"></div>
+<div class="panel">
+<div class="choix" id="choix" role="group" aria-label="Programme à exécuter"></div>
+<ol class="prog"><li id="b0"></li><li id="b1">avancer de 100 pas</li><li id="b2"></li></ol>
+<div class="reg"><button type="button" id="pp"></button><input type="range" id="cur" min="0" step="0.01" aria-label="Avancement du programme"></div>
+<p id="dit"></p>
+</div>
+</main>
+<script>
+{
+  const NS="http://www.w3.org/2000/svg",$=i=>document.getElementById(i);
+  const mk=(t,c,p)=>{const e=document.createElementNS(NS,t);e.setAttribute("class",c);p.appendChild(e);return e;};
+  const set=(e,a)=>{for(const k in a)e.setAttribute(k,a[k]);};
+  const montre=(e,o)=>e.style.display=o?"":"none";
+  const COTE=200,rad=d=>d*Math.PI/180;
+  // point à la distance r de p dans la direction d (en degrés, sens direct ; l'axe des y du SVG est vers le bas)
+  const vers=(p,d,r)=>[p[0]+r*Math.cos(rad(d)),p[1]-r*Math.sin(rad(d))];
+  // arc de centre p, de la direction a à la direction b (b ≥ a, moins de 180°)
+  const arc=(p,a,b,r)=>{const s=vers(p,a,r),f=vers(p,b,r);return `M${s}A${r} ${r} 0 0 0 ${f}`;};
+
+  const PROGS=[
+    {nom:"Tourner de 60°",n:3,a:60,fin:"Le programme est fini, mais la figure est ouverte. En tournant de <b class=dev>60°</b>, on fabrique des angles de <b class=int>120°</b> : c'est le début d'un hexagone !"},
+    {nom:"Tourner de 120°",n:3,a:120,fin:"Le triangle est fermé et ses angles mesurent bien <b class=int>60°</b>. Le lutin a fait un tour complet sur lui-même : 3 × <b class=dev>120°</b> = 360°."},
+    {nom:"Carré",n:4,a:90,fin:"Pour le carré, les deux angles sont égaux, donc on ne voit pas la différence. Le lutin a fait un tour complet : 4 × <b class=dev>90°</b> = 360°."},
+    {nom:"Pentagone",n:5,a:72,fin:"Le pentagone est fermé. Le lutin a fait un tour complet : 5 × <b class=dev>72°</b> = 360°."},
+    {nom:"Hexagone",n:6,a:60,fin:"Avec 6 répétitions, tourner de 60° donne un hexagone. Le lutin a fait un tour complet : 6 × <b class=dev>60°</b> = 360°."}
+  ];
+  const svg=document.createElementNS(NS,"svg");
+  set(svg,{role:"img","aria-label":"Le lutin trace la figure ; à chaque sommet on voit sa route tout droit, l'angle dont il tourne et l'angle de la figure"});
+  $("fig").appendChild(svg);
+  const gInt=mk("g","",svg),droit=mk("line","droit",svg),vue=mk("line","vue",svg),trace=mk("polyline","trace",svg),
+        aDev=mk("path","adev",svg),tDev=mk("text","tdev",svg),tInt=[],aInt=[];
+  for(let i=0;i<6;i++){aInt.push(mk("path","aint",gInt));tInt.push(mk("text","tint",svg));}
+  const lutin=mk("path","lutin",svg);lutin.setAttribute("d","M22 0L-14 14L-7 0L-14 -14Z");
+
+  let P,S,durees,total,val=0,lecture=false,avant=0;
+  // durées des quatre temps (avancer, tout droit, tourner, angle de la figure) : on ralentit au premier sommet
+  const temps=k=>k?[1.1,.5,1.1,.8]:[1.8,2.4,2.8,3.6];
+  function charge(i){
+    P=PROGS[i];S=[[0,0]];
+    for(let k=0;k<P.n;k++)S.push(vers(S[k],k*P.a,COTE));
+    durees=[];for(let k=0;k<P.n;k++)durees.push(temps(k));
+    total=durees.flat().reduce((a,b)=>a+b,0)+.01;
+    const pts=S.slice();for(let k=1;k<=P.n;k++)pts.push(vers(S[k],(k-1)*P.a,125));
+    const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),m=42;
+    const x0=Math.min(...xs)-m,x1=Math.max(...xs)+m,y0=Math.min(...ys)-m,y1=Math.max(...ys)+m;
+    set(svg,{viewBox:`${x0} ${y0} ${x1-x0} ${y1-y0}`});
+    $("b0").textContent=`répéter ${P.n} fois`;$("b2").textContent=`tourner ↺ de ${P.a} degrés`;
+    [...$("choix").children].forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
+    $("cur").max=total;val=0;
+  }
+  const adouci=x=>x*x*(3-2*x);
+  function dessine(t){
+    let k=0,f=0,x=0,fini=t>=total-.005;
+    if(fini){k=P.n-1;f=3;x=1;}
+    else{
+      let r=t;
+      boucle:for(k=0;k<P.n;k++)for(f=0;f<4;f++){if(r<durees[k][f]){x=r/durees[k][f];break boucle;}r-=durees[k][f];}
+      if(k===P.n){k=P.n-1;f=3;x=1;}
+    }
+    const cap=k*P.a,s=S[k+1];
+    const pos=f===0?vers(S[k],cap,COTE*adouci(x)):s;
+    const tourne=f<2?0:f===2?P.a*adouci(x):P.a;
+    set(trace,{points:S.slice(0,k+1).concat([pos]).join(" ")});
+    set(lutin,{transform:`translate(${pos}) rotate(${-(cap+tourne)})`});
+    // la route « tout droit »
+    montre(droit,f>0&&!fini);montre(vue,f>1&&!fini);montre(aDev,f>1&&!fini&&tourne>.5);montre(tDev,f>0&&!fini);
+    if(f>0){
+      const l=f===1?125*adouci(Math.min(1,x*2)):125,e=vers(s,cap,l),v=vers(s,cap+tourne,125);
+      set(droit,{x1:s[0],y1:s[1],x2:e[0],y2:e[1]});set(vue,{x1:s[0],y1:s[1],x2:v[0],y2:v[1]});
+      if(tourne>.5)set(aDev,{d:arc(s,cap,cap+tourne,62)});
+      const q=f===1?vers(vers(s,cap,75),cap-90,20):vers(s,cap+Math.max(tourne,40)/2,92);
+      set(tDev,{x:q[0],y:q[1],opacity:f===1&&k>0?0:1});
+      tDev.textContent=f===1?"tout droit":Math.round(tourne)+"°";
+    }
+    // les angles de la figure, aux sommets déjà passés (au départ, seulement quand la figure est fermée)
+    const ferme=P.n*P.a===360;
+    for(let i=0;i<6;i++){
+      const vu=i<P.n&&(i<k||(i===k&&f===3))&&(ferme||i<P.n-1||!fini);
+      montre(aInt[i],vu);montre(tInt[i],vu);
+      if(!vu)continue;
+      const c=S[i+1],d=i*P.a+P.a,b=i*P.a+180,s0=vers(c,d,38),s1=vers(c,b,38),m=(d+b)/2,q=vers(c,m,54+16*Math.abs(Math.cos(rad(m))));
+      set(aInt[i],{d:`M${c}L${s0}A38 38 0 0 0 ${s1}Z`});set(tInt[i],{x:q[0],y:q[1]});
+      tInt[i].textContent=180-P.a+"°";
+    }
+    $("b1").className=f===0&&!fini?"on":"";$("b2").className=f>0&&!fini?"on":"";
+    const dit=fini?P.fin:f===0?(k?"Le lutin avance de 100 pas, tout droit devant lui.":"Le lutin regarde vers la droite. Il avance de 100 pas."):
+      f===1?"Il est arrivé au sommet. S'il ne tourne pas, il continue <b class=dev>tout droit</b>.":
+      f===2?`Il tourne de <b class=dev>${P.a}°</b> <b>à partir de la route tout droit</b>, pas à partir du côté qu'il vient de tracer.`:
+      `L'angle de la figure, lui, est entre les deux côtés. Les deux angles forment un angle plat :<br><b class=int>angle de la figure</b> = 180° − <b class=dev>${P.a}°</b> = <b class=int>${180-P.a}°</b>.`;
+    if($("dit").dataset.t!==dit){$("dit").innerHTML=dit;$("dit").dataset.t=dit;}
+  }
+  const cur=$("cur"),pp=$("pp");
+  function icone(){
+    pp.innerHTML=lecture?'<svg viewBox="0 0 18 18"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg>':'<svg viewBox="0 0 18 18"><path d="M4 2l12 7-12 7z"/></svg>';
+    pp.setAttribute("aria-label",lecture?"Pause":"Lecture");
+  }
+  function avance(t){
+    if(!lecture){avant=0;return;}
+    if(avant)val+=Math.min(t-avant,60)/1000;
+    avant=t;
+    if(val>=total){val=total;lecture=false;avant=0;icone();}
+    cur.value=val;dessine(val);if(lecture)requestAnimationFrame(avance);
+  }
+  function joue(){const deja=lecture;lecture=true;avant=0;icone();if(!deja)requestAnimationFrame(avance);}
+  cur.addEventListener("input",()=>{lecture=false;icone();val=+cur.value;dessine(val);});
+  pp.addEventListener("click",()=>{if(lecture){lecture=false;icone();}else{if(val>=total)val=0;joue();}});
+  PROGS.forEach((p,i)=>{const b=document.createElement("button");b.type="button";b.textContent=p.nom;b.addEventListener("click",()=>{charge(i);cur.value=0;dessine(0);joue();});$("choix").appendChild(b);});
+  const fs=$("fs"),doc=document.documentElement;
+  if(!doc.requestFullscreen)fs.hidden=true;
+  fs.addEventListener("click",()=>document.fullscreenElement?document.exitFullscreen():doc.requestFullscreen().catch(()=>{}));
+  document.addEventListener("fullscreenchange",()=>{fs.textContent=document.fullscreenElement?"Quitter le plein écran":"Plein écran";});
+  charge(0);cur.value=0;dessine(0);icone();
+  if(!matchMedia("(prefers-reduced-motion:reduce)").matches)joue();
+}
+</script>
+</body>
+</html>
