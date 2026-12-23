@@ -27,24 +27,23 @@ const ecrit = f => maths(Object.entries(f).map(([p, e]) => e > 1 ? `${p}^${e}` :
 const c = k => `var(--${k})`;
 const mots = (x, y, t, o = {}) => out.push(`<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" font-size="${o.z || 20}" font-weight="${o.g || 400}" opacity="${o.op ?? 1}" style="fill:${c(o.c || 'ink')}">${t}</text>`);
 
-/* méthode 1 : des bonds de a et des bonds de b sur la même droite graduée */
-function bonds(ta, tb, tc) {
-  const l = L(), max = l + Math.max(a, b), x0 = 26, u = (W - 2 * x0 - 8) / max, X = v => x0 + v * u, y = H * .5, z = W < 500 ? 16 : 21;
-  out.push(`<line x1="${x0 - 14}" x2="${W - 8}" y1="${y}" y2="${y}" stroke="${c('ink')}" stroke-width="1.6"/>`);
-  for (let v = 0; v <= max; v++) { const h = v ? 4 : 9; out.push(`<line x1="${X(v)}" x2="${X(v)}" y1="${y - h}" y2="${y + h}" stroke="${c('mut')}" stroke-width="1"/>`); }
-  mots(X(0) - 12, y + 26, '0', { z: z * .85, c: 'mut' });
-  const serie = (n, t, k, sens) => {
-    const nb = Math.floor(max / n), h = Math.min(H * .2, n * u * .62);
-    for (let i = 1; i <= nb; i++) {
-      const f = borne(t * nb - i + 1); if (f <= 0) break;
-      const x1 = X((i - 1) * n), x2 = X(i * n), com = i * n === l && tc > 0;
-      out.push(`<path d="M${x1} ${y - sens * 5}C${x1} ${y - sens * h * 1.35} ${x2} ${y - sens * h * 1.35} ${x2} ${y - sens * 5}" fill="none" stroke="${c(k)}" stroke-width="3.2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1 - doux(f)}" opacity="${tc && i * n > l ? .25 : 1}"/>`);
-      if (f > .75) { mots(x2, y - sens * (sens > 0 ? h + 24 : h + 32), i * n, { z: com ? z * 1.25 : z, c: com ? 'green' : k, g: com ? 600 : 400, op: tc && i * n > l ? .35 : 1 }); out.push(`<circle cx="${x2}" cy="${y}" r="5" fill="${c(k)}" opacity="${tc && i * n > l ? .3 : 1}"/>`); }
-    }
-    if (t > 0) mots(12, sens > 0 ? y - Math.min(H * .2, n * u * .62) - 58 : y + Math.min(H * .2, n * u * .62) + 70, `bonds de ${n}`, { a: 'start', z: z * .95, c: k, g: 600 });
-  };
-  serie(a, ta, 'blue', 1); serie(b, tb, 'red', -1);
-  if (tc) { const x = X(l), h = Math.min(H * .2, Math.max(a, b) * u * .62) * doux(tc); out.push(`<line x1="${x}" x2="${x}" y1="${y - h}" y2="${y + h}" stroke="${c('green')}" stroke-width="2.5" stroke-dasharray="7 6"/><circle cx="${x}" cy="${y}" r="${6 + 5 * doux(tc)}" fill="${c('green')}"/>`); }
+/* méthode 1 : les deux tables s'écrivent ligne par ligne, jusqu'au premier résultat commun.
+   On continue toujours la table qui a le plus petit résultat. */
+function ordre() { const r = []; let i = 1, j = 1; while (r.length < 40) { if (i * a <= j * b) { r.push([0, i]); i++; } else { r.push([1, j]); j++; } const [p, q] = [(i - 1) * a, (j - 1) * b]; if (p === q) break; } return r; }
+function tables(t) {
+  const o = ordre(), l = L(), n = Math.max(l / a, l / b), h = Math.min(58, (H - 100) / n), z = Math.min(h * .56, W < 500 ? 21 : 32), Xc = [W * .27, W * .73], y0 = Math.max(44, (H - 74 - n * h) / 2), vu = t * (o.length + 1.2), fini = vu >= o.length + .2;
+  [[a, 'blue'], [b, 'red']].forEach(([v, k], c0) => {
+    mots(Xc[c0], y0, `Table de ${v}`, { z: z * .95, c: k, g: 600 });
+    out.push(`<line x1="${Xc[c0] - z * 3.4}" x2="${Xc[c0] + z * 3.4}" y1="${y0 + 14}" y2="${y0 + 14}" stroke="${c(k)}" stroke-width="2.5"/>`);
+  });
+  o.forEach(([m, i], r) => {
+    const f = borne(vu - r); if (f <= 0) return;
+    const v = m ? b : a, k = m ? 'red' : 'blue', y = y0 + 24 + i * h - h * .3, x = Xc[m], com = fini && i * v === l;
+    if (com) out.push(`<rect x="${x + z * 1.05}" y="${y - z * .98}" width="${z * 2.1}" height="${z * 1.36}" rx="8" fill="var(--c-juste-fond)" stroke="${c('green')}" stroke-width="2.5"/>`);
+    mots(x - z * .25, y, `<tspan style="fill:${c(k)}" font-weight="600">${v}</tspan> × ${i}`, { a: 'end', z, op: f }); mots(x + z * .4, y, '=', { z, op: f });
+    mots(x + z * 2.1, y, i * v, { z, c: com ? 'green' : 'ink', g: com ? 600 : 400, op: borne(f * 2 - 1) });
+  });
+  const bx = $('#commun'); if (bx) bx.style.visibility = fini ? '' : 'hidden';
 }
 
 /* méthode 2 : des blocs de facteurs premiers, une colonne par nombre premier */
@@ -76,26 +75,24 @@ function blocs(t, etat) {
   if (etat === 2) { mots(x0 - 14, Y[2] + T + 14, a, { a: 'end', z: 17, c: 'blue', g: 600 }); mots(x0 - 14, Y[2] + T + 31, b, { a: 'end', z: 17, c: 'red', g: 600 }); }
 }
 
-const liste = (n, k, cadre) => { const l = L(), t = []; for (let v = n; v <= l + n; v += n) t.push(v === l && cadre ? `<span class="c-v cadre">${v}</span>` : v); return `<p>Multiples de <b class="c-${k}">${n}</b> : <span class="mt" style="white-space:normal">${t.join(', ')}, …</span></p>`; };
 const A = () => `<b class="c-b">${a}</b>`, B = () => `<b class="c-r">${b}</b>`;
-const M1 = '<h2>Méthode 1 : écrire les multiples</h2>', M2 = '<h2>Méthode 2 : les facteurs premiers</h2>';
+const M1 = '<h2>Méthode 1 : écrire les tables</h2>', M2 = '<h2>Méthode 2 : les facteurs premiers</h2>';
 const res = () => { const fa = facteurs(a), fb = facteurs(b), f = { ...fa }; for (const p in fb) f[p] = Math.max(f[p] || 0, fb[p]); return f; };
 const decomp = () => `<p style="font-size:1.25em">${A()} = ${ecrit(facteurs(a))} &emsp; ${B()} = ${ecrit(facteurs(b))}</p>`;
 const ETAPES = [
-  [2, t => bonds(t, 0, 0), () => M1 + liste(a, 'b') + `<p>En partant de 0, on avance par bonds de ${A()} : on tombe sur tous les multiples de ${A()}.</p>`],
-  [2, t => bonds(1, t, 0), () => M1 + liste(a, 'b') + liste(b, 'r') + `<p>On fait la même chose avec des bonds de ${B()}.</p>`],
-  [1, t => bonds(1, 1, t), () => M1 + liste(a, 'b', 1) + liste(b, 'r', 1) + `<div class="box"><p>Le plus petit multiple commun non nul à ${a} et ${b} est <b class="c-v">${L()}</b> : c’est le premier nombre qui apparaît dans les deux listes.</p></div>`],
+  [() => ordre().length * .85, tables, () => M1 + `<p>On écrit la table de ${A()} et la table de ${B()}, ligne après ligne, jusqu’à tomber sur un résultat commun.</p><div class="box" id="commun"><p><b class="c-v">${L()}</b> est le premier nombre qui apparaît dans les deux tables.</p><p>Le plus petit multiple commun non nul à ${a} et ${b} est <b class="c-v">${L()}</b>.</p></div>`],
   [0, t => blocs(t, 0), () => M2 + `<p>On décompose les deux nombres en produits de facteurs premiers.</p>` + decomp()],
-  [2.2, t => blocs(t, 1), () => M2 + decomp() + `<p>On prend <b>tous</b> les facteurs premiers présents, chacun avec son <b>plus grand</b> exposant.</p><div class="box"><p>Le plus petit multiple commun non nul à ${a} et ${b} est :</p><p style="font-size:1.25em">${ecrit(res())} = <b class="c-v">${L()}</b></p></div>`],
+  [2.2, t => blocs(t, 1), () => M2 + decomp() + `<p>On prend <b>tous</b> les facteurs premiers présents, chacun avec son <b>plus grand</b> exposant.</p><div class="box"><p>Le plus petit multiple commun non nul à ${a} et ${b} est :</p><p style="font-size:1.25em">${ecrit(res())} = <b class="c-v">${L()}</b></p></div>`],
   [1, t => blocs(t, 2), () => M2 + `<h3>Pourquoi ça marche ?</h3><p>Dans <b class="c-v">${L()}</b>, on retrouve tous les facteurs de ${A()} et tous ceux de ${B()} :</p><p style="font-size:1.15em"><span class="mt"><b class="c-v">${L()}</b> = ${A()} × ${L() / a}</span><br><span class="mt"><b class="c-v">${L()}</b> = ${B()} × ${L() / b}</span></p><p>C’est donc un multiple des deux. Et si on enlève un seul facteur, ce n’en est plus un : <b class="c-v">${L()}</b> est bien le plus petit.</p>` + (a * b > L() ? `<p class="hint">${a} × ${b} = ${a * b} est aussi un multiple commun, mais ce n’est pas le plus petit.</p>` : '')],
 ];
 let etape = 0, tt = 1;
 function trace(t) { tt = t; const r = $('#g').getBoundingClientRect(); W = r.width; H = r.height; if (!W) return; out = []; ETAPES[etape][1](t); $('#g').innerHTML = out.join(''); }
-const E = Etapes({ n: 6, dessine(i) { etape = i; $('#texte').innerHTML = ETAPES[i][2](); anime(ETAPES[i][0], trace); } });
+const E = Etapes({ n: 4, dessine(i) { etape = i; $('#texte').innerHTML = ETAPES[i][2](); const d = ETAPES[i][0]; anime(d.call ? d() : d, trace); } });
 
 const choix = (t, f) => { const x = document.createElement('button'); x.className = 'chip'; x.type = 'button'; x.textContent = t; x.onclick = () => { $$('#outil .chip').forEach(y => y.setAttribute('aria-pressed', y === x)); f(); E.refait(); }; $('#outil').append(x); return x; };
 PAIRES.forEach(([p, q], i) => choix(`${p} et ${q}`, () => { a = p; b = q; }).setAttribute('aria-pressed', !i));
 choix('Au hasard', () => { let n; do n = AUTRES[hasard(0, AUTRES.length - 1)]; while (n[0] === a && n[1] === b); [a, b] = n; });
+{ const r = document.createElement('button'); r.className = 'btn'; r.type = 'button'; r.textContent = '↻ Revoir'; r.onclick = () => E.refait(); $('#outil').append(r); }
 new ResizeObserver(() => trace(tt)).observe($('#g'));
 E.va(0);
 }
