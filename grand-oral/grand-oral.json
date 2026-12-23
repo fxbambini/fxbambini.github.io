@@ -27,7 +27,6 @@
    "points": [ "Il juge la clarté : a-t-il compris sans être spécialiste ?", "Il vous interroge sur le choix de la question et sur les passages restés flous." ]
   }
  ],
- "jury_note": "Le jury cherche à vous faire argumenter, pas à contrôler vos connaissances pour elles-mêmes. Mais vous devez savoir définir chaque mot que vous employez.",
  "grille": [
   [ "Voix et présence", "La voix varie, porte le discours et retient l’attention", "Voix monocorde ou difficile à entendre" ],
   [ "Prise de parole en continu", "Discours fluide, qui utilise bien le temps, vocabulaire précis", "Phrases courtes, pauses, vocabulaire limité" ],
@@ -35,13 +34,6 @@
   [ "Échange", "Vous répondez, vous vous reprenez, vous prenez l’initiative", "Réponses courtes ou rares" ],
   [ "Argumentation", "Raisonnement construit et personnel", "Propos décousu, raisonnement avec des trous" ]
  ],
- "notes": [
-  [ "16 à 20", "très satisfaisant (18 et plus : dans les cinq domaines)" ],
-  [ "12 à 16", "satisfaisant" ],
-  [ "8 à 12", "moyen ou insuffisant" ],
-  [ "moins de 8", "très insuffisant" ]
- ],
- "grille_note": "Repères donnés aux jurys de l’académie de Paris en 2023. La grille est indicative : le jury garde une appréciation globale.",
  "annexe1": [ "Grille officielle (PDF)", "https://www.education.gouv.fr/sites/default/files/document/annexe-1-grille-d-evaluation-indicative-de-l-epreuve-orale-terminale-520741.pdf" ],
  "bonne": [ "Elle contient une vraie démonstration, de niveau Terminale, que vous avez refaite vous-même.", "Elle est précise : un objet, un problème, une réponse.", "Elle surprend ou raconte quelque chose : le jury écoute des candidats toute la journée.", "Elle tient 10 minutes et laisse de quoi discuter 10 minutes de plus.", "Vous connaissez le chapitre du cours qui va avec." ],
  "pieges": [ "Un catalogue d’exemples, ou un exercice déguisé.", "Un récit historique sans mathématiques.", "Une démonstration lue ligne à ligne : donnez l’idée, gardez les calculs pour les questions.", "Un texte appris par cœur ou écrit par une IA : la première question du jury le révèle.", "Le même sujet que votre voisin : mettez-vous d’accord dans la classe." ],

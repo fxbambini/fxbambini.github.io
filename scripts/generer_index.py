@@ -386,10 +386,10 @@ def grand_oral(dossier):
     deroulement = f'<div class="bloc">{paires(conf["deroulement"])}<div class="bs">{lien(conf["bo"], bouton)}{lien(conf["annexe2"], bouton)}</div></div>'
 
     jury = ('<div class="parties">' + "".join(f'<div class="bloc"><h4>{e(x["titre"])}</h4>{puces(x["points"])}</div>' for x in conf["jury"])
-            + f'</div><div class="bloc"><p class="source">{e(conf["jury_note"])}</p><h4>Les cinq critères</h4>'
+            + f'</div><div class="bloc"><h4>Les cinq critères</h4>'
             '<table class="grille"><thead><tr><th>Critère</th><th>Ce qui est attendu</th><th>Ce qui pénalise</th></tr></thead><tbody>'
             + "".join(f'<tr><th>{e(a)}</th><td class="plus">{e(b)}</td><td class="moins">{e(c)}</td></tr>' for a, b, c in conf["grille"])
-            + f'</tbody></table><h4>Repères de notation</h4>{paires(conf["notes"])}<p class="note">{e(conf["grille_note"])}</p>'
+            + f'</tbody></table>'
             f'<div class="bs">{lien(conf["annexe1"], bouton)}</div></div>')
 
     def marque(avis):
