@@ -189,16 +189,6 @@
      ]
     },
     {
-     "question": "Comment prévoir le pic d’une épidémie ?",
-     "notions": ["Équations différentielles", "Dérivation"],
-     "avis": "",
-     "texte": "Modèle SIR. Limitez-vous à ce que vous savez démontrer, par exemple le seuil d’immunité.",
-     "liens": [
-      [ "Modélisation (I)", "https://images.math.cnrs.fr/modelisation-dune-epidemie-i/" ],
-      [ "Modélisation (II)", "https://images.math.cnrs.fr/modelisation-dune-epidemie-ii/" ]
-     ]
-    },
-    {
      "question": "Peut-on perdre de l’argent en changeant de tranche d’impôt ?",
      "notions": ["Continuité", "Dérivation"],
      "avis": "",
