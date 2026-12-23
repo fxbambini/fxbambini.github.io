@@ -728,8 +728,7 @@ MODELE = """<!DOCTYPE html>
   @media (max-width:900px) {{ .motif {{ width:62%; -webkit-mask:linear-gradient(90deg, transparent, #000 90%); mask:linear-gradient(90deg, transparent, #000 90%); }} }}
   @media (max-width:560px) {{ .motif {{ width:50%; opacity:.75; }} }}
   .bandeau > div {{ position:relative; max-width:1060px; margin:0 auto; padding:1.25rem 1.25rem 0; }}
-  h1 {{ font-size:2.1rem; line-height:1.15; margin:0; }}
-  .bandeau p {{ margin:.15rem 0 .8rem; font-size:1rem; opacity:.85; }}
+  h1 {{ font-size:2.1rem; line-height:1.15; margin:0 0 .7rem; }}
   .onglets, .rubriques {{ position:relative; display:flex; width:fit-content; }}
   .onglets a, .rubriques a {{ position:relative; font-weight:600; color:#fff; text-decoration:none; white-space:nowrap; transition:color .25s; }}
   .onglets {{ gap:.25rem; padding:.25rem; border-radius:10px; background:rgba(255,255,255,.14); }}
@@ -1006,7 +1005,6 @@ MODELE = """<!DOCTYPE html>
 <body>
 <header class="bandeau"><img class="motif" src="style/entete.svg" alt=""><div>
   <h1>Mathématiques</h1>
-  <p>Au lycée et au collège</p>
   <nav class="onglets" aria-label="Niveau">{niveaux}</nav>
   {rubriques}
 </div></header>
