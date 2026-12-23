@@ -36,7 +36,7 @@
  ],
  "annexe1": [ "Grille officielle (PDF)", "https://www.education.gouv.fr/sites/default/files/document/annexe-1-grille-d-evaluation-indicative-de-l-epreuve-orale-terminale-520741.pdf" ],
  "bonne": [ "Elle contient la trame d’une démonstration, sans forcément entrer dans les détails techniques, difficiles à suivre à l’oral.", "Elle est précise : un objet, un problème, une réponse.", "Elle surprend ou raconte quelque chose : le jury écoute des candidats toute la journée.", "Elle tient 10 minutes et laisse de quoi discuter 10 minutes de plus.", "Vous connaissez le chapitre du cours qui va avec." ],
- "pieges": [ "Un catalogue d’exemples, ou un exercice déguisé.", "Un récit historique sans mathématiques.", "Une démonstration lue ligne à ligne : donnez l’idée, gardez les calculs pour les questions.", "Un texte appris par cœur ou écrit par une IA : la première question du jury le révèle.", "Le même sujet que votre voisin : mettez-vous d’accord dans la classe." ],
+ "pieges": [ "Un catalogue d’exemples, ou un exercice déguisé.", "Un récit historique sans mathématiques.", "Une démonstration lue ligne à ligne : donnez l’idée, gardez les calculs pour les questions.", "Un texte appris par cœur ou écrit par une IA : la première question du jury le révèle." ],
  "alerte": {
   "titre": "Attention aux probabilités",
   "texte": [ "Ce sont les questions les plus proposées. Un jury peut entendre plusieurs fois la même dans la journée." ]
