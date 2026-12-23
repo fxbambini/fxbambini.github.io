@@ -84,13 +84,13 @@
     },
     {
      "question": "Pourquoi sous-estime-t-on la croissance exponentielle ?",
-     "avis": "À creuser",
+     "avis": "",
      "texte": "L’échiquier de Sissa est un bon départ, trop court à lui seul : il faut aller vers les limites et le logarithme.",
      "liens": []
     },
     {
      "question": "Pourquoi personne ne sait démontrer la conjecture de Syracuse ?",
-     "avis": "À creuser",
+     "avis": "",
      "texte": "Facile à énoncer, non résolue : choisissez un résultat partiel que vous savez démontrer.",
      "liens": [
       [ "Le problème 3n + 1", "https://images.math.cnrs.fr/freeze/Le-probleme-3n-1-elementaire-mais-redoutable-I.html" ]
@@ -98,13 +98,13 @@
     },
     {
      "question": "Comment calculer π avec des polygones, ou des carrés ?",
-     "avis": "À creuser",
+     "avis": "",
      "texte": "Encadrement d’Archimède, ou somme des inverses des carrés. Prenez une seule méthode et démontrez-la.",
      "liens": []
     },
     {
      "question": "Peut-on démontrer une infinité d’énoncés en deux étapes ?",
-     "avis": "À creuser",
+     "avis": "",
      "texte": "Le raisonnement par récurrence et son histoire. À appuyer sur un exemple surprenant.",
      "liens": [
       [ "Histoire de la récurrence (PDF)", "https://bibnum.publimath.fr/AAA/AAA13070.pdf" ]
@@ -173,7 +173,7 @@
     },
     {
      "question": "Comment prévoir le pic d’une épidémie ?",
-     "avis": "À creuser",
+     "avis": "",
      "texte": "Modèle SIR. Limitez-vous à ce que vous savez démontrer, par exemple le seuil d’immunité.",
      "liens": [
       [ "Modélisation (I)", "https://images.math.cnrs.fr/modelisation-dune-epidemie-i/" ],
@@ -182,7 +182,7 @@
     },
     {
      "question": "Peut-on perdre de l’argent en changeant de tranche d’impôt ?",
-     "avis": "À creuser",
+     "avis": "",
      "texte": "L’impôt est une fonction continue, affine par morceaux ; c’est sa dérivée qui saute.",
      "liens": [
       [ "J’ai sauté une tranche", "https://images.math.cnrs.fr/billets/jai-saute-une-tranche/" ]
@@ -190,13 +190,13 @@
     },
     {
      "question": "Peut-on être sûr qu’une solution existe sans la calculer ?",
-     "avis": "À creuser",
+     "avis": "",
      "texte": "Théorème des valeurs intermédiaires, dichotomie. Trouvez une situation concrète frappante.",
      "liens": []
     },
     {
      "question": "Pourquoi a-t-on inventé les logarithmes ?",
-     "avis": "À creuser",
+     "avis": "",
      "texte": "Napier voulait simplifier les calculs des astronomes. Risque de pur récit : démontrez la propriété fondamentale.",
      "liens": [
       [ "L’invention de Napier", "https://accromath.uqam.ca/2019/10/emergence-logarithmique-la-mirifique-invention-de-napier/" ],
@@ -205,19 +205,19 @@
     },
     {
      "question": "Comment un condensateur se charge-t-il ?",
-     "avis": "À creuser",
+     "avis": "",
      "texte": "Circuit RC et équation y′ = ay + b. Il faut dépasser le cours de physique.",
      "liens": []
     },
     {
      "question": "À quelle vitesse un planeur va-t-il le plus loin ?",
-     "avis": "À creuser",
+     "avis": "",
      "texte": "Optimisation avec une dérivée, ou une tangente bien choisie.",
      "liens": []
     },
     {
      "question": "Pourquoi ne peut-on pas diviser par zéro ?",
-     "avis": "À creuser",
+     "avis": "",
      "texte": "Court : à relier aux limites et aux asymptotes.",
      "liens": []
     }
@@ -267,13 +267,13 @@
     },
     {
      "question": "Comment mesurer la Terre avec un bâton ?",
-     "avis": "À creuser",
+     "avis": "",
      "texte": "Ératosthène reste du niveau collège : il faut y ajouter une étude de la précision, ou une autre méthode.",
      "liens": []
     },
     {
      "question": "Comment calculer une intégrale qu’on ne sait pas calculer ?",
-     "avis": "À creuser",
+     "avis": "",
      "texte": "Pour e^(−x²), pas de primitive simple : rectangles, trapèzes, Monte-Carlo.",
      "liens": []
     }
@@ -296,13 +296,13 @@
     },
     {
      "question": "Existe-t-il un mode de scrutin parfait ?",
-     "avis": "À creuser",
+     "avis": "",
      "texte": "Le paradoxe de Condorcet se démontre ; le théorème d’Arrow est difficile.",
      "liens": []
     },
     {
      "question": "Ramanujan : peut-on avoir raison sans démontrer ?",
-     "avis": "À creuser",
+     "avis": "",
      "texte": "Choisissez une seule formule, et sachez la justifier au moins en partie.",
      "liens": []
     }
@@ -338,7 +338,7 @@
     },
     {
      "question": "Combien miser à un jeu dont le gain moyen est infini ?",
-     "avis": "À creuser",
+     "avis": "",
      "texte": "Paradoxe de Saint-Pétersbourg.",
      "liens": [
       [ "Accromath", "https://accromath.uqam.ca/2022/02/le-paradoxe-de-saint-petersbourg/" ]
@@ -346,7 +346,7 @@
     },
     {
      "question": "Peut-on calculer π en lançant des aiguilles ?",
-     "avis": "À creuser",
+     "avis": "",
      "texte": "L’aiguille de Buffon : le calcul repose sur une intégrale.",
      "liens": [
       [ "Buffon", "https://sorciersdesalem.math.cnrs.fr/Pi_par_hasard/buffon_plus.html" ]
@@ -354,7 +354,7 @@
     },
     {
      "question": "Que mesure le classement Elo ?",
-     "avis": "À creuser",
+     "avis": "",
      "texte": "Échecs, jeux en ligne : une fonction exponentielle derrière une probabilité.",
      "liens": [
       [ "Accromath", "https://accromath.uqam.ca/2022/02/le-systeme-de-notation-elo/" ]
@@ -362,7 +362,7 @@
     },
     {
      "question": "Comment Enigma a-t-elle été vaincue ?",
-     "avis": "À creuser",
+     "avis": "",
      "texte": "Dénombrement des réglages. Le récit prend vite toute la place.",
      "liens": [
       [ "La machine Enigma", "https://images.math.cnrs.fr/freeze/La-machine-Enigma.html" ]
@@ -370,7 +370,7 @@
     },
     {
      "question": "Comment compter des animaux qu’on ne voit pas tous ?",
-     "avis": "À creuser",
+     "avis": "",
      "texte": "Capture et recapture, échantillonnage.",
      "liens": [
       [ "Comment compter les cerfs ? (PDF)", "https://accromath.uqam.ca/wp-content/uploads/2013/04/cerfs.pdf" ]
