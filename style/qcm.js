@@ -1262,9 +1262,14 @@ function nav(){
   h+='</div></div>'});
  $('nav').innerHTML=h;$('serie').textContent=`Série n° ${serie}`;
 }
+/* réponse numérique à écrire : la question porte num (la valeur), et au besoin tol (tolérance), unite, clavier et err ([[valeur, message], …]).
+   On accepte 0,25 ; 0.25 ; 1/4 ; 25 % ; et l'unité écrite après le nombre. */
+const nombre=(t,u)=>{t=t.replace(/[\s\u00a0\u202f]/g,'').replace(/,/g,'.').replace(/[−–]/g,'-').toLowerCase();let k=1;
+ if(t.endsWith('%')){t=t.slice(0,-1);if(u!=='%')k=.01}else if(u&&t.endsWith(u.toLowerCase()))t=t.slice(0,-u.length);
+ const f=t.match(/^(-?\d*\.?\d+|-?\d+\.)(?:\/(\d*\.?\d+))?$/);return !f||(f[2]&&!+f[2])?null:k*f[1]/(f[2]||1)};
 const norme=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ\s'"’.;]/g,'');
 function choix(q,done){
- if(q.rep)return `<form class="rep" id="rep"><input id="txt" type="text" aria-label="Ta réponse" placeholder="Ta réponse" autocomplete="off" autocapitalize="off" spellcheck="false" class="${done?(ans[cur]===0?'good':'bad'):''}" ${done?'disabled':''}>${done?(ans[cur]===0?'':`<span>Réponse attendue : <code>${q.rep[0]}</code></span>`):'<button class="btn p">Valider</button>'}</form>`;
+ if(q.rep)return `<form class="rep" id="rep"><input id="txt" type="text" aria-label="Ta réponse" placeholder="Ta réponse" ${q.clavier?`inputmode="${q.clavier}"`:''} autocomplete="off" autocapitalize="off" spellcheck="false" class="${done?(ans[cur]===0?'good':'bad'):''}" ${done?'disabled':''}>${q.unite?`<span>${q.unite}</span>`:''}${done?(ans[cur]===0?'':`<span>Réponse attendue : ${q.num==null?`<code>${q.rep[0]}</code>`:`<b>${q.rep[0]}</b>`}</span>`):'<button class="btn p">Valider</button>'}</form>${done&&ans[cur]!==0&&q.err?(e=>e?`<span class="why">${e[1]}</span>`:'')(q.err.find(e=>Math.abs(e[0]-nombre(txt[cur],q.unite))<1e-6)):''}`;
  if(q.parts){
   const cs=done?ans[cur]:sel[cur];
   return '<div class="parts">'+q.parts.map((p,k)=>`<div class="part"><span class="lab">${p.label}</span>`+order[cur][k].map(j=>{
@@ -1337,7 +1342,9 @@ document.addEventListener('click',e=>{
  if(t.id==='redo'){ouvrir(seq().filter(i=>!juste(i)))}
 });
 document.addEventListener('input',e=>{if(e.target.id==='txt')txt[cur]=e.target.value});
-document.addEventListener('submit',e=>{e.preventDefault();const v=norme(txt[cur]||'');if(v)answer(Q[cur].rep.some(a=>norme(a)===v)?0:1)});
+document.addEventListener('submit',e=>{e.preventDefault();const q=Q[cur];
+ if(q.num!=null){const x=nombre(txt[cur]||'',q.unite);if(x==null){$('txt').select();return}answer(Math.abs(x-q.num)<=(q.tol||1e-9)?0:1);return}
+ const v=norme(txt[cur]||'');if(v)answer(Q[cur].rep.some(a=>norme(a)===v)?0:1)});
 document.addEventListener('keydown',e=>{
  if(e.target.tagName==='INPUT'&&!e.target.disabled)return;
  if(e.altKey||e.ctrlKey||e.metaKey)return;
