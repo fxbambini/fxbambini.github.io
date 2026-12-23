@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fr" data-s="questions">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Vocabulaire et calculs</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/qcm-fonctions.css">
+</head>
+<body>
+<div class="haut"><h1>QCM fonctions : vocabulaire et calculs</h1></div>
+<main class="page" id="app"></main>
+<noscript><p>Ce QCM a besoin de JavaScript pour fonctionner.</p></noscript>
+
+<script>
+/* ============================================================
+   LES QUESTIONS : c'est la partie à modifier.
+   - Les formules s'écrivent en LaTeX entre deux dollars.
+   - r : les quatre réponses. La PREMIÈRE est toujours la bonne,
+     l'ordre est mélangé à l'affichage. Pour les trois autres :
+     [réponse, message affiché à l'élève qui la choisit].
+   - e : l'explication, affichée dans tous les cas.
+   ============================================================ */
+const PARTIES = [
+  { nom: "Image, antécédent : le vocabulaire", exos: "2, 3, 4, 14 et 41" },
+  { nom: "Calculer une image",                 exos: "10, 11, 15, 16, 17 et 18" },
+  { nom: "Calculer un antécédent",             exos: "8, 12, 17 et 19" }
+];
+
+const T = String.raw;
+const QUESTIONS = [
+/* ---------- 1. Vocabulaire ---------- */
+{ p: 0, q: T`L'égalité $f(5)=-2$ signifie que :`,
+  r: [T`l'image de $5$ par $f$ est $-2$.`,
+     [T`l'image de $-2$ par $f$ est $5$.`, T`Tu as inversé les rôles : le nombre entre parenthèses est le nombre de départ, pas l'image.`],
+     [T`la courbe de $f$ passe par le point $(-2\,;\,5)$.`, T`Tu as inversé les coordonnées : l'abscisse est $5$ et l'ordonnée est $-2$. La courbe passe par $(5\,;\,-2)$.`],
+     [T`$5$ a pour antécédent $-2$ par $f$.`, T`C'est l'inverse : c'est $-2$ qui a pour antécédent $5$.`]],
+  e: T`$f(5)=-2$ signifie que $-2$ est l'image de $5$, et que $5$ est un antécédent de $-2$.` },
+
+{ p: 0, q: T`La phrase « $-6$ a pour antécédent $2$ par la fonction $g$ » se traduit par :`,
+  r: [T`$g(2)=-6$`,
+     [T`$g(-6)=2$`, T`Cette égalité dit que $2$ est l'image de $-6$. Or ici, $2$ est l'antécédent : c'est lui qui s'écrit entre parenthèses.`],
+     [T`$g(-2)=6$`, T`Tu as changé les signes des deux nombres.`],
+     [T`$g(6)=-2$`, T`Tu as inversé les rôles des deux nombres et changé leurs signes.`]],
+  e: T`$2$ est un antécédent de $-6$, autrement dit $-6$ est l'image de $2$ : $g(2)=-6$.` },
+
+{ p: 0, q: T`On sait seulement que $h(-1)=4$ et $h(3)=4$. On est certain que :`,
+  r: [T`$4$ a au moins deux antécédents par $h$.`,
+     [T`$4$ a exactement deux antécédents par $h$.`, T`On ne connaît que deux images : un autre nombre pourrait aussi avoir $4$ pour image.`],
+     [T`$4$ a deux images par $h$.`, T`Un nombre ne peut pas avoir deux images. Ici, $-1$ et $3$ sont des antécédents de $4$.`],
+     [T`$4$ a un seul antécédent par $h$.`, T`On en connaît déjà deux : $-1$ et $3$.`]],
+  e: T`$-1$ et $3$ sont deux antécédents de $4$. Il en existe peut-être d'autres, donc on dit « au moins deux ».` },
+
+{ p: 0, q: T`Une seule de ces situations est <strong>impossible</strong> pour une fonction $f$. Laquelle ?`,
+  r: [T`$f(2)=5$ et $f(2)=7$`,
+     [T`$f(2)=5$ et $f(7)=5$`, T`C'est possible : deux nombres différents peuvent avoir la même image. $5$ a alors deux antécédents.`],
+     [T`$f(2)=2$`, T`C'est possible : un nombre peut être sa propre image.`],
+     [T`$f(2)=0$ et $f(0)=2$`, T`C'est possible : $2$ et $0$ ont chacun une seule image.`]],
+  e: T`Un nombre a une <strong>unique</strong> image : $2$ ne peut pas avoir pour images $5$ et $7$.` },
+
+{ p: 0, longues: true, q: T`On choisit un nombre $x$, on lui ajoute $3$, on élève le résultat au carré, puis on soustrait $1$. La fonction $f$ associée à ce programme de calcul est définie par :`,
+  r: [T`$f(x)=(x+3)^2-1$`,
+     [T`$f(x)=x+3^2-1$`, T`Ici, seul le $3$ est au carré. Il manque des parenthèses autour de $x+3$.`],
+     [T`$f(x)=x^2+3-1$`, T`Ici, on élève $x$ au carré avant d'ajouter $3$. Ce n'est pas l'ordre du programme.`],
+     [T`$f(x)=(x+3-1)^2$`, T`Ici, on soustrait $1$ avant d'élever au carré. Ce n'est pas l'ordre du programme.`]],
+  e: T`On écrit les étapes dans l'ordre : $x$, puis $x+3$, puis $(x+3)^2$, puis $(x+3)^2-1$.` },
+
+/* ---------- 2. Calculer une image ---------- */
+{ p: 1, q: T`Soit $f$ la fonction définie par $f(x)=x^2-4x$. Alors $f(-3)$ est égal à :`,
+  r: [T`$21$`,
+     [T`$3$`, T`Tu as sûrement calculé $-9+12$. Or $(-3)^2=9$ : n'oublie pas les parenthèses.`],
+     [T`$-3$`, T`Tu as sûrement calculé $9-12$. Or $-4\times(-3)=+12$.`],
+     [T`$-21$`, T`Tu as sûrement calculé $-9-12$. Or $(-3)^2=9$ et $-4\times(-3)=+12$.`]],
+  e: T`$$\begin{aligned}f(-3)&=(-3)^2-4\times(-3)\\&=9+12\\&=21\end{aligned}$$` },
+
+{ p: 1, q: T`Soit $g$ la fonction définie par $g(x)=-x^2+10$. L'image de $-4$ par $g$ est :`,
+  r: [T`$-6$`,
+     [T`$26$`, T`Tu as sûrement calculé $16+10$. Le signe $-$ placé devant le carré ne disparaît pas.`],
+     [T`$6$`, T`Attention au signe : $-16+10$ est négatif.`],
+     [T`$18$`, T`Tu as sûrement calculé $4\times 2$ au lieu de $4^2$. Or $4^2=4\times 4=16$.`]],
+  e: T`$$\begin{aligned}g(-4)&=-(-4)^2+10\\&=-16+10\\&=-6\end{aligned}$$` },
+
+{ p: 1, q: T`Soit $h$ la fonction définie par $h(x)=(2x-1)(x+5)$. L'image de $0$ par $h$ est :`,
+  r: [T`$-5$`,
+     [T`$0$`, T`L'image de $0$ n'est pas forcément $0$ : il faut remplacer $x$ par $0$ et calculer.`],
+     [T`$4$`, T`Tu as ajouté $-1$ et $5$. Entre les deux parenthèses, c'est une multiplication.`],
+     [T`$5$`, T`Attention au signe : $-1\times 5=-5$.`]],
+  e: T`$$\begin{aligned}h(0)&=(2\times 0-1)\times(0+5)\\&=-1\times 5\\&=-5\end{aligned}$$` },
+
+{ p: 1, q: T`Soit $k$ la fonction définie par $k(x)=\dfrac{x+6}{x-2}$. Quel nombre n'a pas d'image par $k$ ?`,
+  r: [T`$2$`,
+     [T`$-6$`, T`$-6$ annule le numérateur, et c'est permis : $k(-6)=\dfrac{0}{-8}=0$.`],
+     [T`$0$`, T`$0$ a une image : $k(0)=\dfrac{6}{-2}=-3$.`],
+     [T`$6$`, T`$6$ a une image : $k(6)=\dfrac{12}{4}=3$.`]],
+  e: T`Pour $x=2$, le dénominateur $x-2$ est égal à $0$. On ne peut pas diviser par $0$, donc $2$ n'a pas d'image.` },
+
+{ p: 1, q: T`Soit $f$ la fonction définie par $f(x)=3x^2-1$. L'image de $\dfrac{2}{3}$ par $f$ est :`,
+  r: [T`$\dfrac{1}{3}$`,
+     [T`$3$`, T`Tu as multiplié par $3$ avant d'élever au carré. Le carré est prioritaire.`],
+     [T`$1$`, T`Tu as oublié le carré : tu as calculé $3\times\dfrac{2}{3}-1$.`],
+     [T`$-\dfrac{5}{9}$`, T`$3\times\dfrac{4}{9}$ est égal à $\dfrac{12}{9}$. On multiplie seulement le numérateur par $3$.`]],
+  e: T`$$\begin{aligned}f\left(\dfrac{2}{3}\right)&=3\times\left(\dfrac{2}{3}\right)^2-1\\&=3\times\dfrac{4}{9}-1\\&=\dfrac{4}{3}-\dfrac{3}{3}\\&=\dfrac{1}{3}\end{aligned}$$` },
+
+/* ---------- 3. Calculer un antécédent ---------- */
+{ p: 2, q: T`Soit $f$ la fonction définie par $f(x)=4x-7$. L'antécédent de $5$ par $f$ est :`,
+  r: [T`$3$`,
+     [T`$13$`, T`$13$ est l'<strong>image</strong> de $5$ : tu as calculé $f(5)$. On cherche le nombre qui a $5$ pour image.`],
+     [T`$8$`, T`À la fin, $4x=12$ : il faut diviser par $4$, pas soustraire $4$.`],
+     [T`$-0{,}5$`, T`Tu as calculé $5-7$. Pour supprimer le $-7$, il faut ajouter $7$ des deux côtés.`]],
+  e: T`On cherche $x$ tel que $f(x)=5$. $$\begin{aligned}4x-7&=5\\4x&=12\\x&=3\end{aligned}$$` },
+
+{ p: 2, q: T`Soit $f$ la fonction définie par $f(x)=x^2+2$. Le ou les antécédents de $27$ par $f$ sont :`,
+  r: [T`$-5$ et $5$`,
+     [T`$5$ seulement`, T`$5$ convient, mais il en manque un : $(-5)^2$ est aussi égal à $25$.`],
+     [T`$12{,}5$ seulement`, T`Tu as divisé $25$ par $2$. Or $x^2$ signifie $x\times x$, pas $2\times x$.`],
+     [T`$731$ seulement`, T`$731$ est l'<strong>image</strong> de $27$ : tu as calculé $27^2+2$.`]],
+  e: T`On cherche $x$ tel que $f(x)=27$. $$\begin{aligned}x^2+2&=27\\x^2&=25\end{aligned}$$ Donc $x=5$ ou $x=-5$.` },
+
+{ p: 2, q: T`Soit $g$ la fonction définie par $g(x)=x^2+6$. Par la fonction $g$, le nombre $2$ :`,
+  r: [T`n'a aucun antécédent.`,
+     [T`a deux antécédents : $-2$ et $2$.`, T`$g(2)=10$ et $g(-2)=10$ : $2$ et $-2$ sont des antécédents de $10$, pas de $2$.`],
+     [T`a un seul antécédent : $10$.`, T`$10$ est l'<strong>image</strong> de $2$ : tu as calculé $g(2)$.`],
+     [T`a un seul antécédent : $-2$.`, T`$g(-2)=(-2)^2+6=10$. Le carré de $-2$ est $4$, pas $-4$.`]],
+  e: T`On cherche $x$ tel que $g(x)=2$. $$\begin{aligned}x^2+6&=2\\x^2&=-4\end{aligned}$$ Un carré n'est jamais négatif : $2$ n'a aucun antécédent.` },
+
+{ p: 2, q: T`Soit $h$ la fonction définie par $h(x)=(x-4)(3x+6)$. Le ou les antécédents de $0$ par $h$ sont :`,
+  r: [T`$4$ et $-2$`,
+     [T`$-4$ et $2$`, T`Attention aux signes : $x-4=0$ donne $x=4$, et $3x+6=0$ donne $x=-2$.`],
+     [T`$-24$ seulement`, T`$-24$ est l'<strong>image</strong> de $0$ : tu as calculé $h(0)$.`],
+     [T`$4$ et $-6$`, T`$4$ convient. Pour l'autre, $3x=-6$ : il reste à diviser par $3$.`]],
+  e: T`On cherche $x$ tel que $(x-4)(3x+6)=0$. Un produit est nul lorsque l'un au moins de ses facteurs est nul : $x-4=0$ ou $3x+6=0$. Donc $x=4$ ou $x=-2$.` },
+
+{ p: 2, q: T`Soit $f$ la fonction définie par $f(x)=x^3-x^2$. Lequel de ces nombres est un antécédent de $4$ par $f$ ?`,
+  r: [T`$2$`,
+     [T`$-2$`, T`$f(-2)=(-2)^3-(-2)^2=-8-4=-12$.`],
+     [T`$4$`, T`$f(4)=64-16=48$ : $48$ est l'image de $4$. On cherche un nombre dont l'image est $4$.`],
+     [T`$1$`, T`$f(1)=1-1=0$.`]],
+  e: T`On calcule l'image de chaque nombre proposé. Seul $2$ convient : $f(2)=2^3-2^2=8-4=4$.` }
+];
+</script>
+<script src="../../../style/qcm-fonctions.js"></script>
+</body>
+</html>
