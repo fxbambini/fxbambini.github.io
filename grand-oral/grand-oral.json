@@ -83,14 +83,6 @@
      "liens": []
     },
     {
-     "question": "Acheter ou louer : que disent les mathématiques ?",
-     "avis": "",
-     "texte": "Le capital restant dû est une suite arithmético-géométrique.",
-     "liens": [
-      [ "Les clés du crédit", "https://culturemath.ens.fr/thematiques/concours-d-enseignement/les-cles-du-credit" ]
-     ]
-    },
-    {
      "question": "Pourquoi sous-estime-t-on la croissance exponentielle ?",
      "avis": "À creuser",
      "texte": "L’échiquier de Sissa est un bon départ, trop court à lui seul : il faut aller vers les limites et le logarithme.",
@@ -391,6 +383,7 @@
   [ "Trop entendus", "Surréservation des avions, loto et casino, Monty Hall, anniversaires, penaltys et statistiques sportives, Monopoly." ],
   [ "Mythes ou numérologie", "Nombre d’or en architecture, pyramides." ],
   [ "Trop vastes ou hors programme", "IA, réseaux de neurones et algorithmes de recommandation, cryptomonnaies, loi normale, géométrie projective." ],
+  [ "Trop court", "Acheter ou louer, prêts immobiliers." ],
   [ "Trop peu de mathématiques", "Technologies de guerre, Rubik’s Cube, trajectoires en sport automobile, transformation au rugby (c’est un exercice)." ]
  ],
  "ressources": [
