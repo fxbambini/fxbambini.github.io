@@ -965,6 +965,9 @@ MODELE = """<!DOCTYPE html>
   .defile {{ position:relative; }}
   .nombreux {{ max-width:100%; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none; }}
   .nombreux::-webkit-scrollbar {{ display:none; }}
+  /* place pour l'ombre de l'onglet ouvert, que le défilement couperait net */
+  @media (min-width:881px) {{ .nombreux {{ overflow:visible; }} }}
+  @media (max-width:880px) {{ .rubriques.nombreux {{ width:auto; max-width:none; margin:calc(.8rem - 12px) 0 0 -12px; padding:12px 0 0 12px; }} .rubriques.nombreux .glisse {{ top:12px; }} }}
   .nombreux.apres {{ -webkit-mask:linear-gradient(to left, transparent 2.4rem, #000 4.6rem); mask:linear-gradient(to left, transparent 2.4rem, #000 4.6rem); }}
   .nombreux.avant {{ -webkit-mask:linear-gradient(to right, transparent 2.4rem, #000 4.6rem); mask:linear-gradient(to right, transparent 2.4rem, #000 4.6rem); }}
   .nombreux.avant.apres {{ -webkit-mask:linear-gradient(to right, transparent 2.4rem, #000 4.6rem calc(100% - 4.6rem), transparent calc(100% - 2.4rem));
