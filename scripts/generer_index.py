@@ -688,7 +688,7 @@ def main():
             '<button class="df d" type="button" aria-label="Onglets suivants" hidden>›</button></div>'
             for niveau, r in rubriques.items()),
         sections="\n".join(blocs) or "  <p>Aucune page pour l'instant.</p>",
-        maj=date_fr(datetime.now(timezone.utc).isoformat()),
+        annee=json.loads(Path("terminale/chapitres.json").read_text(encoding="utf-8"))["annee"], maj=date_fr(datetime.now(timezone.utc).isoformat()),
     )
     sortie = Path("_site")
     sortie.mkdir(exist_ok=True)
@@ -973,7 +973,7 @@ MODELE = """<!DOCTYPE html>
   .cor a {{ color:var(--accent); min-width:2.4rem; padding:.3rem .6rem; text-align:center; text-decoration:none; font-size:.92rem;
            border:1px solid var(--bord); border-radius:8px; font-variant-numeric:tabular-nums; }}
   .cor a:hover, .cor a:focus-visible {{ border-color:var(--accent); }}
-  footer {{ margin-top:3rem; color:var(--doux); font-size:.8rem; }}
+  footer {{ margin-top:3rem; text-align:center; color:var(--doux); font-size:.8rem; }} footer p {{ margin:.2rem 0; }}
   /* Grand Oral */
   .travaux {{ margin:0 0 1rem; padding:.7rem 1.1rem; border-left:4px solid light-dark(#d98a00, #f0b84a); border-radius:0 8px 8px 0; background:light-dark(#fff6e0, #33290f); font-weight:600; }}
   .frise .temps {{ grid-template-columns:repeat(3, 1fr); gap:.75rem; margin-bottom:1rem; }}
@@ -1010,7 +1010,7 @@ MODELE = """<!DOCTYPE html>
 </div></header>
 <main>
 {sections}
-  <footer>Index mis à jour le {maj}</footer>
+  <footer><p>fxb · {annee} · développé avec Claude</p><p>Mis à jour le {maj}</p></footer>
 </main>
 <script>
   /* Un niveau, puis une rubrique de ce niveau. L'adresse …/#bac-2027 ouvre directement la bonne page ;
