@@ -46,7 +46,7 @@ TOKEN = os.environ.get("GITHUB_TOKEN", "")
 SITE = f"https://{OWNER.lower()}.github.io"
 INDEX_REPO = f"{OWNER.lower()}.github.io"
 
-TITRE_PAGE = "Mathématiques 3e / Terminale"
+TITRE_PAGE = "Mathématiques au lycée et au collège"
 
 # topic GitHub -> titre de section (dans l'ordre d'affichage)
 NIVEAUX = {
@@ -975,7 +975,7 @@ MODELE = """<!DOCTYPE html>
 <body>
 <header class="bandeau"><div>
   <h1>Mathématiques</h1>
-  <p>Cours, exercices, QCM et animations</p>
+  <p>Au lycée et au collège</p>
   <nav class="onglets" aria-label="Niveau">{niveaux}</nav>
   {rubriques}
 </div></header>
