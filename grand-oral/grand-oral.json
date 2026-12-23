@@ -48,7 +48,7 @@
     {
      "question": "Une somme infinie peut-elle être finie ?",
      "avis": "",
-     "texte": "Zénon, Achille et la tortue, somme des termes d’une suite géométrique. Se croise bien avec HLP.",
+     "texte": "Zénon, Achille et la tortue, somme des termes d’une suite géométrique.",
      "liens": [
       [ "Achille et la tortue (PDF)", "https://bibnum.publimath.fr/AAA/AAA06024.pdf" ]
      ]
@@ -84,7 +84,7 @@
     {
      "question": "Acheter ou louer : que disent les mathématiques ?",
      "avis": "",
-     "texte": "Le capital restant dû est une suite arithmético-géométrique. Se croise avec SES.",
+     "texte": "Le capital restant dû est une suite arithmético-géométrique.",
      "liens": [
       [ "Les clés du crédit", "https://culturemath.ens.fr/thematiques/concours-d-enseignement/les-cles-du-credit" ]
      ]
@@ -139,7 +139,7 @@
     {
      "question": "Une population peut-elle croître indéfiniment ?",
      "avis": "",
-     "texte": "Modèle de Malthus, puis de Verhulst : deux équations différentielles. Se croise avec SVT ou SES.",
+     "texte": "Modèle de Malthus, puis de Verhulst : deux équations différentielles.",
      "liens": []
     },
     {
@@ -151,7 +151,7 @@
     {
      "question": "Un parachutiste accélère-t-il jusqu’au sol ?",
      "avis": "",
-     "texte": "Chute avec frottements : y′ = ay + b et vitesse limite. Se croise avec la physique.",
+     "texte": "Chute avec frottements : y′ = ay + b et vitesse limite.",
      "liens": [
       [ "La chute des corps", "https://accromath.uqam.ca/2016/10/la-chute-des-corps/" ]
      ]
@@ -168,7 +168,7 @@
     {
      "question": "Peut-on perdre de l’argent en changeant de tranche d’impôt ?",
      "avis": "À creuser",
-     "texte": "L’impôt est une fonction continue, affine par morceaux ; c’est sa dérivée qui saute. Se croise avec SES.",
+     "texte": "L’impôt est une fonction continue, affine par morceaux ; c’est sa dérivée qui saute.",
      "liens": [
       [ "J’ai sauté une tranche", "https://images.math.cnrs.fr/billets/jai-saute-une-tranche/" ]
      ]
@@ -238,7 +238,7 @@
     {
      "question": "Comment un jeu vidéo affiche-t-il la 3D sur un écran plat ?",
      "avis": "",
-     "texte": "Droites et plans de l’espace : l’image d’un point est l’intersection d’une droite et d’un plan. Se croise avec NSI.",
+     "texte": "Droites et plans de l’espace : l’image d’un point est l’intersection d’une droite et d’un plan.",
      "liens": []
     },
     {
@@ -261,7 +261,7 @@
     {
      "question": "Y a-t-il plus de nombres réels que d’entiers ?",
      "avis": "",
-     "texte": "Cantor et l’argument de la diagonale : une démonstration courte et spectaculaire. Se croise avec HLP.",
+     "texte": "Cantor et l’argument de la diagonale : une démonstration courte et spectaculaire.",
      "liens": []
     },
     {
@@ -273,7 +273,7 @@
     {
      "question": "Existe-t-il un mode de scrutin parfait ?",
      "avis": "À creuser",
-     "texte": "Le paradoxe de Condorcet se démontre ; le théorème d’Arrow est difficile. Se croise avec SES ou HGGSP.",
+     "texte": "Le paradoxe de Condorcet se démontre ; le théorème d’Arrow est difficile.",
      "liens": []
     },
     {
@@ -347,7 +347,7 @@
     {
      "question": "Comment compter des animaux qu’on ne voit pas tous ?",
      "avis": "À creuser",
-     "texte": "Capture et recapture, échantillonnage. Se croise avec SVT.",
+     "texte": "Capture et recapture, échantillonnage.",
      "liens": []
     }
    ]
