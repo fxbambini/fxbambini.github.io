@@ -1010,7 +1010,7 @@ MODELE = """<!DOCTYPE html>
 </div></header>
 <main>
 {sections}
-  <footer><p>fxb · {annee} · développé avec Claude</p><p>Mis à jour le {maj}</p></footer>
+  <footer><p>fxb · {annee} · développé avec Claude</p><p>Les documents de fxb ne peuvent pas être réutilisés ailleurs sans autorisation, ni à des fins commerciales.</p><p>Mis à jour le {maj}</p></footer>
 </main>
 <script>
   /* Un niveau, puis une rubrique de ce niveau. L'adresse …/#bac-2027 ouvre directement la bonne page ;
