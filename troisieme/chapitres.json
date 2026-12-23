@@ -23,11 +23,8 @@
       "titre": "Algorithmie avec Scratch",
       "boutons": [
         {
-          "nom": "Animations",
-          "dossier": "scratch/animations",
-          "noms": {
-            "01-pourquoi-120-degres.html": "Triangle équilatéral : pourquoi tourner de 120° ?"
-          }
+          "nom": "Ne plus se tromper d'angle",
+          "fichier": "scratch/animations/01-pourquoi-120-degres.html"
         }
       ]
     }
