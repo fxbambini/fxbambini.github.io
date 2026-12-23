@@ -222,15 +222,15 @@ def deroule(niveau, racine, depots):
             bouton("Cours", fichiers(racine, d, "cours.pdf")),
             bouton("Exercices", fichiers(racine, d, "exercices.pdf")),
             bcor,
-            bouton("QCM", fichiers(racine, d, "qcm/*.html", c.get("noms", {}))
+            bouton('<i class="ic coche"></i>QCM', fichiers(racine, d, "qcm/*.html", c.get("noms", {}))
                    + pages(c.get("qcm", [])), False),
-            bouton("Animations du cours", pages(c.get("animations", []))
+            bouton('<i class="ic lire"></i>Animations du cours', pages(c.get("animations", []))
                    + fichiers(racine, d, "animations/*.html", c.get("noms", {})), False),
         ]
         blocs.append(
             f'      <li><span class="n">{numero}</span><div>'
             f'<h3>{html.escape(c["titre"])}</h3>'
-            f'<div class="bs">{"".join(boutons)}</div>{panneau}</div></li>')
+            f'<div class="bs">{"".join(b for b in boutons if "b vide" not in b) or "Contenu à venir"}</div>{panneau}</div></li>')  # un bouton n'apparaît que s'il mène quelque part
 
     for d in depots:
         if d["nom"] not in utilises:
@@ -959,6 +959,10 @@ MODELE = """<!DOCTYPE html>
   .b {{ display:inline-block; padding:.4rem .8rem; border:1px solid var(--accent); border-radius:8px;
        font-size:.92rem; line-height:1.3; text-decoration:none; color:var(--accent); cursor:pointer; }}
   .b:hover, .b:focus-visible, details[open] > .b {{ background:var(--accent); color:var(--carte); }}
+  /* repères des pages interactives : coche des QCM, triangle des animations */
+  .ic {{ display:inline-block; width:.95em; height:.95em; margin-right:.38em; vertical-align:-.12em; background:currentColor; -webkit-mask:var(--i) center/contain no-repeat; mask:var(--i) center/contain no-repeat; }}
+  .coche {{ --i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20d%3D%22M2.2%202.2h11.6v11.6H2.2zM5%208.2l2.2%202.2L11.2%206%22/%3E%3C/svg%3E"); }}
+  .lire {{ --i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M4.5%202.6l8.2%205.4-8.2%205.4z%22/%3E%3C/svg%3E"); }}
   .vide, .vide:hover {{ background:none; border:1px dashed var(--bord); color:var(--doux); cursor:default; }}
   summary {{ list-style:none; }}
   summary::-webkit-details-marker {{ display:none; }}
