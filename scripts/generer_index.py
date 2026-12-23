@@ -703,21 +703,21 @@ MODELE = """<!DOCTYPE html>
   .bandeau {{ background:linear-gradient(100deg, var(--c-bandeau) 35%, var(--c-bandeau-clair)); color:#fff; }}
   /* pavage de triangles, calé sur le bord droit et fondu vers le titre (dessin : style/entete.svg) */
   .bandeau {{ position:relative; overflow:hidden; }}
-  .motif {{ position:absolute; right:0; top:0; width:760px; height:100%; object-fit:cover; object-position:right; pointer-events:none; }}
+  .motif {{ position:absolute; right:0; top:0; width:760px; height:100%; object-fit:cover; object-position:right bottom; pointer-events:none; }}
   @media (max-width:900px) {{ .motif {{ width:62%; -webkit-mask:linear-gradient(90deg, transparent, #000 90%); mask:linear-gradient(90deg, transparent, #000 90%); }} }}
   @media (max-width:560px) {{ .motif {{ width:50%; opacity:.75; }} }}
-  .bandeau > div {{ position:relative; max-width:1060px; margin:0 auto; padding:2.4rem 1.25rem 0; }}
-  h1 {{ font-size:2.4rem; line-height:1.15; margin:0; }}
-  .bandeau p {{ margin:.35rem 0 1.3rem; font-size:1.05rem; opacity:.85; }}
+  .bandeau > div {{ position:relative; max-width:1060px; margin:0 auto; padding:1.25rem 1.25rem 0; }}
+  h1 {{ font-size:2.1rem; line-height:1.15; margin:0; }}
+  .bandeau p {{ margin:.15rem 0 .8rem; font-size:1rem; opacity:.85; }}
   .onglets, .rubriques {{ position:relative; display:flex; width:fit-content; }}
   .onglets a, .rubriques a {{ position:relative; font-weight:600; color:#fff; text-decoration:none; white-space:nowrap; transition:color .25s; }}
   .onglets {{ gap:.25rem; padding:.25rem; border-radius:10px; background:rgba(255,255,255,.14); }}
-  .onglets a {{ padding:.5rem 1.15rem; border-radius:7px; }}
+  .onglets a {{ padding:.4rem 1.1rem; border-radius:7px; }}
   .onglets a[aria-current] {{ color:var(--c-bandeau); }}
   /* rubriques du niveau : des onglets posés sur la page, celui qui est ouvert en a la couleur */
-  .rubriques {{ margin-top:1.4rem; }}
+  .rubriques {{ margin-top:.8rem; }}
   .rubriques[hidden] {{ display:none; }}
-  .rubriques a {{ padding:.7rem 1.3rem .75rem; border-radius:10px 10px 0 0; }}
+  .rubriques a {{ padding:.6rem 1.3rem .65rem; border-radius:10px 10px 0 0; }}
   .rubriques a:not([aria-current]) {{ color:rgba(255,255,255,.82); }}
   .rubriques a[aria-current] {{ color:var(--texte); }}
   .onglets a:not([aria-current]):hover, .rubriques a:not([aria-current]):hover {{ color:#fff; background:rgba(255,255,255,.12); }}
@@ -920,11 +920,11 @@ MODELE = """<!DOCTYPE html>
   .nombreux.avant {{ -webkit-mask:linear-gradient(to right, transparent 2.4rem, #000 4.6rem); mask:linear-gradient(to right, transparent 2.4rem, #000 4.6rem); }}
   .nombreux.avant.apres {{ -webkit-mask:linear-gradient(to right, transparent 2.4rem, #000 4.6rem calc(100% - 4.6rem), transparent calc(100% - 2.4rem));
     mask:linear-gradient(to right, transparent 2.4rem, #000 4.6rem calc(100% - 4.6rem), transparent calc(100% - 2.4rem)); }}
-  .df {{ position:absolute; bottom:0; width:2.9rem; height:3rem; border:0; padding:0; background:none; color:#fff; font:600 1.9rem/1 var(--c-police); cursor:pointer; }}
+  .df {{ position:absolute; bottom:0; width:2.9rem; height:2.8rem; border:0; padding:0; background:none; color:#fff; font:600 1.9rem/1 var(--c-police); cursor:pointer; }}
   .df[hidden] {{ display:none; }} .df.g {{ left:-.6rem; }} .df.d {{ right:-.6rem; }}
   .df:focus-visible {{ outline:3px solid #fff; outline-offset:-3px; border-radius:8px; }}
   @media (max-width:880px) {{ .nombreux.nombreux a {{ flex:none; padding-inline:1rem; }} .defile:has(.nombreux) {{ margin-right:-1.25rem; }} .df.d {{ right:0; }} }}
-  @media (max-width:560px) {{ .bandeau > div {{ padding-top:1.5rem; }} h1 {{ font-size:2rem; }} .bandeau p {{ margin-bottom:1rem; font-size:1rem; }} .rubriques {{ margin-top:.9rem; }} }}
+  @media (max-width:560px) {{ h1 {{ font-size:1.9rem; }} }}
   @media (max-width:350px) {{ .rubriques a {{ padding-inline:.45rem; font-size:.94rem; }} }}
   .n {{ flex:none; width:1.6rem; font-size:1.25rem; line-height:1.3; font-weight:700;
        text-align:right; color:var(--accent); font-variant-numeric:tabular-nums; }}
