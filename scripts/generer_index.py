@@ -500,7 +500,7 @@ def parcoursup(dossier):
             puces += (f'<span data-n="{k}" data-f="{e(nom)}" title="{e(niv[nom][0])}"><i aria-hidden="true"></i>{e(nom)}{detail} <b>{niv[nom][2]} %</b>'
                       f'<em class="cache"> ({e(niv[nom][0].lower())})</em></span>' if k else f"<span>{e(nom)}{detail}</span>")
         quand = ", ".join("{} {}".format(*jour(x["date"])) for x in l.get("jpo", []))
-        lignes.append(f'<li data-f="{e(" ".join(noms))}" data-p="{int(l["lieu"].startswith("Paris"))}"><div><b>{e(l["nom"])}</b> <small>{e(l["lieu"])}</small></div>'
+        lignes.append(f'<li data-f="{e(" ".join(noms))}"><div><b>{e(l["nom"])}</b> <small>{e(l["lieu"])}</small></div>'
                       f'<div class="puces">{puces}</div><div class="po">{"<small>JPO</small> " + quand if quand else ""}</div></li>')
     boutons = "".join(f'<button class="b" type="button" aria-pressed="false" data-g="{i}" data-f="{e(f)}">{e(f)}</button>'
                       for i, (_, filieres) in enumerate(conf["familles"]) for f in filieres)
@@ -572,7 +572,7 @@ def parcoursup(dossier):
     return (f"""{frise}
     <div class="rubs">
     <details class="encart rub"><summary><h3>CPGE</h3></summary><div class="contenu">
-      {bloc("Les filières et les lycées", f'''<div class="filtres tete"><div class="familles" role="group" aria-label="Type de prépa">{familles}</div><button class="b lieu" type="button" aria-pressed="false">Paris seulement</button></div>
+      {bloc("Les filières et les lycées", f'''<div class="filtres tete"><div class="familles" role="group" aria-label="Type de prépa">{familles}</div></div>
         <div class="filtres filieres" role="group" aria-label="Filtrer par filière">{boutons}</div>
         <div class="filtres niveaux" role="group" aria-label="Filtrer par sélectivité">{niveaux}</div>
         <p class="note">Le pourcentage est le taux de mentions très bien au bac parmi les admis, avec ou sans les félicitations du jury (Parcoursup 2025).</p>
@@ -928,7 +928,7 @@ MODELE = """<!DOCTYPE html>
   .jpo .passee {{ opacity:.55; }}
   .zones {{ display:grid; grid-template-columns:1fr 1fr; gap:.6rem 1.5rem; }} .zones h5 {{ margin:0 0 .2rem; font-size:.85rem; font-weight:600; color:var(--doux); }}
   .zones li {{ margin:.1rem 0; }} .zones small, .lycees small {{ color:var(--doux); font-size:.86em; }}
-  .filtres {{ display:flex; flex-wrap:wrap; gap:.4rem; }} .filtres .b {{ padding:.35rem .75rem; }} .filtres .lieu {{ margin-left:auto; }}
+  .filtres {{ display:flex; flex-wrap:wrap; gap:.4rem; }} .filtres .b {{ padding:.35rem .75rem; }}
   .encart .filtres .b[aria-pressed=true] {{ background:var(--accent) !important; border-color:var(--accent) !important; color:var(--carte) !important; }}
   .encart .filtres.filtres.filtres .b[aria-pressed=false]:not(:hover) {{ border-color:var(--c-trait); }}
   .niveaux, .filieres {{ margin-top:.5rem; }} .filtres[hidden], .filtres [hidden] {{ display:none; }} .tete {{ align-items:center; margin-bottom:.8rem; }}
@@ -959,7 +959,7 @@ MODELE = """<!DOCTYPE html>
     .cartes {{ grid-template-columns:1fr 1fr; }} .contenu {{ padding-inline:.6rem; }} .bloc:not(.rub), .bloc.rub > summary, .dedans {{ padding-inline:.9rem; }}
     .parties, .bloc dl, .voies > li {{ grid-template-columns:1fr; }} .voies > li > div:first-child {{ display:flex; flex-wrap:wrap; gap:.2rem .6rem; align-items:center; }} .voies .puces {{ margin:0; }} .bloc dl {{ gap:.1rem; }} .bloc dd {{ margin-bottom:.7rem; }}
     .jpo > li {{ grid-template-columns:1fr; }} .jpo time small {{ display:inline; }}
-    .lycees li {{ grid-template-columns:1fr auto; padding:.7rem 0; }} .puces {{ grid-area:2/1/3/3; }} .filtres .lieu {{ margin-left:0; }}
+    .lycees li {{ grid-template-columns:1fr auto; padding:.7rem 0; }} .puces {{ grid-area:2/1/3/3; }}
   }}
   /* onglets trop nombreux pour l'écran (téléphone) : une seule ligne qui défile, avec une flèche */
   .defile {{ position:relative; }}
@@ -1159,7 +1159,7 @@ MODELE = """<!DOCTYPE html>
     var tous = function (q) {{ return [].slice.call(document.querySelectorAll(q)); }};
     var d = new Date(), auj = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
     tous("[data-date]").forEach(function (l) {{ if (l.dataset.date < auj) l.classList.add("passee"); }});
-    var choix = tous(".filieres [data-f]"), familles = tous(".familles [data-g]"), niveaux = tous(".niveaux [data-n]"), lieu = document.querySelector(".filtres .lieu"), lignes = tous(".lycees li"), compte = document.querySelector(".compte");
+    var choix = tous(".filieres [data-f]"), familles = tous(".familles [data-g]"), niveaux = tous(".niveaux [data-n]"), lignes = tous(".lycees li"), compte = document.querySelector(".compte");
     var volets = tous(".frise [aria-controls]");
     volets.forEach(function (b) {{ b.addEventListener("click", function () {{
       var ouvre = b.getAttribute("aria-expanded") !== "true";
@@ -1170,26 +1170,24 @@ MODELE = """<!DOCTYPE html>
         else if (!v.hidden) v.hidden = true;
       }});
     }}); }});
-    if (!lieu) return;
+    if (!compte) return;
     function actif(l) {{ return l.filter(function (b) {{ return b.getAttribute("aria-pressed") === "true"; }})[0]; }}
     function filtrer() {{
       var g = actif(familles).dataset.g, groupe = choix.filter(function (b) {{ b.hidden = b.dataset.g !== g; if (b.hidden) b.setAttribute("aria-pressed", false); return !b.hidden; }});
       if (groupe[0]) groupe[0].parentNode.hidden = groupe.length < 2;
-      var noms = groupe.map(function (b) {{ return b.dataset.f; }}), f = actif(groupe), paris = lieu.getAttribute("aria-pressed") === "true", n = 0, dispo = {{}};
-      function garde(l) {{ return !paris || l.dataset.p === "1"; }}
+      var noms = groupe.map(function (b) {{ return b.dataset.f; }}), f = actif(groupe), n = 0, dispo = {{}};
       function puce(s) {{ return f ? s.dataset.f === f.dataset.f : noms.indexOf(s.dataset.f) >= 0; }}
       // seuls les niveaux qui existent pour la filière choisie sont proposés
-      lignes.filter(garde).forEach(function (l) {{ [].forEach.call(l.querySelectorAll("[data-n]"), function (s) {{ if (puce(s)) dispo[s.dataset.n] = 1; }}); }});
+      lignes.forEach(function (l) {{ [].forEach.call(l.querySelectorAll("[data-n]"), function (s) {{ if (puce(s)) dispo[s.dataset.n] = 1; }}); }});
       niveaux.forEach(function (b) {{ b.hidden = !dispo[b.dataset.n]; if (b.hidden) b.setAttribute("aria-pressed", false); }});
       var k = actif(niveaux);
       lignes.forEach(function (l) {{
-        var ok = garde(l), trouve = false;
+        var ok = false;
         [].forEach.call(l.querySelectorAll(".puces span"), function (s) {{
           var bon = puce(s) && (!k || s.dataset.n === k.dataset.n);
-          if (bon) trouve = true;
+          if (bon) ok = true;
           s.hidden = !bon;
         }});
-        if (!trouve) ok = false;
         l.hidden = !ok; if (ok) n++;
       }});
       compte.textContent = n + (n > 1 ? " lycées" : " lycée");
@@ -1202,7 +1200,6 @@ MODELE = """<!DOCTYPE html>
       [].forEach.call(b.parentNode.children, function (x) {{ x.setAttribute("aria-pressed", x === b); document.getElementById(x.getAttribute("aria-controls")).hidden = x !== b; }});
     }}); }});
     familles.forEach(function (b) {{ b.addEventListener("click", function () {{ familles.forEach(function (x) {{ x.setAttribute("aria-pressed", x === b); }}); filtrer(); }}); }});
-    lieu.addEventListener("click", function () {{ lieu.setAttribute("aria-pressed", lieu.getAttribute("aria-pressed") !== "true"); filtrer(); }});
     filtrer();
     var film = document.querySelector(".film"), vue = film.querySelector(".vi");
     if (!film.showModal) return;
