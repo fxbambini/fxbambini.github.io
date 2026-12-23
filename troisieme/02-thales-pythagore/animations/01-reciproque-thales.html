@@ -38,27 +38,43 @@ const P = (d, r) => [O[0] + Math.cos(d) * r * u, O[1] + Math.sin(d) * r * u];
 const seg = (p, q, k, e = 2, o = '') => out.push(`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${c(k)}" stroke-width="${e}" stroke-linecap="round" ${o}/>`);
 const point = (p, nom, k, dx, dy, op = 1) => out.push(`<g opacity="${op}"><circle cx="${p[0]}" cy="${p[1]}" r="6" fill="${c(k)}"/><text x="${p[0] + dx}" y="${p[1] + dy + 8}" text-anchor="middle" font-size="25" font-style="italic" font-weight="600" style="fill:${c(k)}">${nom}</text></g>`);
 function droite(p, q, k, e, o) { const d = Math.hypot(q[0] - p[0], q[1] - p[1]), v = [(q[0] - p[0]) / d, (q[1] - p[1]) / d], l = 1.1 * u; seg([p[0] - v[0] * l, p[1] - v[1] * l], [q[0] + v[0] * l, q[1] + v[1] * l], k, e, o); }
+/* longueur indiquée le long de la figure : flèche double entre A et le point à la distance l, à l'écart e (vers l'extérieur) */
+function cote(d, ext, s, l, e, k, op = 1) {
+  if (op <= .02) return;
+  const n = [Math.cos(d + ext * s * Math.PI / 2), Math.sin(d + ext * s * Math.PI / 2)], v = [Math.cos(d) * s, Math.sin(d) * s], E = e * Math.max(u, 40);
+  const p = [O[0] + n[0] * E, O[1] + n[1] * E], f = [p[0] + v[0] * l * u, p[1] + v[1] * l * u], b = [O[0] + v[0] * l * u, O[1] + v[1] * l * u];
+  const tete = (x, y, w) => { const a = Math.atan2(v[1] * w, v[0] * w), h = g => `${x - 11 * Math.cos(a + g)} ${y - 11 * Math.sin(a + g)}`; return `<path d="M${x} ${y}L${h(.36)}L${h(-.36)}Z" fill="${c(k)}"/>`; };
+  const m = [(p[0] + f[0]) / 2 + n[0] * 9, (p[1] + f[1]) / 2 + n[1] * 9 + 6];
+  out.push(`<g opacity="${op}"><path d="M${O[0] + n[0] * 9} ${O[1] + n[1] * 9}L${p[0] + n[0] * 5} ${p[1] + n[1] * 5}M${b[0] + n[0] * 9} ${b[1] + n[1] * 9}L${f[0] + n[0] * 5} ${f[1] + n[1] * 5}" stroke="${c('mut')}" stroke-width="1" opacity=".55"/>`
+    + `<line x1="${p[0]}" y1="${p[1]}" x2="${f[0]}" y2="${f[1]}" stroke="${c(k)}" stroke-width="2"/>${tete(...f, 1)}${tete(...p, -1)}`
+    + `<text x="${m[0]}" y="${m[1]}" text-anchor="${n[0] < 0 ? 'end' : 'start'}" font-size="${W < 500 ? 16 : 19}" font-weight="600" style="fill:${c(k)}">${String(l).replace('.', ',')} cm</text></g>`);
+}
 const paral = () => st.M === st.N;
 
 function trace() {
   const r = $('#g').getBoundingClientRect(); W = r.width; H = r.height; if (!W) return;
-  u = Math.min(H / 9.9, W / 7.4); O = [W / 2, H * .5 - .95 * u]; out = [];
+  u = Math.min(H / 9.9, W / 9.6); O = [W / 2, H * .5 - .95 * u]; out = [];
   const A = O, B = P(dB, AB), C = P(dC, AC), M = P(dB, AM * st.m), N = P(dC, AN * st.n), i = st.i, t = st.t;
   seg(P(dB, -3.9), P(dB, 5.9), 'line', 2); seg(P(dC, -3.9), P(dC, 5.6), 'line', 2);
+  cote(dB, 1, 1, AB, 2.1, 'blue'); cote(dC, -1, 1, AC, 2.1, 'blue');
   if (i < 3) { seg(B, C, 'blue', 3); seg(A, B, 'blue', 3); seg(A, C, 'blue', 3); }
   if (i === 0 || i === 1) {      /* le compas */
     const R = (i ? AN : AM) * u, d = i ? dC : dB;
     out.push(`<circle cx="${A[0]}" cy="${A[1]}" r="${R}" fill="none" stroke="${c('orange')}" stroke-width="2" stroke-dasharray="7 7" opacity="${.8 * borne(t * 3)}"/>`);
-    if (t > .5) { point(P(d, i ? AN : AM), i ? 'N' : 'M', 'orange', i ? 26 : -26, 4, borne(t * 2 - 1)); point(P(d, -(i ? AN : AM)), (i ? 'N' : 'M') + ' ?', 'orange', i ? -34 : 34, 0, borne(t * 2 - 1)); }
-    if (i) point(P(dB, AM), 'M', 'orange', -26, 4), point(P(dB, -AM), 'M ?', 'orange', 34, 0);
+    const o = borne(t * 2 - 1);
+    if (o) { point(P(d, i ? AN : AM), i ? 'N' : 'M', 'orange', i ? -16 : 16, 20, o); point(P(d, -(i ? AN : AM)), (i ? 'N' : 'M') + ' ?', 'orange', i ? 10 : -10, -26, o); }
+    cote(d, i ? -1 : 1, 1, i ? AN : AM, .62, 'orange', o); cote(d, i ? -1 : 1, -1, i ? AN : AM, .62, 'orange', o);
+    if (i) cote(dB, 1, 1, AM, .62, 'orange');
+    if (i) point(P(dB, AM), 'M', 'orange', 16, 20), point(P(dB, -AM), 'M ?', 'orange', -10, -26);
   }
   if (i >= 2) {
     const k = i === 2 ? 'orange' : Math.abs(st.m - st.M) + Math.abs(st.n - st.N) > .01 ? 'orange' : paral() ? 'c-juste' : 'c-faux';
     if (i > 2) { droite(B, C, 'blue', 3); seg(A, B, 'line', 2); }
     if (Math.hypot(M[0] - N[0], M[1] - N[1]) > 4) droite(M, N, k, 4);
-    point(M, 'M', 'orange', st.m > 0 ? -20 : 24, st.m > 0 ? -22 : 20); point(N, 'N', 'orange', st.n > 0 ? 20 : -24, st.n > 0 ? -26 : -14);
+    cote(dB, 1, st.m < 0 ? -1 : 1, AM, .62, 'orange', Math.max(0, 2 * Math.abs(st.m) - 1)); cote(dC, -1, st.n < 0 ? -1 : 1, AN, .62, 'orange', Math.max(0, 2 * Math.abs(st.n) - 1));
+    point(M, 'M', 'orange', st.m > 0 ? 16 : -18, st.m > 0 ? 20 : -20); point(N, 'N', 'orange', st.n > 0 ? -16 : 18, st.n > 0 ? 22 : -22);
   }
-  point(A, 'A', 'ink', i > 2 && st.M < st.N ? -28 : 28, -2); point(B, 'B', 'blue', i > 2 ? -10 : -26, i > 2 ? 26 : 6); point(C, 'C', 'blue', i > 2 ? 18 : 26, i > 2 ? 24 : 6);
+  point(A, 'A', 'ink', 0, -32); point(B, 'B', 'blue', i > 2 ? -10 : -26, i > 2 ? 26 : 6); point(C, 'C', 'blue', i > 2 ? 18 : 26, i > 2 ? 24 : 6);
   $('#g').innerHTML = out.join('');
 }
 const rang = (d, m, x, y, b) => `<div class="rang" data-d="${d}">${(m > 0 ? [['A', 'A'], ['M', x], ['B', b]] : [['M', x], ['A', 'A'], ['B', b]]).map(([k, l]) => `<span class="p${k}">${l}</span>`).join('')}</div>`;
