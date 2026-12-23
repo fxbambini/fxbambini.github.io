@@ -36,6 +36,8 @@ const borne = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 function Etapes({ n, noms = i => i + 1, pas = () => 1, dessine, suite = 'Suivant →', fin }) {
   let i = 0, s = 0;
   document.body.insertAdjacentHTML('afterbegin', `<header class="top"><h1>${document.title}</h1><nav class="steps" aria-label="Étapes"></nav><button class="fs" type="button">Plein écran</button></header>`);
+  const retour = document.querySelector('.retour');  // lien « Accueil » posé par le générateur : il passe devant le titre
+  if (retour) { retour.classList.remove('seul'); document.querySelector('.top').prepend(retour); }
   document.body.insertAdjacentHTML('beforeend', '<footer class="nav"><button class="btn" id="prec" type="button">← Précédent</button><button class="btn go" id="suiv" type="button">Suivant →</button></footer>');
   const boutons = Array.from({ length: n }, (_, k) => {
     const b = document.createElement('button');

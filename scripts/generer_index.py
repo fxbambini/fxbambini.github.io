@@ -597,6 +597,22 @@ ICONES = """
 <link rel="apple-touch-icon" href="/style/apple-touch-icon.png">"""
 
 
+def lien_accueil(texte, niveau):
+    """Ajoute « ‹ Accueil » en haut d'une page (QCM, animation) : devant son titre, ou seul sur une ligne si elle n'en a pas."""
+    if 'class="retour' in texte:
+        return texte
+    lien = f'<a class="retour" href="/#{niveau}">Accueil</a>'
+    corps = re.search(r"<body[^>]*>", texte)
+    if not corps:
+        return texte
+    fin = corps.end()
+    script = texte.find("<script", fin)
+    titre = texte.find("<h1", fin, script if script > 0 else len(texte))
+    if titre > 0:
+        return texte[:titre] + lien + texte[titre:]
+    return texte[:fin] + lien.replace('"retour"', '"retour seul"') + texte[fin:]
+
+
 def versionner_style(sortie):
     """Ajoute ?v=<empreinte> aux liens vers style/ : quand un fichier commun change,
     son adresse change aussi et le navigateur ne peut pas garder l'ancienne version."""
@@ -612,6 +628,9 @@ def versionner_style(sortie):
         nouveau = texte
         if 'rel="icon"' not in nouveau:  # la même icône d'onglet sur toutes les pages
             nouveau = re.sub(r"<head[^>]*>", lambda m: m[0] + ICONES, nouveau, count=1)
+        niveau = page.relative_to(sortie).parts[0]
+        if niveau in ("terminale", "troisieme"):
+            nouveau = lien_accueil(nouveau, niveau)
         nouveau = motif.sub(lien, nouveau)
         if "noindex" not in nouveau:  # toutes les pages restent hors des moteurs de recherche
             nouveau = re.sub(r"<head[^>]*>", r'\g<0>\n<meta name="robots" content="noindex, nofollow, noarchive">', nouveau, count=1)

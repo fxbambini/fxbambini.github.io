@@ -104,3 +104,15 @@
 
 /* tests de 3e (pourcentages, probabilités) */
 :root[data-s=test] body { background: var(--c-fond); }
+
+/* lien « ‹ Accueil » ajouté en haut de chaque QCM et animation par scripts/generer_index.py */
+.retour { flex: none; align-self: center; display: inline-flex; align-items: center; gap: .4em; min-height: 42px; padding-right: 16px;
+  border-right: 1px solid var(--c-trait); color: var(--c-accent); font: 600 16px/1 var(--c-police); text-decoration: none; }
+.retour::before { content: ""; width: .5em; height: .5em; margin-left: .15em; border: solid currentColor; border-width: 0 0 2px 2px; transform: rotate(45deg); }
+.retour:hover { text-decoration: underline; text-underline-offset: .2em; }
+.retour + h1 { margin-right: auto !important; }
+[data-geo] .retour + h1 { margin-right: 0 !important; }
+.retour.seul { position: absolute; z-index: 5; left: max(3vw, 16px); top: 4px; border-right: 0; }
+@media (max-width: 560px) { .retour:not(.seul) { flex-basis: 100%; min-height: 32px; border-right: 0; } }
+@media print { .retour { display: none; } }
+:fullscreen .retour { display: none; }
