@@ -360,40 +360,6 @@
   [ "Trop peu de mathématiques", "Technologies de guerre, Rubik’s Cube, trajectoires en sport automobile, transformation au rugby (c’est un exercice)." ]
  ],
  "ressources": [
-  {
-   "nom": "Images des mathématiques",
-   "info": "Articles du CNRS, classés par difficulté",
-   "url": "https://images.math.cnrs.fr/"
-  },
-  {
-   "nom": "Accromath",
-   "info": "Revue québécoise, très accessible",
-   "url": "https://accromath.uqam.ca/"
-  },
-  {
-   "nom": "5 minutes Lebesgue",
-   "info": "Un résultat, un chercheur, cinq minutes",
-   "url": "https://www.lebesgue.fr/en/5min"
-  },
-  {
-   "nom": "Voyages au pays des maths",
-   "info": "Série animée d’Arte",
-   "url": "https://www.youtube.com/playlist?list=PLCwXWOyIR22veT31gK5JwmqxuVc0Uoy8a"
-  },
-  {
-   "nom": "El Jj",
-   "info": "Vidéos",
-   "url": "https://www.youtube.com/channel/UCgkhWgBGRp0sdFy2MHDWfSg"
-  },
-  {
-   "nom": "Science4All",
-   "info": "Vidéos",
-   "url": "https://www.youtube.com/channel/UC0NCbj8CxzeCGIF6sODJ-7A"
-  },
-  {
-   "nom": "Société mathématique de France",
-   "info": "Conférences filmées",
-   "url": "https://www.youtube.com/channel/UCtQfQ9La8-NgpW0eJaHSbBg"
-  }
+  { "nom": "Voyages au pays des maths", "info": "Série animée d’Arte", "url": "https://www.youtube.com/playlist?list=PLCwXWOyIR22veT31gK5JwmqxuVc0Uoy8a" }
  ]
 }
