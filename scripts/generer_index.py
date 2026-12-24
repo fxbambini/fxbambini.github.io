@@ -773,10 +773,12 @@ MODELE = """<!DOCTYPE html>
   /* bandeau : grands carreaux (réglure Seyès, le titre est posé sur une ligne) et marge rouge */
   .bandeau {{ position:relative; overflow:hidden; color:var(--c-encre); --m:max(8px, calc(50% - 524px));
     background:linear-gradient(90deg, transparent var(--m), var(--c-marge) var(--m), var(--c-marge) calc(var(--m) + 1.5px), transparent calc(var(--m) + 1.5px)),
-      repeating-linear-gradient(90deg, var(--c-ligne) 0 1px, transparent 1px 32px) 14px 0,
       repeating-linear-gradient(0deg, var(--c-ligne) 0 1px, transparent 1px 32px) 0 23px,
       repeating-linear-gradient(0deg, var(--c-interligne) 0 1px, transparent 1px 8px) 0 23px, var(--c-papier);
     box-shadow:inset 0 -2px 0 var(--c-plein); }}
+  /* lignes verticales : aucune dans la marge, la première est à un carreau du trait rouge */
+  .bandeau::before {{ content:""; position:absolute; top:0; bottom:2px; left:calc(var(--m) + 32px); right:0; pointer-events:none;
+    background:repeating-linear-gradient(90deg, var(--c-ligne) 0 1px, transparent 1px 32px); }}
   /* f(x) = b au crayon à papier : après les rubriques sur grand écran, en haut à droite sinon (dessins : style/formule*.webp) */
   .motif {{ position:absolute; top:0; right:0; width:150px; height:126px; pointer-events:none; }} @media (max-width:1020px) {{ .motif {{ width:112px; height:160px; }} }}
   @media (min-width:1021px) {{ .motif {{ right:auto; left:calc(max(0px, 50% - 530px) + 800px); }} .bandeau.seul .motif {{ transform:scale(.82); transform-origin:50% 8%; }} }}
