@@ -787,7 +787,7 @@ MODELE = """<!DOCTYPE html>
   .onglets {{ gap:.5rem; }}
   .onglets a {{ padding:.22rem .95rem; font-size:1.12rem; font-weight:500; color:rgb(255 255 255/.88); border-radius:999px; box-shadow:inset 0 0 0 1px rgb(255 255 255/.4); }}
   @media (hover:hover) {{ .onglets a:not([aria-current]):hover {{ color:#fff; background:rgb(255 255 255/.1); }} }}
-  .onglets a[aria-current] {{ color:#1b2d69; font-weight:600; box-shadow:none; }}
+  .onglets a[aria-current] {{ color:#1b2d69; font-weight:600; background:#c9d8ff; box-shadow:inset 0 0 0 1px #c9d8ff; }}
   /* rubriques du niveau : des onglets posés sur la page, celui qui est ouvert en a la couleur */
   .rubriques {{ margin-top:.8rem; }}
   .rubriques[hidden] {{ display:none; }}
@@ -799,7 +799,11 @@ MODELE = """<!DOCTYPE html>
   .rubriques a[aria-current]:focus-visible {{ outline-color:var(--accent); }}
   /* fond de l'onglet actif : une seule pièce, qui glisse d'un onglet à l'autre */
   .glisse {{ position:absolute; left:0; background:#fff; border-radius:7px; transition:transform .32s cubic-bezier(.3,.8,.3,1), width .32s cubic-bezier(.3,.8,.3,1); }}
-  .onglets .glisse {{ top:0; bottom:0; background:#c9d8ff; border-radius:999px; }}
+  .onglets .glisse {{ display:none; }}
+  /* au clic, rien ne se déplace : le bouton s'enfonce légèrement, puis la couleur change en fondu */
+  .onglets a {{ transition:background .2s, color .2s, box-shadow .2s, transform .16s ease-out; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }}
+  .onglets a:active {{ transform:scale(.955); transition-duration:.2s, .2s, .2s, .06s; }}
+  @media (prefers-reduced-motion:reduce) {{ .onglets a, .onglets a:active {{ transform:none; transition:none; }} }}
   .rubriques .glisse {{ top:0; bottom:0; background:var(--fond); border-radius:10px 10px 0 0;box-shadow:inset 0 1px 0 light-dark(#fff, rgb(255 255 255/.28)); }}
   /* ombre légère au bas du bandeau : la page passe devant */
   .bandeau {{ box-shadow:inset 0 -9px 10px -8px rgb(5 12 45/.6); }}
@@ -1167,6 +1171,7 @@ MODELE = """<!DOCTYPE html>
         history.replaceState(null, "", a.hash); montrer(a.hash.slice(1));
       }});
     }});
+    niveaux.addEventListener("touchstart", function () {{}}, {{ passive:true }}); /* active l'effet de pression sur iPhone */
     window.addEventListener("hashchange", function () {{ montrer(choix()); }});
     window.addEventListener("resize", function () {{ sansGlisser(placer); centrer(); }});
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {{ sansGlisser(placer); centrer(); }});
