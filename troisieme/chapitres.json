@@ -23,6 +23,10 @@
       "titre": "Algorithmie avec Scratch",
       "boutons": [
         {
+          "nom": "Exercices",
+          "fichier": "scratch/exercices.pdf"
+        },
+        {
           "nom": "Ne plus se tromper d'angle",
           "fichier": "scratch/animations/01-pourquoi-120-degres.html"
         }
