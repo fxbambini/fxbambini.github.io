@@ -62,7 +62,7 @@ DOSSIERS = {"Terminale": Path("terminale"), "Troisième": Path("troisieme")}
 EXAMENS = {"Terminale": Path("bac-2027"), "Troisième": Path("brevet-2027")}
 # onglets en construction : niveau → [(titre, adresse), …]. Si le dossier <adresse>/ contient
 # des images, elles s'affichent en galerie, la plus récente (01-…, 02-…) en premier.
-A_VENIR = {"Terminale": [("Grand Oral", "grand-oral"), ("Parcoursup 2027", "parcoursup-2027"),
+A_VENIR = {"Terminale": [("Grand Oral", "grand-oral"), ("Parcoursup", "parcoursup-2027"),
                          ("Mathmemes", "mathmemes")]}
 # ordre des onglets, par adresse (sinon : Cours, Évaluations, examen, puis A_VENIR)
 ORDRE = {"Terminale": ["terminale", "terminale-evaluations", "parcoursup-2027", "bac-2027",
