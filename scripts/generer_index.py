@@ -773,7 +773,7 @@ MODELE = """<!DOCTYPE html>
   /* rubriques du niveau : des onglets posés sur la page, celui qui est ouvert en a la couleur */
   .rubriques {{ margin-top:.8rem; }}
   .rubriques[hidden] {{ display:none; }}
-  .rubriques a {{ padding:.42rem 1.3rem .48rem; border-radius:10px 10px 0 0; }}
+  .rubriques a {{ padding:.22rem 1.3rem .28rem; line-height:1.3; border-radius:9px 9px 0 0; }}
   .rubriques a:not([aria-current]) {{ color:rgba(255,255,255,.82); }}
   .rubriques a[aria-current] {{ color:var(--texte); }}
   .rubriques a:not([aria-current]):hover {{ color:#fff; background:rgba(255,255,255,.12); }}
@@ -782,7 +782,7 @@ MODELE = """<!DOCTYPE html>
   /* fond de l'onglet actif : une seule pièce, qui glisse d'un onglet à l'autre */
   .glisse {{ position:absolute; left:0; background:#fff; border-radius:7px; transition:transform .32s cubic-bezier(.3,.8,.3,1), width .32s cubic-bezier(.3,.8,.3,1); }}
   .onglets .glisse {{ top:.2rem; bottom:.2rem; border-radius:999px; box-shadow:inset 0 1px 0 #fff, 0 1px 3px rgb(4 10 40/.3); }}
-  .rubriques .glisse {{ top:0; bottom:0; background:var(--fond); border-radius:10px 10px 0 0;box-shadow:inset 0 1px 0 light-dark(#fff, rgb(255 255 255/.28)); }}
+  .rubriques .glisse {{ top:0; bottom:0; background:var(--fond); border-radius:9px 9px 0 0;box-shadow:inset 0 1px 0 light-dark(#fff, rgb(255 255 255/.28)); }}
   /* ombre légère au bas du bandeau : la page passe devant */
   .bandeau {{ box-shadow:inset 0 -9px 10px -8px rgb(5 12 45/.6); }}
   /* le bas du bandeau est effacé sur 2px : sinon, selon l'arrondi de l'écran, un filet bleu dépasse sous l'onglet ouvert */
@@ -996,8 +996,8 @@ MODELE = """<!DOCTYPE html>
   .nombreux.avant {{ -webkit-mask:linear-gradient(to right, transparent 2.4rem, #000 4.6rem); mask:linear-gradient(to right, transparent 2.4rem, #000 4.6rem); }}
   .nombreux.avant.apres {{ -webkit-mask:linear-gradient(to right, transparent 2.4rem, #000 4.6rem calc(100% - 4.6rem), transparent calc(100% - 2.4rem));
     mask:linear-gradient(to right, transparent 2.4rem, #000 4.6rem calc(100% - 4.6rem), transparent calc(100% - 2.4rem)); }}
-  .df {{ position:absolute; bottom:0; width:2.9rem; height:2.8rem; border:0; padding:0; background:none; color:#fff; font:600 1.9rem/1 var(--c-police); cursor:pointer; }}
-  .df[hidden] {{ display:none; }} .df.g {{ left:-.6rem; }} .df.d {{ right:-.6rem; }}
+  .df {{ position:absolute; bottom:0; top:0; width:2.9rem; border:0; padding:0 0 .22rem; display:flex; align-items:center; justify-content:center; background:none; color:#fff; font:600 1.9rem/1 var(--c-police); cursor:pointer; }}
+  .df[hidden] {{ display:none !important; }} .df.g {{ left:-.6rem; }} .df.d {{ right:-.6rem; }}
   .df:focus-visible {{ outline:3px solid #fff; outline-offset:-3px; border-radius:8px; }}
   @media (max-width:880px) {{ .nombreux.nombreux a {{ flex:none; padding-inline:1rem; }} .defile:has(.nombreux) {{ margin-right:-1.25rem; }} .df.d {{ right:0; }} }}
   @media (max-width:350px) {{ .rubriques a {{ padding-inline:.45rem; font-size:.94rem; }} }}
