@@ -66,19 +66,13 @@ EXAMENS = {"Terminale": Path("bac-2027"), "Troisième": Path("brevet-2027")}
 A_VENIR = {"Terminale": [("Grand Oral", "grand-oral"), ("Parcoursup", "parcoursup-2027"),
                          ("Mathmemes", "mathmemes")]}
 # page d'accueil : la maison du bouton des niveaux, et le mot de bienvenue
-MAISON = ('<a class="maison" href="#accueil" aria-label="Accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" '
+MAISON = ('<a class="maison" href="/" aria-label="Accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" '
           'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg></a>')
 ACCUEIL = """  <section id="accueil" class="bienvenue">
     <h2>Bienvenue sur mon site personnel</h2>
     <p>Vous trouverez ici mes cours et mes exercices de Terminale et de Troisième, avec des QCM et des animations pour certaines parties du cours.</p>
     <p>En Terminale, de nombreux exercices sont corrigés, et des rubriques sont consacrées à Parcoursup, au bac et au Grand Oral.</p>
   </section>"""
-# adresses courtes, faciles à dicter : mathsfxb.fr/<raccourci> ouvre l'onglet indiqué
-RACCOURCIS = {"terminale": "terminale", "terminale/evaluations": "terminale-evaluations",
-              "troisieme": "troisieme", "troisieme/evaluations": "troisieme-evaluations",
-              "parcoursup": "parcoursup-2027", "parcoursup-2027": "parcoursup-2027",
-              "bac": "bac-2027", "bac-2027": "bac-2027", "brevet": "brevet-2027", "brevet-2027": "brevet-2027",
-              "grand-oral": "grand-oral", "mathmemes": "mathmemes"}
 # ordre des onglets, par adresse (sinon : Cours, Évaluations, examen, puis A_VENIR)
 ORDRE = {"Terminale": ["terminale", "terminale-evaluations", "parcoursup-2027", "bac-2027",
                        "grand-oral", "mathmemes"]}
@@ -614,6 +608,13 @@ def parcoursup(dossier):
 ADRESSE = "https://mathsfxb.fr/"
 DESCRIPTION = ("Cours, exercices corrigés, QCM et animations de mathématiques pour la Terminale spécialité et la Troisième, "
                "avec des rubriques sur le bac, le brevet, le Grand Oral et Parcoursup.")
+# titre et description de la page de chaque niveau, tels qu'ils apparaissent dans les résultats de recherche
+PAGES = {
+    "Terminale": ("Maths Terminale spécialité : cours et exercices corrigés",
+                  "Mathématiques en Terminale spécialité : cours complets, exercices corrigés, QCM et animations par chapitre, sujets de bac, Grand Oral et Parcoursup."),
+    "Troisième": ("Maths Troisième : cours, exercices et brevet",
+                  "Mathématiques en Troisième : cours, exercices, QCM et animations par chapitre, Scratch et sujets de brevet."),
+}
 HORS_MOTEURS = ["terminale/evaluations/", "troisieme/evaluations/", "mathmemes/", "parcoursup-2027/", "grand-oral/"]
 ROBOTS = re.compile(r'<meta name="robots"[^>]*>\n?')
 
@@ -623,6 +624,8 @@ def referencement(sortie):
     adresses = [""]
     for f in sorted([*sortie.rglob("*.html"), *sortie.rglob("*.pdf")]):
         chemin = f.relative_to(sortie).as_posix()
+        if chemin.endswith("/index.html"):
+            chemin = chemin[:-len("index.html")]
         if chemin in ("index.html", "404.html") or chemin.startswith(tuple(HORS_MOTEURS)):
             continue
         if f.suffix == ".html" and "noindex" in f.read_text(encoding="utf-8"):
@@ -647,7 +650,7 @@ def lien_accueil(texte, niveau):
     """Ajoute « ‹ Accueil » en haut d'une page (QCM, animation) : devant son titre, ou seul sur une ligne si elle n'en a pas."""
     if 'class="retour' in texte:
         return texte
-    lien = f'<a class="retour" href="/#{niveau}">Accueil</a>'
+    lien = f'<a class="retour" href="/{niveau}/">Accueil</a>'
     corps = re.search(r"<body[^>]*>", texte)
     if not corps:
         return texte
@@ -705,11 +708,11 @@ def main():
             "date": d["pushed_at"],
         })
 
-    blocs = []
+    blocs, autres = {niveau: [] for niveau in DOSSIERS}, []
     for niveau, items in sections.items():
         racine = DOSSIERS.get(niveau)
         if racine and (racine / "chapitres.json").exists():
-            blocs.append(deroule(niveau, racine, items))
+            blocs[niveau].append(deroule(niveau, racine, items))
             continue
         if not items:
             continue
@@ -721,7 +724,7 @@ def main():
                if i["description"] and i["description"] != i["titre"] else "")
             + f'<span class="m">Mis à jour le {date_fr(i["date"])}</span></a></li>'
             for i in items)
-        blocs.append(
+        autres.append(
             f'  <section>\n    <h2>{html.escape(niveau)}</h2>\n'
             f'    <ul>\n{cartes}\n    </ul>\n  </section>')
 
@@ -730,51 +733,57 @@ def main():
     for niveau, dossier in DOSSIERS.items():
         ident = f"{dossier}-evaluations"
         rubriques[niveau] = [("Cours", str(dossier)), ("Évaluations", ident)]
-        blocs.append(evaluations(niveau, dossier, ident))
+        blocs[niveau].append(evaluations(niveau, dossier, ident))
         examen = EXAMENS.get(niveau)
         if examen and (examen / "centres.json").exists():
             conf = json.loads((examen / "centres.json").read_text(encoding="utf-8"))
-            blocs.append(sujets_examen(examen, conf))
+            blocs[niveau].append(sujets_examen(examen, conf))
             rubriques[niveau].append((conf["titre"], str(examen)))
         for titre, ident in A_VENIR.get(niveau, []):
             contenu = grand_oral(Path(ident)) or parcoursup(Path(ident)) or galerie(Path(ident)) or '<div class="encart chantier"><h3>Page en cours de construction</h3></div>'
-            blocs.append(f'  <section id="{ident}">\n    <h2>{html.escape(titre)}</h2>\n    {contenu}\n  </section>')
+            blocs[niveau].append(f'  <section id="{ident}">\n    <h2>{html.escape(titre)}</h2>\n    {contenu}\n  </section>')
             rubriques[niveau].append((titre, ident))
         if niveau in ORDRE:  # les onglets absents de la liste restent à la fin
             rubriques[niveau].sort(key=lambda r: ORDRE[niveau].index(r[1]) if r[1] in ORDRE[niveau] else 99)
 
     total = sum(len(v) for v in sections.values())
-    page = MODELE.format(
-        titre=html.escape(TITRE_PAGE), description=html.escape(DESCRIPTION), adresse=ADRESSE,
-        niveaux=MAISON + "".join(f'<a href="#{r[0][1]}">{html.escape(niveau)}</a>'
-                        for niveau, r in rubriques.items()),
-        rubriques="\n  ".join(
-            f'<div class="defile"><nav class="rubriques{" nombreux" if len(r) > 3 else ""}" aria-label="{html.escape(niveau)}">'
-            + "".join(f'<a href="#{i}">{html.escape(t)}</a>' for t, i in r) + "</nav>"
-            '<button class="df g" type="button" aria-label="Onglets précédents" hidden>‹</button>'
-            '<button class="df d" type="button" aria-label="Onglets suivants" hidden>›</button></div>'
-            for niveau, r in rubriques.items()),
-        sections="\n".join([ACCUEIL] + blocs) or "  <p>Aucune page pour l'instant.</p>",
-        annee=json.loads(Path("terminale/chapitres.json").read_text(encoding="utf-8"))["annee"], maj=date_fr(datetime.now(timezone.utc).isoformat()),
-    )
+    annee = json.loads(Path("terminale/chapitres.json").read_text(encoding="utf-8"))["annee"]
+    maj = date_fr(datetime.now(timezone.utc).isoformat())
+    # les adresses d'avant (mathsfxb.fr/#bac-2027…) mènent à la page du bon niveau
+    anciennes = {ident: f"/{DOSSIERS[niveau]}/" + (f"#{ident}" if k else "")
+                 for niveau, r in rubriques.items() for k, (_, ident) in enumerate(r)}
+
+    def rendre(actuel=None):
+        """Page d'accueil (actuel=None) ou page d'un niveau."""
+        titre, description = PAGES[actuel] if actuel else (TITRE_PAGE, DESCRIPTION)
+        r = rubriques.get(actuel, [])
+        ici = ' aria-current="page"'
+        onglets = "".join(f'<a href="/{DOSSIERS[n]}/"{ici if n == actuel else ""}>{html.escape(n)}</a>' for n in rubriques)
+        ligne = (f'<div class="defile"><nav class="rubriques{" nombreux" if len(r) > 3 else ""}" aria-label="{html.escape(actuel)}">'
+                 + "".join(f'<a href="#{i}">{html.escape(x)}</a>' for x, i in r) + "</nav>"
+                 '<button class="df g" type="button" aria-label="Onglets précédents" hidden>‹</button>'
+                 '<button class="df d" type="button" aria-label="Onglets suivants" hidden>›</button></div>') if actuel else ""
+        page = MODELE.format(
+            titre=html.escape(titre), description=html.escape(description),
+            adresse=ADRESSE + (f"{DOSSIERS[actuel]}/" if actuel else ""),
+            entete="" if actuel else f"<script>(function(p){{if(p)location.replace(p)}})({json.dumps(anciennes)}[location.hash.slice(1)])</script>\n",
+            seul="" if actuel else " seul",
+            niveaux=(MAISON if actuel else MAISON.replace("<a ", '<a aria-current="page" ', 1)) + onglets, rubriques=ligne,
+            sections="\n".join(blocs[actuel] if actuel else [ACCUEIL] + autres), annee=annee, maj=maj)
+        # les pages des niveaux sont dans un dossier : toutes les adresses partent de la racine du site
+        page = re.sub(r'((?:href|src|srcset)=")(?![a-z]+:|/|#|")', r"\g<1>/", page)
+        return page.replace("url(style/", "url(/style/")
+
     sortie = Path("_site")
     sortie.mkdir(exist_ok=True)
     shutil.copytree("style", sortie / "style", dirs_exist_ok=True)
     shutil.copy("style/favicon.ico", sortie / "favicon.ico")  # demandée d'office par les navigateurs, y compris pour les PDF
     shutil.copy("404.html", sortie / "404.html")  # affichée pour une adresse qui n'existe plus
-    (sortie / "index.html").write_text(page, encoding="utf-8")
+    (sortie / "index.html").write_text(rendre(), encoding="utf-8")
+    for niveau, dossier in DOSSIERS.items():
+        (sortie / dossier / "index.html").write_text(rendre(niveau), encoding="utf-8")
     shutil.copytree("mentions-legales", sortie / "mentions-legales", dirs_exist_ok=True)
     versionner_style(sortie)
-    for court, onglet in RACCOURCIS.items():
-        if f'id="{onglet}"' not in page:
-            print(f"  ! raccourci {court} : l'onglet {onglet} n'existe pas", file=sys.stderr)
-            continue
-        cible, relais = "../" * (court.count("/") + 1) + "#" + onglet, sortie / court / "index.html"
-        relais.parent.mkdir(parents=True, exist_ok=True)
-        if not relais.exists():  # adresse relative : le raccourci ne dépend pas du nom de domaine
-            relais.write_text('<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive">'
-                              f'<title>Mathématiques</title><meta http-equiv="refresh" content="0; url={cible}">'
-                              f'<script>location.replace("{cible}")</script><p><a href="{cible}">Ouvrir la page</a></p></html>', encoding="utf-8")
     referencement(sortie)
     # preuve de propriété demandée par la Search Console de Google : ne pas supprimer
     (sortie / "googlefd7dfb5ce45a944e.html").write_text("google-site-verification: googlefd7dfb5ce45a944e.html", encoding="utf-8")
@@ -789,7 +798,7 @@ MODELE = """<!DOCTYPE html>
 <title>{titre}</title>
 <meta name="description" content="{description}">
 <link rel="canonical" href="{adresse}">
-<link rel="stylesheet" href="style/commun.css">
+{entete}<link rel="stylesheet" href="style/commun.css">
 <style>
   :root {{ color-scheme:light dark; --fond:var(--c-fond); --carte:var(--c-carte); --texte:var(--c-texte);
           --doux:var(--c-doux); --accent:var(--c-accent); --bord:var(--c-bord); }}
@@ -1115,14 +1124,14 @@ MODELE = """<!DOCTYPE html>
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-<header class="bandeau"><picture><source media="(max-width:1020px) and (prefers-color-scheme:dark)" srcset="style/formule-petit-nuit.webp"><source media="(max-width:1020px)" srcset="style/formule-petit.webp"><source media="(prefers-color-scheme:dark)" srcset="style/formule-nuit.webp"><img class="motif" src="style/formule.webp" alt=""></picture><div>
+<header class="bandeau{seul}"><picture><source media="(max-width:1020px) and (prefers-color-scheme:dark)" srcset="style/formule-petit-nuit.webp"><source media="(max-width:1020px)" srcset="style/formule-petit.webp"><source media="(prefers-color-scheme:dark)" srcset="style/formule-nuit.webp"><img class="motif" src="style/formule.webp" alt=""></picture><div>
   <h1>Mathématiques</h1>
   <nav class="onglets" aria-label="Niveau">{niveaux}</nav>
   {rubriques}
 </div></header>
 <main>
 {sections}
-  <footer><p><span class="sig" role="img" aria-label="f(x) = b"></span> · {annee} · développé avec <span class="cl">Claude</span></p><p>Cours, exercices et animations : toute réutilisation sans autorisation ou à des fins commerciales est interdite.</p><p>Mis à jour le {maj} · <a href="mentions-legales/" style="color:inherit">Mentions légales</a></p></footer>
+  <footer><p><span class="sig" role="img" aria-label="f(x) = b"></span> · {annee} · développé avec <span class="cl">Claude</span></p><p>Cours, exercices et animations : toute réutilisation sans autorisation ou à des fins commerciales est interdite.</p><p>Mis à jour le {maj} · <a href="/mentions-legales/" style="color:inherit">Mentions légales</a></p></footer>
 </main>
 <script>
     /* réglure calée sur des pixels entiers : on compense la partie décimale de la hauteur du bandeau */
@@ -1130,12 +1139,12 @@ MODELE = """<!DOCTYPE html>
       const b = document.querySelector(".bandeau"), caler = () => {{ const h = b.getBoundingClientRect().height; b.style.setProperty("--reste", (h - Math.floor(h)).toFixed(3) + "px"); }};
       caler(); if (window.ResizeObserver) new ResizeObserver(caler).observe(b);
     }})();
-  /* Un niveau, puis une rubrique de ce niveau. L'adresse …/#bac-2027 ouvre directement la bonne page ;
-     sans rien après l'adresse, c'est toujours l'accueil. */
+  /* Rubriques du niveau. L'adresse …/terminale/#bac-2027 ouvre directement la bonne rubrique ;
+     sans rien après l'adresse, c'est toujours la première (Cours). */
   (function () {{
     var tous = function (q, r) {{ return [].slice.call((r || document).querySelectorAll(q)); }};
     var niveaux = document.querySelector(".onglets"), navs = tous(".rubriques"), actuel = null;
-    var ids = ["accueil"].concat(tous(".rubriques a").map(function (a) {{ return a.hash.slice(1); }}));
+    var ids = tous(".rubriques a").map(function (a) {{ return a.hash.slice(1); }});
     [niveaux].concat(navs).forEach(function (n) {{
       var g = document.createElement("span"); g.className = "glisse"; n.insertBefore(g, n.firstChild);
     }});
@@ -1179,14 +1188,11 @@ MODELE = """<!DOCTYPE html>
     function rejouer(e) {{ e.classList.remove("entre"); void e.offsetWidth; e.classList.add("entre"); }}
     function montrer(id) {{
       if (id === actuel) return;
-      if (id === "accueil") marquer(niveaux, 0);
-      document.querySelector(".bandeau").classList.toggle("seul", id === "accueil");
-      navs.forEach(function (n, k) {{
+      navs.forEach(function (n) {{
         var rang = tous("a", n).map(function (a) {{ return a.hash.slice(1); }}).indexOf(id), change = n.hidden;
         n.hidden = rang < 0;
         if (rang < 0) return;
-        marquer(niveaux, k + 1); marquer(n, rang);
-        /* un autre niveau : ses rubriques arrivent déjà en place */
+        marquer(n, rang);
         if (change || !actuel) {{ var g = n.querySelector(".glisse"); g.style.transition = "none"; placer(); void g.offsetWidth; g.style.transition = ""; rejouer(n); }}
       }});
       ids.forEach(function (x) {{
@@ -1199,17 +1205,17 @@ MODELE = """<!DOCTYPE html>
       var h = location.hash.slice(1);
       return ids.indexOf(h) >= 0 ? h : ids[0];
     }}
-    tous(".onglets a, .rubriques a").forEach(function (a) {{
+    tous(".rubriques a").forEach(function (a) {{
       a.addEventListener("click", function (e) {{
         e.preventDefault(); document.documentElement.classList.add("anime");
-        history.replaceState(null, "", a.hash); montrer(a.hash.slice(1));
+        history.replaceState(null, "", a.hash.slice(1) === ids[0] ? location.pathname : a.hash); montrer(a.hash.slice(1));
       }});
     }});
     niveaux.addEventListener("touchstart", function () {{}}, {{ passive:true }}); /* active l'effet de pression sur iPhone */
-    window.addEventListener("hashchange", function () {{ montrer(choix()); }});
+    window.addEventListener("hashchange", function () {{ if (ids.length) montrer(choix()); }});
     window.addEventListener("resize", function () {{ sansGlisser(placer); centrer(); }});
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {{ sansGlisser(placer); centrer(); }});
-    sansGlisser(function () {{ montrer(choix()); }});
+    if (ids.length) sansGlisser(function () {{ montrer(choix()); }});
   }})();
   document.querySelectorAll(".bcor").forEach(function (b) {{
     b.addEventListener("click", function () {{
