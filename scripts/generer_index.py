@@ -64,6 +64,9 @@ EXAMENS = {"Terminale": Path("bac-2027"), "Troisième": Path("brevet-2027")}
 # des images, elles s'affichent en galerie, la plus récente (01-…, 02-…) en premier.
 A_VENIR = {"Terminale": [("Grand Oral", "grand-oral"), ("Parcoursup 2027", "parcoursup-2027"),
                          ("Mathmemes", "mathmemes")]}
+# ordre des onglets, par adresse (sinon : Cours, Évaluations, examen, puis A_VENIR)
+ORDRE = {"Terminale": ["terminale", "terminale-evaluations", "parcoursup-2027", "bac-2027",
+                       "grand-oral", "mathmemes"]}
 # page « Évaluations » de chaque niveau : texte affiché tant qu'elle est en construction
 EVALUATIONS = {
     "Terminale": "Les interrogations, les DST et les bacs blancs seront publiés ici, "
@@ -695,6 +698,8 @@ def main():
             contenu = grand_oral(Path(ident)) or parcoursup(Path(ident)) or galerie(Path(ident)) or '<div class="encart chantier"><h3>Page en cours de construction</h3></div>'
             blocs.append(f'  <section id="{ident}">\n    <h2>{html.escape(titre)}</h2>\n    {contenu}\n  </section>')
             rubriques[niveau].append((titre, ident))
+        if niveau in ORDRE:  # les onglets absents de la liste restent à la fin
+            rubriques[niveau].sort(key=lambda r: ORDRE[niveau].index(r[1]) if r[1] in ORDRE[niveau] else 99)
 
     total = sum(len(v) for v in sections.values())
     page = MODELE.format(
