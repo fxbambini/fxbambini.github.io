@@ -64,6 +64,14 @@ EXAMENS = {"Terminale": Path("bac-2027"), "Troisième": Path("brevet-2027")}
 # des images, elles s'affichent en galerie, la plus récente (01-…, 02-…) en premier.
 A_VENIR = {"Terminale": [("Grand Oral", "grand-oral"), ("Parcoursup", "parcoursup-2027"),
                          ("Mathmemes", "mathmemes")]}
+# page d'accueil : la maison du bouton des niveaux, et le mot de bienvenue
+MAISON = ('<a class="maison" href="#accueil" aria-label="Accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" '
+          'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg></a>')
+ACCUEIL = """  <section id="accueil" class="bienvenue">
+    <h2>Bienvenue sur mon site professionnel</h2>
+    <p>Choisissez votre classe : chaque chapitre réunit le cours, les exercices, des QCM et des animations.</p>
+    <p>En Terminale, vous trouverez aussi de quoi préparer Parcoursup, le bac et le Grand Oral.</p>
+  </section>"""
 # ordre des onglets, par adresse (sinon : Cours, Évaluations, examen, puis A_VENIR)
 ORDRE = {"Terminale": ["terminale", "terminale-evaluations", "parcoursup-2027", "bac-2027",
                        "grand-oral", "mathmemes"]}
@@ -704,7 +712,7 @@ def main():
     total = sum(len(v) for v in sections.values())
     page = MODELE.format(
         titre=html.escape(TITRE_PAGE),
-        niveaux="".join(f'<a href="#{r[0][1]}">{html.escape(niveau)}</a>'
+        niveaux=MAISON + "".join(f'<a href="#{r[0][1]}">{html.escape(niveau)}</a>'
                         for niveau, r in rubriques.items()),
         rubriques="\n  ".join(
             f'<div class="defile"><nav class="rubriques{" nombreux" if len(r) > 3 else ""}" aria-label="{html.escape(niveau)}">'
@@ -712,7 +720,7 @@ def main():
             '<button class="df g" type="button" aria-label="Onglets précédents" hidden>‹</button>'
             '<button class="df d" type="button" aria-label="Onglets suivants" hidden>›</button></div>'
             for niveau, r in rubriques.items()),
-        sections="\n".join(blocs) or "  <p>Aucune page pour l'instant.</p>",
+        sections="\n".join([ACCUEIL] + blocs) or "  <p>Aucune page pour l'instant.</p>",
         annee=json.loads(Path("terminale/chapitres.json").read_text(encoding="utf-8"))["annee"], maj=date_fr(datetime.now(timezone.utc).isoformat()),
     )
     sortie = Path("_site")
@@ -779,6 +787,11 @@ MODELE = """<!DOCTYPE html>
   .bandeau {{ box-shadow:inset 0 -9px 10px -8px rgb(5 12 45/.6); }}
   /* le bas du bandeau est effacé sur 2px : sinon, selon l'arrondi de l'écran, un filet bleu dépasse sous l'onglet ouvert */
   .bandeau {{ -webkit-mask:linear-gradient(#000 calc(100% - 2px), transparent 0); mask:linear-gradient(#000 calc(100% - 2px), transparent 0); }}
+  .onglets .maison {{ display:flex; align-items:center; min-width:0; padding:.3rem 1rem; }} .maison svg {{ width:1.15rem; height:1.15rem; }}
+  @media (max-width:360px) {{ .onglets a {{ min-width:0; padding-inline:.95rem; }} .onglets .maison {{ padding-inline:.75rem; }} }}
+  .bandeau.seul > div {{ padding-bottom:1.35rem; }}
+  .bienvenue.bienvenue {{ max-width:44rem; }} html .bienvenue.bienvenue.bienvenue > h2 {{ display:block; position:static; width:auto; height:auto; overflow:visible; clip:auto; clip-path:none; white-space:normal; text-wrap:balance; margin:0 0 .8rem; padding:0; border:0; font-size:1.6rem; line-height:1.25; color:var(--texte); }}
+  .bienvenue > p {{ text-wrap:pretty; margin:0 0 .8rem; font-size:1.08rem; line-height:1.6; }}
   .fixe .glisse {{ transition:none; }}
   @keyframes arrivee {{ from {{ opacity:0; transform:translateY(10px); }} }}
   .anime .rubriques:not([hidden]).entre a {{ animation:arrivee .3s both cubic-bezier(.2,.7,.3,1); }}
@@ -1057,11 +1070,11 @@ MODELE = """<!DOCTYPE html>
 </main>
 <script>
   /* Un niveau, puis une rubrique de ce niveau. L'adresse …/#bac-2027 ouvre directement la bonne page ;
-     sinon, on reprend la dernière page ouverte sur cet appareil. */
+     sinon, on reprend la dernière page ouverte sur cet appareil, et l'accueil à la première visite. */
   (function () {{
     var tous = function (q, r) {{ return [].slice.call((r || document).querySelectorAll(q)); }};
     var niveaux = document.querySelector(".onglets"), navs = tous(".rubriques"), actuel = null;
-    var ids = tous(".rubriques a").map(function (a) {{ return a.hash.slice(1); }});
+    var ids = ["accueil"].concat(tous(".rubriques a").map(function (a) {{ return a.hash.slice(1); }}));
     [niveaux].concat(navs).forEach(function (n) {{
       var g = document.createElement("span"); g.className = "glisse"; n.insertBefore(g, n.firstChild);
     }});
@@ -1105,11 +1118,13 @@ MODELE = """<!DOCTYPE html>
     function rejouer(e) {{ e.classList.remove("entre"); void e.offsetWidth; e.classList.add("entre"); }}
     function montrer(id) {{
       if (id === actuel) return;
+      if (id === "accueil") marquer(niveaux, 0);
+      document.querySelector(".bandeau").classList.toggle("seul", id === "accueil");
       navs.forEach(function (n, k) {{
         var rang = tous("a", n).map(function (a) {{ return a.hash.slice(1); }}).indexOf(id), change = n.hidden;
         n.hidden = rang < 0;
         if (rang < 0) return;
-        marquer(niveaux, k); marquer(n, rang);
+        marquer(niveaux, k + 1); marquer(n, rang);
         /* un autre niveau : ses rubriques arrivent déjà en place */
         if (change || !actuel) {{ var g = n.querySelector(".glisse"); g.style.transition = "none"; placer(); void g.offsetWidth; g.style.transition = ""; rejouer(n); }}
       }});
