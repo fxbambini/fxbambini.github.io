@@ -72,6 +72,12 @@ ACCUEIL = """  <section id="accueil" class="bienvenue">
     <p>Vous trouverez ici mes cours et mes exercices de Terminale et de Troisième, avec des QCM et des animations pour certaines parties du cours.</p>
     <p>En Terminale, de nombreux exercices sont corrigés, et des rubriques sont consacrées à Parcoursup, au bac et au Grand Oral.</p>
   </section>"""
+# adresses courtes, faciles à dicter : mathsfxb.fr/<raccourci> ouvre l'onglet indiqué
+RACCOURCIS = {"terminale": "terminale", "terminale/evaluations": "terminale-evaluations",
+              "troisieme": "troisieme", "troisieme/evaluations": "troisieme-evaluations",
+              "parcoursup": "parcoursup-2027", "parcoursup-2027": "parcoursup-2027",
+              "bac": "bac-2027", "bac-2027": "bac-2027", "brevet": "brevet-2027", "brevet-2027": "brevet-2027",
+              "grand-oral": "grand-oral", "mathmemes": "mathmemes"}
 # ordre des onglets, par adresse (sinon : Cours, Évaluations, examen, puis A_VENIR)
 ORDRE = {"Terminale": ["terminale", "terminale-evaluations", "parcoursup-2027", "bac-2027",
                        "grand-oral", "mathmemes"]}
@@ -734,6 +740,16 @@ def main():
     (sortie / "robots.txt").write_text(
         "User-agent: *\nAllow: /$\nDisallow: /\n", encoding="utf-8")
     versionner_style(sortie)
+    for court, onglet in RACCOURCIS.items():
+        if f'id="{onglet}"' not in page:
+            print(f"  ! raccourci {court} : l'onglet {onglet} n'existe pas", file=sys.stderr)
+            continue
+        cible, relais = "../" * (court.count("/") + 1) + "#" + onglet, sortie / court / "index.html"
+        relais.parent.mkdir(parents=True, exist_ok=True)
+        if not relais.exists():  # adresse relative : le raccourci ne dépend pas du nom de domaine
+            relais.write_text('<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive">'
+                              f'<title>Mathématiques</title><meta http-equiv="refresh" content="0; url={cible}">'
+                              f'<script>location.replace("{cible}")</script><p><a href="{cible}">Ouvrir la page</a></p></html>', encoding="utf-8")
     print(f"index.html : {total} page(s)", file=sys.stderr)
 
 
