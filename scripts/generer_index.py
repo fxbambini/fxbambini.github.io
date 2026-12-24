@@ -858,6 +858,9 @@ MODELE = """<!DOCTYPE html>
   .gr {{ display:none; }}
   /* par trimestre ; sujet commun fusionné sur les deux colonnes */
   .tableau + .tableau {{ margin-top:1.1rem; }}
+  /* pages Évaluations : trimestre et groupes en bleu, pas de traits entre les lignes */
+  [id$=evaluations] .tableau :is(.entete h3, .entete b, .gr) {{ color:var(--accent); }} [id$=evaluations] .tableau .entete small {{ color:var(--doux); }}
+  [id$=evaluations] .tableau :is(li, ul, .entete) {{ border-color:transparent; }}
   .tableau h3 small {{ margin-left:.7rem; font-size:.93rem; font-weight:400; color:var(--doux); }} .tableau h3 sup {{ font-size:.62em; line-height:0; }}
   .tableau li:last-child {{ margin-bottom:.6rem; }}
   .cel.une {{ grid-column:2 / -1; }} .meme {{ flex:1; text-align:center; font-size:.94rem; color:var(--c-doux); }}
@@ -959,12 +962,12 @@ MODELE = """<!DOCTYPE html>
   @media (hover:hover) {{ .encart .filtres.filtres.filtres.filtres .b.b[aria-pressed=false]:hover {{ background:var(--c-accent-fond); }} }}
   @media (max-width:699px) {{ .filtres.filieres {{ display:grid; grid-template-columns:repeat(5,auto); }} .filtres.niveaux {{ display:grid; grid-template-columns:1fr 1fr; }} .encart .filtres.filtres.filtres.filtres .b.b {{ padding:0 .3rem; }} }}
   .niveaux, .filieres {{ margin-top:.5rem; }} .filtres[hidden], .encart .filtres.filtres.filtres.filtres.filtres .b[hidden], .filtres.filtres[hidden] {{ display:none; }} .tete {{ align-items:center; margin-bottom:.6rem; }}
-  .familles {{ display:flex; gap:.2rem; padding:.25rem; border-radius:10px; background:var(--c-encart); }}
-  .familles button {{ padding:.45rem 1.1rem; border:0; border-radius:7px; background:none; font:inherit; font-weight:600; color:var(--c-texte, inherit); cursor:pointer; }}
+  .familles {{ display:flex; gap:.2rem; padding:.2rem; border-radius:10px; background:var(--c-encart); }}
+  .familles button {{ padding:.28rem 1.1rem; border:0; border-radius:7px; background:none; font:inherit; font-weight:600; line-height:1.35; color:var(--c-texte, inherit); cursor:pointer; }}
   .familles button:hover {{ background:var(--c-accent-fond); }} .familles button[aria-pressed=true] {{ background:var(--accent); color:var(--carte); }}
   .familles.pages {{ width:max-content; margin:.2rem 1.1rem .8rem; background:var(--carte); }}
   .familles button:focus-visible {{ outline:2px solid var(--accent); outline-offset:2px; }}
-  @media (max-width:560px) {{ .familles {{ width:100%; }} .familles.pages {{ width:auto; margin:.2rem .7rem .6rem; }} .familles.pages button {{ white-space:nowrap; }} .familles button {{ flex:1; padding:.45rem .2rem; font-size:.88rem; }} }}
+  @media (max-width:560px) {{ .familles {{ width:100%; }} .familles.pages {{ width:auto; margin:.2rem .7rem .6rem; }} .familles.pages button {{ white-space:nowrap; }} .familles button {{ flex:1; padding:.28rem .2rem; font-size:.88rem; }} }}
   .niveaux i, .puces i {{ display:inline-block; width:.7rem; height:.7rem; margin-right:.4rem; border-radius:50%; background:var(--n); }}
   .niveaux [aria-pressed=true] i {{ box-shadow:0 0 0 2px var(--carte); }}
   [data-n="1"] {{ --n:light-dark(#7a1fc2, #c58cff); }} [data-n="2"] {{ --n:light-dark(#dc2626, #ff6b6b); }} [data-n="3"] {{ --n:light-dark(#f5b400, #ffd23f); }} [data-n="4"] {{ --n:light-dark(#16935a, #4cd694); }}
