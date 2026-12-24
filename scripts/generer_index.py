@@ -678,7 +678,7 @@ def versionner_style(sortie):
         if 'rel="icon"' not in nouveau:  # la même icône d'onglet sur toutes les pages
             nouveau = re.sub(r"<head[^>]*>", lambda m: m[0] + ICONES, nouveau, count=1)
         niveau = page.relative_to(sortie).parts[0]
-        if niveau in ("terminale", "troisieme"):
+        if niveau in ("terminale", "troisieme") and page.name != "index.html":  # les pages des niveaux ont déjà la maison
             nouveau = lien_accueil(nouveau, niveau)
         nouveau = motif.sub(lien, nouveau)
         if niveau not in ("404.html", "mentions-legales") and not page.relative_to(sortie).as_posix().startswith(tuple(HORS_MOTEURS)):
