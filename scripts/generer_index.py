@@ -933,6 +933,10 @@ MODELE = """<!DOCTYPE html>
   .encart .filtres .b[aria-pressed=true] {{ background:var(--accent) !important; border-color:var(--accent) !important; color:var(--carte) !important; }}
   /* filtres des lycées : boutons encadrés, peu hauts, qui occupent la largeur sur téléphone */
   .encart .filtres.filtres.filtres.filtres .b.b {{ display:inline-flex; align-items:center; justify-content:center; height:30px; min-width:0; min-height:0; margin:0; padding:0 .8rem; border:1px solid var(--accent) !important; font-size:.9rem; line-height:28px; white-space:nowrap; cursor:pointer; }}
+  /* un filtre relâché redevient vide, même si le doigt ou la souris est encore dessus */
+  .encart .filtres.filtres.filtres.filtres .b.b[aria-pressed=false] {{ background:var(--carte); color:var(--accent); }}
+  .encart .filtres.filtres.filtres.filtres .b.b:focus-visible {{ outline:2px solid var(--accent); outline-offset:2px; }}
+  @media (hover:hover) {{ .encart .filtres.filtres.filtres.filtres .b.b[aria-pressed=false]:hover {{ background:var(--c-accent-fond); }} }}
   @media (max-width:699px) {{ .filtres.filieres {{ display:grid; grid-template-columns:repeat(5,auto); }} .filtres.niveaux {{ display:grid; grid-template-columns:1fr 1fr; }} .encart .filtres.filtres.filtres.filtres .b.b {{ padding:0 .3rem; }} }}
   .niveaux, .filieres {{ margin-top:.5rem; }} .filtres[hidden], .encart .filtres.filtres.filtres.filtres.filtres .b[hidden], .filtres.filtres[hidden] {{ display:none; }} .tete {{ align-items:center; margin-bottom:.6rem; }}
   .familles {{ display:flex; gap:.2rem; padding:.25rem; border-radius:10px; background:var(--c-encart); }}
