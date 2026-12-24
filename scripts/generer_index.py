@@ -798,7 +798,10 @@ MODELE = """<!DOCTYPE html>
   .rubriques[hidden] {{ display:none; }}
   .rubriques a {{ padding:.3rem 1.3rem .36rem; line-height:1.4; border-radius:10px 10px 0 0; }}
   .rubriques a[aria-current] {{ color:var(--c-sur-plein); }}
-  @media (hover:hover) {{ .rubriques a:not([aria-current]):hover {{ background:var(--c-accent-fond); }} }}
+  /* au survol, l'onglet se dessine à l'encre, vide ; il se remplit au clic. Le trait du bas reste entier */
+  .rubriques a {{ isolation:isolate; }}
+  .rubriques a::before {{ content:""; position:absolute; z-index:-1; inset:0 0 2px; border-radius:inherit; border:1.5px solid var(--c-plein); border-bottom:0; background:var(--c-papier); opacity:0; transition:opacity .15s; pointer-events:none; }}
+  @media (hover:hover) {{ .rubriques a:not([aria-current]):hover::before {{ opacity:1; }} }}
   .onglets a:focus-visible, .rubriques a:focus-visible {{ outline:3px solid var(--c-marge); outline-offset:-3px; }}
   /* fond de l'onglet actif : une seule pièce, qui glisse d'un onglet à l'autre */
   .glisse {{ position:absolute; left:0; background:#fff; border-radius:7px; transition:transform .32s cubic-bezier(.3,.8,.3,1), width .32s cubic-bezier(.3,.8,.3,1); }}
