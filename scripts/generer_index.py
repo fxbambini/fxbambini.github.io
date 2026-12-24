@@ -931,8 +931,10 @@ MODELE = """<!DOCTYPE html>
   .zones li {{ margin:.1rem 0; }} .zones small, .lycees small {{ color:var(--doux); font-size:.86em; }}
   .filtres {{ display:flex; flex-wrap:wrap; gap:.4rem; }} .filtres .b {{ padding:.35rem .75rem; }}
   .encart .filtres .b[aria-pressed=true] {{ background:var(--accent) !important; border-color:var(--accent) !important; color:var(--carte) !important; }}
-  .encart .filtres.filtres.filtres .b[aria-pressed=false]:not(:hover) {{ border-color:var(--c-trait); }}
-  .niveaux, .filieres {{ margin-top:.5rem; }} .filtres[hidden], .filtres [hidden] {{ display:none; }} .tete {{ align-items:center; margin-bottom:.8rem; }}
+  /* filtres des lycées : boutons encadrés, peu hauts, qui occupent la largeur sur téléphone */
+  .encart .filtres.filtres.filtres.filtres .b.b {{ display:inline-flex; align-items:center; justify-content:center; height:30px; min-width:0; min-height:0; margin:0; padding:0 .8rem; border:1px solid var(--accent) !important; font-size:.9rem; line-height:28px; white-space:nowrap; cursor:pointer; }}
+  @media (max-width:699px) {{ .filtres.filieres {{ display:grid; grid-template-columns:repeat(5,auto); }} .filtres.niveaux {{ display:grid; grid-template-columns:1fr 1fr; }} .encart .filtres.filtres.filtres.filtres .b.b {{ padding:0 .3rem; }} }}
+  .niveaux, .filieres {{ margin-top:.5rem; }} .filtres[hidden], .encart .filtres.filtres.filtres.filtres.filtres .b[hidden], .filtres.filtres[hidden] {{ display:none; }} .tete {{ align-items:center; margin-bottom:.6rem; }}
   .familles {{ display:flex; gap:.2rem; padding:.25rem; border-radius:10px; background:var(--c-encart); }}
   .familles button {{ padding:.45rem 1.1rem; border:0; border-radius:7px; background:none; font:inherit; font-weight:600; color:var(--c-texte, inherit); cursor:pointer; }}
   .familles button:hover {{ background:var(--c-accent-fond); }} .familles button[aria-pressed=true] {{ background:var(--accent); color:var(--carte); }}
