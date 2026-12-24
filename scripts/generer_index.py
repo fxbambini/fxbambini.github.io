@@ -767,9 +767,11 @@ MODELE = """<!DOCTYPE html>
   h1 {{ font:400 1.75rem/1.7 "Playwrite FR", cursive; margin:0 0 1rem; }}
   .onglets, .rubriques {{ position:relative; display:flex; width:fit-content; }}
   .onglets a, .rubriques a {{ position:relative; font-weight:600; color:#fff; text-decoration:none; white-space:nowrap; transition:color .25s; }}
-  .onglets {{ padding:.2rem; border-radius:999px; background:linear-gradient(rgb(255 255 255/.17), rgb(255 255 255/.08)); -webkit-backdrop-filter:blur(3px) saturate(1.5); backdrop-filter:blur(3px) saturate(1.5); box-shadow:inset 0 1px 0 rgb(255 255 255/.5), inset 0 -1px 0 rgb(255 255 255/.16), 0 4px 14px rgb(4 10 40/.35); }}  /* une capsule de verre, comme sur un téléphone */
-  .onglets a {{ padding:.3rem 1.3rem; min-width:7.2rem; text-align:center; border-radius:999px; }}
-  .onglets a[aria-current] {{ color:var(--c-bandeau); }}
+  /* classes : boutons à fin contour, celui de la classe ouverte est bleu pâle ; à côté du titre sur ordinateur, dessous sur téléphone */
+  .onglets {{ gap:.5rem; }}
+  .onglets a {{ padding:.22rem .95rem; font-size:1.12rem; font-weight:500; color:rgb(255 255 255/.88); border-radius:999px; box-shadow:inset 0 0 0 1px rgb(255 255 255/.4); }}
+  @media (hover:hover) {{ .onglets a:not([aria-current]):hover {{ color:#fff; background:rgb(255 255 255/.1); }} }}
+  .onglets a[aria-current] {{ color:#1b2d69; font-weight:600; box-shadow:none; }}
   /* rubriques du niveau : des onglets posés sur la page, celui qui est ouvert en a la couleur */
   .rubriques {{ margin-top:.8rem; }}
   .rubriques[hidden] {{ display:none; }}
@@ -781,15 +783,15 @@ MODELE = """<!DOCTYPE html>
   .rubriques a[aria-current]:focus-visible {{ outline-color:var(--accent); }}
   /* fond de l'onglet actif : une seule pièce, qui glisse d'un onglet à l'autre */
   .glisse {{ position:absolute; left:0; background:#fff; border-radius:7px; transition:transform .32s cubic-bezier(.3,.8,.3,1), width .32s cubic-bezier(.3,.8,.3,1); }}
-  .onglets .glisse {{ top:.2rem; bottom:.2rem; border-radius:999px; box-shadow:inset 0 1px 0 #fff, 0 1px 3px rgb(4 10 40/.3); }}
+  .onglets .glisse {{ top:0; bottom:0; background:#c9d8ff; border-radius:999px; }}
   .rubriques .glisse {{ top:0; bottom:0; background:var(--fond); border-radius:10px 10px 0 0;box-shadow:inset 0 1px 0 light-dark(#fff, rgb(255 255 255/.28)); }}
   /* ombre légère au bas du bandeau : la page passe devant */
   .bandeau {{ box-shadow:inset 0 -9px 10px -8px rgb(5 12 45/.6); }}
   /* le bas du bandeau est effacé sur 2px : sinon, selon l'arrondi de l'écran, un filet bleu dépasse sous l'onglet ouvert */
   .bandeau {{ -webkit-mask:linear-gradient(#000 calc(100% - 2px), transparent 0); mask:linear-gradient(#000 calc(100% - 2px), transparent 0); }}
-  .onglets .maison {{ display:flex; align-items:center; min-width:0; padding:.3rem 1rem; }} .maison svg {{ width:1.15rem; height:1.15rem; }}
-  @media (max-width:360px) {{ .onglets a {{ min-width:0; padding-inline:.95rem; }} .onglets .maison {{ padding-inline:.75rem; }} }}
-  .bandeau.seul > div {{ padding-bottom:1.35rem; }}
+  .onglets .maison {{ display:flex; align-items:center; padding-inline:.7rem; }} .maison svg {{ width:1.15rem; height:1.15rem; }}
+  .bandeau.seul > div {{ padding-bottom:1.2rem; }}
+  @media (min-width:561px) {{ .bandeau > div {{ display:flex; flex-wrap:wrap; align-items:baseline; column-gap:2.8rem; }} .bandeau .defile {{ flex:1 0 100%; min-width:0; }} }}
   .bienvenue.bienvenue {{ max-width:44rem; }} html .bienvenue.bienvenue.bienvenue > h2 {{ display:block; position:static; width:auto; height:auto; overflow:visible; clip:auto; clip-path:none; white-space:normal; text-wrap:balance; margin:0 0 .8rem; padding:0; border:0; font-size:1.6rem; line-height:1.25; color:var(--texte); }}
   .bienvenue > p {{ text-wrap:pretty; margin:0 0 .8rem; font-size:1.08rem; line-height:1.6; }}
   .fixe .glisse {{ transition:none; }}
