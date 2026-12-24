@@ -773,8 +773,8 @@ MODELE = """<!DOCTYPE html>
   /* bandeau : grands carreaux (réglure Seyès, le titre est posé sur une ligne) et marge rouge */
   .bandeau {{ position:relative; overflow:hidden; color:var(--c-encre); --m:max(8px, calc(50% - 524px));
     background:linear-gradient(90deg, transparent var(--m), var(--c-marge) var(--m), var(--c-marge) calc(var(--m) + 1.5px), transparent calc(var(--m) + 1.5px)),
-      repeating-linear-gradient(0deg, var(--c-ligne) 0 1px, transparent 1px 32px) 0 23px,
-      repeating-linear-gradient(0deg, var(--c-interligne) 0 1px, transparent 1px 8px) 0 23px, var(--c-papier);
+      linear-gradient(0deg, var(--c-ligne) 1px, transparent 1px) left 0 bottom calc(9px + var(--reste, 0px)) / 100% 32px,
+      linear-gradient(0deg, var(--c-interligne) 1px, transparent 1px) left 0 bottom calc(9px + var(--reste, 0px)) / 100% 8px, var(--c-papier);
     box-shadow:inset 0 -2px 0 var(--c-plein); }}
   /* lignes verticales : aucune dans la marge, la première est à un carreau du trait rouge */
   .bandeau::before {{ content:""; position:absolute; top:0; bottom:2px; left:calc(var(--m) + 32px); right:0; pointer-events:none;
@@ -1096,6 +1096,11 @@ MODELE = """<!DOCTYPE html>
   <footer><p><span class="sig" role="img" aria-label="f(x) = b"></span> · {annee} · développé avec <span class="cl">Claude</span></p><p>Cours, exercices et animations : toute réutilisation sans autorisation ou à des fins commerciales est interdite.</p><p>Mis à jour le {maj}</p></footer>
 </main>
 <script>
+    /* réglure calée sur des pixels entiers : on compense la partie décimale de la hauteur du bandeau */
+    (() => {{
+      const b = document.querySelector(".bandeau"), caler = () => {{ const h = b.getBoundingClientRect().height; b.style.setProperty("--reste", (h - Math.floor(h)).toFixed(3) + "px"); }};
+      caler(); if (window.ResizeObserver) new ResizeObserver(caler).observe(b);
+    }})();
   /* Un niveau, puis une rubrique de ce niveau. L'adresse …/#bac-2027 ouvre directement la bonne page ;
      sans rien après l'adresse, c'est toujours l'accueil. */
   (function () {{
