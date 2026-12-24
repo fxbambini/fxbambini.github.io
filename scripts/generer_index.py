@@ -37,6 +37,7 @@ import re
 import shutil
 import sys
 import urllib.parse
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -68,7 +69,7 @@ A_VENIR = {"Terminale": [("Grand Oral", "grand-oral"), ("Parcoursup", "parcoursu
 MAISON = ('<a class="maison" href="#accueil" aria-label="Accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" '
           'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg></a>')
 ACCUEIL = """  <section id="accueil" class="bienvenue">
-    <h2>Bienvenue sur mon site professionnel</h2>
+    <h2>Bienvenue sur mon site personnel</h2>
     <p>Vous trouverez ici mes cours et mes exercices de Terminale et de Troisième, avec des QCM et des animations pour certaines parties du cours.</p>
     <p>En Terminale, de nombreux exercices sont corrigés, et des rubriques sont consacrées à Parcoursup, au bac et au Grand Oral.</p>
   </section>"""
@@ -609,6 +610,33 @@ def parcoursup(dossier):
     <dialog class="visionneuse film" aria-label="Vidéo"><button class="vf" aria-label="Fermer">✕</button><div class="vi"></div></dialog>""")
 
 
+# moteurs de recherche : tout est indexé, sauf ces dossiers (évaluations, documents d'autres auteurs)
+ADRESSE = "https://mathsfxb.fr/"
+DESCRIPTION = ("Cours, exercices corrigés, QCM et animations de mathématiques pour la Terminale spécialité et la Troisième, "
+               "avec des rubriques sur le bac, le brevet, le Grand Oral et Parcoursup.")
+HORS_MOTEURS = ["terminale/evaluations/", "troisieme/evaluations/", "mathmemes/", "parcoursup-2027/", "grand-oral/"]
+ROBOTS = re.compile(r'<meta name="robots"[^>]*>\n?')
+
+
+def referencement(sortie):
+    """robots.txt et plan du site : les pages et les PDF ouverts aux moteurs de recherche."""
+    adresses = [""]
+    for f in sorted([*sortie.rglob("*.html"), *sortie.rglob("*.pdf")]):
+        chemin = f.relative_to(sortie).as_posix()
+        if chemin in ("index.html", "404.html") or chemin.startswith(tuple(HORS_MOTEURS)):
+            continue
+        if f.suffix == ".html" and "noindex" in f.read_text(encoding="utf-8"):
+            continue
+        adresses.append(chemin)
+    (sortie / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"<url><loc>{ADRESSE}{urllib.parse.quote(a)}</loc></url>\n" for a in adresses) + "</urlset>\n", encoding="utf-8")
+    (sortie / "robots.txt").write_text(
+        "User-agent: *\n" + "".join(f"Disallow: /{d}\n" for d in HORS_MOTEURS)
+        + f"\nSitemap: {ADRESSE}sitemap.xml\n", encoding="utf-8")
+    print(f"sitemap.xml : {len(adresses)} adresse(s)", file=sys.stderr)
+
+
 ICONES = """
 <link rel="icon" href="/style/favicon.ico" sizes="32x32">
 <link rel="icon" href="/style/favicon.svg" type="image/svg+xml">
@@ -650,8 +678,8 @@ def versionner_style(sortie):
         if niveau in ("terminale", "troisieme"):
             nouveau = lien_accueil(nouveau, niveau)
         nouveau = motif.sub(lien, nouveau)
-        if "noindex" not in nouveau:  # toutes les pages restent hors des moteurs de recherche
-            nouveau = re.sub(r"<head[^>]*>", r'\g<0>\n<meta name="robots" content="noindex, nofollow, noarchive">', nouveau, count=1)
+        if niveau not in ("404.html", "mentions-legales") and not page.relative_to(sortie).as_posix().startswith(tuple(HORS_MOTEURS)):
+            nouveau = ROBOTS.sub("", nouveau)  # page ouverte aux moteurs de recherche
         if nouveau != texte:
             page.write_bytes(nouveau.encode("utf-8"))
 
@@ -717,7 +745,7 @@ def main():
 
     total = sum(len(v) for v in sections.values())
     page = MODELE.format(
-        titre=html.escape(TITRE_PAGE),
+        titre=html.escape(TITRE_PAGE), description=html.escape(DESCRIPTION), adresse=ADRESSE,
         niveaux=MAISON + "".join(f'<a href="#{r[0][1]}">{html.escape(niveau)}</a>'
                         for niveau, r in rubriques.items()),
         rubriques="\n  ".join(
@@ -735,10 +763,7 @@ def main():
     shutil.copy("style/favicon.ico", sortie / "favicon.ico")  # demandée d'office par les navigateurs, y compris pour les PDF
     shutil.copy("404.html", sortie / "404.html")  # affichée pour une adresse qui n'existe plus
     (sortie / "index.html").write_text(page, encoding="utf-8")
-    # Moteurs de recherche : l'accueil reste lisible pour que « noindex » soit vu,
-    # tout le reste (PDF, animations, QCM des autres dépôts) est interdit d'exploration.
-    (sortie / "robots.txt").write_text(
-        "User-agent: *\nAllow: /$\nDisallow: /\n", encoding="utf-8")
+    shutil.copytree("mentions-legales", sortie / "mentions-legales", dirs_exist_ok=True)
     versionner_style(sortie)
     for court, onglet in RACCOURCIS.items():
         if f'id="{onglet}"' not in page:
@@ -750,6 +775,7 @@ def main():
             relais.write_text('<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive">'
                               f'<title>Mathématiques</title><meta http-equiv="refresh" content="0; url={cible}">'
                               f'<script>location.replace("{cible}")</script><p><a href="{cible}">Ouvrir la page</a></p></html>', encoding="utf-8")
+    referencement(sortie)
     print(f"index.html : {total} page(s)", file=sys.stderr)
 
 
@@ -758,8 +784,9 @@ MODELE = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow, noarchive">
 <title>{titre}</title>
+<meta name="description" content="{description}">
+<link rel="canonical" href="{adresse}">
 <link rel="stylesheet" href="style/commun.css">
 <style>
   :root {{ color-scheme:light dark; --fond:var(--c-fond); --carte:var(--c-carte); --texte:var(--c-texte);
@@ -1093,7 +1120,7 @@ MODELE = """<!DOCTYPE html>
 </div></header>
 <main>
 {sections}
-  <footer><p><span class="sig" role="img" aria-label="f(x) = b"></span> · {annee} · développé avec <span class="cl">Claude</span></p><p>Cours, exercices et animations : toute réutilisation sans autorisation ou à des fins commerciales est interdite.</p><p>Mis à jour le {maj}</p></footer>
+  <footer><p><span class="sig" role="img" aria-label="f(x) = b"></span> · {annee} · développé avec <span class="cl">Claude</span></p><p>Cours, exercices et animations : toute réutilisation sans autorisation ou à des fins commerciales est interdite.</p><p>Mis à jour le {maj} · <a href="mentions-legales/" style="color:inherit">Mentions légales</a></p></footer>
 </main>
 <script>
     /* réglure calée sur des pixels entiers : on compense la partie décimale de la hauteur du bandeau */
