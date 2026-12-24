@@ -5,7 +5,7 @@
   --c-carte: light-dark(#ffffff, #1a2038);
   --c-texte: light-dark(#1b2342, #e6e9f5);
   --c-doux: light-dark(#5f6784, #9aa3c2);
-  --c-accent: light-dark(#2a3f9d, #a9b8ff);
+  --c-accent: light-dark(#24357f, #b9c6ff);
   /* bandeau d'accueil : page de cahier, écrite à l'encre ; la nuit, le même cahier sur papier bleu foncé */
   --c-papier: light-dark(#ffffff, #171c33);
   --c-encre: light-dark(#24357f, #cfd8ff);
