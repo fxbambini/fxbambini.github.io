@@ -1095,7 +1095,7 @@ MODELE = """<!DOCTYPE html>
 </main>
 <script>
   /* Un niveau, puis une rubrique de ce niveau. L'adresse …/#bac-2027 ouvre directement la bonne page ;
-     sinon, on reprend la dernière page ouverte sur cet appareil, et l'accueil à la première visite. */
+     sans rien après l'adresse, c'est toujours l'accueil. */
   (function () {{
     var tous = function (q, r) {{ return [].slice.call((r || document).querySelectorAll(q)); }};
     var niveaux = document.querySelector(".onglets"), navs = tous(".rubriques"), actuel = null;
@@ -1158,12 +1158,10 @@ MODELE = """<!DOCTYPE html>
         if (s) {{ s.hidden = x !== id; if (x === id) rejouer(s); }}
       }});
       placer(); centrer(!!actuel); actuel = id;
-      try {{ localStorage.setItem("niveau", id); }} catch (e) {{}}
     }}
     function choix() {{
-      var h = location.hash.slice(1), m = null;
-      try {{ m = localStorage.getItem("niveau"); }} catch (e) {{}}
-      return ids.indexOf(h) >= 0 ? h : ids.indexOf(m) >= 0 ? m : ids[0];
+      var h = location.hash.slice(1);
+      return ids.indexOf(h) >= 0 ? h : ids[0];
     }}
     tous(".onglets a, .rubriques a").forEach(function (a) {{
       a.addEventListener("click", function (e) {{
