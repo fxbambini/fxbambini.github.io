@@ -646,6 +646,9 @@ ICONES = """
 <link rel="apple-touch-icon" href="/style/apple-touch-icon.png">"""
 
 
+COMPTEUR = '\n<script src="/style/compteur.js" defer></script>'
+
+
 def lien_accueil(texte, niveau):
     """Ajoute « ‹ Accueil » en haut d'une page (QCM, animation) : devant son titre, ou seul sur une ligne si elle n'en a pas."""
     if 'class="retour' in texte:
@@ -677,6 +680,8 @@ def versionner_style(sortie):
         nouveau = texte
         if 'rel="icon"' not in nouveau:  # la même icône d'onglet sur toutes les pages
             nouveau = re.sub(r"<head[^>]*>", lambda m: m[0] + ICONES, nouveau, count=1)
+        if "compteur.js" not in nouveau:  # nombre de visites, sur toutes les pages
+            nouveau = re.sub(r"<head[^>]*>", lambda m: m[0] + COMPTEUR, nouveau, count=1)
         niveau = page.relative_to(sortie).parts[0]
         if niveau in ("terminale", "troisieme") and page.name != "index.html":  # les pages des niveaux ont déjà la maison
             nouveau = lien_accueil(nouveau, niveau)
