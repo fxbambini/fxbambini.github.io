@@ -773,7 +773,7 @@ MODELE = """<!DOCTYPE html>
   /* rubriques du niveau : des onglets posés sur la page, celui qui est ouvert en a la couleur */
   .rubriques {{ margin-top:.8rem; }}
   .rubriques[hidden] {{ display:none; }}
-  .rubriques a {{ padding:.22rem 1.3rem .28rem; line-height:1.3; border-radius:9px 9px 0 0; }}
+  .rubriques a {{ padding:.3rem 1.3rem .36rem; line-height:1.4; border-radius:10px 10px 0 0; }}
   .rubriques a:not([aria-current]) {{ color:rgba(255,255,255,.82); }}
   .rubriques a[aria-current] {{ color:var(--texte); }}
   .rubriques a:not([aria-current]):hover {{ color:#fff; background:rgba(255,255,255,.12); }}
@@ -782,7 +782,7 @@ MODELE = """<!DOCTYPE html>
   /* fond de l'onglet actif : une seule pièce, qui glisse d'un onglet à l'autre */
   .glisse {{ position:absolute; left:0; background:#fff; border-radius:7px; transition:transform .32s cubic-bezier(.3,.8,.3,1), width .32s cubic-bezier(.3,.8,.3,1); }}
   .onglets .glisse {{ top:.2rem; bottom:.2rem; border-radius:999px; box-shadow:inset 0 1px 0 #fff, 0 1px 3px rgb(4 10 40/.3); }}
-  .rubriques .glisse {{ top:0; bottom:0; background:var(--fond); border-radius:9px 9px 0 0;box-shadow:inset 0 1px 0 light-dark(#fff, rgb(255 255 255/.28)); }}
+  .rubriques .glisse {{ top:0; bottom:0; background:var(--fond); border-radius:10px 10px 0 0;box-shadow:inset 0 1px 0 light-dark(#fff, rgb(255 255 255/.28)); }}
   /* ombre légère au bas du bandeau : la page passe devant */
   .bandeau {{ box-shadow:inset 0 -9px 10px -8px rgb(5 12 45/.6); }}
   /* le bas du bandeau est effacé sur 2px : sinon, selon l'arrondi de l'écran, un filet bleu dépasse sous l'onglet ouvert */
