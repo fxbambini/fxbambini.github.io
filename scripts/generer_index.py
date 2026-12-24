@@ -69,8 +69,8 @@ MAISON = ('<a class="maison" href="#accueil" aria-label="Accueil"><svg viewBox="
           'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg></a>')
 ACCUEIL = """  <section id="accueil" class="bienvenue">
     <h2>Bienvenue sur mon site professionnel</h2>
-    <p>Choisissez votre classe : chaque chapitre réunit le cours, les exercices, des QCM et des animations.</p>
-    <p>En Terminale, vous trouverez aussi de quoi préparer Parcoursup, le bac et le Grand Oral.</p>
+    <p>Vous trouverez ici mes cours et mes exercices de Terminale et de Troisième, avec des QCM et des animations pour certaines parties du cours.</p>
+    <p>En Terminale, de nombreux exercices sont corrigés, et des rubriques sont consacrées à Parcoursup, au bac et au Grand Oral.</p>
   </section>"""
 # ordre des onglets, par adresse (sinon : Cours, Évaluations, examen, puis A_VENIR)
 ORDRE = {"Terminale": ["terminale", "terminale-evaluations", "parcoursup-2027", "bac-2027",
