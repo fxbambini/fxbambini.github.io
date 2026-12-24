@@ -749,10 +749,6 @@ def main():
     total = sum(len(v) for v in sections.values())
     annee = json.loads(Path("terminale/chapitres.json").read_text(encoding="utf-8"))["annee"]
     maj = date_fr(datetime.now(timezone.utc).isoformat())
-    # les adresses d'avant (mathsfxb.fr/#bac-2027…) mènent à la page du bon niveau
-    anciennes = {ident: f"/{DOSSIERS[niveau]}/" + (f"#{ident}" if k else "")
-                 for niveau, r in rubriques.items() for k, (_, ident) in enumerate(r)}
-
     def rendre(actuel=None):
         """Page d'accueil (actuel=None) ou page d'un niveau."""
         titre, description = PAGES[actuel] if actuel else (TITRE_PAGE, DESCRIPTION)
@@ -766,7 +762,6 @@ def main():
         page = MODELE.format(
             titre=html.escape(titre), description=html.escape(description),
             adresse=ADRESSE + (f"{DOSSIERS[actuel]}/" if actuel else ""),
-            entete="" if actuel else f"<script>(function(p){{if(p)location.replace(p)}})({json.dumps(anciennes)}[location.hash.slice(1)])</script>\n",
             seul="" if actuel else " seul",
             niveaux=(MAISON if actuel else MAISON.replace("<a ", '<a aria-current="page" ', 1)) + onglets, rubriques=ligne,
             sections="\n".join(blocs[actuel] if actuel else [ACCUEIL] + autres), annee=annee, maj=maj)
@@ -798,7 +793,7 @@ MODELE = """<!DOCTYPE html>
 <title>{titre}</title>
 <meta name="description" content="{description}">
 <link rel="canonical" href="{adresse}">
-{entete}<link rel="stylesheet" href="style/commun.css">
+<link rel="stylesheet" href="style/commun.css">
 <style>
   :root {{ color-scheme:light dark; --fond:var(--c-fond); --carte:var(--c-carte); --texte:var(--c-texte);
           --doux:var(--c-doux); --accent:var(--c-accent); --bord:var(--c-bord); }}
