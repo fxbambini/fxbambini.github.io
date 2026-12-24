@@ -53,8 +53,8 @@ function proj(p){const v=view(p),f=DIST/(DIST+v[1]),S=Math.min(W*.3,H*.34)*ZOOM;
 /* ---------- couleurs ---------- */
 const mq=matchMedia('(prefers-color-scheme: dark)');
 const isDark=()=>{const t=document.documentElement.dataset.theme;return t==='dark'||(t!=='light'&&mq.matches);};
-const LIGHT={bg:'#ffffff',ink:'#1d2330',mute:'#a3a8ae',gray:'#5f6b7a',red:'#c62828',blue:'#2457c5',green:'#1f7a45',violet:'#7b3fb0',gold:'#c2470a'};
-const DARK={bg:'#1d2128',ink:'#e8ebf0',mute:'#69727f',gray:'#9aa4b2',red:'#ff8a80',blue:'#7ea6ff',green:'#7fd3a1',violet:'#c79bff',gold:'#ff9d52'};
+const LIGHT={bg:'#ffffff',ink:'#1d2330',mute:'#a3a8ae',gray:'#5f6b7a',red:'#c62828',blue:'#2a3f9d',green:'#1f7a45',violet:'#7b3fb0',gold:'#c2470a'};
+const DARK={bg:'#1a2038',ink:'#e8ebf0',mute:'#69727f',gray:'#9aa4b2',red:'#ff8a80',blue:'#a9b8ff',green:'#7fd3a1',violet:'#c79bff',gold:'#ff9d52'};
 let pal=LIGHT,FS=18;
 
 /* ---------- primitives de dessin ---------- */

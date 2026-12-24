@@ -770,33 +770,34 @@ MODELE = """<!DOCTYPE html>
   body {{ margin:0; background:var(--fond); color:var(--texte);
          font:17px/1.45 var(--c-police); }}
   main {{ max-width:1060px; margin:0 auto; padding:.25rem 1.25rem 4rem; }}
-  .bandeau {{ background:linear-gradient(100deg, var(--c-bandeau) 30%, #2f4fa8); color:#fff; }}
-  /* motif f(x) = b, dans l'écriture du titre, fondu près du titre et derrière les onglets (dessins : style/entete.svg et entete-petit.svg) */
-  .bandeau {{ position:relative; overflow:hidden; }}
-  .motif {{ position:absolute; right:0; top:0; height:100%; width:auto; pointer-events:none;
-           -webkit-mask:linear-gradient(#000 62%, rgb(0 0 0/.15) 82%); mask:linear-gradient(#000 62%, rgb(0 0 0/.15) 82%); }}
-  @media (min-width:561px) {{ .bandeau picture {{ position:absolute; inset:0; overflow:hidden; --g:calc(max(0px, (100% - 1060px) / 2) + 1.25rem);
-    -webkit-mask:linear-gradient(90deg, transparent calc(var(--g) + 300px), rgb(0 0 0/.25) calc(var(--g) + 560px), rgb(0 0 0/.65) calc(var(--g) + 900px), #000 100%); mask:linear-gradient(90deg, transparent calc(var(--g) + 300px), rgb(0 0 0/.25) calc(var(--g) + 560px), rgb(0 0 0/.65) calc(var(--g) + 900px), #000 100%); }} }}
+  /* bandeau : grands carreaux (réglure Seyès, le titre est posé sur une ligne) et marge rouge */
+  .bandeau {{ position:relative; overflow:hidden; color:var(--c-encre); --m:max(8px, calc(50% - 524px));
+    background:linear-gradient(90deg, transparent var(--m), var(--c-marge) var(--m), var(--c-marge) calc(var(--m) + 1.5px), transparent calc(var(--m) + 1.5px)),
+      repeating-linear-gradient(90deg, var(--c-ligne) 0 1px, transparent 1px 32px) 14px 0,
+      repeating-linear-gradient(0deg, var(--c-ligne) 0 1px, transparent 1px 32px) 0 23px,
+      repeating-linear-gradient(0deg, var(--c-interligne) 0 1px, transparent 1px 8px) 0 23px, var(--c-papier);
+    box-shadow:inset 0 -2px 0 var(--c-plein); }}
+  /* f(x) = b au crayon à papier : après les rubriques sur grand écran, en haut à droite sinon (dessins : style/formule*.webp) */
+  .motif {{ position:absolute; top:0; right:0; width:150px; height:126px; pointer-events:none; }} @media (max-width:1020px) {{ .motif {{ width:112px; height:160px; }} }}
+  @media (min-width:1021px) {{ .motif {{ right:auto; left:calc(max(0px, 50% - 530px) + 800px); }} .bandeau.seul .motif {{ transform:scale(.82); transform-origin:50% 8%; }} }}
   .bandeau > div {{ position:relative; max-width:1060px; margin:0 auto; padding:.9rem 1.25rem 0; }}
   /* titre en écriture cursive de l'école française (police libre, fournie avec le site) */
   @font-face {{ font-family:"Playwrite FR"; src:url(style/playwrite-fr-trad.woff2) format("woff2"); font-display:swap; }}
   h1 {{ font:400 1.75rem/1.7 "Playwrite FR", cursive; margin:0 0 1rem; }}
   .onglets, .rubriques {{ position:relative; display:flex; width:fit-content; }}
-  .onglets a, .rubriques a {{ position:relative; font-weight:600; color:#fff; text-decoration:none; white-space:nowrap; transition:color .25s; }}
-  /* classes : boutons à fin contour, celui de la classe ouverte est bleu pâle ; à côté du titre sur ordinateur, dessous sur téléphone */
+  .onglets a, .rubriques a {{ position:relative; font-weight:600; color:var(--c-encre); text-decoration:none; white-space:nowrap; transition:color .25s; }}
+  /* classes : boutons à fin contour, celui de la classe ouverte est plein ; à côté du titre sur ordinateur, dessous sur téléphone */
   .onglets {{ gap:.5rem; }}
-  .onglets a {{ padding:.22rem .95rem; font-size:1.12rem; font-weight:500; color:rgb(255 255 255/.88); border-radius:999px; box-shadow:inset 0 0 0 1px rgb(255 255 255/.4); }}
-  @media (hover:hover) {{ .onglets a:not([aria-current]):hover {{ color:#fff; background:rgb(255 255 255/.1); }} }}
-  .onglets a[aria-current] {{ color:#1b2d69; font-weight:600; background:#c9d8ff; box-shadow:inset 0 0 0 1px #c9d8ff; }}
-  /* rubriques du niveau : des onglets posés sur la page, celui qui est ouvert en a la couleur */
+  .onglets a {{ padding:.22rem .95rem; font-size:1.12rem; font-weight:500; background:var(--c-papier); border-radius:999px; box-shadow:inset 0 0 0 1px light-dark(rgb(36 53 127/.45), rgb(190 200 255/.4)); }}
+  @media (hover:hover) {{ .onglets a:not([aria-current]):hover {{ background:var(--c-accent-fond); }} }}
+  .onglets a[aria-current] {{ color:var(--c-sur-plein); font-weight:600; background:var(--c-plein); box-shadow:inset 0 0 0 1px var(--c-plein); }}
+  /* rubriques du niveau : des onglets posés sur le trait du bas, celui qui est ouvert est plein */
   .rubriques {{ margin-top:.8rem; }}
   .rubriques[hidden] {{ display:none; }}
   .rubriques a {{ padding:.3rem 1.3rem .36rem; line-height:1.4; border-radius:10px 10px 0 0; }}
-  .rubriques a:not([aria-current]) {{ color:rgba(255,255,255,.82); }}
-  .rubriques a[aria-current] {{ color:var(--texte); }}
-  .rubriques a:not([aria-current]):hover {{ color:#fff; background:rgba(255,255,255,.12); }}
-  .onglets a:focus-visible, .rubriques a:focus-visible {{ outline:3px solid #fff; outline-offset:-3px; }}
-  .rubriques a[aria-current]:focus-visible {{ outline-color:var(--accent); }}
+  .rubriques a[aria-current] {{ color:var(--c-sur-plein); }}
+  @media (hover:hover) {{ .rubriques a:not([aria-current]):hover {{ background:var(--c-accent-fond); }} }}
+  .onglets a:focus-visible, .rubriques a:focus-visible {{ outline:3px solid var(--c-marge); outline-offset:-3px; }}
   /* fond de l'onglet actif : une seule pièce, qui glisse d'un onglet à l'autre */
   .glisse {{ position:absolute; left:0; background:#fff; border-radius:7px; transition:transform .32s cubic-bezier(.3,.8,.3,1), width .32s cubic-bezier(.3,.8,.3,1); }}
   .onglets .glisse {{ display:none; }}
@@ -804,11 +805,7 @@ MODELE = """<!DOCTYPE html>
   .onglets a {{ transition:background .2s, color .2s, box-shadow .2s, transform .16s ease-out; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }}
   .onglets a:active {{ transform:scale(.955); transition-duration:.2s, .2s, .2s, .06s; }}
   @media (prefers-reduced-motion:reduce) {{ .onglets a, .onglets a:active {{ transform:none; transition:none; }} }}
-  .rubriques .glisse {{ top:0; bottom:0; background:var(--fond); border-radius:10px 10px 0 0;box-shadow:inset 0 1px 0 light-dark(#fff, rgb(255 255 255/.28)); }}
-  /* ombre légère au bas du bandeau : la page passe devant */
-  .bandeau {{ box-shadow:inset 0 -9px 10px -8px rgb(5 12 45/.6); }}
-  /* le bas du bandeau est effacé sur 2px : sinon, selon l'arrondi de l'écran, un filet bleu dépasse sous l'onglet ouvert */
-  .bandeau {{ -webkit-mask:linear-gradient(#000 calc(100% - 2px), transparent 0); mask:linear-gradient(#000 calc(100% - 2px), transparent 0); }}
+  .rubriques .glisse {{ top:0; bottom:0; background:var(--c-plein); border-radius:10px 10px 0 0; }}
   .onglets .maison {{ display:flex; align-items:center; padding-inline:.7rem; }} .maison svg {{ width:1.15rem; height:1.15rem; }}
   .bandeau.seul > div {{ padding-bottom:1.2rem; }}
   @media (min-width:561px) {{ .bandeau > div {{ display:flex; flex-wrap:wrap; align-items:baseline; column-gap:2.8rem; }} .bandeau .defile {{ flex:1 0 100%; min-width:0; }} }}
@@ -1021,9 +1018,9 @@ MODELE = """<!DOCTYPE html>
   .nombreux.avant {{ -webkit-mask:linear-gradient(to right, transparent 2.4rem, #000 4.6rem); mask:linear-gradient(to right, transparent 2.4rem, #000 4.6rem); }}
   .nombreux.avant.apres {{ -webkit-mask:linear-gradient(to right, transparent 2.4rem, #000 4.6rem calc(100% - 4.6rem), transparent calc(100% - 2.4rem));
     mask:linear-gradient(to right, transparent 2.4rem, #000 4.6rem calc(100% - 4.6rem), transparent calc(100% - 2.4rem)); }}
-  .df {{ position:absolute; bottom:0; top:0; width:2.9rem; border:0; padding:0 0 .22rem; display:flex; align-items:center; justify-content:center; background:none; color:#fff; font:600 1.9rem/1 var(--c-police); cursor:pointer; }}
+  .df {{ position:absolute; bottom:0; top:0; width:2.9rem; border:0; padding:0 0 .22rem; display:flex; align-items:center; justify-content:center; background:none; color:var(--c-encre); font:600 1.9rem/1 var(--c-police); cursor:pointer; }}
   .df[hidden] {{ display:none !important; }} .df.g {{ left:-.6rem; }} .df.d {{ right:-.6rem; }}
-  .df:focus-visible {{ outline:3px solid #fff; outline-offset:-3px; border-radius:8px; }}
+  .df:focus-visible {{ outline:3px solid var(--c-marge); outline-offset:-3px; border-radius:8px; }}
   @media (max-width:880px) {{ .nombreux.nombreux a {{ flex:none; padding-inline:1rem; }} .defile:has(.nombreux) {{ margin-right:-1.25rem; }} .df.d {{ right:0; }} }}
   @media (max-width:350px) {{ .rubriques a {{ padding-inline:.45rem; font-size:.94rem; }} }}
   .n {{ flex:none; width:1.6rem; font-size:1.25rem; line-height:1.3; font-weight:700;
@@ -1084,7 +1081,7 @@ MODELE = """<!DOCTYPE html>
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-<header class="bandeau"><picture><source media="(max-width:560px)" srcset="style/entete-petit.svg"><img class="motif" src="style/entete.svg" alt=""></picture><div>
+<header class="bandeau"><picture><source media="(max-width:1020px) and (prefers-color-scheme:dark)" srcset="style/formule-petit-nuit.webp"><source media="(max-width:1020px)" srcset="style/formule-petit.webp"><source media="(prefers-color-scheme:dark)" srcset="style/formule-nuit.webp"><img class="motif" src="style/formule.webp" alt=""></picture><div>
   <h1>Mathématiques</h1>
   <nav class="onglets" aria-label="Niveau">{niveaux}</nav>
   {rubriques}

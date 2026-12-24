@@ -1,17 +1,23 @@
 /* Style commun à tout le site. Changer une couleur ou une police ici la change partout.
    Chaque page déclare sa famille : <html data-s="qcm">, "anim", "entrainement", "pas", "questions", "test". */
 :root {
-  --c-fond: light-dark(#f6f7f9, #14171c);
-  --c-carte: light-dark(#ffffff, #1d2128);
-  --c-texte: light-dark(#1d2330, #e8ebf0);
-  --c-doux: light-dark(#5f6b7a, #9aa4b2);
-  --c-accent: light-dark(#2457c5, #7ea6ff);
-  --c-bandeau: #1b2d69;       /* bleu « aiguilles Breguet » du bandeau d'accueil */
-  --c-bandeau-clair: #28428f;
-  --c-accent-fond: light-dark(#eaf0fc, #1c2942);
-  --c-encart: light-dark(#dbe4f7, #22304f);  /* rubriques hors chapitres de l'accueil */
-  --c-bord: light-dark(#e1e5eb, #2c323c);
-  --c-trait: light-dark(#ccd3de, #404857);
+  --c-fond: light-dark(#f4f5fa, #12162a);
+  --c-carte: light-dark(#ffffff, #1a2038);
+  --c-texte: light-dark(#1b2342, #e6e9f5);
+  --c-doux: light-dark(#5f6784, #9aa3c2);
+  --c-accent: light-dark(#2a3f9d, #a9b8ff);
+  /* bandeau d'accueil : page de cahier, écrite à l'encre ; la nuit, le même cahier sur papier bleu foncé */
+  --c-papier: light-dark(#ffffff, #171c33);
+  --c-encre: light-dark(#24357f, #cfd8ff);
+  --c-plein: light-dark(#24357f, #b9c6ff);      /* classe et rubrique ouvertes, trait du bas */
+  --c-sur-plein: light-dark(#ffffff, #141a33);
+  --c-ligne: light-dark(rgb(124 112 200 / .26), rgb(150 150 235 / .17));
+  --c-interligne: light-dark(rgb(110 150 215 / .14), rgb(140 165 230 / .08));
+  --c-marge: light-dark(#e58a97, rgb(224 110 126 / .75));
+  --c-accent-fond: light-dark(#e9ecfa, #242c4d);
+  --c-encart: light-dark(#e1e5f6, #262f54);  /* rubriques hors chapitres de l'accueil */
+  --c-bord: light-dark(#dfe2ee, #2a3254);
+  --c-trait: light-dark(#cbd0e4, #3a446e);
   --c-juste: light-dark(#1f7a45, #7fd3a1);
   --c-juste-fond: light-dark(#e8f5ed, #17311f);
   --c-faux: light-dark(#b3261e, #ff8a80);
