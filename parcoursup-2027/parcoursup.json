@@ -274,7 +274,7 @@
     "MP2I": [ "Ultra sélectif", 9, 96 ],
     "PCSI": [ "Ultra sélectif", 21, 96 ],
     "BCPST": [ "Très sélectif", 26, 81 ],
-    "ECG": [ "Très sélectif", 23, 85 ]
+    "ECG": [ "Ultra sélectif", 23, 85 ]
    }
   },
   {
@@ -288,7 +288,7 @@
    ], "selectivite": {
     "MPSI": [ "Ultra sélectif", 14, 95 ],
     "PCSI": [ "Ultra sélectif", 18, 93 ],
-    "ECG": [ "Très sélectif", 18, 88 ],
+    "ECG": [ "Ultra sélectif", 18, 88 ],
     "B/L": [ "Sélectif", 24, 69 ]
    }
   },
