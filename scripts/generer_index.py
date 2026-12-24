@@ -776,6 +776,8 @@ def main():
                               f'<title>Mathématiques</title><meta http-equiv="refresh" content="0; url={cible}">'
                               f'<script>location.replace("{cible}")</script><p><a href="{cible}">Ouvrir la page</a></p></html>', encoding="utf-8")
     referencement(sortie)
+    # preuve de propriété demandée par la Search Console de Google : ne pas supprimer
+    (sortie / "googlefd7dfb5ce45a944e.html").write_text("google-site-verification: googlefd7dfb5ce45a944e.html", encoding="utf-8")
     print(f"index.html : {total} page(s)", file=sys.stderr)
 
 
