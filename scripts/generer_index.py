@@ -777,6 +777,8 @@ MODELE = """<!DOCTYPE html>
   .rubriques .glisse {{ top:0; bottom:0; background:var(--fond); border-radius:10px 10px 0 0;box-shadow:inset 0 1px 0 light-dark(#fff, rgb(255 255 255/.28)); }}
   /* ombre légère au bas du bandeau : la page passe devant */
   .bandeau {{ box-shadow:inset 0 -9px 10px -8px rgb(5 12 45/.6); }}
+  /* le bas du bandeau est effacé sur 2px : sinon, selon l'arrondi de l'écran, un filet bleu dépasse sous l'onglet ouvert */
+  .bandeau {{ -webkit-mask:linear-gradient(#000 calc(100% - 2px), transparent 0); mask:linear-gradient(#000 calc(100% - 2px), transparent 0); }}
   .fixe .glisse {{ transition:none; }}
   @keyframes arrivee {{ from {{ opacity:0; transform:translateY(10px); }} }}
   .anime .rubriques:not([hidden]).entre a {{ animation:arrivee .3s both cubic-bezier(.2,.7,.3,1); }}
