@@ -1054,7 +1054,7 @@ MODELE = """<!DOCTYPE html>
   .cor a {{ color:var(--accent); min-width:2.4rem; padding:.3rem .6rem; text-align:center; text-decoration:none; font-size:.92rem;
            border:1px solid var(--bord); border-radius:8px; font-variant-numeric:tabular-nums; }}
   .cor a:hover, .cor a:focus-visible {{ border-color:var(--accent); }}
-  footer {{ margin-top:3rem; text-align:center; color:var(--doux); font-size:.8rem; }} footer p {{ margin:.2rem 0; }} footer p:first-child {{ margin-bottom:.8rem; }} .cl {{ color:light-dark(#b8552f, #e08a68); font-weight:600; }} .sig {{ display:inline-block; width:4.1em; height:2.35em; margin:0 .2em -.95em 0; background:currentColor; -webkit-mask:url(style/signature.svg?v=2) center/contain no-repeat; mask:url(style/signature.svg?v=2) center/contain no-repeat; }}
+  footer {{ margin-top:3rem; text-align:center; color:var(--doux); font-size:.8rem; }} footer p {{ margin:.2rem 0; }} footer p:first-child {{ margin-bottom:.8rem; }} @font-face {{ font-family:"Source Serif Claude"; src:url(style/source-serif-claude.woff2) format("woff2"); font-weight:500; font-display:swap; }} .cl {{ color:light-dark(#b8552f, #e08a68); font:500 1.12em/1 "Source Serif Claude",Georgia,serif; }} .sig {{ display:inline-block; width:4.1em; height:2.35em; margin:0 .2em -.95em 0; background:currentColor; -webkit-mask:url(style/signature.svg?v=2) center/contain no-repeat; mask:url(style/signature.svg?v=2) center/contain no-repeat; }}
   /* Grand Oral */
   .travaux {{ margin:0 0 1rem; padding:.7rem 1.1rem; border-left:4px solid light-dark(#d98a00, #f0b84a); border-radius:0 8px 8px 0; background:light-dark(#fff6e0, #33290f); font-weight:600; }}
   .frise .temps {{ grid-template-columns:repeat(3, 1fr); gap:.75rem; margin-bottom:1rem; }}
