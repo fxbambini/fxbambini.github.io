@@ -39,7 +39,7 @@
  "pieges": [ "Un catalogue d’exemples, ou un exercice déguisé.", "Un récit historique sans mathématiques.", "Une démonstration lue ligne à ligne : donnez l’idée, gardez les calculs pour les questions.", "Un texte appris par cœur ou écrit par une IA : la première question du jury le révèle." ],
  "alerte": {
   "titre": "Attention aux probabilités",
-  "texte": [ "Ce sont les questions les plus proposées. Un jury peut entendre plusieurs fois la même dans la journée." ]
+  "texte": [ "Ce sont les questions les plus proposées. Un jury peut entendre plusieurs fois la même question dans la journée." ]
  },
  "themes": [
   {
