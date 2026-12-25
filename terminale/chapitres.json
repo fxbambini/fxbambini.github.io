@@ -75,7 +75,12 @@
     {
       "dossier": "10-trigonometrie",
       "titre": "Fonctions trigonométriques",
-      "qcm": []
+      "qcm": [],
+      "noms": {
+        "01-enroulement-droite-reelle.html": "Enroulement de la droite réelle",
+        "02-resoudre-cos-x.html": "Résoudre cos x = −1/2",
+        "03-exercice-10.html": "Exercice 10 : résoudre une inéquation"
+      }
     },
     {
       "dossier": "11-denombrement",
