@@ -25,6 +25,11 @@ jobs:
         run: python3 scripts/generer_index.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Marquer les cours et les exercices (réglages et arrêt dans scripts/filigrane.py)
+        continue-on-error: true   # en cas de souci, le site est publié avec les PDF d'origine
+        run: |
+          python3 -m pip install --quiet --break-system-packages pymupdf==2.3
+          python3 scripts/filigrane.py _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
