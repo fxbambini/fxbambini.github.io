@@ -119,9 +119,9 @@ function dessine(){const c2=P2();let h='';
       pts[0]=1;pts[1]=b===1;pts[2]=c===1}
     h+=noms(T,['A','B','C'],bl);Q.forEach((p,i)=>{if(pts[i])h+=dot(p,or)+nom('DEF'[i],p,G,or)})}
   svg.innerHTML=h;dit(D[s].t.filter(x=>u>=x[0]).pop()[1]);$('#u').value=Math.round(u*1000)}
-function joue(){const me=++anim;u=0;dessine();if(calme){u=1;dessine();return}let t0;const g=t=>{if(me!==anim)return;t0??=t;u=clamp((t-t0-900)/D[s].d,0,1);dessine();if(u<1)requestAnimationFrame(g)};requestAnimationFrame(g)}
+function joue(w=900){const me=++anim;u=0;dessine();if(calme){u=1;dessine();return}let t0;const g=t=>{if(me!==anim)return;t0??=t;u=clamp((t-t0-w)/D[s].d,0,1);dessine();if(u<1)requestAnimationFrame(g)};requestAnimationFrame(g)}
 function choix(i){s=i;$$('#tabs button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));joue()}
-$$('#tabs button').forEach((b,i)=>b.onclick=()=>choix(i));$('#go').onclick=joue;$('#u').oninput=e=>{anim++;u=e.target.value/1000;dessine()};
+$$('#tabs button').forEach((b,i)=>b.onclick=()=>choix(i));$('#go').onclick=()=>joue(300);$('#u').oninput=e=>{anim++;u=e.target.value/1000;dessine()};
 const vue=()=>innerWidth<=760?cadre([-1,6.4,-7.7,4.8],560,820):cadre([-1.2,15.2,-1.2,5.6],520);
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{vue();dessine()},120)});
 vue();choix(0);

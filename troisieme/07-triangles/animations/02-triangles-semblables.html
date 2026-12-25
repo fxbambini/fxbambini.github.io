@@ -129,11 +129,11 @@ function dessine(){let h='',r='';const O=mob?[1.2,-7.4]:[9.8,0];
   svg.innerHTML=h;$('#rap').innerHTML=r;$('#rap').hidden=s<2;$('#u').value=Math.round(u*1000)}
 /* pour « deux côtés », le triangle s'ouvre, puis revient sur la bonne position */
 const UT=(T0/rad-35)/95;
-function joue(){const me=++anim;u=0;dessine();if(calme){u=s===2?.9:1;dessine();return}let t0;
-  const g=t=>{if(me!==anim)return;t0??=t;const p=clamp((t-t0-900)/D[s],0,1);u=s===2?(p<.6?etape(p,0,.6):mix(1,UT,etape(p,.7,1))):s===0?p:p<1?ez(p):1;dessine();if(p<1)requestAnimationFrame(g)};requestAnimationFrame(g)}
+function joue(w=900){const me=++anim;u=0;dessine();if(calme){u=s===2?.9:1;dessine();return}let t0;
+  const g=t=>{if(me!==anim)return;t0??=t;const p=clamp((t-t0-w)/D[s],0,1);u=s===2?(p<.6?etape(p,0,.6):mix(1,UT,etape(p,.7,1))):s===0?p:p<1?ez(p):1;dessine();if(p<1)requestAnimationFrame(g)};requestAnimationFrame(g)}
 const vue=()=>{const m=innerWidth<=760;$('.sc').dataset.h=s<2?235:305;m?cadre(s===0?[.4,9.6,-7.4,5.2]:s===1?[-.9,10.2,-8.4,6.2]:[-1.6,12.1,-8.6,5.3],560,s===0?760:740):cadre(s===0?[-1,16,-1,7.1]:[-1,18.1,-1,7],s===0?570:520)};
 function choix(i){s=i;$$('#tabs button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));vue();joue()}
-$$('#tabs button').forEach((b,i)=>b.onclick=()=>choix(i));$('#go').onclick=joue;$('#u').oninput=e=>{anim++;u=e.target.value/1000;dessine()};
+$$('#tabs button').forEach((b,i)=>b.onclick=()=>choix(i));$('#go').onclick=()=>joue(300);$('#u').oninput=e=>{anim++;u=e.target.value/1000;dessine()};
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{vue();dessine()},120)});
 choix(0);
 }

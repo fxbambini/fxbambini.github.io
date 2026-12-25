@@ -107,7 +107,7 @@ const centre=T=>[(T[0][0]+T[1][0]+T[2][0])/3,(T[0][1]+T[1][1]+T[2][1])/3];
 const cotes=(t,a,b,g,c='--ink',d=26,e=.95)=>{const m=[(a[0]+b[0])/2,(a[1]+b[1])/2],w=uni(per(sub(b,a))),s=(m[0]-g[0])*w[0]+(m[1]-g[1])*w[1]>0?1:-1,[x,y]=px(m);return ecrit(t,[x+s*w[0]*d*1.15,y-s*w[1]*d],c,e)};
 const etape=(u,a,b)=>ez(clamp((u-a)/(b-a),0,1));
 const bl='--f1',or='--or',V=c=>`stroke:var(${c});`,nk=v=>String(Math.round(v*100)/100).replace('.',',');
-let s=0,k=3,sx=1,sy=1,e=0,anim=0; /* sx, sy : étirements en largeur et en hauteur ; e : étape atteinte */
+let s=0,k=3,sx=1,sy=1,e=0,anim=0,deb=0; /* sx, sy : étirements en largeur et en hauteur ; e : étape atteinte */
 /* une figure quelconque dans le rectangle 4 × 2 */
 const BL=[];for(let i=0;i<72;i++){const t=i/72*2*Math.PI,r=1+.16*Math.sin(3*t+.4)+.09*Math.cos(2*t);BL.push([r*Math.cos(t),r*Math.sin(t)])}
 for(const i of [0,1]){const v=BL.map(p=>p[i]),a=Math.min(...v),b=Math.max(...v);BL.forEach(p=>p[i]=(p[i]-a)/(b-a)*(i?2:4))}
@@ -135,12 +135,12 @@ function dessine(){const P=FIG[s],Q=P.map(([x,y])=>[x*sx,y*sy]),X=4*sx,Y=2*sy;le
   const fin=e===2&&sy===k,i0=s===2?0:1;[...C.children].forEach((x,i)=>x.classList.toggle('v',i<i0||i===i0&&e>0||i===i0+1&&e>1||fin));
   $('#vk').textContent=n(k);$('#k').value=k;
   const c=s===2?' de chaque carreau':'';
-  dit(k===1&&fin?'<i>k</i> = 1 : la figure ne change pas.':e===0?`Pour ${k<1?'réduire':'agrandir'}, on multiplie les deux longueurs${c} par <i>k</i> = ${n(k)}.`:e===1?`D’abord la ${s===1?'base':'largeur'}…`:!fin?'… puis la hauteur.':`Les deux longueurs${c} sont multipliées par ${n(k)}, donc l’aire est multipliée par ${n(k)} × ${n(k)} = ${n(k)}².`)}
-function joue(){const me=++anim;if(k===1)k=3;sx=sy=1;e=0;dessine();if(calme){fini();return}let t0;
-  const g=t=>{if(me!==anim)return;t0??=t;const q=t-t0-3000,a=clamp(q/1700,0,1),b=clamp((q-2500)/1700,0,1);if(q>0){e=q<2500?1:2;sx=a<1?mix(1,k,ez(a)):k;sy=b<1?mix(1,k,ez(b)):k;dessine()}if(b<1)requestAnimationFrame(g)};requestAnimationFrame(g)}
-const fini=()=>{sx=sy=k;e=2;dessine()};
+  dit(k===1&&fin?'<i>k</i> = 1 : la figure ne change pas.':e===0||deb?`Pour ${k<1?'réduire':'agrandir'}, on multiplie les deux longueurs${c} par <i>k</i> = ${n(k)}.`:e===1?`D’abord la ${s===1?'base':'largeur'}…`:!fin?'… puis la hauteur.':`Les deux longueurs${c} sont multipliées par ${n(k)}, donc l’aire est multipliée par ${n(k)} × ${n(k)} = ${n(k)}².`)}
+function joue(w=1500){const me=++anim;if(k===1)k=3;sx=sy=1;e=0;dessine();if(calme){fini();return}let t0;
+  const g=t=>{if(me!==anim)return;t0??=t;const q=t-t0-w,a=clamp(q/1700,0,1),b=clamp((q-2500)/1700,0,1);if(q>0){e=q<2500?1:2;deb=q<900;sx=a<1?mix(1,k,ez(a)):k;sy=b<1?mix(1,k,ez(b)):k;dessine()}if(b<1)requestAnimationFrame(g)};requestAnimationFrame(g)}
+const fini=()=>{deb=0;sx=sy=k;e=2;dessine()};
 function choix(i){s=i;k=3;$$('#tabs button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));joue()}
-$$('#tabs button').forEach((b,i)=>b.onclick=()=>choix(i));$('#go').onclick=joue;$('#k').oninput=x=>{anim++;k=+x.target.value;fini()};
+$$('#tabs button').forEach((b,i)=>b.onclick=()=>choix(i));$('#go').onclick=()=>joue(350);$('#k').oninput=x=>{anim++;k=+x.target.value;fini()};
 const vue=()=>innerWidth<=760?cadre([-2.9,12.4,-1.45,6.3],600,310):cadre([-1.7,12.4,-1.35,6.4],600,345,1090);
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{vue();dessine()},120)});
 vue();choix(0);

@@ -104,9 +104,9 @@ function dessine(){const c=b*u;let h=repere(a>0),e=Math.abs(a)<1?2:1;
   $('#va').textContent=sg(a);$('#vb').textContent=sg(b);$('#a').value=a;$('#b').value=b;
   const m=b>0?'monte':'descend';
   dit(u===0?'La droite d’une fonction linéaire passe par l’origine.':b===0?'<i>b</i> = 0 : la fonction est linéaire.':u<1?`On ${b>0?'ajoute':'enlève'} ${nb(b)} à chaque image : chaque point ${m} de ${nb(b)}.`:'La droite a glissé : c’est une translation. Les deux droites sont parallèles.')}
-function joue(){const me=++anim;u=0;if(b===0)b=3;dessine();if(calme){u=1;dessine();return}let t0;
-  const g=t=>{if(me!==anim)return;t0??=t;const p=clamp((t-t0-1900)/3600,0,1);if(p>0){u=p<1?ez(p):1;dessine()}if(p<1)requestAnimationFrame(g)};requestAnimationFrame(g)}
-$('#go').onclick=joue;
+function joue(w=1500){const me=++anim;u=0;if(b===0)b=3;dessine();if(calme){u=1;dessine();return}let t0;
+  const g=t=>{if(me!==anim)return;t0??=t;const p=clamp((t-t0-w)/3600,0,1);if(p>0){u=p<1?ez(p):1;dessine()}if(p<1)requestAnimationFrame(g)};requestAnimationFrame(g)}
+$('#go').onclick=()=>joue(350);
 for(const k of ['a','b'])$('#'+k).oninput=e=>{anim++;u=1;const v=+e.target.value;k==='a'?a=v:b=v;dessine()};
 const vue=()=>cadre(innerWidth<=760?[-5,5,-5,6]:[-8,8,-4.6,5.6],740,640);
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{vue();dessine()},120)});
