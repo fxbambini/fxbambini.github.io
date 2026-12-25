@@ -925,6 +925,8 @@ MODELE = """<!DOCTYPE html>
   [id$=evaluations] .tableau :is(li, ul, .entete) {{ border-color:transparent; }}
   .tableau h3 small {{ margin-left:.7rem; font-size:.93rem; font-weight:400; color:var(--doux); }} .tableau h3 sup {{ font-size:.62em; line-height:0; }}
   .tableau li:last-child {{ margin-bottom:.6rem; }}
+  /* évaluations à venir (aucun sujet publié) : toute la ligne est pâle */
+  [id$=evaluations] .tableau li:not(:has(a.b)) {{ opacity:.45; }}
   .cel.une {{ grid-column:2 / -1; }} .meme {{ flex:1; text-align:center; font-size:.94rem; color:var(--c-doux); }}
   .seul .entete, .seul li {{ grid-template-columns:1fr 17rem; }}
   @media (max-width:900px) {{
