@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="anim">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limite en un réel</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--neg:light-dark(#c62828,#ff8a80);--pos:light-dark(#1f7a45,#7fd3a1);--grid:light-dark(#e3e9f6,#232c4c);--zn:light-dark(rgba(198,40,40,.09),rgba(255,138,128,.13));--zp:light-dark(rgba(31,122,69,.09),rgba(127,211,161,.12))}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5;overflow-x:clip}
+.mt{font-family:var(--c-maths);font-size:1.1em;white-space:nowrap}
+.top{padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
+.top h1{margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.tabs button{font-weight:600;font-size:16px;padding:8px 15px;min-height:42px;cursor:pointer}
+.stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);max-width:1500px;margin:0 auto}
+.fig{position:sticky;top:0;height:clamp(440px,calc(100svh - 78px),820px)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.panel{padding:18px max(2.6vw,16px);border-left:1px solid var(--line);background:var(--panel)}
+.pg{display:grid;gap:14px;align-content:start}
+.panel h2{margin:0;font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.2;text-wrap:balance}
+.panel p{margin:0;max-width:60ch}
+[hidden]{display:none!important}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{font-weight:600;font-size:17px;min-height:44px;padding:8px 15px;border-radius:8px;cursor:pointer;border:1px solid var(--navy);color:var(--navy);background:var(--bg)}
+.btn[aria-pressed=true]{background:var(--navy);color:var(--bg)}
+.btn:hover:not([aria-pressed=true]){background:var(--c-accent-fond)}
+.sl{display:flex;align-items:center;gap:14px}
+.sl label{min-width:5.2em;font-family:var(--c-maths);font-size:1.15em;font-weight:600;white-space:nowrap}
+.sl input{flex:1;height:32px;accent-color:var(--navy);cursor:pointer}
+.res{border:1.5px solid currentColor;border-radius:10px;padding:12px 16px;background:var(--bg);text-align:center}
+.res .g{display:block;font-family:var(--c-maths);font-size:1.75rem;font-weight:600;line-height:1.35}
+.res .d{display:block;color:var(--ink)}
+.n{color:var(--neg)}.p{color:var(--pos)}.z{color:var(--navy)}
+b.n,b.p{font-weight:700}
+.cle{border-left:4px solid var(--navy);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 15px}
+.fr{display:inline-flex;font-size:.9em;margin:0 .12em;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.3}.fr>span{padding:0 .3em}.fr>span+span{border-top:1.3px solid currentColor}
+.et{display:grid;justify-items:center;gap:5px;font-family:var(--c-maths);font-size:1.45rem;font-weight:600}
+.et small{font:600 1rem/1.35 var(--c-police)}
+.qu{font-weight:600;font-size:1.1em}
+svg text{font-family:var(--c-maths);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.gr{stroke:var(--grid);stroke-width:1}.ax{stroke:var(--ink);stroke-width:1.5}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.fig{position:relative;height:min(105vw,520px)}.panel{border-left:0;border-top:1px solid var(--line)}.tabs{margin-left:0}body{font-size:17px}}
+:root{--f:light-dark(#4a74d8,#7fa2ff);--or:light-dark(#d4500a,#ff9d52);--bx:light-dark(rgba(212,80,10,.13),rgba(255,157,82,.17));--by:light-dark(rgba(36,53,127,.1),rgba(185,198,255,.14))}
+.lm{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin-right:.25em}.lm small{font-size:.62em;font-family:var(--c-maths);line-height:1.15}.lm u{text-decoration:none;font-family:var(--c-police);font-size:.9em}
+.o{color:var(--or)}.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vl{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-family:var(--c-maths);font-size:1.15rem;line-height:1.55}
+.cas{display:grid;gap:6px}.cas span{font-weight:600}</style>
+</head>
+<body>
+<header class="top"><h1>Limite en un réel</h1></header>
+<main class="stage">
+  <div class="fig"><svg id="g" role="img" aria-label="Courbe d’une fonction et deux points qui se rapprochent de a, l’un par la gauche, l’autre par la droite"></svg></div>
+  <aside class="panel"><section class="pg">
+    <div class="cas"><span>Limite infinie</span><div class="row" id="c1"></div><span>Limite finie… ou pas de limite</span><div class="row" id="c2"></div></div>
+    <div class="row"><button class="btn" aria-pressed="true" id="go">Se rapprocher de <i class="mt">a</i></button></div>
+    <div class="sl"><label for="d" style="min-width:0;font:600 1rem var(--c-police)">loin</label><input type="range" id="d" min="0" max="1" step="0.002" value="0" aria-label="Se rapprocher de a"><span style="font-weight:600">près</span></div>
+    <div class="g2"><div class="vl" id="v1"></div><div class="vl" id="v2"></div></div>
+    <div class="cle" id="fin" aria-live="polite"></div>
+  </section></aside>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),svg=$('#g');
+const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const nb=(v,d=2)=>{const r=Math.round(v*10**d)/10**d;return (r<0?'−':'')+Math.abs(r).toLocaleString('fr-FR',{maximumFractionDigits:d})};
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`,M=s=>`<span class="mt">${s}</span>`;
+const li=(x1,y1,x2,y2,st,k='')=>`<line ${k?`class="${k}"`:''} x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="${st||''}"/>`;
+const tx=(x,y,s,st='',an='middle',fs=18)=>`<text x="${x}" y="${y}" text-anchor="${an}" font-size="${fs}" style="${st}">${s}</text>`;
+const pt=(x,y,c,r=8)=>`<circle cx="${x}" cy="${y}" r="${r}" style="fill:${c};stroke:var(--bg);stroke-width:2"/>`;
+let raf=0;const stop=()=>cancelAnimationFrame(raf);
+const anim=(d,f,fin)=>{stop();if(calme){f(1);fin&&fin();return}const t0=performance.now(),g=t=>{const p=Math.min(1,Math.max(0,(t-t0)/d));f(p);p<1?raf=requestAnimationFrame(g):fin&&fin()};raf=requestAnimationFrame(g)};
+const ez=p=>p*p*(3-2*p);
+const q=x=>3.1-.32*(x-1.5)**2;
+const C=[
+ {n:'+∞',f:x=>.35/(x-3)**2+1.1+.9*Math.cos(1.15*x),a:3,x:[-1,6],y:[-.8,6],s:[1,1]},
+ {n:'−∞',f:x=>-.35/(x-3)**2-.4+.9*Math.sin(1.05*x-.9),a:3,x:[-1,6],y:[-5.6,1.4],s:[-1,-1]},
+ {n:'<i class="mt">x</i>&nbsp;↦&nbsp;'+fr('1','<i>x</i>')+'&nbsp;: deux côtés différents',f:x=>1/x,a:0,x:[-3.5,3.5],y:[-4.6,4.6],s:[-1,1]},
+ {n:'<i class="mt">f</i>&nbsp;définie en <i class="mt">a</i>',f:q,a:3,x:[-.8,5],y:[-.7,3.8],l:1},
+ {n:'<i class="mt">f</i>&nbsp;non définie en <i class="mt">a</i>',f:q,a:3,x:[-.8,5],y:[-.7,3.8],l:2},
+ {n:'<i class="mt">f</i>(<i class="mt">a</i>) à l’écart',f:q,a:3,x:[-.8,5],y:[-.7,3.8],l:3}];
+let i=0,t=0;
+const dist=()=>{const m=C[i].l?1.5:1.35,z=C[i].l===3?.14:.01;return m*Math.pow(z/m,t)};
+const FA=2.95,eps=d=>Math.max(...[-1,1].map(s=>Math.abs(q(3+s*d)-q(3))),0),dehors=()=>C[i].l===3&&eps(dist())<FA-q(3)-1e-9;
+/* moment où f(a) sort de l'intervalle */
+const tc=(()=>{let u=0,v=1;for(let k=0;k<50;k++){const m=(u+v)/2;eps(1.5*Math.pow(.14/1.5,m))<FA-q(3)?v=m:u=m}return v+.004})();
+function draw(){
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;const c=C[i],[a,b]=c.x,d=dist(),fin=t>=.995;
+  const X=x=>12+(x-a)/(b-a)*(W-24),Y=y=>26+(c.y[1]-y)/(c.y[1]-c.y[0])*(H-52),A=X(c.a),T=26,B=H-26;
+  let o=`<defs><clipPath id="k"><rect x="0" y="${T}" width="${W}" height="${B-T}"/></clipPath></defs>`;
+  const xs=[c.a-d,c.a+d],ys=xs.map(c.f),pr=(u,v)=>{let s='';for(let k=0;k<=260;k++){const x=u+(v-u)*k/260,y=Math.max(c.y[0]-9,Math.min(c.y[1]+9,c.f(x)));s+=(k?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1)}return s};
+  const lo=Math.max(a,xs[0]),hi=Math.min(b,xs[1]);
+  o+=`<rect x="${X(lo)}" y="${T}" width="${Math.max(2,X(hi)-X(lo))}" height="${B-T}" style="fill:var(--bx)"/>`;
+  const ko=dehors(),ep=eps(d),L0=q(3);
+  if(c.l)o+=`<rect x="12" y="${Math.max(T,Y(L0+ep))}" width="${W-24}" height="${Math.max(2,Y(L0-ep)-Math.max(T,Y(L0+ep)))}" style="fill:var(--by)"/>`;
+  o+=li(12,Y(0),W-12,Y(0),'','ax');if(c.a!==0)o+=li(X(0),T,X(0),B,'','ax')+tx(X(0)-8,Y(0)+20,'0','','end',16);
+  const cv=(p,s,w)=>`<path clip-path="url(#k)" d="${p}" style="fill:none;stroke:${s};stroke-width:${w};stroke-linecap:round;stroke-linejoin:round"/>`,e=.004;
+  if(c.l)o+=cv(pr(.15,b),'var(--f)',3.2)+cv(pr(lo,hi),'var(--or)',6);
+  else o+=cv(pr(a,c.a-e),'var(--f)',3.2)+cv(pr(c.a+e,b),'var(--f)',3.2)+cv(pr(lo,c.a-e),'var(--or)',6)+cv(pr(c.a+e,hi),'var(--or)',6);
+  if(!c.l){ // asymptote et niveau A
+    o+=li(A,T,A,B,`stroke:var(--navy);stroke-width:${1.6+2.4*t};stroke-dasharray:${fin?'none':'9 6'}`);
+    const bas=c.y[0]<-3&&c.a!==0;o+=tx(A+(W<500?8:12),bas?T+0:B-4,c.a===0?'x = 0':'x = a','fill:var(--navy);font-style:italic;font-weight:600','start',20);
+    if(fin)o+=tx(A+(W<500?8:12),bas?T+24:B-28,'asymptote verticale','fill:var(--navy);font-weight:600','start',W<500?16:19);
+    let mi=1e9;for(let k=0;k<=80;k++){const x=lo+(hi-lo)*(k+.5)/81;mi=Math.min(mi,c.f(x)*c.s[0])}const m=c.s[0]===c.s[1]?[c.s[0]*mi]:ys;
+    m.forEach((v,k)=>{if(v<c.y[1]&&v>c.y[0]){const z=m.length>1?(k?[A,X(xs[1])]:[X(xs[0]),A]):[X(Math.min(0,xs[0])),X(xs[1])];o+=li(z[0],Y(v),z[1],Y(v),'stroke:var(--or);stroke-width:1.8;stroke-dasharray:7 5');if(m.length===1)o+=tx(X(0)-10,Y(v)+6,'A','font-style:italic;font-weight:600;fill:var(--or)','end',20)}});
+  }else{const L=c.f(c.a);
+    o+=li(X(0),Y(L),A,Y(L),'stroke:var(--navy);stroke-width:1.6;stroke-dasharray:7 5')+li(A,Y(c.l===3?FA:L),A,Y(0),'stroke:var(--navy);stroke-width:1.6;stroke-dasharray:7 5');
+    o+=tx(X(0)-9,Y(L)+6,c.l===1?'ℓ = f(a)':'ℓ','font-style:italic;font-weight:600;fill:var(--navy)','end',c.l===1&&W<700?14:20)+tx(A,Y(0)+22,'a','font-style:italic;font-weight:600;fill:var(--navy)','middle',21)}
+  if(c.l){const ya=Y(L0+ep),yb=Y(L0-ep),x0=X(0),cr=(z,n)=>`<path d="M${x0+11} ${z}h-22M${x0-11} ${z}v${n*9}M${x0+11} ${z}v${n*9}" style="fill:none;stroke:var(--navy);stroke-width:3"/>`;if(yb-ya>16)o+=(ya>T?cr(ya,-1):'')+cr(yb,1)}
+  // les deux points
+  xs.forEach((x,k)=>{const v=ys[k],px=X(x),hors=v>c.y[1]||v<c.y[0],n=k?1:-1;if(x<a||x>b)return;
+    const py=hors?(v>0?T+2:B-2):Y(v);
+    if(!c.l)o+=li(px,Y(0),px,py,'stroke:var(--or);stroke-width:1.4;stroke-dasharray:3 4');
+    if(hors){const s=v>0?-1:1,z=px+n*Math.max(0,11-Math.abs(px-A));o+=`<path d="M${z-10} ${py-s*4}h20l-10 ${s*20}z" style="fill:var(--or)"/>`+tx(z+n*24,py+(v>0?14:2),`f(x) ≈ ${nb(v,0)}`,'fill:var(--or);font-weight:600',k?'start':'end',19)}
+    else o+=c.l&&Math.abs(px-A)<11?'':pt(px,py,'var(--or)',8);
+    if(Math.abs(px-A)>26)o+=`<path d="M${px-n*8} ${Y(0)}l${n*9} -6v12z" style="fill:var(--or)"/>`+tx(px,Y(0)+(c.y[0]<-3&&c.a!==0?-12:22),'x','fill:var(--or);font-style:italic;font-weight:600','middle',20)});
+  if(c.l){const L=c.f(c.a);o+=c.l===1?pt(A,Y(L),'var(--navy)',9):`<circle cx="${A}" cy="${Y(L)}" r="8.5" style="fill:var(--bg);stroke:var(--navy);stroke-width:3"/>`;
+    if(c.l===3){const k=ko?'var(--neg)':'var(--pos)',y=Y(FA);o+=li(X(0),y,A,y,`stroke:${k};stroke-width:2;stroke-dasharray:7 5`)+pt(A,y,k,10)+tx(A+17,y+(W<500?-8:-6),'f(a)',`font-style:italic;font-weight:600;fill:${k}`,'start',22)+tx(A+17,y+(W<500?10:17),W<500?(ko?'dehors':'dedans'):ko?'hors de l’intervalle':'dans l’intervalle',`font-weight:600;fill:${k}`,'start',W<500?15:18)}}
+  svg.innerHTML=o;
+}
+function maj(){draw();const c=C[i],d=dist(),fin=t>=.995,I=s=>`<i>${s}</i>`,dd=d>=.1?2:3;$('#d').value=t;
+  $$('.cas .btn').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===i));
+  [-1,1].forEach((s,k)=>{const v=c.f(c.a+s*d);$('#v'+(k+1)).innerHTML=(c.a===0?`${I('x')} = ${nb(s*d,dd)}`:`${I('x')} = ${I('a')} ${s<0?'−':'+'} ${nb(d,dd)}`)+`<br><b class="o">${I('f')}(${I('x')}) ≈ ${c.l?(Math.abs(v-c.f(c.a))<.0005?'ℓ':`ℓ ${v>c.f(c.a)?'+':'−'} ${nb(Math.abs(v-c.f(c.a)),3)}`):nb(v,Math.abs(v)<20?1:0)}</b>`});
+  const as=`La courbe se rapproche de la droite d’équation ${M(`${I('x')} = ${c.a===0?'0':I('a')}`)} : c’est une <b>asymptote verticale</b>.`,lm=(s,v,z='')=>`<p class="mt" style="font-size:1.25em"><span class="lm">lim<small>${I('x')} <u>→</u> ${s}</small>${z?`<small>${z}</small>`:''}</span>${c.a===0?fr('1',I('x')):`${I('f')}(${I('x')})`} = <b class="o">${v}</b></p>`;
+  $('#fin').innerHTML=c.l===3?(dehors()?`<p><b class="n">${M(`${I('f')}(${I('a')})`)} n’est plus dans l’intervalle autour de ${M('ℓ')}.</b></p><p>Se rapprocher encore n’y change rien : ${M(I('a'))} est toujours dans la bande orange, et ${M(`${I('f')}(${I('a')})`)} reste dehors.</p><p>La définition n’est pas vérifiée : <b>${M(I('f'))} n’a pas de limite en ${M(I('a'))}</b>.</p>`:`<p>Pour l’instant, <b class="p">toutes</b> les valeurs ${M(`${I('f')}(${I('x')})`)} de la bande orange sont dans l’intervalle autour de ${M('ℓ')}, même ${M(`${I('f')}(${I('a')})`)}.</p><p>Et si on resserre l’intervalle ?</p>`):!fin?`<p>${c.l?`Que devient ${M(`${I('f')}(${I('x')})`)} quand ${M(I('x'))} se rapproche de ${M(I('a'))} des deux côtés ?`:`Plus la bande est étroite, plus la courbe orange ${i===0?'monte':i===1?'descend':'s’échappe'}.`}</p>`
+   :[lm(I('a'),'+∞')+`<p>${as}</p>`,lm(I('a'),'−∞')+`<p>${as}</p>`,lm('0','−∞','&lt;')+lm('0','+∞','&gt;')+`<p>${as}</p>`,lm(I('a'),'ℓ')+`<p>Ici, ${M(`ℓ = ${I('f')}(${I('a')})`)}.</p>`,lm(I('a'),'ℓ')+`<p>La limite existe, même si ${M(`${I('f')}(${I('a')})`)} n’existe pas.</p>`][i]}
+const bt=(c,k)=>`<button class="btn" data-k="${k}">${k<2?`Vers ${M(c.n)}`:c.n}</button>`;
+$('#c1').innerHTML=C.slice(0,3).map((c,k)=>bt(c,k)).join('');$('#c2').innerHTML=C.slice(3).map((c,k)=>bt(c,k+3)).join('');
+$('.cas').onclick=e=>{const b=e.target.closest('button');if(!b)return;stop();i=+b.dataset.k;t=0;maj()};
+$('#d').oninput=e=>{stop();t=+e.target.value;maj()};
+$('#go').onclick=()=>C[i].l===3?anim(9000,p=>{t=p<.35?tc*p/.35:p<.68?tc:tc+(1-tc)*(p-.68)/.32;maj()}):anim(6000,p=>{t=p;maj()});
+new ResizeObserver(draw).observe(svg);maj();
+}
+</script>
+</body>
+</html>

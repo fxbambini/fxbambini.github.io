@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="qcm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Logarithme : dérivées</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/qcm.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Logarithme : dérivées</h1>
+<span class="sub">Terminale spécialité · fonction logarithme népérien</span>
+</header>
+<div class="serie"><span id="serie"></span><button class="btn" data-new>Nouvelle série</button><span>Les questions changent à chaque série.</span></div>
+<nav class="nav" id="nav" aria-label="Questions"></nav>
+<main id="main"><p>Chargement des questions…</p></main>
+</div>
+<script src="../../../style/qcm.js"></script>
+<script>
+(()=>{
+const LX1=R`\ln(x)`, UU=R`(\ln u)'=\dfrac{u'}{u}`;
+const DQ=(D,f,ok,ds,hint,expl)=>({q:R`<p>On considère la fonction $f$ définie et dérivable sur $${D}$ par $f(x)=${f}$. Quelle est l'expression de $f'(x)$ ?</p>`,opts:[{t:m(`f'(x)=${ok}`),ok:true},...ds.map(([t,why])=>({t:m(`f'(x)=${t}`),why}))],hint,expl});
+const J=(F,s)=>R`<p>J'applique la formule du cours $${F}$ avec ${s}.`, RR=R`\mathbb{R}`;
+const HU=R`J'applique la formule du cours $${UU}$.`;
+const gF=()=>grille(R`<p>$u$ est une fonction dérivable et strictement positive. Pour chaque ligne, choisis la bonne expression, puis valide.</p>`,[
+ {f:R`\ln'(x)`,ok:R`\dfrac1x`,d:[R`\mathrm{e}^{x}`,R`-\dfrac{1}{x^2}`,R`\dfrac{1}{\ln(x)}`]},
+ {f:R`(\ln u)'`,ok:R`\dfrac{u'}{u}`,d:[R`\dfrac1u`,R`\dfrac{1}{u'}`,R`u'\ln u`]},
+ {f:R`(\mathrm{e}^{u})'`,ok:R`u'\mathrm{e}^{u}`,d:[R`\mathrm{e}^{u}`,R`\mathrm{e}^{u'}`,R`\dfrac{u'}{\mathrm{e}^{u}}`]}],R`Dans la dérivée d'une composée, on retrouve toujours le facteur $u'$.`);
+/* ----- ln u ----- */
+const uAff=()=>{const a=pick([-4,-3,-2,2,3,4,5]),b=nz(-7,7),u=lin(a,b),r=fr(-b,a),D=a>0?I(r,PINF):I(MINF,r);return DQ(D,R`\ln\left(${u}\right)`,R`\dfrac{${a}}{${u}}`,[
+ [R`\dfrac{1}{${u}}`,R`Il manque le facteur $u'(x)=${a}$ au numérateur.`],
+ [fr(1,a),R`On ne remplace pas $u$ par $u'$ : la formule est $\dfrac{u'}{u}$.`],
+ [R`${a}\ln\left(${u}\right)`,R`Confusion avec $(\mathrm{e}^{u})'=u'\mathrm{e}^{u}$ : le logarithme, lui, disparaît quand on dérive.`]],HU,
+ J(UU,R`$u(x)=${u}$ et $u'(x)=${a}$`)+R` Pour tout $x\in ${D}$ :</p>$$\boxed{f'(x)=\dfrac{${a}}{${u}}}$$`)};
+const uTri=()=>{let a,b,c;do{a=rint(1,3);b=nz(-5,5);c=rint(1,9)}while(b*b-4*a*c>=0);const u=poly2(a,b,c),v=lin(2*a,b);return DQ(RR,R`\ln\left(${u}\right)`,R`\dfrac{${v}}{${u}}`,[
+ [R`\dfrac{1}{${u}}`,R`Il manque le facteur $u'(x)=${v}$ au numérateur.`],
+ [R`\dfrac{1}{${v}}`,R`On ne remplace pas $u$ par $u'$ : la formule est $\dfrac{u'}{u}$.`],
+ [R`\dfrac{${v}}{\left(${u}\right)^2}`,R`On divise par $u$, pas par $u^2$.`]],HU,
+ R`<p>$\Delta=${b*b-4*a*c}<0$ : pour tout réel $x$, $${u}>0$, donc $f$ est bien définie sur $\mathbb{R}$.</p>`+J(UU,R`$u(x)=${u}$ et $u'(x)=${v}$`)+R` Pour tout réel $x$ :</p>$$\boxed{f'(x)=\dfrac{${v}}{${u}}}$$`)};
+const uCoef=()=>{const k=rint(2,6),c=rint(1,9),u=`x^2+${c}`;return DQ(RR,R`${k}\ln\left(${u}\right)`,R`\dfrac{${2*k}x}{${u}}`,[
+ [R`\dfrac{${k}}{${u}}`,R`Il manque le facteur $u'(x)=2x$ au numérateur.`],
+ [R`\dfrac{2x}{${u}}`,R`Il manque le coefficient $${k}$.`],
+ [R`\dfrac{${k}}{2x}`,R`On ne remplace pas $u$ par $u'$ : la formule est $\dfrac{u'}{u}$.`]],HU,
+ J(UU,R`$u(x)=${u}$ et $u'(x)=2x$`)+R` Pour tout réel $x$ :</p>$$f'(x)=${k}\times\dfrac{2x}{${u}}=\boxed{\dfrac{${2*k}x}{${u}}}$$`)};
+const uKx=()=>{const k=rint(2,9);return DQ(RPLUS,R`\ln(${k}x)`,R`\dfrac1x`,[
+ [R`\dfrac{1}{${k}x}`,R`Il manque le facteur $u'(x)=${k}$ au numérateur.`],
+ [R`\dfrac{${k}}{x}`,R`$u(x)=${k}x$ reste au dénominateur : $\dfrac{${k}}{${k}x}$ se simplifie.`],
+ [fr(1,k),R`On ne remplace pas $u$ par $u'$ : la formule est $\dfrac{u'}{u}$.`]],HU+` Pense à simplifier.`,
+ J(UU,R`$u(x)=${k}x$ et $u'(x)=${k}$`)+R` Pour tout réel $x>0$ :</p>$$f'(x)=\dfrac{${k}}{${k}x}=\boxed{\dfrac1x}$$<p>C'est la même dérivée que celle de la fonction $\ln$. C'est normal : $\ln(${k}x)=\ln ${k}+\ln(x)$, et $\ln ${k}$ est une constante.</p>`)};
+const uExp=()=>{const k=pick([-3,-2,-1,2,3]),c=rint(1,6),e=E(cx(k)),u=`${e}+${c}`,n=cx(k,k===-1?e:R`\,${e}`);return DQ(RR,R`\ln\left(${u}\right)`,R`\dfrac{${n}}{${u}}`,[
+ [R`\dfrac{1}{${u}}`,R`Il manque le facteur $u'(x)=${n}$ au numérateur.`],
+ [R`\dfrac{${e}}{${u}}`,R`La dérivée de $x\mapsto${e}$ est $x\mapsto${n}$ : il manque le facteur $${k}$.`],
+ [`${k}`,R`$\ln\left(${u}\right)$ n'est pas égal à $\ln\left(${e}\right)+${c}$ : on ne peut pas simplifier.`]],HU,
+ R`<p>Pour tout réel $x$, $${u}>0$.</p>`+J(UU,R`$u(x)=${u}$ et $u'(x)=${n}$`)+R` Pour tout réel $x$ :</p>$$\boxed{f'(x)=\dfrac{${n}}{${u}}}$$`)};
+const uQuo=()=>{let a,b;do{a=rint(1,7);b=rint(1,7)}while(a===b);const N=`x+${a}`,D=`x+${b}`,P=R`\left(${N}\right)\left(${D}\right)`,d=b-a;return DQ(RPLUS,R`\ln\left(\dfrac{${N}}{${D}}\right)`,R`\dfrac{${d}}{${P}}`,[
+ [R`\dfrac{${D}}{${N}}`,R`C'est seulement $\dfrac1u$ : il manque le facteur $u'$.`],
+ [R`\dfrac{${d}}{\left(${D}\right)^2}`,R`C'est seulement $u'(x)$ : il reste à diviser par $u(x)$.`],
+ [R`\dfrac{${-d}}{${P}}`,R`Attention au signe : c'est $\dfrac{1}{${N}}-\dfrac{1}{${D}}$.`]],R`Pour $x>0$, on peut écrire $\ln\left(\dfrac{${N}}{${D}}\right)=\ln\left(${N}\right)-\ln\left(${D}\right)$.`,
+ R`<p>Pour tout réel $x>0$, $${N}>0$ et $${D}>0$, donc $f(x)=\ln\left(${N}\right)-\ln\left(${D}\right)$.</p><p>J'applique deux fois la formule du cours $${UU}$ :</p>$$\begin{aligned}f'(x)&=\dfrac{1}{${N}}-\dfrac{1}{${D}}\\[1mm] &=\dfrac{\left(${D}\right)-\left(${N}\right)}{${P}}\\[1mm] &=\boxed{\dfrac{${d}}{${P}}}\end{aligned}$$<p>On trouve le même résultat avec $u(x)=\dfrac{${N}}{${D}}$ et $u'(x)=\dfrac{${d}}{\left(${D}\right)^2}$.</p>`)};
+/* ----- produits, quotients, puissances ----- */
+const PR=R`(uv)'=u'v+uv'`, QU=R`\left(\dfrac{u}{v}\right)'=\dfrac{u'v-uv'}{v^2}`;
+const pX=()=>{const k=nz(-5,5);return DQ(RPLUS,R`x\ln(x)${st(k)}`,R`\ln(x)${sg(1+k)}`,[
+ [R`\dfrac1x${sg(k)}`,R`On ne dérive pas un produit en multipliant les dérivées.`],
+ [R`\ln(x)${sg(k)}`,R`$(uv)'=u'v+uv'$ : il manque le terme $x\times\dfrac1x=1$.`],
+ [R`\ln(x)+\dfrac1x${sg(k)}`,R`Le second terme est $u(x)v'(x)=x\times\dfrac1x$, qui vaut $1$.`]],R`J'applique la formule du cours $${PR}$ à la fonction $x\mapsto x\ln(x)$.`,
+ J(PR,R`$u(x)=x$ et $v(x)=\ln(x)$`)+R` Pour tout réel $x>0$ :</p>$$\begin{aligned}f'(x)&=1\times\ln(x)+x\times\dfrac1x${sg(k)}\\ &=\ln(x)+1${sg(k)}\\ &=\boxed{\ln(x)${sg(1+k)}}\end{aligned}$$`)};
+const pXn=()=>{const n=pick([2,3]),X=`x^${n}`,Y=n===2?'x':'x^2';return DQ(RPLUS,R`${X}\ln(x)`,R`${Y}\left(${n}\ln(x)+1\right)`,[
+ [n===2?'2':'3x',R`On ne dérive pas un produit en multipliant les dérivées.`],
+ [R`${n}${Y}\ln(x)`,R`$(uv)'=u'v+uv'$ : il manque le terme $${X}\times\dfrac1x=${Y}$.`],
+ [R`${Y}\left(${n}\ln(x)-1\right)`,R`$(uv)'=u'v+uv'$ : c'est un signe $+$. Le signe $-$ est dans la formule du quotient.`]],R`J'applique la formule du cours $${PR}$, puis je factorise par $${Y}$.`,
+ J(PR,R`$u(x)=${X}$ et $v(x)=\ln(x)$`)+R` Pour tout réel $x>0$ :</p>$$\begin{aligned}f'(x)&=${n}${Y}\ln(x)+${X}\times\dfrac1x\\ &=${n}${Y}\ln(x)+${Y}\\ &=\boxed{${Y}\left(${n}\ln(x)+1\right)}\end{aligned}$$`)};
+const pQ=()=>{const n=pick([1,2]),X=n===1?'x':'x^2',k=n===1?'':'2',ok=R`\dfrac{1-${k}\ln(x)}{x^${n+1}}`;return DQ(RPLUS,R`\dfrac{\ln(x)}{${X}}`,ok,[
+ [R`\dfrac{${k}\ln(x)-1}{x^${n+1}}`,R`Attention à l'ordre : c'est $u'v-uv'$, pas $uv'-u'v$.`],
+ [R`\dfrac{1+${k}\ln(x)}{x^${n+1}}`,R`Dans la formule du quotient, il y a un signe $-$.`],
+ [n===1?R`\dfrac1x`:R`\dfrac{1}{2x^2}`,R`On ne dérive pas un quotient en divisant les dérivées.`]],R`J'applique la formule du cours $${QU}$.`,
+ J(QU,R`$u(x)=\ln(x)$ et $v(x)=${X}$`)+R` Pour tout réel $x>0$ :</p>$$\begin{aligned}f'(x)&=`+(n===1?R`\dfrac{\frac1x\times x-\ln(x)\times1}{x^2}\\[1mm] &=`:R`\dfrac{\frac1x\times x^2-\ln(x)\times2x}{x^4}\\[1mm] &=\dfrac{x\left(1-2\ln(x)\right)}{x^4}\\[1mm] &=`)+R`\boxed{${ok}}\end{aligned}$$`)};
+const pPow=()=>{const n=rint(2,5),l=R`\left(\ln(x)\right)`,p=n===2?R`\ln(x)`:`${l}^${n-1}`;return DQ(RPLUS,`${l}^${n}`,R`\dfrac{${n}${p}}{x}`,[
+ [`${n}${p}`,R`Il manque le facteur $u'(x)=\dfrac1x$.`],
+ [R`\dfrac{${n}}{x}`,R`C'est la dérivée de $x\mapsto\ln\left(x^${n}\right)=${n}\ln(x)$. Ici, la puissance porte sur $\ln(x)$.`],
+ [R`\dfrac{1}{x^${n}}`,R`On ne dérive pas $u^n$ en élevant $u'$ à la puissance $n$.`]],R`J'applique la formule du cours $\left(u^n\right)'=nu'u^{n-1}$.`,
+ J(R`\left(u^n\right)'=nu'u^{n-1}`,R`$u(x)=\ln(x)$ et $u'(x)=\dfrac1x$`)+R` Pour tout réel $x>0$ :</p>$$f'(x)=${n}\times\dfrac1x\times${p}=\boxed{\dfrac{${n}${p}}{x}}$$`)};
+const pInv=()=>DQ(I(1,PINF),R`\dfrac{1}{\ln(x)}`,R`-\dfrac{1}{x\left(\ln(x)\right)^2}`,[
+ ['x',R`On ne dérive pas un inverse en inversant la dérivée.`],
+ [R`\dfrac{1}{x\left(\ln(x)\right)^2}`,`Il manque le signe moins.`],
+ [R`-\dfrac{1}{\left(\ln(x)\right)^2}`,R`Il manque le facteur $v'(x)=\dfrac1x$.`]],R`J'applique la formule du cours $\left(\dfrac1v\right)'=-\dfrac{v'}{v^2}$.`,
+ R`<p>Pour tout réel $x>1$, $\ln(x)>0$ : le dénominateur ne s'annule pas.</p>`+J(R`\left(\dfrac1v\right)'=-\dfrac{v'}{v^2}`,R`$v(x)=\ln(x)$ et $v'(x)=\dfrac1x$`)+R` Pour tout réel $x>1$ :</p>$$f'(x)=-\dfrac{\dfrac1x}{\left(\ln(x)\right)^2}=\boxed{-\dfrac{1}{x\left(\ln(x)\right)^2}}$$`);
+/* ----- utiliser la dérivée ----- */
+const VQ=(D,f,ok,ds,hint,expl)=>({q:R`<p>On considère la fonction $f$ définie sur $${D}$ par $f(x)=${f}$. La fonction $f$ est :</p>`,opts:[{t:ok,ok:true},...ds.map(([t,why])=>({t,why}))],hint,expl});
+const vt=(a,b,x,y)=>R`${a} sur $${x}$ et ${b} sur $${y}$`, DE='décroissante',CR='croissante';
+const zPos=(c)=>I(0,c,']',']'), zP=c=>I(c,PINF,'[','[');
+const sAff=()=>{let a,b;do{a=rint(1,5);b=rint(1,7)}while(a===b);const c=fr(b,a);return VQ(RPLUS,`${cx(a)}-${b===1?'':b}\\ln(x)`,vt(DE,CR,zPos(c),zP(c)),[
+ [vt(CR,DE,zPos(c),zP(c)),R`$f'(x)=\dfrac{${cx(a)}-${b}}{x}$ est du signe de $${cx(a)}-${b}$ : négatif d'abord, positif ensuite.`],
+ [R`${CR} sur $${RPLUS}$`,R`$f'(x)$ change de signe en $${c}$.`],
+ [vt(DE,CR,I(MINF,c,']',']'),zP(c)),R`$f$ n'est définie que sur $${RPLUS}$.`]],R`Calcule $f'(x)$ et mets tout au même dénominateur.`,
+ R`<p>Pour tout réel $x>0$ :</p>$$f'(x)=${a}-\dfrac{${b}}{x}=\dfrac{${cx(a)}-${b}}{x}$$<p>Or $x>0$, donc $f'(x)$ est du signe de $${cx(a)}-${b}$, qui s'annule en $${c}$ : négatif avant, positif après.</p><p>$f$ est <b>${DE}</b> sur $${zPos(c)}$ et <b>${CR}</b> sur $${zP(c)}$.</p>`)};
+const sTri=()=>{const p=nz(-4,4),c=p*p+rint(1,6),u=poly2(1,-2*p,c),v=lin(2,-2*p),A=I(MINF,p,']',']');return VQ(RR,R`\ln\left(${u}\right)`,vt(DE,CR,A,zP(p)),[
+ [R`${CR} sur $\mathbb{R}$, car la fonction $\ln$ est ${CR}`,R`La fonction $x\mapsto ${u}$, elle, n'est pas croissante sur $\mathbb{R}$. Il faut dériver la composée.`],
+ [vt(CR,DE,A,zP(p)),R`$f'(x)$ est du signe de $${v}$ : négatif d'abord, positif ensuite.`],
+ [vt(DE,CR,I(MINF,2*p,']',']'),zP(2*p)),R`$u'(x)=${v}$ s'annule en $${p}$.`]],R`$f'(x)=\dfrac{u'(x)}{u(x)}$ : quel est le signe de $u(x)$ ?`,
+ J(UU,R`$u(x)=${u}$ et $u'(x)=${v}$`)+R` Pour tout réel $x$ :</p>$$f'(x)=\dfrac{${v}}{${u}}$$<p>$u(x)>0$, donc $f'(x)$ est du signe de $${v}$, qui s'annule en $${p}$ : négatif avant, positif après.</p><p>$f$ est <b>${DE}</b> sur $${A}$ et <b>${CR}</b> sur $${zP(p)}$.</p><p>À retenir : quand $u>0$, $(\ln u)'$ est du signe de $u'$.</p>`)};
+const sXln=()=>{const c=R`\dfrac{1}{\mathrm{e}}`,e=R`\mathrm{e}`;return VQ(RPLUS,R`x\ln(x)`,vt(DE,CR,zPos(c),zP(c)),[
+ [R`${CR} sur $${RPLUS}$`,R`$f'(x)=\ln(x)+1$ est négatif quand $x$ est proche de $0$.`],
+ [vt(DE,CR,zPos(1),zP(1)),R`$f'(x)=\ln(x)+1$, et non $\ln(x)$ : il s'annule quand $\ln(x)=-1$.`],
+ [vt(DE,CR,zPos(e),zP(e)),R`$\ln(x)=-1\iff x=\mathrm{e}^{-1}$, et non $x=\mathrm{e}$.`]],R`Dérive avec la formule du produit, puis résous $f'(x)\geqslant0$.`,
+ J(PR,R`$u(x)=x$ et $v(x)=\ln(x)$`)+R` Pour tout réel $x>0$, $f'(x)=\ln(x)+1$.</p>$$f'(x)\geqslant0\iff\ln(x)\geqslant-1\iff x\geqslant\mathrm{e}^{-1}$$<p>Or $\mathrm{e}^{-1}=${c}$, donc $f$ est <b>${DE}</b> sur $${zPos(c)}$ et <b>${CR}</b> sur $${zP(c)}$.</p>`)};
+const sTan=()=>{const a=rint(2,7),x=R`\dfrac{1}{${a}}x`;return {q:R`<p>Quelle est l'équation réduite de la tangente à la courbe de la fonction $\ln$ au point d'abscisse $${a}$ ?</p>`,opts:[{t:m(R`y=${x}+\ln ${a}-1`),ok:true},
+ {t:m(R`y=${x}+\ln ${a}`),why:R`On a $y=f'(a)(x-a)+f(a)$ : il manque le terme $\dfrac{1}{${a}}\times(-${a})=-1$.`},
+ {t:m(R`y=${a}x+\ln ${a}-${a*a}`),why:R`Le coefficient directeur est $\ln'(${a})=\dfrac{1}{${a}}$, pas $${a}$.`},
+ {t:m(R`y=\ln(${a})\,x+${fr(1,a)}`),why:R`$f(${a})$ et $f'(${a})$ sont échangés, et il manque $(x-${a})$.`}],hint:R`$y=f'(a)(x-a)+f(a)$.`,
+ expl:R`<p>Je note $f$ la fonction $\ln$. L'équation de la tangente au point d'abscisse $${a}$ est $y=f'(${a})(x-${a})+f(${a})$.</p><p>Pour tout réel $x>0$, $f'(x)=\dfrac1x$, donc $f'(${a})=\dfrac{1}{${a}}$. De plus, $f(${a})=\ln ${a}$.</p>$$y=\dfrac{1}{${a}}(x-${a})+\ln ${a}\iff\boxed{y=${x}+\ln ${a}-1}$$`}};
+QCM({chap:'(chapitre 8)',serie(){return [
+['Formules',1,[['Les formules du cours',gF]]],
+['Dériver ln(u) avec u′/u',3,[['Avec une expression affine',uAff],['Avec un trinôme',uTri],['Avec un coefficient',uCoef],['Avec kx',uKx],['Avec une exponentielle',uExp],['Avec un quotient',uQuo]]],
+['Produit, quotient, puissance',1,[{une:[['Produit',pX],['Produit',pXn]]},['Quotient',pQ],['Puissance de ln(x)',pPow],['Inverse de ln(x)',pInv]]],
+['Utiliser la dérivée',1,[{une:[['Sens de variation',sAff],['Sens de variation',sXln]]},['Sens de variation de ln(u)',sTri],['Tangente',sTan]]]
+]}});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="anim">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fonction dérivée</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--neg:light-dark(#c62828,#ff8a80);--pos:light-dark(#1f7a45,#7fd3a1);--grid:light-dark(#e3e9f6,#232c4c);--zn:light-dark(rgba(198,40,40,.09),rgba(255,138,128,.13));--zp:light-dark(rgba(31,122,69,.09),rgba(127,211,161,.12))}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5;overflow-x:clip}
+.mt{font-family:var(--c-maths);font-size:1.1em;white-space:nowrap}
+.top{padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
+.top h1{margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.tabs button{font-weight:600;font-size:16px;padding:8px 15px;min-height:42px;cursor:pointer}
+.stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);max-width:1500px;margin:0 auto}
+.fig{position:sticky;top:0;height:clamp(440px,calc(100svh - 78px),820px)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.panel{padding:18px max(2.6vw,16px);border-left:1px solid var(--line);background:var(--panel)}
+.pg{display:grid;gap:14px;align-content:start}
+.panel h2{margin:0;font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.2;text-wrap:balance}
+.panel p{margin:0;max-width:60ch}
+[hidden]{display:none!important}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{font-weight:600;font-size:17px;min-height:44px;padding:8px 15px;border-radius:8px;cursor:pointer;border:1px solid var(--navy);color:var(--navy);background:var(--bg)}
+.btn[aria-pressed=true]{background:var(--navy);color:var(--bg)}
+.btn:hover:not([aria-pressed=true]){background:var(--c-accent-fond)}
+.sl{display:flex;align-items:center;gap:14px}
+.sl label{min-width:5.2em;font-family:var(--c-maths);font-size:1.15em;font-weight:600;white-space:nowrap}
+.sl input{flex:1;height:32px;accent-color:var(--navy);cursor:pointer}
+.res{border:1.5px solid currentColor;border-radius:10px;padding:12px 16px;background:var(--bg);text-align:center}
+.res .g{display:block;font-family:var(--c-maths);font-size:1.75rem;font-weight:600;line-height:1.35}
+.res .d{display:block;color:var(--ink)}
+.n{color:var(--neg)}.p{color:var(--pos)}.z{color:var(--navy)}
+b.n,b.p{font-weight:700}
+.cle{border-left:4px solid var(--navy);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 15px}
+.fr{display:inline-flex;font-size:.9em;margin:0 .12em;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.3}.fr>span{padding:0 .3em}.fr>span+span{border-top:1.3px solid currentColor}
+.et{display:grid;justify-items:center;gap:5px;font-family:var(--c-maths);font-size:1.45rem;font-weight:600}
+.et small{font:600 1rem/1.35 var(--c-police)}
+.qu{font-weight:600;font-size:1.1em}
+svg text{font-family:var(--c-maths);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.gr{stroke:var(--grid);stroke-width:1}.ax{stroke:var(--ink);stroke-width:1.5}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.fig{position:relative;height:min(105vw,520px)}.panel{border-left:0;border-top:1px solid var(--line)}.tabs{margin-left:0}body{font-size:17px}}
+:root{--f:light-dark(#4a74d8,#7fa2ff);--or:light-dark(#d4500a,#ff9d52)}
+.o{color:var(--or)}</style>
+</head>
+<body>
+<header class="top"><h1>Fonction dérivée</h1></header>
+<main class="stage">
+  <div class="fig"><svg id="g" role="img" aria-label="En haut la courbe de f et une tangente, en bas les coefficients directeurs reportés point par point"></svg></div>
+  <aside class="panel"><section class="pg">
+    <h2>À chaque tangente, un nombre</h2>
+    <div class="row" id="ex"></div>
+    <div class="row"><button class="btn" aria-pressed="true" id="go">Parcourir la courbe</button></div>
+    <div class="sl"><label for="x" id="lx"></label><input type="range" id="x" min="0" max="1" step="0.002" value="0"></div>
+    <div class="res" id="res" aria-live="polite"></div>
+    <div class="cle" id="fin"></div>
+  </section></aside>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),svg=$('#g');
+const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const nb=(v,d=2)=>{const r=Math.round(v*10**d)/10**d;return (r<0?'−':'')+Math.abs(r).toLocaleString('fr-FR',{maximumFractionDigits:d})};
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`,M=s=>`<span class="mt">${s}</span>`;
+const li=(x1,y1,x2,y2,st,k='')=>`<line ${k?`class="${k}"`:''} x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="${st||''}"/>`;
+const tx=(x,y,s,st='',an='middle',fs=18)=>`<text x="${x}" y="${y}" text-anchor="${an}" font-size="${fs}" style="${st}">${s}</text>`;
+const pt=(x,y,c,r=8)=>`<circle cx="${x}" cy="${y}" r="${r}" style="fill:${c};stroke:var(--bg);stroke-width:2"/>`;
+let raf=0;const stop=()=>cancelAnimationFrame(raf);
+const anim=(d,f,fin)=>{stop();if(calme){f(1);fin&&fin();return}const t0=performance.now(),g=t=>{const p=Math.min(1,Math.max(0,(t-t0)/d));f(p);p<1?raf=requestAnimationFrame(g):fin&&fin()};raf=requestAnimationFrame(g)};
+const ez=p=>p*p*(3-2*p);
+const FN=[
+ {n:'<i>x</i>²',d:'2<i>x</i>',f:x=>x*x,p:x=>2*x,x:[-1.75,1.75],Y:[-.9,3.2],y:[-3.7,3.7]},
+ {n:`${fr('1','3')}<i>x</i>³ − <i>x</i>`,d:'<i>x</i>² − 1',f:x=>x*x*x/3-x,p:x=>x*x-1,x:[-1.9,1.9],Y:[-2.3,2.3],y:[-1.5,2.9]},
+ {n:'e<sup><i>x</i></sup>',d:'e<sup><i>x</i></sup>',f:Math.exp,p:Math.exp,x:[-2.7,1.4],Y:[-.7,4.2],y:[-.7,4.2]}];
+let i=0,t=.12,vu=[],N=80;
+const F=()=>FN[i],xv=()=>{const[a,b]=F().x;return a+(b-a)*(.02+.96*t)};
+const marque=(u,v)=>{const a=Math.round(Math.min(u,v)*N),b=Math.round(Math.max(u,v)*N);for(let k=a;k<=b;k++)vu[k]=1};
+const plein=()=>{let n=0;for(let k=0;k<=N;k++)n+=vu[k]?1:0;return n>=N};
+function draw(){
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;const c=F(),[a,b]=c.x,gap=40,uy=(H-gap-30)/(c.Y[1]-c.Y[0]+c.y[1]-c.y[0]);
+  const X=x=>14+(x-a)/(b-a)*(W-28),t1=12,b1=t1+uy*(c.Y[1]-c.Y[0]),t2=b1+gap,Y=y=>t1+(c.Y[1]-y)*uy,Z=y=>t2+(c.y[1]-y)*uy,b2=Z(c.y[0]);
+  let o=`<defs><clipPath id="k1"><rect x="0" y="${t1-6}" width="${W}" height="${b1-t1+12}"/></clipPath></defs>`;
+  const ax=(S,r,u,v)=>{let q='';for(let k=Math.ceil(a);k<=b;k++)q+=li(X(k),u,X(k),v,'','gr')+(k?tx(X(k),S(0)+19,nb(k),'','middle',15):'');for(let k=Math.ceil(r[0]);k<=r[1];k++)q+=li(14,S(k),W-14,S(k),'','gr')+(k&&uy>24?tx(X(0)-7,S(k)+5,nb(k),'','end',15):'');return q+li(14,S(0),W-14,S(0),'','ax')+li(X(0),u,X(0),v,'','ax')};
+  o+=ax(Y,c.Y,t1,b1)+ax(Z,c.y,t2,b2);
+  let d='';for(let k=0;k<=160;k++){const x=a+(b-a)*k/160;d+=(k?'L':'M')+X(x).toFixed(1)+' '+Y(c.f(x)).toFixed(1)}
+  o+=`<path clip-path="url(#k1)" d="${d}" style="fill:none;stroke:var(--f);stroke-width:3.6"/>`;
+  const P=plein();let g='',pen=0;
+  for(let k=0;k<=N;k++){if(!vu[k]){pen=0;continue}const x=a+(b-a)*(.02+.96*k/N),v=c.p(x);
+    if(k%4===0)o+=`<circle cx="${X(x)}" cy="${Z(v)}" r="4.5" style="fill:var(--or)"/>`;
+    g+=(pen?'L':'M')+X(x).toFixed(1)+' '+Z(v).toFixed(1);pen=1}
+  o+=`<path d="${g}" style="fill:none;stroke:var(--or);stroke-width:${P?3.6:2};${P?'':'opacity:.55'}"/>`;
+  const x=xv(),y=c.f(x),m=c.p(x),px=X(x),py=Y(y),k=Math.abs(m)<.02?'var(--navy)':m>0?'var(--pos)':'var(--neg)';
+  const kx=(W-28)/(b-a),n=Math.hypot(kx,m*uy),q=Math.max(130/n,1.25);
+  // tangente et marche de largeur 1
+  const s=x+1<=b&&y+m<=c.Y[1]&&y+m>=c.Y[0]?x:x-1,ys=y+m*(s-x);
+  o+=`<g clip-path="url(#k1)">`+li(X(x-q),Y(y-m*q),X(x+q),Y(y+m*q),'stroke:var(--or);stroke-width:3')+li(X(s),Y(ys),X(s+1),Y(ys),'stroke:var(--ink);stroke-width:2;stroke-dasharray:5 4')+li(X(s+1),Y(ys),X(s+1),Y(ys+m),`stroke:${k};stroke-width:6`)+`</g>`;
+  if(Math.abs(m)>.12)o+=tx(X(s+.5),Y(ys)+(m>0?19:-8),'1','font-weight:600','middle',18);
+  const lab=nb(m),yy=Math.max(t1+14,Math.min(b1-4,Y(ys+m/2)+7));
+  o+=tx(X(s+1)+(X(s+1)>W-60?-10:10),yy,lab,`fill:${k};font-weight:600`,X(s+1)>W-60?'end':'start',21);
+  // report en bas : même hauteur
+  o+=li(px,py,px,Z(0),'stroke:var(--mut);stroke-width:1.3;stroke-dasharray:4 5')+li(px,Z(0),px,Z(m),`stroke:${k};stroke-width:6`);
+  o+=pt(px,py,'var(--or)')+pt(px,Z(m),'var(--or)',9);
+  o+=tx(px+(px>W-70?-14:14),Math.max(t2+16,Math.min(b2-4,Z(m/2)+7)),lab,`fill:${k};font-weight:600`,px>W-70?'end':'start',21);
+  o+=tx(i<2?W*.3:16,t1+18,'courbe de f','fill:var(--f);font-weight:600','start',19)+tx(i===1?W*.3:16,t2+18,P?'courbe de f′':'les coefficients directeurs','fill:var(--or);font-weight:600','start',19);
+  svg.innerHTML=o;
+}
+function maj(){draw();const c=F(),x=xv(),m=c.p(x),P=plein();$('#x').value=t;$('#lx').innerHTML=`<i>x</i> = ${nb(x)}`;
+  $$('#ex .btn').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+  $('#res').className='res '+(Math.abs(m)<.02?'z':m>0?'p':'n');
+  $('#res').innerHTML=`<span class="g"><i>f</i>′(${nb(x)}) ≈ ${nb(m)}</span><span class="d">Le coefficient directeur en haut devient une <b>hauteur</b> en bas.</span>`;
+  $('#fin').innerHTML=P?`<p>À chaque ${M('<i>x</i>')}, on a associé un seul nombre, ${M('<i>f</i>′(<i>x</i>)')} : on obtient une nouvelle <b>fonction</b>, la fonction dérivée ${M('<i>f</i>′')}.</p><p>Ici, ${M(`<i>f</i>(<i>x</i>) = ${c.n}`)} et ${M(`<i>f</i>′(<i>x</i>) = ${c.d}`)}.</p>`:`<p>Déplace ${M('<i>x</i>')} sur toute la courbe : que dessinent les points du bas ?</p>`}
+const choix=k=>{stop();i=k;vu=[];t=.12;marque(t,t);maj()};
+$('#ex').innerHTML=FN.map((c,k)=>`<button class="btn" data-k="${k}">${M(`<i>f</i>(<i>x</i>) = ${c.n}`)}</button>`).join('');
+$('#ex').onclick=e=>{const b=e.target.closest('button');if(b)choix(+b.dataset.k)};
+$('#x').oninput=e=>{stop();const v=+e.target.value;marque(t,v);t=v;maj()};
+$('#go').onclick=()=>{vu=[];t=0;anim(8000,p=>{marque(t,p);t=p;maj()})};
+new ResizeObserver(draw).observe(svg);choix(0);
+}
+</script>
+</body>
+</html>

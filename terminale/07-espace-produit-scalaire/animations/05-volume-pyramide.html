@@ -1,325 +1,162 @@
 <!DOCTYPE html>
-<html lang="fr" data-s="anim" data-geo>
+<html lang="fr" data-s="anim">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Volume d’une pyramide</title>
 <link rel="stylesheet" href="../../../style/commun.css">
-<link rel="stylesheet" href="../../../style/geometrie.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-:root{--c1:var(--bleu);--c2:var(--rouge);--c3:var(--ocre)}.k1{color:var(--c1)}.k2{color:var(--c2)}.k3{color:var(--c3)}
-.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font:.85em/1.05 "STIX Two Text",Georgia,serif;margin:0 .12em}.fr span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
-.big{display:block;font:28px "STIX Two Text",Georgia,serif;margin:12px 0 6px}.big i{font-size:1em}
-.note{font-size:14px;color:var(--mut)}
-.ed{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:14px;align-items:start}
-#top{width:100%;aspect-ratio:1;border:1px solid var(--rule);border-radius:8px;touch-action:none;display:block}
-.ctl{display:flex;flex-direction:column;gap:8px}.ctl label{font-size:15px;display:flex;justify-content:space-between;gap:8px}.ctl output{font-variant-numeric:tabular-nums}.ctl input{width:100%;height:28px}.ctl .btn{font-size:15px;padding:6px 10px}
-.nrow{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid var(--rule);font-size:16px}.nrow b{font-variant-numeric:tabular-nums;white-space:nowrap}
-.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
-.stk{display:flex;height:16px;border-radius:4px;overflow:hidden;margin:10px 0 4px;background:var(--rule)}.stk span{height:100%;border-right:2px solid var(--c-carte)}.stk span:last-child{border-right:0}
-.stkl{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-bottom:6px}.eq{margin:10px 0 0}
-@media(max-width:1150px) and (min-width:861px),(max-width:420px){.ed{grid-template-columns:minmax(0,1fr)}#top{max-width:260px}}
-</style>
+:root{--neg:light-dark(#c62828,#ff8a80);--pos:light-dark(#1f7a45,#7fd3a1);--grid:light-dark(#e3e9f6,#232c4c);--zn:light-dark(rgba(198,40,40,.09),rgba(255,138,128,.13));--zp:light-dark(rgba(31,122,69,.09),rgba(127,211,161,.12))}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5;overflow-x:clip}
+.mt{font-family:var(--c-maths);font-size:1.1em;white-space:nowrap}
+.top{padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
+.top h1{margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.tabs button{font-weight:600;font-size:16px;padding:8px 15px;min-height:42px;cursor:pointer}
+.stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);max-width:1500px;margin:0 auto}
+.fig{position:sticky;top:0;height:clamp(440px,calc(100svh - 78px),820px)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.panel{padding:18px max(2.6vw,16px);border-left:1px solid var(--line);background:var(--panel)}
+.pg{display:grid;gap:14px;align-content:start}
+.panel h2{margin:0;font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.2;text-wrap:balance}
+.panel p{margin:0;max-width:60ch}
+[hidden]{display:none!important}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{font-weight:600;font-size:17px;min-height:44px;padding:8px 15px;border-radius:8px;cursor:pointer;border:1px solid var(--navy);color:var(--navy);background:var(--bg)}
+.btn[aria-pressed=true]{background:var(--navy);color:var(--bg)}
+.btn:hover:not([aria-pressed=true]){background:var(--c-accent-fond)}
+.sl{display:flex;align-items:center;gap:14px}
+.sl label{min-width:5.2em;font-family:var(--c-maths);font-size:1.15em;font-weight:600;white-space:nowrap}
+.sl input{flex:1;height:32px;accent-color:var(--navy);cursor:pointer}
+.res{border:1.5px solid currentColor;border-radius:10px;padding:12px 16px;background:var(--bg);text-align:center}
+.res .g{display:block;font-family:var(--c-maths);font-size:1.75rem;font-weight:600;line-height:1.35}
+.res .d{display:block;color:var(--ink)}
+.n{color:var(--neg)}.p{color:var(--pos)}.z{color:var(--navy)}
+b.n,b.p{font-weight:700}
+.cle{border-left:4px solid var(--navy);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 15px}
+.fr{display:inline-flex;font-size:.9em;margin:0 .12em;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.3}.fr>span{padding:0 .3em}.fr>span+span{border-top:1.3px solid currentColor}
+.et{display:grid;justify-items:center;gap:5px;font-family:var(--c-maths);font-size:1.45rem;font-weight:600}
+.et small{font:600 1rem/1.35 var(--c-police)}
+.qu{font-weight:600;font-size:1.1em}
+svg text{font-family:var(--c-maths);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.gr{stroke:var(--grid);stroke-width:1}.ax{stroke:var(--ink);stroke-width:1.5}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.fig{position:relative;height:min(105vw,520px)}.panel{border-left:0;border-top:1px solid var(--line)}.tabs{margin-left:0}body{font-size:17px}}
+:root{--c1:light-dark(#2f5fd0,#7fa2ff);--c2:light-dark(#d23b30,#ff8a80);--c3:light-dark(#e0a100,#f0c04a);--c0:light-dark(#8b93ad,#8d97ba)}
+.fig svg{touch-action:pan-y;cursor:grab}
+.b1{color:var(--c1)}.b2{color:var(--c2)}.b3{color:light-dark(#9a6d00,#f0c04a)}
+.bar{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.bar i{height:44px;border-radius:6px;background:var(--bg);border:1.5px dashed var(--mut);display:grid;place-items:center;font:600 1.05rem/1 var(--c-maths);transition:background .3s}
+.bar i.on{color:#fff;border-color:transparent}.bar i.on:nth-child(1){background:#2f5fd0}.bar i.on:nth-child(2){background:#d23b30}.bar i.on:nth-child(3){background:#e0a100;color:#1b2342}
+.gros{font-family:var(--c-maths);font-size:1.7rem;font-weight:600;text-align:center;border:1.5px solid var(--navy);border-radius:10px;background:var(--bg);padding:12px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.tabs button{min-width:44px;padding:8px 10px}
+.btn:disabled{opacity:.35;cursor:default}
+.gl{font-size:15px;color:var(--mut)}</style>
 </head>
 <body>
-<header class="top">
-  <h1>Volume d’une pyramide</h1>
-  <nav class="steps" id="dots" aria-label="Étapes"></nav>
-  <button class="fs" id="fs">Plein écran</button>
-</header>
+<header class="top"><h1>Volume d’une pyramide</h1><nav class="tabs" id="dots" aria-label="Étapes"></nav></header>
 <main class="stage">
-  <div class="fig">
-    <div class="vue" id="fig"><canvas id="cv" aria-label="Figure en 3D : un prisme découpé en trois pyramides"></canvas></div>
-    <div class="outil"><button class="btn" id="play">Lecture auto</button><label class="chip"><input type="checkbox" id="rot" checked> Rotation auto</label><p class="hint">Glissez la figure pour la faire tourner.</p></div>
-  </div>
-  <aside class="panel">
-    <div aria-live="polite"><h2 id="ttl"></h2>
-      <p id="txt"></p><p id="cnt" hidden></p></div>
-    <div class="box neutre">
-      <h3>Modifier la figure</h3>
-      <p class="note" id="edn">Vue de dessus : déplacez les sommets de la base et le sommet <i>D</i>.</p>
-      <div class="ed">
-        <canvas id="top" aria-label="Vue de dessus, points déplaçables"></canvas>
-        <div class="ctl">
-          <label for="h"><span>Hauteur <i>h</i></span> <output id="ho"></output></label>
-          <input type="range" id="h" min="1.5" max="7" step="0.1">
-          <div id="nw" hidden>
-            <label for="n">Nombre de côtés <output id="no"></output></label>
-            <input type="range" id="n" min="3" max="16" step="1">
-          </div>
-          <button class="btn" id="straight">Prisme droit</button>
-          <button class="btn" id="rnd">Autre base</button>
-          <button class="btn" id="reset">Réinitialiser</button>
-        </div>
-      </div>
-    </div>
-    <div class="box neutre" id="nums"></div>
-  </aside>
+  <div class="fig"><svg id="g" role="img" aria-label="Un prisme droit coupé en trois pyramides de même volume"></svg></div>
+  <aside class="panel"><section class="pg">
+    <h2 id="ti"></h2>
+    <div id="te" class="pg" aria-live="polite"></div>
+    <div id="inc" hidden><div class="sl"><label for="lean" style="font:600 1rem var(--c-police);min-width:0">Incliner</label><input type="range" id="lean" min="-2.4" max="2.4" step="0.02" value="0"></div></div>
+    <div class="nav"><button class="btn" id="av">← Précédent</button><button class="btn" id="re">Revoir</button><button class="btn" id="ap" aria-pressed="true">Suivant →</button></div>
+    <p class="gl">Tu peux faire tourner la figure avec la souris ou le doigt.</p>
+  </section></aside>
 </main>
-<div class="nav"><button class="btn" id="prev">← Précédent</button><button class="btn go" id="next">Suivant →</button></div>
-<div hidden id="pal"><i style="color:var(--ink)"></i><i style="color:var(--bg)"></i><i style="color:var(--mut)"></i><i style="color:var(--rule)"></i><i style="color:var(--c1)"></i><i style="color:var(--c2)"></i><i style="color:var(--c3)"></i></div>
 <script>
 {
-const $=s=>document.querySelector(s);
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k];
-const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],len=a=>Math.hypot(a[0],a[1],a[2]);
-const avg=ps=>mul(ps.reduce(add,[0,0,0]),1/ps.length);
-const vol=(a,b,c,d)=>Math.abs(dot(sub(b,a),cross(sub(c,a),sub(d,a))))/6;
-const fmt=x=>x.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
-const subd=k=>String(k).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]);
-const F='<span class=fr><span>1</span><span>3</span></span>';
-
-/* ---------- palette (resolved for canvas) ---------- */
-let C={};
-function readPal(){const n=[...document.querySelectorAll('#pal i')].map(e=>{const s=getComputedStyle(e).color,m=(s.match(/[\d.]+/g)||[0,0,0]).map(Number);return s.startsWith('color(')?m.slice(0,3).map(v=>Math.round(v*255)):m.slice(0,3)});[C.ink,C.bg,C.mut,C.rule,C.c1,C.c2,C.c3]=n}
-const rgba=(c,a)=>`rgba(${c[0]},${c[1]},${c[2]},${Math.max(0,Math.min(1,a))})`;
-readPal();
-const mo=new MutationObserver(readPal);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',readPal);
-
-/* ---------- geometry state ---------- */
-const DEF={tri:[[-2.3,-1.5],[2.4,-1.1],[-0.2,2.1]],t:[0.8,0.6],h:4.2,n:6,apex:[0.5,0.4]};
-function regPoly(n){return Array.from({length:n},(_,i)=>{const a=-Math.PI/2-Math.PI/n+i*2*Math.PI/n;return [2.6*Math.cos(a),2.6*Math.sin(a)]})}
-const G=JSON.parse(JSON.stringify(DEF));G.poly=regPoly(G.n);
-const TETS=[['A','B','C','D'],['B','D','E','F'],['B','C','D','F']];
-const TF=[[0,1,2],[0,1,3],[0,2,3],[1,2,3]],PF=[[0,1,2],[3,4,5],[0,1,4,3],[1,2,5,4],[2,0,3,5]];
-const EXP=3.3,PEXP=1.7,DC=30;
-let curW=[0,0],clock=0;
-
-/* ---------- steps ---------- */
-const D0={col:0,ex:0,op:[1,1,1],wob:0,pcol:0,pex:0,ov:''};
-const ST=[
-{sc:'P',ov:'base0',t:'Le prisme',x:`Un prisme a pour base le triangle <i>ABC</i>, d'aire <i>B</i>, et pour hauteur <i>h</i>. Son volume vaut <i>B</i>&nbsp;×&nbsp;<i>h</i>.`},
-{sc:'P',col:1,t:'Trois morceaux',x:`On coupe le prisme par les plans (<i>BCD</i>) et (<i>BDF</i>). On obtient trois pyramides à base triangulaire : <b class=k1>ABCD</b>, <b class=k2>BDEF</b> et <b class=k3>BCDF</b>.`},
-{sc:'P',col:1,ex:1,t:'On les sépare',x:`Montrons que les trois morceaux ont le même volume. On utilise ce résultat : deux pyramides dont les bases ont la même aire et qui ont la même hauteur ont le même volume (en les coupant en tranches horizontales, les tranches correspondantes ont la même aire).`},
-{sc:'P',col:1,ex:1,op:[1,1,.1],ov:'p12',t:'ABCD et BDEF',x:`<b class=k1>ABCD</b> a pour base <i>ABC</i> et pour sommet <i>D</i>. <b class=k2>BDEF</b> a pour base <i>DEF</i> et pour sommet <i>B</i>. Les deux bases sont superposables (<i>DEF</i> est l'image de <i>ABC</i> par une translation) et les deux hauteurs valent <i>h</i> : même volume.`},
-{sc:'P',col:1,ex:1,op:[.1,1,1],ov:'p23',t:'BDEF et BCDF',x:`Ces deux pyramides ont le même sommet <i>D</i>. Leurs bases <i>BEF</i> et <i>BCF</i> sont les deux moitiés du parallélogramme <i>BCFE</i>, coupé par la diagonale [<i>BF</i>] : même aire. Leur hauteur est la distance de <i>D</i> au plan (<i>BCF</i>) : même volume.`},
-{sc:'P',col:1,ex:1,op:[1,.1,1],ov:'p13',t:'ABCD et BCDF',x:`Même sommet <i>B</i> cette fois. Les bases <i>ACD</i> et <i>CDF</i> sont les deux moitiés du parallélogramme <i>ACFD</i>, coupé par la diagonale [<i>CD</i>]. Même hauteur, la distance de <i>B</i> au plan (<i>ACD</i>) : même volume.`},
-{sc:'P',col:1,t:'Un tiers du prisme',x:`Les trois pyramides ont le même volume et, ensemble, elles remplissent le prisme. Chacune vaut donc le tiers du prisme&nbsp;:<span class=big><i>V</i> = ${F} × <i>B</i> × <i>h</i></span>`},
-{sc:'P',col:1,op:[1,.1,.1],wob:1,ov:'p1',t:'Un sommet quelconque',x:`Le sommet <i>D</i> peut être placé n'importe où à la hauteur <i>h</i> : le prisme devient oblique mais le raisonnement ne change pas. Le volume de <b class=k1>ABCD</b> reste ${F}&nbsp;<i>B</i>&nbsp;<i>h</i>.`},
-{sc:'Q',ov:'diag',t:'Base polygonale',x:`Si la base est un polygone, on la découpe en triangles à partir d'un sommet. La pyramide est alors découpée en pyramides à base triangulaire, qui ont toutes la même hauteur <i>h</i>.`},
-{sc:'Q',pcol:1,pex:1,ov:'pieces',t:'On additionne',x:`Chaque morceau a pour volume le tiers de l'aire de sa base fois <i>h</i>&nbsp;:<span class=big style="font-size:22px;white-space:normal"><i>V</i> = ${F}<i>B</i><sub>1</sub><i>h</i> + ${F}<i>B</i><sub>2</sub><i>h</i> + … = ${F}(<i>B</i><sub>1</sub> + <i>B</i><sub>2</sub> + …)<i>h</i> = ${F}<i>Bh</i></span>`},
-{sc:'Q',pcol:1,ov:'polyall',t:'La formule',x:`Pour toute pyramide&nbsp;:<span class=big><i>V</i> = ${F} × <i>B</i> × <i>h</i></span>Avec beaucoup de côtés, la base ressemble à un disque : c'est aussi la formule du volume d'un cône, ${F}&nbsp;π<i>r</i>²<i>h</i>.`}
-].map(s=>Object.assign({},D0,s));
-const N=ST.length,TR=1300;
-const plain=s=>s.replace(/<[^>]+>/g,'');
-const dur=i=>3200+26*plain(ST[i].x).length;
-
-/* ---------- scene building ---------- */
-function prismData(w){
-  const [A,B,Cc]=G.tri.map(p=>[p[0],p[1],0]);const t=[G.t[0]+w[0],G.t[1]+w[1],G.h];
-  const P={A,B,C:Cc,D:add(A,t),E:add(B,t),F:add(Cc,t)};
-  const Gc=avg(Object.values(P));
-  let u=sub(mul(add(B,Cc),.5),A);u[2]=0;u=mul(u,1/(len(u)||1));
-  const nz=v=>mul(v,1/len(v));
-  const dirs=[nz(add(mul(u,-.35),[0,0,-1])),nz(add(mul(u,-.35),[0,0,1])),u];
-  let R=0;TETS.forEach((T,i)=>T.forEach(k=>{R=Math.max(R,len(sub(add(P[k],mul(dirs[i],EXP)),Gc)))}));
-  return {P,Gc,dirs,R};
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),svg=$('#g');
+const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const nb=(v,d=2)=>{const r=Math.round(v*10**d)/10**d;return (r<0?'−':'')+Math.abs(r).toLocaleString('fr-FR',{maximumFractionDigits:d})};
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`,M=s=>`<span class="mt">${s}</span>`;
+const li=(x1,y1,x2,y2,st,k='')=>`<line ${k?`class="${k}"`:''} x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="${st||''}"/>`;
+const tx=(x,y,s,st='',an='middle',fs=18)=>`<text x="${x}" y="${y}" text-anchor="${an}" font-size="${fs}" style="${st}">${s}</text>`;
+const pt=(x,y,c,r=8)=>`<circle cx="${x}" cy="${y}" r="${r}" style="fill:${c};stroke:var(--bg);stroke-width:2"/>`;
+let raf=0;const stop=()=>cancelAnimationFrame(raf);
+const anim=(d,f,fin)=>{stop();if(calme){f(1);fin&&fin();return}const t0=performance.now(),g=t=>{const p=Math.min(1,Math.max(0,(t-t0)/d));f(p);p<1?raf=requestAnimationFrame(g):fin&&fin()};raf=requestAnimationFrame(g)};
+const ez=p=>p*p*(3-2*p);
+const h=3.7,r=1.75,P={A:[-r,-r*.57735,0],B:[r,-r*.57735,0],C:[0,r*1.1547,0]};for(const[k,u]of[['D','A'],['E','B'],['F','C']])P[k]=[P[u][0],P[u][1],h];
+const add=(a,b,k=1)=>a.map((v,i)=>v+k*b[i]),sub=(a,b)=>add(a,b,-1),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nm=a=>{const n=Math.hypot(...a)||1;return a.map(v=>v/n)},moy=l=>l.reduce((s,p)=>add(s,p),[0,0,0]).map(v=>v/l.length);
+const YAW=.72,PIT=.42,RT=[Math.cos(YAW),-Math.sin(YAW),0],mul=(a,k)=>a.map(v=>v*k),ax=nm(sub(P.C,P.B)),sp=nm(sub(P.E,P.C));
+/* le morceau restant bascule autour de l'arête [BC] pour se poser sur le rectangle BCFE */
+const u0=[Math.cos(Math.PI/6),.5,0];
+const bas=(p,l)=>{if(!l)return p;const q=sub(p,P.B),a=dot(q,ax),x=dot(q,u0),z=q[2],t=l*Math.PI/2,X=x*Math.cos(t)+z*Math.sin(t),Z=-x*Math.sin(t)+z*Math.cos(t);return add(add(add(P.B,ax,a),u0,X),[0,0,1],Z)};
+/* demi-tour autour d'un axe horizontal : la rouge vient sur la bleue */
+const ret=(p,f)=>{if(!f)return p;const t=f*Math.PI,x=p[0],z=p[2]-h/2;return[x*Math.cos(t)-z*Math.sin(t),p[1],h/2+x*Math.sin(t)+z*Math.cos(t)]};
+const TF=[[0,1,2],[0,1,3],[0,2,3],[1,2,3]],PF=[[0,1,2],[3,4,5],[0,1,4,3],[1,2,5,4],[2,0,3,5]],QF=[[0,1,2,3],[0,1,4],[1,2,4],[2,3,4],[3,0,4]];
+const Z0=[0,0,0];
+const S0={P:1,Q:0,b:0,r:0,o:0,w:0,s:0,tb:Z0,tg:Z0,tr:Z0,to:Z0,lam:0,sig:0,fl:0,hb:1,h2:0,h3:0,hr:0,n:0};
+const G=mul(RT,-2.15),D_=mul(RT,2.15);
+const ET=[
+ {t:'Un prisme droit',x:()=>`<p>Le volume d’un prisme est facile à calculer :</p><p class="gros">aire de la base × hauteur<br><i>B</i> × <i>h</i></p>`,k:[[1,{}]]},
+ {t:'On en retire une pyramide',x:()=>`<p>La <b class="b1">pyramide bleue</b> a la <b>même base</b> et la <b>même hauteur</b> que le prisme.</p><p class="qu">Quelle fraction du prisme représente-t-elle ?</p>`,k:[[500,{P:0,Q:1,b:1,hb:0}],[1800,{tb:G,tg:mul(RT,.9)}],[400,{hb:1}]]},
+ {t:'On coupe le reste en deux',x:()=>`<p>On couche le morceau qui reste : il est posé sur un <b>rectangle</b>.</p><p>On le coupe suivant la <b>diagonale</b> du rectangle. La <b class="b2">rouge</b> et la <b class="b3">jaune</b> ont chacune&nbsp;:</p><p>• une moitié du rectangle pour base ;<br>• la même hauteur.</p><p class="cle">Donc <b class="b2">rouge</b> et <b class="b3">jaune</b> ont le <b>même volume</b>.</p>`,k:[[500,{hb:0,b:0}],[1900,{lam:1,tg:mul(RT,-.6)}],[400,{hr:1}],[1100,{}],[600,{Q:0,r:1,o:1,hr:0}],[1500,{sig:.85}],[500,{h2:1}]]},
+ {t:'On compare la rouge et la bleue',x:()=>`<p>On redresse la <b class="b2">rouge</b>, puis on la <b>retourne</b>.</p><p>Elle se pose exactement sur la <b class="b1">bleue</b> : même base, même hauteur.</p><p class="cle">Donc <b class="b1">bleue</b> et <b class="b2">rouge</b> ont le <b>même volume</b>.</p>`,k:[[600,{h2:0,o:0}],[1500,{lam:0,sig:0,tg:D_,b:1,tb:G}],[1900,{fl:1}],[1700,{tg:G,r:.6}],[1100,{}],[1500,{tg:D_,r:1}],[400,{h3:1}]]},
+ {t:'Trois volumes égaux',x:s=>`<p>Les trois pyramides ont le même volume. Ensemble, elles remplissent <b>tout</b> le prisme.</p><div class="bar">${[1,2,3].map(k=>`<i class="${Math.round(s.n)>=k?'on':''}">${fr('1','3')}</i>`).join('')}</div><div class="pg" style="visibility:${Math.round(s.n)>=3?'visible':'hidden'}"><p>Chacune est donc <b>un tiers</b> du prisme :</p><p class="gros"><i>V</i> = ${fr('1','3')} × <i>B</i> × <i>h</i></p></div>`,k:[[500,{h3:0,w:1}],[1300,{tb:Z0}],[200,{n:1}],[1700,{fl:0,tg:Z0}],[200,{n:2}],[1,{to:mul(RT,2.6)}],[500,{o:1}],[1300,{to:Z0}],[200,{n:3}]]},
+ {t:'Et si on l’incline ?',x:()=>`<p>On découpe la pyramide en tranches fines, puis on les fait <b>glisser</b>.</p><p>On n’ajoute rien et on n’enlève rien : même base, même hauteur, <b>même volume</b>.</p><p class="cle">La formule ${M(`<i>V</i> = ${fr('1','3')} × <i>B</i> × <i>h</i>`)} est vraie pour <b>toutes</b> les pyramides, droites ou inclinées.</p>`,k:[[700,{b:0,r:0,o:0,s:1,hb:1}]]}];
+/* états successifs */
+let cur0=S0;ET.forEach(e=>{e.deb=cur0;e.k=e.k.map(([d,p])=>{cur0={...cur0,...p};return[d,cur0]});e.fin=cur0;e.D=e.k.reduce((s,k)=>s+k[0],0)});
+const mix=(a,b,p)=>{const o={};for(const k in a)o[k]=Array.isArray(a[k])?a[k].map((v,i)=>v+(b[k][i]-v)*p):a[k]+(b[k]-a[k])*p;return o};
+let st=0,t0=0,yaw=0,pit=0,lean=0,main=false,vis=null,horl=0;
+const proj=y=>{const cy=Math.cos(YAW+yaw+y),sy=Math.sin(YAW+yaw+y),cp=Math.cos(PIT+pit),sp_=Math.sin(PIT+pit);return{p:q=>[q[0]*cy-q[1]*sy,-(q[2]*cp+(q[0]*sy+q[1]*cy)*sp_)],c:[-sy*cp,-cy*cp,sp_]}};
+function solides(s){const L=[],V=k=>P[k],g=(k,d)=>add(bas(add(V(k),sp,d),s.lam),s.tg);
+  if(s.P>.02)L.push({v:'ABCDEF'.split('').map(V),f:PF,c:0,a:s.P});
+  if(s.Q>.02)L.push({v:['B','C','F','E','D'].map(k=>g(k,0)),f:QF,c:0,a:s.Q,bh:s.hr});
+  if(s.b>.02)L.push({v:['A','B','C','D'].map(k=>add(V(k),s.tb)),f:TF,c:1,a:s.b});
+  if(s.r>.02)L.push({v:['E','F','B','D'].map(k=>add(add(ret(bas(add(V(k),sp,s.sig),s.lam),s.fl),s.tg),s.tr)),f:TF,c:2,a:s.r,bh:s.lam>.9&&s.h2});
+  if(s.o>.02)L.push({v:['B','C','F','D'].map(k=>add(g(k,-s.sig),s.to)),f:TF,c:3,a:s.o,bh:s.h2});
+  L.forEach(o=>{const m=moy(o.v);o.m=m;o.n=o.f.map(f=>{let n=nm(cr(sub(o.v[f[1]],o.v[f[0]]),sub(o.v[f[2]],o.v[f[0]])));return dot(n,sub(o.v[f[0]],m))<0?mul(n,-1):n})});return L}
+/* A doit-il être dessiné avant B ? (plan séparateur porté par une face) */
+const avant=(A,B,c)=>{if(Math.hypot(...sub(A.m,B.m))<.12)return A.c<B.c?1:-1;for(const[U,V,s]of[[A,B,1],[B,A,-1]])for(let i=0;i<U.f.length;i++){const p=U.v[U.f[i][0]],n=U.n[i],k=dot(n,c);if(Math.abs(k)>1e-3&&V.v.every(q=>dot(n,sub(q,p))>-1e-6))return s*k>0?1:-1}return dot(A.m,c)<dot(B.m,c)?1:-1};
+const ordre=(L,c)=>{const R=[],W=[...L];while(W.length){let i=W.findIndex(A=>W.every(B=>A===B||avant(A,B,c)>0));if(i<0)i=0;R.push(...W.splice(i,1))}return R};
+const cadre=(s,l)=>{const q=proj(0).p,pts=[];solides(s).forEach(o=>pts.push(...o.v));if(s.w>.5||s.s>.5)for(const k in P)for(const e of s.s>.5?[-l,l]:[0])pts.push(add(P[k],[e*P[k][2]/h*RT[0],e*P[k][2]/h*RT[1],0]));if(s.lam>.5)pts.push(...'BCD'.split('').map(k=>add(bas(P[k],1),s.tg)));
+  const X=pts.map(p=>q(p)[0]),Y=pts.map(p=>q(p)[1]);const x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);return[(x0+x1)/2,(y0+y1)/2,x1-x0+1.1,y1-y0+1.3]};
+function etat(t){const e=ET[st];let a=e.deb;for(const[d,b]of e.k){if(t<d){const p=ez(t/d);return[mix(a,b,p),a,b,p]}t-=d;a=b}return[a,a,a,1]}
+const memo=new Map(),cd=s=>{if(!memo.has(s))memo.set(s,cadre(s,1.9));return memo.get(s)};
+function draw(t){
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;const[s,sa,sb,p]=etat(t);
+  const ca=cd(sa),cb=cd(sb),c=ca.map((v,i)=>v+(cb[i]-v)*p+(i===3&&sa.lam!==sb.lam?1.1*Math.sin(Math.PI*p):0)),k=Math.min(W/c[2],H/c[3],W<500?70:115);
+  const pr=proj(calme||main?0:.13*Math.sin(horl/2600)),XY=q=>{const z=pr.p(q);return[W/2+(z[0]-c[0])*k,H/2+(z[1]-c[1])*k]};
+  const poly=(l,st)=>`<path d="M${l.map(q=>XY(q).map(v=>v.toFixed(1)).join(' ')).join('L')}Z" style="${st}"/>`,seg=(a,b,st)=>{const u=XY(a),v=XY(b);return li(...u.map(z=>z.toFixed(1)),...v.map(z=>z.toFixed(1)),st)};
+  const lum=nm([-.55,-.75,.9]),tein=(i,n)=>`color-mix(in srgb,var(--c${i}) ${Math.round(100-62*Math.max(0,dot(n,lum)))}%,light-dark(#fff,#2a3254))`;
+  let o='';const lx=st===5?lean:0,pen=q=>add(q,RT,lx*q[2]/h);
+  const fil=(f,al)=>{const E=[['A','B'],['B','C'],['C','A'],['D','E'],['E','F'],['F','D'],['A','D'],['B','E'],['C','F']];return E.map(([a,b])=>seg(pen(P[a]),pen(P[b]),`stroke:var(--ink);stroke-width:1.6;stroke-dasharray:6 5;opacity:${al}`)).join('')};
+  const base=(l,col,al,n='B')=>{const m=XY(moy(l));return`<g style="opacity:${al}">`+poly(l,`fill:${col};fill-opacity:.42;stroke:${col};stroke-width:3`)+(n?tx(m[0],m[1]+8,n,'font-style:italic;font-weight:600','middle',24):'')+'</g>'};
+  if(s.w>.02)o+=fil(0,.5*s.w);
+  for(const q of ordre(solides(s),pr.c)){
+    let F='',E1='',E2='';const vu=new Map();
+    q.f.forEach((f,i)=>{const av=dot(q.n[i],pr.c)>1e-4;if(av)F+=poly(f.map(j=>q.v[j]),`fill:${tein(q.c,q.n[i])};stroke:none`);f.forEach((a,j)=>{const b=f[(j+1)%f.length],K=Math.min(a,b)+'-'+Math.max(a,b);vu.set(K,vu.get(K)||av)})});
+    vu.forEach((v,K)=>{const[a,b]=K.split('-');if(v)E2+=seg(q.v[a],q.v[b],'stroke:var(--ink);stroke-width:2.2;stroke-linecap:round');else E1+=seg(q.v[a],q.v[b],'stroke:var(--ink);stroke-width:1.4;stroke-dasharray:5 5;opacity:.45')});
+    o+=`<g style="opacity:${q.a.toFixed(2)}">${F}${E1}${E2}</g>`;if(q.bh>.02)o+=base(q.f[0].map(j=>q.v[j]),q.c?`var(--c${q.c})`:'var(--navy)',q.bh,'')}
+  if(s.s>.02){const N=16;let g='';const T=['A','B','C'].map(u=>P[u]);
+    for(let i=0;i<N;i++){const z=i*h/N,z2=(i+1)*h/N,f=1-(i+.5)/N,d=mul(RT,lx*(i+.5)/N),q=(u,zz)=>add([P.A[0]+(u[0]-P.A[0])*f,P.A[1]+(u[1]-P.A[1])*f,zz],d);
+      const m=moy(T);for(let j=0;j<3;j++){const a=T[j],b=T[(j+1)%3];let n=nm(cr(sub(b,a),[0,0,1]));if(dot(n,sub(a,m))<0)n=mul(n,-1);if(dot(n,pr.c)>0)g+=poly([q(a,z),q(b,z),q(b,z2),q(a,z2)],`fill:${tein(1,n)};stroke:var(--ink);stroke-width:.8`)}
+      g+=poly(T.map(u=>q(u,z2)),`fill:${tein(1,[0,0,1])};stroke:var(--ink);stroke-width:.8`)}
+    o+=`<g style="opacity:${s.s}">${g}</g>`}
+  /* repères B et h */
+  const haut=(a,al,dec)=>{const b=[a[0],a[1],0],d=mul(RT,dec),u=XY(add(a,d)),v=XY(add(b,d)),A=XY(a),B=XY(b),z=dec>0?1:-1;return`<g style="opacity:${al}">`+li(...A,...u,'stroke:var(--mut);stroke-width:1.2')+li(...B,...v,'stroke:var(--mut);stroke-width:1.2')+li(...u,...v,'stroke:var(--ink);stroke-width:2.6')+`<path d="M${u[0]-6} ${u[1]+11}l6 -11l6 11M${v[0]-6} ${v[1]-11}l6 11l6 -11" style="fill:none;stroke:var(--ink);stroke-width:2.6"/>`+tx(u[0]+z*12,(u[1]+v[1])/2+7,'h','font-style:italic;font-weight:600',dec>0?'start':'end',26)+'</g>'};
+  if(s.hb>.02){const t_=st===0?Z0:s.tb;o+=base(['A','B','C'].map(u=>add(P[u],t_)),st?'var(--c1)':'var(--navy)',s.hb);
+    if(st===5){const S=add(P.D,RT,lx),b=[S[0],S[1],0];o+=`<g style="opacity:${s.hb}">`+seg(S,b,'stroke:var(--ink);stroke-width:2.4;stroke-dasharray:7 5')+(()=>{const m=XY([S[0],S[1],h*.62]);return tx(m[0]-12,m[1],'h','font-style:italic;font-weight:600','end',26)})()+'</g>'}
+    else o+=st?haut(add(P.D,t_),s.hb,-.55):haut(P.F,s.hb,-.45)}
+  if(s.h2>.02){const g=(K,d)=>add(bas(add(P[K],sp,d),1),s.tg);o+=haut(g('D',s.sig),s.h2,.9)+haut(g('D',-s.sig),s.h2,-.9)}
+  if(s.h3>.02)for(const[d,i]of[[s.tb,1],[s.tg,2]])o+=base(['A','B','C'].map(K=>add(P[K],d)),`var(--c${i})`,s.h3)+haut(add(P.D,d),s.h3,-.5);
+  svg.innerHTML=o;const n=Math.round(s.n);if(n!==vis){vis=n;$('#te').innerHTML=ET[st].x(s)}
 }
-function polyData(){
-  const base=G.poly.map(p=>[p[0],p[1],0]),S=[G.apex[0],G.apex[1],G.h],n=base.length,bc=avg(base);
-  const pieces=[];for(let i=1;i<n-1;i++)pieces.push([base[0],base[i],base[i+1]]);
-  const dirs=pieces.map(tr=>{const d=sub(avg(tr),bc);d[2]=0;const l=len(d)||1;return mul(d,1/l)});
-  const Gc=[(bc[0]+S[0])/2,(bc[1]+S[1])/2,G.h/2];
-  let R=0;pieces.forEach((tr,i)=>[...tr,S].forEach(p=>{R=Math.max(R,len(sub(add(p,mul(dirs[i],PEXP)),Gc)))}));
-  return {base,S,pieces,dirs,Gc,R:Math.max(R,3)};
-}
-function foot(p,a,b,c){const n=cross(sub(b,a),sub(c,a)),l=len(n)||1,u=mul(n,1/l);return sub(p,mul(u,dot(sub(p,a),u)))}
-function hseg(p,pl,o,c){return [{k:'s',a:add(p,o),b:add(foot(p,...pl),o),c,lab:'h'},{k:'d',p:add(foot(p,...pl),o),c}]}
-function scene(st){
-  const o={solids:[],labs:[],ov:[]};
-  if(st.sc==='P'){
-    const w=[st.wob*1.5*Math.sin(clock*.9),st.wob*1.0*Math.sin(clock*1.8)];curW=w;
-    const d=prismData(w),P=d.P,off=d.dirs.map(v=>mul(v,EXP*st.ex));
-    o.C0=d.Gc;o.R=d.R;o.d=d;o.off=off;
-    const names=['A','B','C','D','E','F'];
-    if(st.col<1)o.solids.push({pts:names.map(k=>P[k]),faces:PF,c:'ink',fa:.08,a:1-st.col});
-    if(st.col>0)TETS.forEach((T,i)=>o.solids.push({pts:T.map(k=>add(P[k],off[i])),faces:TF,c:'c'+(i+1),fa:.2,a:st.col*st.op[i]}));
-    const la=Math.max(0,1-st.ex*4),ta=Math.min(1,st.ex*4);
-    if(la>0)names.forEach(k=>o.labs.push({p:P[k],an:d.Gc,s:k,a:la}));
-    if(ta>0)TETS.forEach((T,i)=>{const cen=add(avg(T.map(k=>P[k])),off[i]);T.forEach(k=>o.labs.push({p:add(P[k],off[i]),an:cen,s:k,a:ta*st.op[i]}))});
-  }else{
-    const d=polyData(),off=d.dirs.map(v=>mul(v,PEXP*st.pex));
-    o.C0=d.Gc;o.R=d.R;o.d=d;o.off=off;
-    const n=d.base.length;
-    if(st.pcol<1)o.solids.push({pts:[...d.base,d.S],faces:[d.base.map((_,i)=>i),...d.base.map((_,i)=>[i,(i+1)%n,n])],c:'ink',fa:.08,a:1-st.pcol});
-    if(st.pcol>0)d.pieces.forEach((tr,i)=>o.solids.push({pts:[...tr,d.S].map(p=>add(p,off[i])),faces:TF,c:'c'+(i%3+1),fa:.2,a:st.pcol}));
-    const la=Math.max(0,1-st.pex*4);
-    if(la>0&&n<=10){const L='ABCDEFGHIJ';d.base.forEach((p,i)=>o.labs.push({p,an:d.Gc,s:L[i],a:la}));o.labs.push({p:d.S,an:d.Gc,s:'S',a:la})}
-  }
-  return o;
-}
-function overlay(id,o){
-  const c1=C.c1,c2=C.c2,c3=C.c3,z=[0,0,0];
-  if(o.d.P){
-    const P=o.d.P,f=(ks,of,c)=>({k:'f',p:ks.map(k=>add(P[k],of)),c}),off=o.off,T=k=>P[k];
-    if(id==='base0')return [f(['A','B','C'],z,c1),...hseg(T('D'),[T('A'),T('B'),T('C')],z,C.ink)];
-    if(id==='p12')return [f(['A','B','C'],off[0],c1),f(['D','E','F'],off[1],c2),...hseg(T('D'),[T('A'),T('B'),T('C')],off[0],c1),...hseg(T('B'),[T('D'),T('E'),T('F')],off[1],c2)];
-    if(id==='p23')return [f(['B','E','F'],off[1],c2),f(['B','C','F'],off[2],c3),...hseg(T('D'),[T('B'),T('C'),T('F')],off[1],c2),...hseg(T('D'),[T('B'),T('C'),T('F')],off[2],c3)];
-    if(id==='p13')return [f(['A','C','D'],off[0],c1),f(['C','D','F'],off[2],c3),...hseg(T('B'),[T('A'),T('C'),T('D')],off[0],c1),...hseg(T('B'),[T('A'),T('C'),T('D')],off[2],c3)];
-    if(id==='p1')return [f(['A','B','C'],off[0],c1),...hseg(T('D'),[T('A'),T('B'),T('C')],off[0],c1)];
-    return [];
-  }
-  const d=o.d,b=d.base,pl=[b[0],b[1],b[2]];
-  if(id==='diag')return [...b.slice(2,-1).map(p=>({k:'s',a:b[0],b:p,c:C.ink})),...hseg(d.S,pl,z,C.ink)];
-  if(id==='pieces')return d.pieces.flatMap((tr,i)=>{const c=[c1,c2,c3][i%3];return [{k:'f',p:tr.map(p=>add(p,o.off[i])),c},{k:'t',p:add(avg(tr),o.off[i]),s:'B'+subd(i+1),c}]});
-  if(id==='polyall')return [{k:'f',p:b,c:c1},...hseg(d.S,pl,z,C.ink)];
-  return [];
-}
-
-/* ---------- canvas & camera ---------- */
-const cv=$('#cv'),fig=$('#fig'),ctx=cv.getContext('2d');let W=0,H=0,dpr=1;
-function size(){dpr=window.devicePixelRatio||1;W=fig.clientWidth;H=fig.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
-const ro=new ResizeObserver(size);ro.observe(fig);size();
-const cam={yaw:-.55,pitch:.42};
-let rot=null;
-fig.addEventListener('pointerdown',e=>{rot={x:e.clientX,y:e.clientY};fig.setPointerCapture(e.pointerId)});
-fig.addEventListener('pointermove',e=>{if(!rot)return;cam.yaw+=(e.clientX-rot.x)*.01;cam.pitch=Math.max(-.15,Math.min(1.45,cam.pitch+(e.clientY-rot.y)*.01));rot={x:e.clientX,y:e.clientY}});
-const endRot=()=>{rot=null};fig.addEventListener('pointerup',endRot);fig.addEventListener('pointercancel',endRot);
-
-function render(st,alpha,ovs){
-  if(alpha<=0.002)return;
-  const o=scene(st),Sc=Math.min(W,H)/(1.95*o.R);
-  const cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw),cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch);
-  const vw=p=>{const x=p[0]-o.C0[0],y=p[1]-o.C0[1],z=p[2]-o.C0[2],x1=x*cy-y*sy,y1=x*sy+y*cy;return [x1,z*cp+y1*sp,-y1*cp+z*sp]};
-  const pr=v=>{const f=DC/(DC-v[2]);return [W/2+v[0]*Sc*f,H/2-v[1]*Sc*f]};
-  const P2=p=>pr(vw(p));
-  const faces=[],eh=[],ev=[];
-  for(const s of o.solids){
-    if(s.a<=.003)continue;
-    const v=s.pts.map(vw),q=v.map(pr),cen=avg(v),col=C[s.c];
-    const fr=s.faces.map(f=>{const fv=f.map(i=>v[i]);let n=[0,0,0];
-      for(let j=0;j<fv.length;j++){const a=fv[j],b=fv[(j+1)%fv.length];n[0]+=(a[1]-b[1])*(a[2]+b[2]);n[1]+=(a[2]-b[2])*(a[0]+b[0]);n[2]+=(a[0]-b[0])*(a[1]+b[1])}
-      const fc=avg(fv);if(dot(n,sub(fc,cen))<0)n=mul(n,-1);const front=dot(n,sub([0,0,DC],fc))>0;
-      faces.push({d:fc[2],q:f.map(i=>q[i]),col,a:s.fa*s.a*(front?1:.75)});return front});
-    const em=new Map();
-    s.faces.forEach((f,fi)=>f.forEach((i,j)=>{const k=f[(j+1)%f.length],key=i<k?i+'-'+k:k+'-'+i;em.set(key,!!em.get(key)||fr[fi])}));
-    for(const [key,vis] of em){const [i,k]=key.split('-').map(Number);(vis?ev:eh).push({a:q[i],b:q[k],col,al:s.a})}
-  }
-  faces.sort((a,b)=>a.d-b.d);
-  for(const f of faces){ctx.beginPath();f.q.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=rgba(f.col,f.a*alpha);ctx.fill()}
-  ctx.lineCap='round';ctx.lineJoin='round';
-  ctx.setLineDash([5,5]);ctx.lineWidth=1.3;
-  for(const e of eh){ctx.strokeStyle=rgba(e.col,.55*e.al*alpha);ctx.beginPath();ctx.moveTo(...e.a);ctx.lineTo(...e.b);ctx.stroke()}
-  ctx.setLineDash([]);ctx.lineWidth=2.2;
-  for(const e of ev){ctx.strokeStyle=rgba(e.col,e.al*alpha);ctx.beginPath();ctx.moveTo(...e.a);ctx.lineTo(...e.b);ctx.stroke()}
-  /* overlays */
-  for(const {id,a} of ovs){
-    if(!id||a<=.003)continue;const A=a*alpha,items=overlay(id,o);
-    for(const it of items)if(it.k==='f'){ctx.beginPath();it.p.map(P2).forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=rgba(it.c,.42*A);ctx.fill();ctx.strokeStyle=rgba(it.c,A);ctx.lineWidth=3;ctx.stroke()}
-    for(const it of items)if(it.k==='s'){const a1=P2(it.a),b1=P2(it.b);ctx.setLineDash([7,5]);ctx.lineWidth=2;ctx.strokeStyle=rgba(it.c,A);ctx.beginPath();ctx.moveTo(...a1);ctx.lineTo(...b1);ctx.stroke();ctx.setLineDash([]);
-      if(it.lab)label((a1[0]+b1[0])/2+12,(a1[1]+b1[1])/2,it.lab,it.c,A,'left')}
-    for(const it of items)if(it.k==='d'){const p=P2(it.p);ctx.fillStyle=rgba(it.c,A);ctx.beginPath();ctx.arc(p[0],p[1],3.5,0,7);ctx.fill()}
-    for(const it of items)if(it.k==='t'){const p=P2(it.p);label(p[0],p[1],it.s,it.c,A,'center',15)}
-  }
-  for(const l of o.labs){if(l.a<=.01)continue;const q=P2(l.p),c=P2(l.an);let dx=q[0]-c[0],dy=q[1]-c[1];const m=Math.hypot(dx,dy)||1;label(q[0]+dx/m*15,q[1]+dy/m*15,l.s,C.ink,l.a*alpha,'center')}
-}
-function label(x,y,s,c,a,al,sz=17){ctx.font=`italic 600 ${sz}px "STIX Two Text",Georgia,serif`;ctx.textAlign=al;ctx.textBaseline='middle';ctx.lineWidth=4;ctx.strokeStyle=rgba(C.bg,a);ctx.strokeText(s,x,y);ctx.fillStyle=rgba(c,a);ctx.fillText(s,x,y)}
-
-/* ---------- top view editor ---------- */
-const tp=$('#top'),tx=tp.getContext('2d');let TW=0,handles=[],drag=null;
-function tsize(){TW=tp.clientWidth;tp.width=TW*dpr;tp.height=TW*dpr;tx.setTransform(dpr,0,0,dpr,0,0)}
-const tro=new ResizeObserver(tsize);tro.observe(tp);tsize();
-const LIM=4.3,m2=()=>TW/9.4,TX=p=>[TW/2+p[0]*m2(),TW/2-p[1]*m2()],TI=(x,y)=>[(x-TW/2)/m2(),-(y-TW/2)/m2()];
-function tline(pts,close,col,lw,dash){tx.beginPath();pts.forEach((p,i)=>{const q=TX(p);i?tx.lineTo(...q):tx.moveTo(...q)});if(close)tx.closePath();tx.setLineDash(dash||[]);tx.lineWidth=lw;tx.strokeStyle=col;tx.stroke();tx.setLineDash([])}
-function drawTop(sc){
-  if(!TW)return;tx.clearRect(0,0,TW,TW);handles=[];
-  tx.strokeStyle=rgba(C.rule,1);tx.lineWidth=1;
-  for(let i=-4;i<=4;i++){const a=TX([i,-4.5]),b=TX([i,4.5]),c=TX([-4.5,i]),d=TX([4.5,i]);tx.beginPath();tx.moveTo(...a);tx.lineTo(...b);tx.moveTo(...c);tx.lineTo(...d);tx.stroke()}
-  const hd=(p,s,fill,id)=>{const q=TX(p);tx.beginPath();tx.arc(q[0],q[1],7,0,7);tx.fillStyle=fill?rgba(C.ink,1):rgba(C.bg,1);tx.fill();tx.lineWidth=2;tx.strokeStyle=rgba(C.ink,1);tx.stroke();tx.font='italic 600 15px "STIX Two Text",Georgia,serif';tx.textAlign='left';tx.textBaseline='middle';tx.fillStyle=rgba(C.ink,1);tx.fillText(s,q[0]+10,q[1]-10);handles.push({q,id})};
-  if(sc==='P'){
-    const t=[G.t[0]+curW[0],G.t[1]+curW[1]],top=G.tri.map(p=>[p[0]+t[0],p[1]+t[1]]);
-    tx.beginPath();G.tri.forEach((p,i)=>{const q=TX(p);i?tx.lineTo(...q):tx.moveTo(...q)});tx.closePath();tx.fillStyle=rgba(C.c1,.15);tx.fill();
-    tline(G.tri,true,rgba(C.c1,1),2);tline(top,true,rgba(C.mut,1),1.5,[5,4]);
-    G.tri.forEach((p,i)=>tline([p,top[i]],false,rgba(C.mut,.8),1,[3,4]));
-    G.tri.forEach((p,i)=>hd(p,'ABC'[i],false,i));hd(top[0],'D',true,'apex');
-  }else{
-    const b=G.poly;
-    tx.beginPath();b.forEach((p,i)=>{const q=TX(p);i?tx.lineTo(...q):tx.moveTo(...q)});tx.closePath();tx.fillStyle=rgba(C.c1,.15);tx.fill();
-    tline(b,true,rgba(C.c1,1),2);
-    b.slice(2,-1).forEach(p=>tline([b[0],p],false,rgba(C.c1,.7),1.2,[4,4]));
-    b.forEach(p=>tline([p,G.apex],false,rgba(C.mut,.6),1));
-    const L='ABCDEFGHIJKLMNOP';b.forEach((p,i)=>hd(p,L[i],false,i));hd(G.apex,'S',true,'apex');
-  }
-}
-const clampP=p=>[Math.max(-LIM,Math.min(LIM,p[0])),Math.max(-LIM,Math.min(LIM,p[1]))];
-tp.addEventListener('pointerdown',e=>{const r=tp.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bd=24;
-  for(const h of handles){const d=Math.hypot(h.q[0]-x,h.q[1]-y);if(d<bd){bd=d;best=h}}
-  if(best){drag=best.id;tp.setPointerCapture(e.pointerId);e.preventDefault()}});
-tp.addEventListener('pointermove',e=>{if(drag===null)return;const r=tp.getBoundingClientRect(),p=clampP(TI(e.clientX-r.left,e.clientY-r.top)),sc=ST[cur].sc;
-  if(sc==='P'){if(drag==='apex')G.t=[p[0]-G.tri[0][0]-curW[0],p[1]-G.tri[0][1]-curW[1]];else G.tri[drag]=p}
-  else{if(drag==='apex')G.apex=p;else G.poly[drag]=p}});
-const endDrag=()=>{drag=null};tp.addEventListener('pointerup',endDrag);tp.addEventListener('pointercancel',endDrag);
-
-/* ---------- numbers ---------- */
-let lastNums='';
-function nums(sc){
-  let h='';
-  if(sc==='P'){
-    const P=prismData(curW).P,B=Math.abs(cross(sub(P.B,P.A),sub(P.C,P.A))[2])/2,Vp=B*G.h;
-    const V=TETS.map(T=>vol(...T.map(k=>P[k])));
-    h=`<h3>Les volumes</h3><div class=nrow><span>Aire de la base <i>B</i></span><b>${fmt(B)}</b></div><div class=nrow><span>Hauteur <i>h</i></span><b>${fmt(G.h)}</b></div><div class=nrow><span>Prisme : <i>B</i> × <i>h</i></span><b>${fmt(Vp)}</b></div>
-    <div class=stk>${V.map((v,i)=>`<span style="width:${(v/Vp*100).toFixed(2)}%;background:var(--c${i+1})"></span>`).join('')}</div><div class=stkl><span>0</span><span>volume du prisme</span></div>
-    ${V.map((v,i)=>`<div class=nrow><span><i class=sw style="background:var(--c${i+1})"></i>${['ABCD','BDEF','BCDF'][i]}</span><b>${fmt(v)}</b></div>`).join('')}
-    <p class=eq><i>V</i> = ${F} × ${fmt(B)} × ${fmt(G.h)} ≈ <b>${fmt(Vp/3)}</b></p>`;
-  }else{
-    const d=polyData(),V=d.pieces.map(tr=>vol(...tr,d.S)),Bi=d.pieces.map(([a,b,c])=>cross(sub(b,a),sub(c,a))[2]/2),B=Bi.reduce((s,x)=>s+x,0),sV=V.reduce((s,x)=>s+x,0);
-    h=`<h3>Les volumes</h3><div class=nrow><span>Aire de la base <i>B</i> = <i>B</i><sub>1</sub> + … + <i>B</i><sub>${Bi.length}</sub></span><b>${fmt(Math.abs(B))}</b></div><div class=nrow><span>Hauteur <i>h</i></span><b>${fmt(G.h)}</b></div>
-    <div class=stk>${V.map((v,i)=>`<span style="width:${(v/(sV||1)*100).toFixed(2)}%;background:var(--c${i%3+1})"></span>`).join('')}</div><div class=stkl><span>${V.length} pyramides à base triangulaire</span></div>
-    <div class=nrow><span>Somme des volumes des morceaux</span><b>${fmt(sV)}</b></div><div class=nrow><span>${F} × <i>B</i> × <i>h</i></span><b>${fmt(Math.abs(B)*G.h/3)}</b></div>`;
-  }
-  if(h!==lastNums){$('#nums').innerHTML=h;lastNums=h}
-}
-
-/* ---------- controls ---------- */
-let cur=0,prev=0,tStart=performance.now(),playing=false,lastSc='';
-const dots=$('#dots');dots.innerHTML=ST.map((s,i)=>`<button aria-label="Étape ${i+1} : ${s.t}" data-i=${i}>${i+1}</button>`).join('');
-dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b){playing=false;go(+b.dataset.i)}});
-function go(i){if(i<0||i>=N)return;prev=cur;cur=i;tStart=performance.now();caption()}
-function caption(){const s=ST[cur];$('#cnt').textContent=`Étape ${cur+1} sur ${N}`;$('#ttl').textContent=s.t;$('#txt').innerHTML=s.x;
-  [...dots.children].forEach((b,i)=>{b.classList.toggle('on',i===cur);b.classList.toggle('done',i<cur);i===cur?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});
-  if(s.sc!==lastSc){lastSc=s.sc;const P=s.sc==='P';$('#nw').hidden=P;$('#straight').textContent=P?'Prisme droit':'Sommet au-dessus du centre';
-    $('#edn').innerHTML=P?'Vue de dessus : déplacez les sommets de la base et le sommet <i>D</i>.':'Vue de dessus : déplacez les sommets de la base et le sommet <i>S</i>.'}
-  btn()}
-function btn(){$('#prev').disabled=cur===0;$('#next').disabled=cur===N-1;$('#play').textContent=playing?'Pause':(cur===N-1?'Rejouer':'Lecture auto')}
-$('#play').addEventListener('click',()=>{if(!playing&&cur===N-1){playing=true;go(0);return}playing=!playing;if(playing)tStart=performance.now()-TR;btn()});
-$('#prev').addEventListener('click',()=>{playing=false;go(cur-1);btn()});
-$('#next').addEventListener('click',()=>{playing=false;go(cur+1);btn()});
-document.addEventListener('keydown',e=>{if(e.target.matches('input')||(e.key===' '&&e.target.matches('button')))return;if(e.key==='ArrowRight'){playing=false;go(cur+1);btn()}else if(e.key==='ArrowLeft'){playing=false;go(cur-1);btn()}else if(e.key===' '){e.preventDefault();$('#play').click()}});
-$('#fs').addEventListener('click',()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p&&p.catch&&p.catch(()=>{})}catch(err){}});
-const hI=$('#h'),nI=$('#n');
-function syncIn(){hI.value=G.h;$('#ho').textContent=fmt(G.h);nI.value=G.poly.length;$('#no').textContent=G.poly.length}
-hI.addEventListener('input',()=>{G.h=+hI.value;syncIn()});
-nI.addEventListener('input',()=>{G.n=+nI.value;G.poly=regPoly(G.n);syncIn()});
-$('#straight').addEventListener('click',()=>{if(ST[cur].sc==='P')G.t=[0,0];else{const b=avg(G.poly.map(p=>[p[0],p[1],0]));G.apex=[b[0],b[1]]}});
-$('#rnd').addEventListener('click',()=>{
-  if(ST[cur].sc==='P'){let t;do{t=[0,1,2].map(i=>{const a=i*2.1+Math.random()*1.2,r=1.6+Math.random()*1.6;return [r*Math.cos(a),r*Math.sin(a)]})}while(Math.abs(cross([...sub([...t[1],0],[...t[0],0])],[...sub([...t[2],0],[...t[0],0])])[2])<6);G.tri=t}
-  else{const n=G.poly.length;G.poly=Array.from({length:n},(_,i)=>{const a=-Math.PI/2+(i+.5+(Math.random()-.5)*.5)*2*Math.PI/n,r=2+Math.random()*1.2;return [r*Math.cos(a),r*Math.sin(a)]})}});
-$('#reset').addEventListener('click',()=>{const d=JSON.parse(JSON.stringify(DEF));Object.assign(G,d);G.poly=regPoly(G.n);syncIn()});
-syncIn();caption();if(reduce)$('#rot').checked=false;
-
-/* ---------- loop ---------- */
-const ease=p=>.5-.5*Math.cos(Math.PI*p);
-const lerp=(a,b,e)=>a+(b-a)*e;
-function mix(a,b,e){return {sc:b.sc,col:lerp(a.col,b.col,e),ex:lerp(a.ex,b.ex,e),op:a.op.map((v,i)=>lerp(v,b.op[i],e)),wob:lerp(a.wob,b.wob,e),pcol:lerp(a.pcol,b.pcol,e),pex:lerp(a.pex,b.pex,e)}}
-let last=performance.now();
-function frame(now){
-  const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;
-  if($('#rot').checked&&!rot)cam.yaw+=dt*.25;
-  if(playing&&now-tStart>TR+dur(cur)){if(cur<N-1)go(cur+1);else{playing=false;btn()}}
-  const e=ease(Math.min(1,(now-tStart)/TR)),A=ST[prev],B=ST[cur];
-  ctx.clearRect(0,0,W,H);
-  if(A.sc===B.sc)render(mix(A,B,e),1,[{id:A.ov,a:A===B?0:1-e},{id:B.ov,a:e}]);
-  else if(e<.5)render(A,1-2*e,[{id:A.ov,a:1}]);
-  else render(B,2*e-1,[{id:B.ov,a:1}]);
-  const sc=(A.sc!==B.sc&&e<.5)?A.sc:B.sc;
-  drawTop(sc);nums(sc);
-  requestAnimationFrame(frame);
-}
-requestAnimationFrame(frame);
+function pose(i,dir){st=Math.max(0,Math.min(ET.length-1,i));t0=performance.now();vis=null;lean=0;main=false;$('#lean').value=0;$('#ti').textContent=ET[st].t;$('#inc').hidden=st!==5;$('#av').disabled=!st;$('#ap').disabled=st===ET.length-1;$('#re').hidden=!st;
+  $$('#dots button').forEach((b,k)=>b.setAttribute('aria-selected',k===st));if(calme)draw(1e9)}
+$('#dots').innerHTML=ET.map((e,k)=>`<button aria-label="Étape ${k+1} : ${e.t}">${k+1}</button>`).join('');
+$$('#dots button').forEach((b,k)=>b.onclick=()=>pose(k));$('#av').onclick=()=>pose(st-1);$('#ap').onclick=()=>pose(st+1);$('#re').onclick=()=>pose(st);
+let touche=false;$('#lean').oninput=e=>{touche=true;lean=+e.target.value;if(calme)draw(1e9)};
+addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='ArrowRight'&&st<ET.length-1)pose(st+1);if(e.key==='ArrowLeft'&&st)pose(st-1)});
+let gl=null;svg.onpointerdown=e=>{gl=[e.clientX,e.clientY];svg.setPointerCapture(e.pointerId);main=true};svg.onpointermove=e=>{if(!gl)return;yaw+=(e.clientX-gl[0])*.008;pit=Math.max(-.3,Math.min(.9,pit+(e.clientY-gl[1])*.006));gl=[e.clientX,e.clientY];if(calme)draw(1e9)};svg.onpointerup=svg.onpointercancel=()=>{gl=null};
+const pose0=pose;pose(0);
+if(calme)new ResizeObserver(()=>draw(1e9)).observe(svg);
+else{let d0=performance.now();const tour=t=>{horl+=main?0:Math.min(50,t-d0);d0=t;if(st===5&&!touche&&t-t0>1200){lean=1.9*Math.sin((t-t0-1200)/1500);$('#lean').value=lean}draw(Math.max(0,t-t0));requestAnimationFrame(tour)};requestAnimationFrame(tour)}
+$('#dots').addEventListener('click',()=>{touche=false});$('#ap').addEventListener('click',()=>{touche=false});$('#re').addEventListener('click',()=>{touche=false});
 }
 </script>
 </body>

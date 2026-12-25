@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="qcm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Logarithme : calculs et équations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/qcm.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Logarithme : calculs et équations</h1>
+<span class="sub">Terminale spécialité · fonction logarithme népérien</span>
+</header>
+<div class="serie"><span id="serie"></span><button class="btn" data-new>Nouvelle série</button><span>Les questions changent à chaque série.</span></div>
+<nav class="nav" id="nav" aria-label="Questions"></nav>
+<main id="main"><p>Chargement des questions…</p></main>
+</div>
+<script src="../../../style/qcm.js"></script>
+<script>
+(()=>{
+const ln=a=>R`\ln ${a}`, lp=a=>R`\ln\left(${a}\right)`, dec=x=>String(x).replace('.','{,}');
+const NON=`ce nombre n'existe pas`, RI=I(MINF,PINF);
+const Q=(q,ok,ds,hint,expl)=>({q:`<p>${q}</p>`,opts:[{t:ok,ok:true},...ds.map(([t,why])=>({t,why}))],hint,expl});
+/* ----- valeurs à connaître ----- */
+const vUn=()=>Q(R`Que vaut $\ln(1)$ ?`,m('0'),[
+ [m('1'),R`C'est $\ln(\mathrm{e})$ qui vaut $1$.`],
+ [m(R`\mathrm{e}`),R`$\mathrm{e}$ est l'image de $1$ par la fonction <b>exponentielle</b> : $\mathrm{e}^1=\mathrm{e}$.`],
+ [NON,R`La fonction $\ln$ est définie sur $${RPLUS}$, et $1>0$ : $\ln(1)$ existe.`]],
+ R`$\ln(1)$ est le réel $y$ tel que $\mathrm{e}^{y}=1$.`,
+ R`<p>$\mathrm{e}^0=1$, donc $\boxed{\ln(1)=0}$.</p><p>La courbe de la fonction $\ln$ coupe l'axe des abscisses au point de coordonnées $(1\,;0)$.</p>`);
+const vE=()=>Q(R`Que vaut $\ln(\mathrm{e})$ ?`,m('1'),[
+ [m('0'),R`C'est $\ln(1)$ qui vaut $0$.`],
+ [m(R`\mathrm{e}`),R`Le logarithme et l'exponentielle se compensent, mais ici $\mathrm{e}=\mathrm{e}^1$ : il reste l'exposant $1$.`],
+ [NON,R`La fonction $\ln$ est définie sur $${RPLUS}$, et $\mathrm{e}>0$ : $\ln(\mathrm{e})$ existe.`]],
+ R`Écris $\mathrm{e}=\mathrm{e}^1$.`,
+ R`<p>Pour tout réel $x$, $\ln\left(\mathrm{e}^x\right)=x$. Ici $\mathrm{e}=\mathrm{e}^1$, donc $\boxed{\ln(\mathrm{e})=1}$.</p>`);
+const vZero=()=>Q(R`Que vaut $\ln(0)$ ?`,NON,[
+ [m('0'),R`C'est $\ln(1)$ qui vaut $0$. Il n'y a aucun réel $y$ tel que $\mathrm{e}^{y}=0$.`],
+ [m('1'),R`Confusion avec $\mathrm{e}^0=1$.`],
+ [m(MINF),R`$-\infty$ n'est pas un nombre : c'est la <b>limite</b> de la fonction $\ln$ en $0$, pas l'image de $0$.`]],
+ R`Existe-t-il un réel $y$ tel que $\mathrm{e}^{y}=0$ ?`,
+ R`<p>La fonction $\ln$ est définie sur $${RPLUS}$ et $0$ n'appartient pas à cet intervalle : $\boxed{\ln(0)\text{ n'existe pas}}$.</p><p>En effet, une exponentielle est toujours strictement positive : aucun réel $y$ ne vérifie $\mathrm{e}^{y}=0$.</p><p><span class="att">Attention :</span> on a $\displaystyle\lim_{\substack{x\to 0\\ \phantom{x}>\phantom{0}}}\ln(x)=-\infty$, mais on n'écrit jamais « $\ln(0)=-\infty$ ».</p>`);
+/* ----- calculs ----- */
+const cPuis=()=>{const a=rint(2,5),k=pick([2,3]);return Q(R`Simplifier $\mathrm{e}^{${k}\ln ${a}}$.`,m(a**k),[
+ [m(k*a),R`$\mathrm{e}^{${k}\ln ${a}}$ n'est pas égal à $${k}\,\mathrm{e}^{\ln ${a}}$ : le $${k}$ est dans l'exposant.`],
+ [m(a+k),R`Le $${k}$ multiplie $\ln ${a}$, il ne s'ajoute pas.`],
+ [m(R`${a}\,\mathrm{e}^{${k}}`),R`Ce serait le résultat pour $\mathrm{e}^{${k}+\ln ${a}}$.`]],
+ R`$${k}\ln ${a}=\ln\left(${a}^${k}\right)$.`,
+ R`<p>J'utilise $n\ln a=\ln\left(a^n\right)$, puis $\mathrm{e}^{\ln a}=a$ :</p>$$\mathrm{e}^{${k}\ln ${a}}=\mathrm{e}^{\ln\left(${a}^${k}\right)}=${a}^${k}=\boxed{${a**k}}$$`)};
+const cMoins=()=>{const a=rint(2,9);return Q(R`Simplifier $\mathrm{e}^{-\ln ${a}}$.`,m(fr(1,a)),[
+ [m(-a),R`Une exponentielle est toujours strictement positive.`],
+ [m(fr(-1,a)),R`Une exponentielle est toujours strictement positive.`],
+ [m(a),R`C'est $\mathrm{e}^{\ln ${a}}$ qui vaut $${a}$ : il y a ici un signe moins dans l'exposant.`]],
+ R`$\mathrm{e}^{-X}=\dfrac{1}{\mathrm{e}^{X}}$.`,
+ R`$$\mathrm{e}^{-\ln ${a}}=\dfrac{1}{\mathrm{e}^{\ln ${a}}}=\boxed{${fr(1,a)}}$$`)};
+const cPlus=()=>{const a=rint(2,9),k=rint(2,4);return Q(R`Simplifier $\mathrm{e}^{${k}+\ln ${a}}$.`,m(R`${a}\,\mathrm{e}^{${k}}`),[
+ [m(R`${a}+\mathrm{e}^{${k}}`),R`$\mathrm{e}^{a+b}=\mathrm{e}^{a}\times\mathrm{e}^{b}$ : la somme en exposant devient un <b>produit</b>.`],
+ [m(a+k),R`Seul $\mathrm{e}^{\ln ${a}}$ se simplifie, pas $\mathrm{e}^{${k}}$.`],
+ [m(R`\mathrm{e}^{${a*k}}`),R`$\mathrm{e}^{\ln ${a}}=${a}$, et non $\mathrm{e}^{${a}}$.`]],
+ R`$\mathrm{e}^{a+b}=\mathrm{e}^{a}\times\mathrm{e}^{b}$.`,
+ R`$$\mathrm{e}^{${k}+\ln ${a}}=\mathrm{e}^{${k}}\times\mathrm{e}^{\ln ${a}}=\boxed{${a}\,\mathrm{e}^{${k}}}$$`)};
+const cInvE=()=>{const n=rint(2,5);return Q(R`Que vaut $\ln\left(\dfrac{1}{\mathrm{e}^{${n}}}\right)$ ?`,m(-n),[
+ [m(n),R`$\dfrac{1}{\mathrm{e}^{${n}}}=\mathrm{e}^{-${n}}$ : il manque le signe moins.`],
+ [m(fr(1,n)),R`$\ln\left(\dfrac1a\right)=-\ln a$, et non $\dfrac{1}{\ln a}$.`],
+ [NON,R`$\dfrac{1}{\mathrm{e}^{${n}}}>0$ : son logarithme existe. C'est le <b>résultat</b> qui est négatif.`]],
+ R`$\dfrac{1}{\mathrm{e}^{${n}}}=\mathrm{e}^{-${n}}$.`,
+ R`$$\ln\left(\dfrac{1}{\mathrm{e}^{${n}}}\right)=\ln\left(\mathrm{e}^{-${n}}\right)=\boxed{-${n}}$$<p>Un logarithme peut être négatif : $\ln a<0$ lorsque $0<a<1$.</p>`)};
+const cRacE=()=>Q(R`Que vaut $\ln\left(\sqrt{\mathrm{e}}\right)$ ?`,m(fr(1,2)),[
+ [m('1'),R`$\ln\left(\sqrt a\right)$ n'est pas égal à $\sqrt{\ln a}$.`],
+ [m('2'),R`$\ln\left(\sqrt a\right)=\dfrac12\ln a$ : on divise par $2$, on ne multiplie pas.`],
+ [m(R`\sqrt{\mathrm{e}}`),R`Il faut utiliser $\ln\left(\sqrt a\right)=\dfrac12\ln a$ avec $a=\mathrm{e}$.`]],
+ R`$\ln\left(\sqrt a\right)=\dfrac12\ln a$.`,
+ R`<p>Pour tout réel $a>0$, $\ln\left(\sqrt a\right)=\dfrac12\ln a$. Avec $a=\mathrm{e}$ :</p>$$\ln\left(\sqrt{\mathrm{e}}\right)=\dfrac12\ln(\mathrm{e})=\boxed{\dfrac12}$$`);
+const cProdE=()=>{const a=rint(2,9),n=rint(2,5);return Q(R`Simplifier $\ln\left(${a}\,\mathrm{e}^{${n}}\right)$.`,m(R`${n}+\ln ${a}`),[
+ [m(R`${n}\ln ${a}`),R`Le logarithme d'un produit est une <b>somme</b> de logarithmes.`],
+ [m(a*n),R`$\ln\left(\mathrm{e}^{${n}}\right)=${n}$, mais le facteur $${a}$ devient $\ln ${a}$.`],
+ [m(R`${n}\ln\left(${a}\,\mathrm{e}\right)`),R`La puissance ne porte que sur $\mathrm{e}$, pas sur $${a}$.`]],
+ R`$\ln(ab)=\ln a+\ln b$.`,
+ R`$$\ln\left(${a}\,\mathrm{e}^{${n}}\right)=\ln ${a}+\ln\left(\mathrm{e}^{${n}}\right)=\boxed{${n}+\ln ${a}}$$`)};
+const cDiff=()=>{let b,q;do{b=rint(2,6);q=rint(2,6)}while(b*(q-1)===q);const a=b*q;return Q(R`Simplifier $\ln ${a}-\ln ${b}$.`,m(ln(q)),[
+ [m(ln(a-b)),R`$\ln a-\ln b$ n'est pas égal à $\ln(a-b)$.`],
+ [m(R`\dfrac{\ln ${a}}{\ln ${b}}`),R`$\ln a-\ln b=\ln\left(\dfrac ab\right)$ : c'est le logarithme du quotient, pas le quotient des logarithmes.`],
+ [m(ln(a*b)),R`Ce serait le résultat pour $\ln ${a}+\ln ${b}$.`]],
+ R`$\ln a-\ln b=\ln\left(\dfrac ab\right)$.`,
+ R`$$\ln ${a}-\ln ${b}=\ln\left(\dfrac{${a}}{${b}}\right)=\boxed{\ln ${q}}$$`)};
+const cSom=()=>{let a,b;do{a=rint(2,9);b=rint(2,9)}while(a===b||a%b===0);return Q(R`Simplifier $\ln ${a}+\ln ${b}$.`,m(ln(a*b)),[
+ [m(ln(a+b)),R`$\ln a+\ln b$ n'est pas égal à $\ln(a+b)$.`],
+ [m(R`\ln ${a}\times\ln ${b}`),R`La somme des logarithmes est le logarithme du <b>produit</b>, pas le produit des logarithmes.`],
+ [m(lp(fr(a,b))),R`Ce serait le résultat pour $\ln ${a}-\ln ${b}$.`]],
+ R`$\ln a+\ln b=\ln(ab)$.`,
+ R`$$\ln ${a}+\ln ${b}=\ln(${a}\times${b})=\boxed{\ln ${a*b}}$$`)};
+const cDecomp=()=>{let p,q;do{p=rint(1,4);q=rint(1,2)}while(p===q);const s=pick([1,-1]),A=2**p,B=5**q,x=s>0?A*B:R`\dfrac{${A}}{${B}}`,L2=R`\ln 2`,L5=R`\ln 5`;
+ const P2=p===1?'2':`2^${p}`,P5=q===1?'5':`5^${q}`,pw=(l,n)=>n===1?l:R`\left(${l}\right)^${n}`;
+ return Q(R`Exprimer $\ln\left(${x}\right)$ en fonction de $\ln 2$ et de $\ln 5$.`,m(cx(p,L2)+st(s*q,L5)),[
+ [m(cx(q,L2)+st(s*p,L5)),R`Les exposants sont échangés : $${A}=${P2}$ et $${B}=${P5}$.`],
+ [m(cx(p,L2)+st(-s*q,L5)),s>0?R`Le logarithme d'un produit est une <b>somme</b> de logarithmes.`:R`Le logarithme d'un quotient est une <b>différence</b> de logarithmes.`],
+ [m(s>0?R`${pw(L2,p)}\times${pw(L5,q)}`:R`\dfrac{${pw(L2,p)}}{${pw(L5,q)}}`),R`On n'a pas le droit de « distribuer » $\ln$ : $\ln(ab)=\ln a+\ln b$ et $\ln\left(\dfrac ab\right)=\ln a-\ln b$.`]],
+ s>0?R`Décompose $${A*B}$ avec des puissances de $2$ et de $5$.`:R`Écris $${A}$ et $${B}$ avec des puissances de $2$ et de $5$.`,
+ R`$$\ln\left(${x}\right)=\ln\left(${s>0?R`${P2}\times${P5}`:R`\dfrac{${P2}}{${P5}}`}\right)=\ln\left(${P2}\right)${s>0?'+':'-'}\ln\left(${P5}\right)=\boxed{${cx(p,L2)+st(s*q,L5)}}$$`)};
+const cProp=()=>{const V=[R`\ln(ab)=\ln a+\ln b`,R`\ln\left(\dfrac ab\right)=\ln a-\ln b`,R`\ln\left(\dfrac1a\right)=-\ln a`,R`\ln\left(a^2\right)=2\ln a`,R`\ln\left(\sqrt a\right)=\dfrac12\ln a`];
+ const F=shuffle([[R`\ln(a+b)=\ln a+\ln b`,R`Avec $a=b=1$ : $\ln 2$ d'un côté, $0$ de l'autre.`],[R`\ln(ab)=\ln a\times\ln b`,R`Avec $a=2$ et $b=1$ : $\ln 2$ d'un côté, $0$ de l'autre.`],[R`\left(\ln a\right)^2=2\ln a`,R`Avec $a=\mathrm{e}$ : $1$ d'un côté, $2$ de l'autre. C'est $\ln\left(a^2\right)$ qui vaut $2\ln a$.`],[R`\ln\left(\dfrac1a\right)=\dfrac{1}{\ln a}`,R`Avec $a=\mathrm{e}$ : $-1$ d'un côté, $1$ de l'autre.`],[R`\ln\left(a+1\right)=\ln a+1`,R`Avec $a=1$ : $\ln 2$ d'un côté, $1$ de l'autre.`]]).slice(0,3);
+ return Q(R`Quelle égalité est vraie pour tous réels $a>0$ et $b>0$ (avec $a\neq1$) ?`,m(pick(V)),F.map(([t,w])=>[m(t),w]),
+ R`Teste les égalités avec des valeurs simples, par exemple $a=\mathrm{e}$.`,
+ R`<p>Les propriétés du cours, pour tous réels $a>0$ et $b>0$ et tout entier relatif $n$ :</p>$$\begin{aligned}\ln(ab)&=\ln a+\ln b&\qquad\ln\left(\dfrac ab\right)&=\ln a-\ln b\\ \ln\left(\dfrac1a\right)&=-\ln a&\ln\left(a^n\right)&=n\ln a\\ \ln\left(\sqrt a\right)&=\dfrac12\ln a\end{aligned}$$<p>Un seul contre-exemple suffit pour rejeter les autres.</p>`)};
+/* ----- ensembles de définition ----- */
+const POUR=R`Pour quels réels $x$ l'expression`, dans=s=>R`$x\in ${s}$`;
+const dAff=()=>{const a=nz(-5,5),b=nz(-9,9),u=lin(a,b),r=fr(-b,a),ok=a>0?I(r,PINF):I(MINF,r),ko=a>0?I(MINF,r):I(r,PINF);
+ return Q(R`${POUR} $\ln\left(${u}\right)$ existe-t-elle ?`,dans(ok),[
+ [dans(ko),a>0?R`C'est là que $${u}<0$.`:R`On divise par $${a}<0$ : le sens de l'inégalité change.`],
+ [dans(a>0?I(r,PINF,'[','['):I(MINF,r,']',']')),R`Pour $x=${r}$, on a $${u}=0$, et $\ln(0)$ n'existe pas.`],
+ [dans(RPLUS),R`C'est $${u}$ qui doit être strictement positif, pas $x$.`]],
+ R`$\ln(X)$ existe si et seulement si $X>0$.`,
+ R`<p>$\ln\left(${u}\right)$ existe si et seulement si $${u}>0$.</p>$$\begin{aligned}${u}>0&\iff ${cx(a)}>${-b}${a===1?'':R`\\[1mm] &\iff x${a>0?'>':'<'}${r}`}\end{aligned}$$${a<0?`<p>On divise par un nombre négatif : le sens de l'inégalité change.</p>`:''}<p>L'expression existe pour $\boxed{x\in ${ok}}$.</p>`)};
+const dQuo=()=>{let p,q;do{p=nz(-6,5);q=nz(-5,6)}while(p>=q);const sw=Math.random()<.5,N=xm(sw?q:p),D=xm(sw?p:q),bad=sw?p:q,f=R`\dfrac{${N}}{${D}}`,U=`${I(MINF,p)}\\cup${I(q,PINF)}`;
+ const row=(l,z)=>R`${l}&&${z===0?'-&0&+&&+':z===1?'-&&-&0&+':''}&\\ \hline`;
+ return Q(R`${POUR} $\ln\left(${f}\right)$ existe-t-elle ?`,dans(U),[
+ [dans(I(p,q)),R`Entre $${p}$ et $${q}$, le quotient est strictement négatif.`],
+ [dans(I(q,PINF)),R`Le quotient est aussi strictement positif quand le numérateur et le dénominateur sont <b>tous les deux négatifs</b>.`],
+ [R`$x\in\mathbb{R}$ avec $x\neq ${bad}$`,R`Il ne suffit pas que le quotient existe : il doit être <b>strictement positif</b>.`]],
+ R`Dresse le tableau de signes du quotient.`,
+ R`<p>$\ln\left(${f}\right)$ existe si et seulement si $${f}>0$. Je dresse un tableau de signes :</p>$$\begin{array}{|c|ccccccc|}\hline x&-\infty&&${p}&&${q}&&+\infty\\ \hline ${xm(p)}&&-&0&+&&+&\\ \hline ${xm(q)}&&-&&-&0&+&\\ \hline ${f}&&+&${sw?'\\|':'0'}&-&${sw?'0':'\\|'}&+&\\ \hline\end{array}$$<p>L'expression existe pour $\boxed{x\in ${U}}$.</p>`)};
+const dDeux=()=>{const a=rint(2,9);return Q(R`${POUR} $\ln(x)+\ln\left(${a}-x\right)$ existe-t-elle ?`,dans(I(0,a)),[
+ [dans(RPLUS),R`Il faut aussi $${a}-x>0$. Par exemple, pour $x=${a+1}$, $\ln(-1)$ n'existe pas.`],
+ [dans(I(MINF,a)),R`Il faut aussi $x>0$.`],
+ [dans(I(0,a,'[',']')),R`Pour $x=0$ ou $x=${a}$, on obtient $\ln(0)$, qui n'existe pas.`]],
+ R`Il faut que les <b>deux</b> logarithmes existent.`,
+ R`<p>L'expression existe si et seulement si $x>0$ <b>et</b> $${a}-x>0$, c'est-à-dire $x>0$ et $x<${a}$.</p><p>L'expression existe pour $\boxed{x\in ${I(0,a)}}$.</p>`)};
+const dCar=()=>{const a=nz(-5,6),u=xm(a),U=`${I(MINF,a)}\\cup${I(a,PINF)}`;return Q(R`${POUR} $\ln\left(\left(${u}\right)^2\right)$ existe-t-elle ?`,dans(U),[
+ [dans(I(a,PINF)),R`C'est $\left(${u}\right)^2$ qui doit être strictement positif, pas $${u}$.`],
+ [R`$x\in\mathbb{R}$`,R`Pour $x=${a}$, le carré est nul, et $\ln(0)$ n'existe pas.`],
+ [dans(RPLUS),R`C'est $\left(${u}\right)^2$ qui doit être strictement positif, pas $x$.`]],
+ R`Quand un carré est-il <b>strictement</b> positif ?`,
+ R`<p>$\ln\left(\left(${u}\right)^2\right)$ existe si et seulement si $\left(${u}\right)^2>0$. Un carré est toujours positif, et il est nul seulement si $${u}=0$, c'est-à-dire $x=${a}$.</p><p>L'expression existe pour $\boxed{x\in ${U}}$.</p>`)};
+/* ----- équations et inéquations ----- */
+const une=s=>R`la solution est $${s}$`, deux=(a,b)=>R`les solutions sont $${a}$ et $${b}$`, RES='Résoudre dans $\\mathbb{R}$ ';
+const eAff=()=>{const a=rint(2,5),b=nz(-7,7),k=pick([-1,1,2,3]),u=lin(a,b),e=ev(k);return Q(R`${RES}l'équation $\ln\left(${u}\right)=${k}$.`,une(R`\dfrac{${e}${sg(-b)}}{${a}}`),[
+ [une(fr(k-b,a)),R`On ne peut pas supprimer $\ln$ : $\ln(X)=${k}\iff X=${e}$.`],
+ [une(R`\dfrac{${e}}{${a}}${sg(-b)}`),R`On enlève d'abord $${b}$, <b>puis</b> on divise tout par $${a}$.`],
+ [une(R`\dfrac{${e}${sg(b)}}{${a}}`),R`Erreur de signe : $${cx(a)}=${e}${sg(-b)}$.`]],
+ R`$\ln(X)=k\iff X=\mathrm{e}^{k}$.`,
+ R`<p>$\ln\left(${u}\right)$ existe si et seulement si $${u}>0$.</p>$$\begin{aligned}\ln\left(${u}\right)=${k}&\iff ${u}=${e}\\ &\iff ${cx(a)}=${e}${sg(-b)}\\ &\iff x=\dfrac{${e}${sg(-b)}}{${a}}\end{aligned}$$<p>Pour ce réel, $${u}=${e}>0$ : il convient. La solution est $\boxed{\dfrac{${e}${sg(-b)}}{${a}}}$.</p>`)};
+const eZero=()=>{const a=rint(2,5),b=nz(-7,7),u=lin(a,b);return Q(R`${RES}l'équation $\ln\left(${u}\right)=0$.`,une(fr(1-b,a)),[
+ [une(fr(-b,a)),R`Pour ce réel, $${u}=0$, et $\ln(0)$ n'existe pas.`],
+ [une(R`\dfrac{\mathrm{e}${sg(-b)}}{${a}}`),R`C'est la solution de $\ln\left(${u}\right)=1$.`],
+ [`il n'y a pas de solution`,R`Un logarithme peut être nul : $\ln(1)=0$.`]],
+ R`Quel est le réel dont le logarithme est $0$ ?`,
+ R`<p>$\ln\left(${u}\right)$ existe si et seulement si $${u}>0$.</p>$$\begin{aligned}\ln\left(${u}\right)=0&\iff ${u}=\mathrm{e}^0\\ &\iff ${u}=1\\ &\iff x=${fr(1-b,a)}\end{aligned}$$<p>Pour ce réel, $${u}=1>0$ : il convient. La solution est $\boxed{${fr(1-b,a)}}$.</p>`)};
+const eCar=()=>{const c=rint(3,9),C=c*c;return Math.random()<.5?
+ Q(R`${RES}l'équation $2\ln(x)=\ln ${C}$.`,une(c),[
+ [deux(-c,c),R`$\ln(x)$ n'existe que si $x>0$ : $-${c}$ ne convient pas.`],
+ [une(fr(C,2)),R`$2\ln(x)$ est égal à $\ln\left(x^2\right)$, pas à $\ln(2x)$.`],
+ [une(C-2),R`$2\ln(x)$ est égal à $\ln\left(x^2\right)$, pas à $\ln(x+2)$.`]],
+ R`$2\ln(x)=\ln\left(x^2\right)$, avec $x>0$.`,
+ R`<p>L'équation existe si et seulement si $x>0$. Pour tout réel $x>0$ :</p>$$\begin{aligned}2\ln(x)=\ln ${C}&\iff\ln\left(x^2\right)=\ln ${C}\\ &\iff x^2=${C}\\ &\iff x=${c}\quad\text{car }x>0\end{aligned}$$<p>La solution est $\boxed{${c}}$.</p><p><span class="att">Attention :</span> l'équation $\ln\left(x^2\right)=\ln ${C}$, elle, a deux solutions : $-${c}$ et $${c}$.</p>`)
+ :Q(R`${RES}l'équation $\ln\left(x^2\right)=\ln ${C}$.`,deux(-c,c),[
+ [une(c),R`$\ln\left(x^2\right)$ existe aussi pour $x<0$, car $x^2>0$ : $-${c}$ convient.`],
+ [une(C),R`$\ln\left(x^2\right)=\ln ${C}\iff x^2=${C}$ : il reste à résoudre cette équation.`],
+ [une(fr(C,2)),R`$x^2$ n'est pas $2x$.`]],
+ R`$\ln(a)=\ln(b)\iff a=b$, pour $a>0$ et $b>0$.`,
+ R`<p>$\ln\left(x^2\right)$ existe si et seulement si $x\neq0$. Pour tout réel $x\neq0$ :</p>$$\begin{aligned}\ln\left(x^2\right)=\ln ${C}&\iff x^2=${C}\\ &\iff x=-${c}\ \text{ou}\ x=${c}\end{aligned}$$<p>Les solutions sont $\boxed{-${c}\text{ et }${c}}$.</p><p><span class="att">Attention :</span> l'équation $2\ln(x)=\ln ${C}$, elle, impose $x>0$ et n'a qu'une solution : $${c}$.</p>`)};
+const eSom=()=>{const r=rint(1,5),a=rint(1,6),s=r+a,c=r*s;return Q(R`${RES}l'équation $\ln(x)+\ln\left(x+${a}\right)=\ln ${c}$.`,une(r),[
+ [deux(-s,r),R`Pour $x=-${s}$, $\ln(x)$ n'existe pas : cette valeur ne convient pas.`],
+ [une(fr(c-a,2)),R`$\ln(x)+\ln\left(x+${a}\right)$ est le logarithme du <b>produit</b> $x\left(x+${a}\right)$, pas de la somme.`],
+ [`il n'y a pas de solution`,R`Le discriminant est strictement positif, et une des deux racines est strictement positive.`]],
+ R`$\ln a+\ln b=\ln(ab)$. N'oublie pas de chercher d'abord pour quels réels $x$ l'équation existe.`,
+ R`<p>L'équation existe si et seulement si $x>0$ et $x+${a}>0$, c'est-à-dire $x>0$. Pour tout réel $x>0$ :</p>$$\begin{aligned}\ln(x)+\ln\left(x+${a}\right)=\ln ${c}&\iff\ln\left(x\left(x+${a}\right)\right)=\ln ${c}\\ &\iff x^2${st(a)}-${c}=0\end{aligned}$$<p>$\Delta=${a*a+4*c}=${s+r}^2$ : les racines du trinôme sont $${r}$ et $-${s}$.</p><p>Or $x>0$, donc $-${s}$ ne convient pas. La solution est $\boxed{${r}}$.</p>`)};
+const eTri=()=>{let p,q;do{p=-rint(1,3);q=rint(1,4)}while(p+q===0);const B=-(p+q),C=p*q,D=B*B-4*C,L=R`\ln(x)`;return Q(R`${RES}l'équation $\left(\ln(x)\right)^2${st(B,L)}${sg(C)}=0$.`,deux(ev(p),ev(q)),[
+ [deux(p,q),R`Ce sont les valeurs de $X=\ln(x)$, pas celles de $x$.`],
+ [une(ev(q)),R`$\ln(x)$ peut être négatif : $\ln(x)=${p}$ a une solution, $${ev(p)}$, qui est bien strictement positive.`],
+ [une(q),R`C'est une valeur de $X=\ln(x)$. Il reste à trouver $x$.`]],
+ R`Pose $X=\ln(x)$.`,
+ R`<p>L'équation existe si et seulement si $x>0$. Je pose $X=\ln(x)$ : l'équation devient $X^2${st(B,'X')}${sg(C)}=0$.</p><p>$\Delta=${D}$ : les solutions sont $X=${p}$ et $X=${q}$.</p>$$\ln(x)=${p}\iff x=${ev(p)}\qquad\qquad\ln(x)=${q}\iff x=${ev(q)}$$<p>Ces deux réels sont strictement positifs. Les solutions sont $\boxed{${ev(p)}\text{ et }${ev(q)}}$.</p>`)};
+const iLn=()=>{const k=rint(2,6),large=Math.random()<.5,s=large?LE:'<',f=large?']':'[',e=ev(k);return Q(R`${RES}l'inéquation $\ln(x)${s} ${k}$. Les solutions sont les réels $x$ tels que :`,dans(I(0,e,']',f)),[
+ [dans(I(MINF,e,']',f)),R`$\ln(x)$ n'existe que si $x>0$.`],
+ [dans(I(0,k,']',f)),R`$\ln(x)${s} ${k}\iff x${s} ${e}$ : on applique l'exponentielle des deux côtés.`],
+ [dans(large?I(e,PINF,'[','['):I(e,PINF)),R`La fonction exponentielle est strictement croissante : elle conserve l'ordre.`]],
+ R`Pense à la condition d'existence $x>0$.`,
+ R`<p>L'inéquation existe si et seulement si $x>0$. La fonction exponentielle est strictement croissante sur $\mathbb{R}$, donc pour tout réel $x>0$ :</p>$$\ln(x)${s} ${k}\iff x${s} ${e}$$<p>En tenant compte de $x>0$, les solutions sont les réels $\boxed{x\in ${I(0,e,']',f)}}$.</p>`)};
+const iPuis=()=>{const q=pick([.7,.8,.9,.95]),p=pick([.5,.2,.1,.05,.01]),Lq=R`\ln(${dec(q)})`,Lp=R`\ln(${dec(p)})`,F=R`\dfrac{${Lp}}{${Lq}}`,n0=Math.ceil(Math.log(p)/Math.log(q));return Q(R`Pour quels entiers naturels $n$ a-t-on $${dec(q)}^n\leqslant ${dec(p)}$ ?`,m(R`n\geqslant${F}`),[
+ [m(R`n\leqslant${F}`),R`On divise par $${Lq}<0$ : le sens de l'inégalité change.`],
+ [m(R`n\geqslant${Lp}-${Lq}`),R`$\ln\left(${dec(q)}^n\right)=n\,${Lq}$ : c'est un produit, donc on divise.`],
+ [m(R`n\geqslant\dfrac{${dec(p)}}{${dec(q)}}`),R`Pour faire descendre l'exposant $n$, il faut passer au logarithme.`]],
+ R`Applique $\ln$ des deux côtés, puis regarde le signe de $${Lq}$.`,
+ R`<p>La fonction $\ln$ est strictement croissante sur $${RPLUS}$, donc :</p>$$\begin{aligned}${dec(q)}^n\leqslant ${dec(p)}&\iff\ln\left(${dec(q)}^n\right)\leqslant${Lp}\\ &\iff n\,${Lq}\leqslant${Lp}\\ &\iff n\geqslant${F}\quad\text{car }${Lq}<0\end{aligned}$$<p>Avec la calculatrice, $${F}\approx${dec((Math.log(p)/Math.log(q)).toFixed(2))}$ : ce sont les entiers $\boxed{n\geqslant${n0}}$.</p>`)};
+/* ----- signe de ln et sens des inégalités ----- */
+const iMul=()=>{const a=pick(['0{,}3','0{,}5','0{,}2','0{,}8','2','3','5','1{,}5']),k=pick([-4,-3,-2,2,3,4,5]),A=R`\ln(${a})`,neg=a[0]==='0',s=pick(['<','>',LE,GE]),INV={'<':'>','>':'<',[LE]:GE,[GE]:LE},r=neg?INV[s]:s,F=R`\dfrac{${k}}{${A}}`,D=R`${k}-${A}`;
+ return Q(R`L'inéquation $x\times${A}${s} ${k}$ est équivalente à :`,m(R`x${r} ${F}`),[
+ [m(R`x${INV[r]} ${F}`),neg?R`$0<${a}<1$, donc $${A}<0$ : on divise par un nombre négatif, le sens change.`:R`$${a}>1$, donc $${A}>0$ : on divise par un nombre positif, le sens ne change pas.${k<0?` Le signe de $${k}$ ne joue aucun rôle.`:''}`],
+ [m(R`x${s} ${D}`),R`$x$ est <b>multiplié</b> par $${A}$ : on divise, on ne soustrait pas.`],
+ [m(R`x${INV[s]} ${D}`),R`$x$ est <b>multiplié</b> par $${A}$ : on divise, on ne soustrait pas.`]],
+ R`Quel est le signe de $${A}$ ? Compare $${a}$ à $1$.`,
+ R`<p>On divise les deux membres par $${A}$. Il faut donc connaître son signe.</p><p>${neg?R`$0<${a}<1$, donc $${A}<0$ : le sens de l'inégalité <b>change</b>.`:R`$${a}>1$, donc $${A}>0$ : le sens de l'inégalité <b>ne change pas</b>.`}</p>$$x\times${A}${s} ${k}\iff\boxed{x${r} ${F}}$$<p>${neg?R`<span class="att">Attention :</span> on ne voit aucun signe « $-$ » dans $${A}$, et pourtant ce nombre est négatif : $${A}\approx${dec(Math.log(+a.replace('{,}','.')).toFixed(2))}$.`:k<0?R`<span class="att">Attention :</span> c'est le signe du nombre <b>par lequel on divise</b> qui compte, pas celui de $${k}$.`:R`$${A}\approx${dec(Math.log(+a.replace('{,}','.')).toFixed(2))}$.`}</p>`)};
+const iSens=()=>{const C='le sens change',N='le sens ne change pas',T=[[R`x\ln(0{,}3)\lt 3`,1],[R`x\ln(3)\lt -2`,0],[R`x\ln\left(\dfrac12\right)\gt 1`,1],[R`x\ln(1{,}2)\geqslant 5`,0],[R`x\ln\left(\dfrac{3}{2}\right)\leqslant -1`,0],[R`x\ln(0{,}9)\leqslant -4`,1]];
+ const S=[...shuffle(T.filter(t=>t[1])).slice(0,2),...shuffle(T.filter(t=>!t[1])).slice(0,2)];shuffle(S);
+ return {mot:'réponse',q:R`<p>Pour isoler $x$, on divise par le logarithme. Dans chaque cas, le sens de l'inégalité change-t-il ?</p>`,parts:S.map(([t,c])=>({label:m(t),ch:[{t:c?C:N,ok:true},{t:c?N:C}]})),hint:R`$\ln(a)\lt0$ quand $0\lt a\lt1$ ; $\ln(a)\gt0$ quand $a\gt1$.`,
+ expl:R`<p>Seul compte le signe du nombre par lequel on divise.</p>`+S.map(([t,c])=>`<p>${m(t)} : ${c?R`le nombre dans le logarithme est entre $0$ et $1$, donc le logarithme est négatif, <b>le sens change</b>.`:R`le nombre dans le logarithme est supérieur à $1$, donc le logarithme est positif, <b>le sens ne change pas</b>.`}</p>`).join('')}};
+QCM({chap:'(chapitre 8)',serie(){return [
+['Valeurs à connaître',3,[['Valeur de ln(1)',vUn],['Valeur de ln(e)',vE],['Valeur de ln(0)',vZero]]],
+['Techniques de calcul',2,[{une:[['Logarithme et exponentielle',cPuis],['Logarithme et exponentielle',cMoins],['Logarithme et exponentielle',cPlus]]},{une:[['Logarithme et nombre e',cInvE],['Logarithme et nombre e',cRacE],['Logarithme et nombre e',cProdE]]},{une:[['Somme et différence',cDiff],['Somme et différence',cSom]]},['Avec ln 2 et ln 5',cDecomp],['Vraie ou fausse formule',cProp]]],
+['Ensemble de définition',1,[['Logarithme d’une expression affine',dAff],['Logarithme d’un quotient',dQuo],['Deux logarithmes',dDeux],['Logarithme d’un carré',dCar]]],
+['Équation et inéquation',2,[{une:[['Équation',eAff],['Équation',eZero],['Équation avec un carré',eCar],['Somme de logarithmes',eSom],['Changement de variable',eTri],['Inéquation',iLn]]},{une:[['Sens de l’inégalité',iMul],['Sens de l’inégalité',iMul],['Sens de l’inégalité',iSens],['Inéquation avec une puissance',iPuis]]}]]
+]}});
+})();
+</script>
+</body>
+</html>

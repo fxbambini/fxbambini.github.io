@@ -1285,7 +1285,7 @@ function render(){
  const m=$('main');
  if(view==='end'){m.innerHTML=endHtml();typeset(m);return}
  const q=Q[cur],done=ans[cur]!=null,ok=juste(cur),left=seq().filter(i=>ans[i]==null).length;
- const verd=ok?(q.parts?'Toutes les formules sont justes.':'Bonne réponse.'):q.parts?(n=>`${n} formule${n>1?'s fausses':' fausse'} sur ${q.parts.length}.`)(ans[cur]?ans[cur].filter((c,k)=>!q.parts[k].ch[c].ok).length:0):'Ce n’est pas la bonne réponse.';
+ const verd=ok?(q.parts?`Toutes les ${q.mot||'formule'}s sont justes.`:'Bonne réponse.'):q.parts?(n=>`${n} ${q.mot||'formule'}${n>1?'s fausses':' fausse'} sur ${q.parts.length}.`)(ans[cur]?ans[cur].filter((c,k)=>!q.parts[k].ch[c].ok).length:0):'Ce n’est pas la bonne réponse.';
  m.innerHTML=`<section class="box" aria-live="polite">
   <div class="bt"><span class="sq"></span><span class="k">Question ${cur+1}</span><span class="t">(${q.ti})</span></div>
   <div class="stem">${q.q}</div>
