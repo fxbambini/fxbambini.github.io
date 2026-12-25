@@ -3,11 +3,8 @@
   "annee": "2026-2027",
   "encarts": [
     {
-      "titre": "Rappels de première",
+      "titre": "Rappels sur les probabilités de première",
       "boutons": [
-        {"nom": "Second degré", "fichier": "rappels/01-second-degre.pdf"},
-        {"nom": "Exponentielle", "fichier": "rappels/02-exponentielle.pdf"},
-        {"nom": "Opérations sur les inégalités", "fichier": "rappels/03-operations-inegalites.pdf"},
         {"nom": "Probabilités conditionnelles", "fichier": "rappels/04-probabilites-conditionnelles.pdf"},
         {"nom": "Variables aléatoires", "fichier": "rappels/05-variables-aleatoires.pdf"}
       ]
