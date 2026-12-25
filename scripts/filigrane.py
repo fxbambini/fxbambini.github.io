@@ -1,4 +1,4 @@
-"""Marquage des cours et des feuilles d'exercices : f(x) = b en filigrane très léger et une ligne en bas de page.
+"""Marquage des cours, des feuilles d'exercices et de leurs corrigés : f(x) = b en filigrane très léger et une ligne en bas de page.
 
 Lancé après generer_index.py, sur la copie publiée (_site) : les PDF déposés dans le dépôt ne sont jamais modifiés.
 Pour tout enlever : mettre ACTIF = False ci-dessous. Au dépôt suivant, le site republie les PDF d'origine.
@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 ACTIF = True
-FICHIERS = ("cours.pdf", "exercices.pdf")   # seuls ces fichiers sont marqués, dans tous les chapitres
+FICHIERS = ("cours.pdf", "exercices.pdf", "corrections/*.pdf")   # seuls ces fichiers sont marqués, dans tous les chapitres
 LIGNE = "mathsfxb.fr – réutilisation interdite sans autorisation"
 INTENSITE = 0.06                            # 0 : invisible ; 0.13 : bien visible
 ENCRE = (0x24, 0x35, 0x7F)
