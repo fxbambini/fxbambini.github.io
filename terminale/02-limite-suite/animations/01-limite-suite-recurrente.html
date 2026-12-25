@@ -66,25 +66,12 @@ input[type=range]{flex:1 1 110px;accent-color:var(--navy);height:40px}
 .rep{min-height:1.5em;font-weight:600}
 svg text{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round;fill:var(--ink);font-family:"STIX Two Text",Georgia,serif}
 @media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.fig{height:min(92vw,520px)}.panel{border-left:0;border-top:1px solid var(--line)}.two{grid-template-columns:minmax(0,1fr);gap:20px}.two .box{height:auto}.steps{margin-left:0}.steps button{min-width:38px;padding:0 8px}.nav{position:sticky;bottom:0;background:var(--bg)}}
-.copie{list-style:none;margin:0;padding:0}
-.copie li{display:grid;grid-template-columns:6.2em 1fr;gap:14px;padding:9px 0;border-top:1px solid var(--line);transition:opacity .35s}
-.copie li::before{content:attr(data-k);font-weight:700;font-size:15px;color:var(--mut);padding-top:2px}
-.copie li.kn::before{color:var(--navy)}.copie li.km::before{color:var(--mag)}.copie li.ko::before{color:var(--or)}
 .lien{display:block;margin-top:8px;font:600 16px "Source Sans 3",sans-serif;color:var(--or);background:var(--bg);border:1.5px solid var(--or);border-radius:22px;padding:8px 16px;min-height:42px;cursor:pointer}
 .lien:hover{background:color-mix(in srgb,var(--or) 10%,var(--bg))}
 .nav [hidden]{display:none}
-.wide .ordre p{max-width:none}
 .mini{height:clamp(230px,40svh,400px);margin-bottom:8px}.mini svg{width:100%;height:100%;display:block}
 h3.o{color:var(--or)}
 .go{background:var(--navy);color:var(--bg);border-color:var(--navy)}.btn:disabled{opacity:.35;cursor:default}
-.ord2{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:14px}
-.ord2 h3{font-size:19px}
-.lig{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px;cursor:pointer;min-height:50px}
-.lig:hover{border-color:var(--navy)}.lig b{color:var(--mut);min-width:1.1em}
-.lig.ok{border-color:var(--navy);background:color-mix(in srgb,var(--navy) 9%,var(--bg))}
-.lig.ko{border-color:var(--or);border-style:dashed;background:color-mix(in srgb,var(--or) 9%,var(--bg))}
-.feuille{border:1.5px solid var(--navy);border-radius:12px;padding:12px 12px 4px;min-height:200px;background:var(--panel)}
-.vide{color:var(--mut);padding:6px 4px}
 .rep{min-height:1.6em;font-weight:600;margin:12px 0}
 .qtop{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
 .pts{display:flex;gap:8px}.pts button{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px "Source Sans 3",sans-serif;cursor:pointer}
@@ -92,11 +79,54 @@ h3.o{color:var(--or)}
 .qc{border:1.5px solid var(--navy);border-radius:14px;padding:20px 24px;background:var(--panel);font-size:18px}
 .qc .eq{font-size:1.2em}.qc h3{margin:16px 0 8px}
 .qc p{margin:0 0 8px}.qc .chip{border-radius:12px;padding:10px 18px;font-size:17px}
-@media(max-width:860px){.ord2{grid-template-columns:minmax(0,1fr);gap:18px}.copie li{grid-template-columns:1fr;gap:0}.copie li[data-k=""]::before{display:none}.qc{padding:16px}.mini{height:300px}}
+@media(max-width:860px){.qc{padding:16px}.mini{height:300px}}
 .nav{justify-content:center;gap:16px;padding:14px 16px}
 .nav .btn{min-height:54px;padding:10px 24px;font-size:18px;border-radius:28px}
 .nav .go{min-width:230px;font-size:21px;font-weight:700}
 @media(max-width:860px){.nav{gap:10px;padding:10px 14px}.nav .btn{padding:8px 14px;font-size:16px}.nav .go{flex:1;min-width:0;font-size:19px}}
+
+:root{--sl:light-dark(#ffe1b8,#6b3f0c)}
+.rap{font-size:1.12em}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:16px 0}
+.carte{border:1.5px solid var(--line);border-radius:12px;padding:16px 20px;background:var(--panel)}
+.carte h3{margin:0 0 12px;font-size:23px}.carte p{margin:0;font-size:1.15em}
+.L{font-size:1.85em;line-height:1.7;margin:10px 0 8px}
+.sur{background:linear-gradient(var(--sl),var(--sl)) no-repeat 0 50%/0 100%;border-radius:7px;padding:.14em .22em}.pts3 .sur{margin:0 -.16em}
+.carte .sur{display:inline-block;line-height:1.25;padding:.12em .4em .5em;margin:0 0 0 -.4em}
+.concl{border:1.5px solid var(--navy);border-radius:12px;padding:14px 20px;text-align:center;background:var(--bg)}
+.panel .concl p{margin:0 auto;max-width:none}.concl .L{margin:4px 0 6px}.wide .concl p{font-size:1.15em}
+.dec{display:grid;grid-template-columns:auto auto auto;justify-content:start;gap:8px 12px;align-items:center;font-size:1.3em}
+.rail{overflow:hidden;--c:3em;width:calc(5*var(--c));max-width:100%}.rail>div{display:flex}.rail span{flex:0 0 var(--c);text-align:center;font-family:"STIX Two Text",Georgia,serif}.rail sub{font-size:.7em;line-height:0}
+.sub2{font-size:1.55em;height:4.5em;display:flex;align-items:flex-start;padding-top:.1em}.sub2>.mt{display:flex;align-items:center;gap:.28em;height:2em}.un{margin-left:-.18em}.un+span+.un{margin-left:0}
+.un{display:inline-block;color:var(--or);position:relative}
+.un::after{content:"↓\A" attr(data-l);white-space:pre;position:absolute;left:-1em;right:-1em;top:calc(50% + .95em);text-align:center;font:600 .95em/1.15 "STIX Two Text",Georgia,serif}
+.pts3{margin:0 0 16px;padding-left:1.4em;font-size:1.12em}.pts3 li{margin:0 0 14px;padding-left:.2em;line-height:1.75}.pts3 li::marker{color:var(--navy);font-weight:700}
+.pts3 .lien{font-size:16px}
+/* étapes : e1, e2… sur la page font apparaître a1, a2… */
+.a1,.a2,.a3,.a4,.b1,.c1,.c2,.fin,.un::after{opacity:0;transition:opacity .5s,transform .5s}
+.a1,.a2,.a3,.a4{transform:translateY(12px);visibility:hidden}
+.e1 .a1,.e2 .a2,.e3 .a3,.e4 .a4{opacity:1;transform:none;visibility:visible}
+.e1 .b1{opacity:1;transition-delay:.7s}.gl{transition:transform .9s}.e1 .gl{transform:translateX(-3em);transform:translateX(calc(-1*var(--c)));transition-delay:1.4s}
+.e1 .c1{opacity:1;transition-delay:2.5s}
+.e2 .un::after{opacity:1;transition-delay:.8s}.e2 .c2{opacity:1;transition-delay:1.5s}
+.sur{transition:background-size .8s}.arr{opacity:0}
+#uni.e3 .sur,#fixe.e1 .su,#fixe.e3 .sf{background-size:100% 100%}
+#fixe .sur{transition-delay:.7s}.sf{--sl:light-dark(#c9d8ff,#2b3f86)}
+#uni.e3 .a3{transition-delay:.9s}#uni.e3 .arr{opacity:1;transition:opacity .15s;transition-delay:2s}#uni.e3 .fin{opacity:1;transition-delay:2.6s}
+#fixe.e4 .a4{transition-delay:1s}#fixe.e4 .fin{opacity:1;transition-delay:2s}
+.fige *,.fige *::after{transition:none!important}
+.vol{position:fixed;z-index:9;pointer-events:none;margin:0;transition:transform 1.05s cubic-bezier(.5,0,.2,1);background:var(--sl);border-radius:7px;padding:.14em .3em;font-family:"STIX Two Text",Georgia,serif;white-space:nowrap;color:var(--ink)}
+/* curseur : on s'approche de ℓ */
+.cur{display:flex;align-items:center;gap:16px;margin:12px 0 4px;font-size:1.25em}.cur label{min-width:5.4em;font-weight:600;color:var(--navy)}.cur input{height:40px}
+.wide .two{margin:8px 0 8px}.two p{margin:0 0 6px}.mini{height:clamp(230px,42svh,430px)}.lu{margin-top:-20px}
+.lu{font-family:"STIX Two Text",Georgia,serif;font-size:1.3em;min-height:1.9em;line-height:1.9;text-align:center;border-radius:10px}
+.lu sub{font-size:.7em;line-height:0}.lu.ok{color:var(--navy);font-weight:600}.lu.ko{color:var(--ko);font-weight:600}
+:root{--ko:light-dark(#c62828,#ff8a80)}
+@keyframes bug{0%,100%{transform:none}15%{transform:translate(-7px,2px)}30%{transform:translate(6px,-3px)}45%{transform:translate(-5px,-2px)}60%{transform:translate(4px,3px)}80%{transform:translate(-2px,0)}}
+.bug .mini{animation:bug .5s 2}
+.mor{opacity:0;transition:opacity .5s;text-align:center;font-size:1.1em}.mor.vu{opacity:1;transition-delay:.6s}
+@media(max-width:860px){.duo{grid-template-columns:minmax(0,1fr);gap:14px}.carte{padding:12px 14px}.rail{--c:2.2em}.dec{gap:6px 8px;font-size:1.05em}.L{font-size:1.4em}.sub2{font-size:1.25em}.lu{font-size:1.1em}.cur{gap:10px;font-size:1.1em}}
+@media(prefers-reduced-motion:reduce){.pg *,.pg *::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -109,74 +139,52 @@ h3.o{color:var(--or)}
   <div class="fig" id="fig"><svg id="g" role="img"></svg></div>
   <aside class="panel">
 
-    <section class="pg" data-t="La situation" data-f="debut">
-      <h2>On sait que la suite converge. Vers quoi ?</h2>
-      <p>Soit <span class="mt">(<i>u</i><sub><i>n</i></sub>)</span> la suite définie par <span class="mt"><i>u</i><sub>0</sub> = 0</span> et, pour tout entier naturel <i>n</i> :</p>
-      <span class="eq"><span class="mt"><i>u</i><sub><i>n</i>+1</sub> = <span class="rac">√<span>3<i>u</i><sub><i>n</i></sub> + 4</span></span></span></span>
-      <p>On a déjà démontré par récurrence que, pour tout entier naturel <i>n</i>, <span class="mt">0 ⩽ <i>u</i><sub><i>n</i></sub> ⩽ <i>u</i><sub><i>n</i>+1</sub> ⩽ 4</span>.</p>
-      <p>La suite <span class="mt">(<i>u</i><sub><i>n</i></sub>)</span> est croissante et majorée par 4, donc elle converge vers un réel ℓ. De plus, <span class="mt">ℓ ∈ [0 ; 4]</span>.</p>
-      <div class="box"><b>Deux méthodes pour trouver une équation vérifiée par ℓ</b>
-        <ol><li>la méthode de l’<b>unicité de la limite</b> ;</li><li>la méthode du <b>point fixe</b>.</li></ol></div>
+    <section class="pg" data-t="1re méthode : unicité de la limite" data-w data-n="3" id="uni">
+      <h2>1<sup>re</sup> méthode : unicité de la limite</h2>
+      <p class="rap"><span class="mt"><i>u</i><sub>1</sub> = 10</span> et, pour tout entier naturel <i>n</i> non nul, <span class="mt"><i>u</i><sub><i>n</i>+1</sub> = 0,4<i>u</i><sub><i>n</i></sub> + 3 + <span class="fr"><span>1</span><span><i>n</i></span></span></span>. On admet que <span class="mt">(<i>u</i><sub><i>n</i></sub>)</span> converge vers un réel ℓ.</p>
+      <div class="duo">
+        <div class="carte a1"><h3>D’une part</h3>
+          <div class="dec" aria-hidden="true"><b class="mt"><i>u</i><sub><i>n</i></sub></b><div class="rail"><div><span><i>u</i><sub>1</sub></span><span><i>u</i><sub>2</sub></span><span><i>u</i><sub>3</sub></span><span><i>u</i><sub>4</sub></span><span><i>u</i><sub>5</sub></span><span><i>u</i><sub>6</sub></span></div></div><span class="mt">… → ℓ</span>
+            <b class="mt b1"><i>u</i><sub><i>n</i>+1</sub></b><div class="rail b1"><div class="gl"><span><i>u</i><sub>1</sub></span><span><i>u</i><sub>2</sub></span><span><i>u</i><sub>3</sub></span><span><i>u</i><sub>4</sub></span><span><i>u</i><sub>5</sub></span><span><i>u</i><sub>6</sub></span></div></div><span class="mt b1">… → ℓ</span></div>
+          <div class="L c1"><span class="sur"><span class="mt"><span class="lim">lim<small><i>n</i>→+∞</small></span> <i>u</i><sub><i>n</i>+1</sub> = <span id="s1">ℓ</span></span></span></div>
+          <p class="c1">car <span class="mt">(<i>u</i><sub><i>n</i>+1</sub>)</span> est la suite <span class="mt">(<i>u</i><sub><i>n</i></sub>)</span> décalée d’un rang.</p></div>
+        <div class="carte a2"><h3>D’autre part</h3>
+          <div class="sub2"><span class="mt"><span><i>u</i><sub><i>n</i>+1</sub> = 0,4</span><span class="un" data-l="ℓ"><i>u</i><sub><i>n</i></sub></span><span>+ 3 +</span><span class="un" data-l="0"><span class="fr"><span>1</span><span><i>n</i></span></span></span></span></div>
+          <div class="L c2"><span class="sur"><span class="mt"><span class="lim">lim<small><i>n</i>→+∞</small></span> <i>u</i><sub><i>n</i>+1</sub> = <span id="s2">0,4ℓ + 3</span></span></span></div>
+          <p class="c2">par opérations sur les limites.</p></div>
+      </div>
+      <div class="concl a3"><p>Par <b>unicité de la limite</b> :</p><div class="L"><span class="mt"><span class="sur arr" id="d1">ℓ</span> = <span class="sur arr" id="d2">0,4ℓ + 3</span></span></div>
+        <p class="fin">On résout l’équation : <span class="mt">0,6ℓ = 3</span>, donc <span class="mt">ℓ = 5</span>.</p></div>
     </section>
 
-    <section class="pg" data-t="1re méthode : unicité de la limite" data-f="debut" hidden>
-      <h2>1<sup>re</sup> méthode : unicité de la limite</h2>
-      <p class="hint">Idée : calculer la limite de <span class="mt"><i>u</i><sub><i>n</i>+1</sub></span> de deux façons, puis conclure avec l’unicité de la limite.</p>
-      <ol class="copie">
-        <li data-k="Point 1" class="kn"><span>On sait que <span class="mt"><span class="lim">lim<small><i>n</i>→+∞</small></span> <i>u</i><sub><i>n</i></sub> = ℓ</span>, avec <span class="mt">ℓ ∈ [0 ; 4]</span>. Or <span class="mt">(<i>u</i><sub><i>n</i>+1</sub>)</span> est la suite <span class="mt">(<i>u</i><sub><i>n</i></sub>)</span> décalée d’un rang, donc <span class="mt"><span class="lim">lim<small><i>n</i>→+∞</small></span> <i>u</i><sub><i>n</i>+1</sub> = ℓ</span>.</span></li>
-        <li data-k="Point 2" class="kn"><span>D’autre part, pour tout entier naturel <i>n</i>, <span class="mt"><i>u</i><sub><i>n</i>+1</sub> = <span class="rac">√<span>3<i>u</i><sub><i>n</i></sub> + 4</span></span></span>. Par opérations sur les limites, <span class="mt"><span class="lim">lim<small><i>n</i>→+∞</small></span> <i>u</i><sub><i>n</i>+1</sub> = <span class="rac">√<span>3ℓ + 4</span></span></span>.</span></li>
-        <li data-k="Conclusion" class="ko"><span>Par unicité de la limite, <span class="mt">ℓ = <span class="rac">√<span>3ℓ + 4</span></span></span> : ℓ est solution de l’équation <span class="mt"><i>x</i> = <span class="rac">√<span>3<i>x</i> + 4</span></span></span>.</span></li>
+    <section class="pg" data-t="2e méthode : point fixe" data-f="m2" data-n="4" id="fixe" hidden>
+      <h2>2<sup>e</sup> méthode : point fixe</h2>
+      <p class="rap">Soit <span class="mt"><i>f</i>(<i>x</i>) = <span class="fr"><span>1</span><span>3</span></span><i>x</i> + 2</span> pour tout réel <i>x</i>.<br><span class="mt"><i>u</i><sub>0</sub> = 0</span> et, pour tout entier naturel <i>n</i>, <span class="mt"><i>u</i><sub><i>n</i>+1</sub> = <i>f</i>(<i>u</i><sub><i>n</i></sub>)</span>.</p>
+      <ol class="pts3">
+        <li class="a1"><b class="sur su"><span class="mt">(<i>u</i><sub><i>n</i></sub>)</span> converge</b> vers un réel ℓ.</li>
+        <li class="a2">Pour tout entier naturel <i>n</i>, <span class="mt"><i>u</i><sub><i>n</i>+1</sub> = <i>f</i>(<i>u</i><sub><i>n</i></sub>)</span>.</li>
+        <li class="a3"><i>f</i> est continue sur ℝ car c’est une fonction affine, donc <b class="sur sf"><i>f</i> est continue</b> en ℓ.
+          <button class="lien" id="par">Pourquoi est-ce important ?</button></li>
       </ol>
-    </section>
-
-    <section class="pg" data-t="À vous : la rédaction de la 1re méthode" data-w hidden>
-      <h2>À vous : remettez la 1<sup>re</sup> méthode dans l’ordre</h2>
-      <div class="ordre" data-o="0"></div>
-    </section>
-
-    <section class="pg" data-t="2e méthode : point fixe" data-f="m2" hidden>
-      <h2>2<sup>e</sup> méthode : point fixe</h2>
-      <p class="hint">Idée : justifier trois points, puis conclure. On pose <span class="mt"><i>f</i>(<i>x</i>) = <span class="rac">√<span>3<i>x</i> + 4</span></span></span>.</p>
-      <ol class="copie">
-        <li data-k="Point 1" class="kn"><span>Pour tout entier naturel <i>n</i>, <span class="mt"><i>u</i><sub><i>n</i>+1</sub> = <i>f</i>(<i>u</i><sub><i>n</i></sub>)</span>.</span></li>
-        <li data-k="Point 2" class="kn"><span>La suite <span class="mt">(<i>u</i><sub><i>n</i></sub>)</span> converge vers un réel <span class="mt">ℓ ∈ [0 ; 4]</span>.</span></li>
-        <li data-k="Point 3" class="kn"><span>La fonction <i>f</i> est continue sur <span class="mt">[0 ; 4]</span> car dérivable, donc <i>f</i> est continue en ℓ. <button class="lien" id="par">Pourquoi est-ce important ?</button></span></li>
-        <li data-k="Conclusion" class="ko"><span>Donc ℓ est solution de l’équation <span class="mt"><i>f</i>(<i>x</i>) = <i>x</i></span>, c’est-à-dire <span class="mt"><span class="rac">√<span>3<i>x</i> + 4</span></span> = <i>x</i></span>.</span></li>
-      </ol>
+      <div class="concl a4"><p>On a donc ℓ solution de l’équation :</p><div class="L"><span class="mt"><i>f</i>(<i>x</i>) = <i>x</i></span></div>
+        <p class="fin">On résout : <span class="mt"><span class="fr"><span>1</span><span>3</span></span><i>x</i> + 2 = <i>x</i></span>, donc <span class="mt"><i>x</i> = 3</span>.<br>La suite <span class="mt">(<i>u</i><sub><i>n</i></sub>)</span> converge vers 3.</p></div>
     </section>
 
     <section class="pg" data-t="Pourquoi f doit être continue en ℓ" data-w data-sub data-f="cont" hidden>
-      <h2>Pourquoi <i>f</i> doit-elle être continue en ℓ ?</h2>
-      <p>Voici deux fonctions et <b>la même suite</b> : <span class="mt"><i>u</i><sub>0</sub> = 6</span> et <span class="mt"><i>u</i><sub><i>n</i>+1</sub> = <i>f</i>(<i>u</i><sub><i>n</i></sub>)</span>. Ses termes sont tous strictement supérieurs à 2 et elle converge vers <span class="mt">ℓ = 2</span>.</p>
+      <h2>Pourquoi <i>f</i> doit-elle être continue en ℓ ?</h2>
+      <p>La même suite dans les deux cas : <span class="mt"><i>u</i><sub>0</sub> = 6</span>, <span class="mt"><i>u</i><sub><i>n</i>+1</sub> = <i>f</i>(<i>u</i><sub><i>n</i></sub>)</span>, et elle converge vers <span class="mt">ℓ = 2</span>.</p>
+      <div class="cur"><label for="cn" class="mt" id="cl"></label><input type="range" id="cn" min="0" max="9" step="1" value="0"><b class="mt">ℓ</b></div>
       <div class="two">
         <div><h3 class="n"><i>f</i> est continue en 2</h3>
-          <div class="mini"><svg id="ga" role="img" aria-label="Escalier vers le point (2 ; 2), qui est sur la courbe de f"></svg></div>
-          <p><span class="mt"><i>f</i>(<i>x</i>) = <span class="fr"><span>1</span><span>2</span></span><i>x</i> + 1</span> pour tout réel <i>x</i>.</p>
-          <p>Quand <span class="mt"><i>u</i><sub><i>n</i></sub></span> se rapproche de 2, <span class="mt"><i>f</i>(<i>u</i><sub><i>n</i></sub>)</span> se rapproche de <span class="mt"><i>f</i>(2)</span>.</p>
-          <p><b class="n"><span class="mt"><i>f</i>(2) = 2</span> : ℓ est solution de <span class="mt"><i>f</i>(<i>x</i>) = <i>x</i></span>.</b></p></div>
-        <div><h3 class="o"><i>f</i> n’est pas continue en 2</h3>
-          <div class="mini"><svg id="gb" role="img" aria-label="Escalier vers le point (2 ; 2), qui n’est pas sur la courbe de f car f(2) = 3"></svg></div>
-          <p><span class="mt"><i>f</i>(<i>x</i>) = <span class="fr"><span>1</span><span>2</span></span><i>x</i> + 1</span> si <span class="mt"><i>x</i> &gt; 2</span>, &nbsp;<span class="mt"><i>f</i>(<i>x</i>) = <span class="fr"><span>1</span><span>2</span></span><i>x</i> + 2</span> si <span class="mt"><i>x</i> ⩽ 2</span>.</p>
-          <p>Quand <span class="mt"><i>u</i><sub><i>n</i></sub></span> se rapproche de 2, <span class="mt"><i>f</i>(<i>u</i><sub><i>n</i></sub>)</span> se rapproche de 2, mais pas de <span class="mt"><i>f</i>(2)</span>.</p>
-          <p><b class="o"><span class="mt"><i>f</i>(2) = 3</span> : ℓ n’est pas solution de <span class="mt"><i>f</i>(<i>x</i>) = <i>x</i></span>.</b></p></div>
+          <p class="mt"><i>f</i>(<i>x</i>) = <span class="fr"><span>1</span><span>2</span></span><i>x</i> + 1</p>
+          <div class="mini"><svg id="ga" role="img" aria-label="Les points de la courbe se rapprochent du point (2 ; 2), qui est sur la courbe"></svg></div>
+          <div class="lu" id="la" aria-live="polite"></div></div>
+        <div id="cb"><h3 class="o"><i>f</i> n’est pas continue en 2</h3>
+          <p class="mt"><i>f</i>(<i>x</i>) = <span class="fr"><span>1</span><span>2</span></span><i>x</i> + 1 si <i>x</i> &gt; 2 &nbsp;et&nbsp; <i>f</i>(<i>x</i>) = <span class="fr"><span>1</span><span>2</span></span><i>x</i> + 2 si <i>x</i> ⩽ 2</p>
+          <div class="mini"><svg id="gb" role="img" aria-label="Les points de la courbe se rapprochent du point (2 ; 2), mais f(2) = 3"></svg></div>
+          <div class="lu" id="lb" aria-live="polite"></div></div>
       </div>
-      <p>Sans la continuité, on ne peut pas écrire <span class="mt"><span class="lim">lim<small><i>n</i>→+∞</small></span> <i>f</i>(<i>u</i><sub><i>n</i></sub>) = <i>f</i>(ℓ)</span> : on ne peut pas utiliser la méthode du point fixe.</p>
-    </section>
-
-    <section class="pg" data-t="À vous : la rédaction de la 2e méthode" data-w hidden>
-      <h2>À vous : remettez la 2<sup>e</sup> méthode dans l’ordre</h2>
-      <div class="ordre" data-o="1"></div>
-    </section>
-
-    <section class="pg" data-t="Attention : f n’existe pas toujours" data-f="rang" hidden>
-      <h2>Attention : la fonction <i>f</i> n’existe pas toujours</h2>
-      <p>Soit <span class="mt"><i>u</i><sub>0</sub> = 2</span> et, pour tout entier naturel <i>n</i>, <span class="mt"><i>u</i><sub><i>n</i>+1</sub> = <span class="fr"><span>1</span><span>2</span></span><i>u</i><sub><i>n</i></sub> + <span class="fr"><span>1</span><span><i>n</i> + 1</span></span></span>.</p>
-      <p><span class="mt"><i>u</i><sub><i>n</i>+1</sub></span> dépend de <span class="mt"><i>u</i><sub><i>n</i></sub></span> <b>et du rang <i>n</i></b> : sur la figure, chaque rang a sa propre droite.</p>
-      <div class="box warn"><b>Pas de point fixe.</b> On a <span class="mt"><i>u</i><sub>0</sub> = 2</span> et <span class="mt"><i>u</i><sub>1</sub> = 2</span>, mais <span class="mt"><i>u</i><sub>1</sub> = 2</span> et <span class="mt"><i>u</i><sub>2</sub> = 1,5</span>. Il faudrait <span class="mt"><i>f</i>(2) = 2</span> et <span class="mt"><i>f</i>(2) = 1,5</span> : impossible.</div>
-      <p><b>L’unicité de la limite fonctionne encore.</b> On admet que <span class="mt">(<i>u</i><sub><i>n</i></sub>)</span> converge vers ℓ.</p>
-      <p>D’une part, par décalage, <span class="mt"><span class="lim">lim<small><i>n</i>→+∞</small></span> <i>u</i><sub><i>n</i>+1</sub> = ℓ</span>.</p>
-      <p>D’autre part, <span class="mt"><span class="lim">lim<small><i>n</i>→+∞</small></span> <span class="fr"><span>1</span><span><i>n</i> + 1</span></span> = 0</span>, donc par opérations sur les limites, <span class="mt"><span class="lim">lim<small><i>n</i>→+∞</small></span> <i>u</i><sub><i>n</i>+1</sub> = <span class="fr"><span>1</span><span>2</span></span>ℓ</span>.</p>
-      <p>Par unicité de la limite, <span class="mt">ℓ = <span class="fr"><span>1</span><span>2</span></span>ℓ</span>, donc <span class="mt">ℓ = 0</span>.</p>
+      <p class="mor" id="mor">Sans la continuité, on ne peut pas écrire <span class="mt"><span class="lim">lim<small><i>n</i>→+∞</small></span> <i>f</i>(<i>u</i><sub><i>n</i></sub>) = <i>f</i>(ℓ)</span>.</p>
     </section>
 
     <section class="pg" data-t="Quelle méthode choisir ?" data-w hidden>
@@ -199,12 +207,12 @@ h3.o{color:var(--or)}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let svg;const pages=$$('.pg');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const st={s:0,v:0,c:0,raf:0};
+const st={s:0,v:0,e:1,raf:0,t:0};
 const nb=(v,d=2)=>{const r=Math.round(v*10**d)/10**d;return(r<0?'−':'')+String(Math.abs(r)).replace('.',',')};
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),ease=t=>t*t*(3-2*t);
-const f1=x=>Math.sqrt(3*x+4);
+const f1=x=>x/3+2;
 const terms=(f,u,n)=>{const r=[u];for(let i=0;i<n;i++)r.push(u=f(u,i));return r};
-const U1=terms(f1,0,16),U5=terms((x,n)=>x/2+1/(n+1),2,8),U6=terms(x=>x/2+1,6,9);
+const U1=terms(f1,0,16),U6=terms(x=>x/2+1,6,10);
 
 let W,H,X,Y,out;
 const S=(k)=>`var(--${k})`;
@@ -245,97 +253,90 @@ function web(U,v,l){
 }
 const yx=(a,b)=>{line(a,a,b,b,'mut',2,DASH)};
 
-const curveBase=()=>{plane(-.6,5,-.4,5);yx(-.4,5);poly(curve(f1,0,5),'navy',3.4);
-  txt(X(.8)+6,Y(f1(.8))+26,'y = f(x)','navy',{a:'start'});txt(X(1.35)+12,Y(1.35)+16,'y = x','mut',{a:'start'})};
-const contFig=(v,c)=>{plane(-1,6.6,-.5,4.6);yx(-.5,4.6);
+const curveBase=()=>{plane(-.45,4,-.35,3.7);yx(-.35,3.7);poly([[-.45,f1(-.45)],[4,f1(4)]],'navy',3.4);
+  txt(X(.55),Y(f1(.55))-16,'y = f(x)','navy',{a:'middle'});txt(X(1.1)+12,Y(1.1)+16,'y = x','mut',{a:'start'})};
+/* point de la courbe d'abscisse x ; n : dernier terme affiché ; fin : on est arrivé en ℓ */
+const contFig=(x,n,fin,c)=>{plane(-1,6.6,-.5,4.6);yx(-.5,4.6);
    if(c)line(-1,.5,6.6,4.3,'navy',3.4);else{line(-1,1.5,2,3,'navy',3.4);line(2,2,6.6,4.3,'navy',3.4)}
-   line(2,0,2,c?2:3,'ink',1.3,DASH);line(0,c?2:3,2,c?2:3,'ink',1.3,DASH);web(U6,v,2);
-   if(c)dot(2,2,'navy',6);else{dot(2,2,'navy',6,1);dot(2,3,'navy',6)}
-   txt(X(2),Y(0)+26,'ℓ','ink',{i:0,z:21});txt(X(0)-8,Y(c?2:3)+6,'f(ℓ)','ink',{a:'end',z:16});
-   txt(X(4.15),Y(3.07)+30,'y = f(x)','navy',{a:'start',z:18});txt(X(4.3)-14,Y(4.3)-2,'y = x','mut',{a:'end'})};
+   const y=fin&&!c?3:x/2+1,k=fin?(c?'navy':'ko'):'or';
+   for(let i=0;i<=n;i++){dot(U6[i],0,'or',3.6);dot(0,U6[i+1],'mag',3.6)}
+   if(!c){dot(2,2,'navy',6,1);dot(2,3,'navy',6)}
+   line(x,0,x,y,k,2.2,fin?'':DASH);line(x,y,0,y,fin?k:'mag',2.2,fin?'':DASH);
+   dot(x,0,k,6);dot(0,y,fin?k:'mag',6);dot(x,y,k,7);
+   txt(X(x),Y(0)+27,fin?'ℓ':sub('u',n),k,{i:fin?0:1,z:21});
+   txt(X(0)-11,Y(y)+6,fin?'f(ℓ)':'f('+sub('u',n,')'),fin?k:'mag',{a:'end',z:W<420?14:18});
+   if(!fin&&x>2.7)txt(X(2),Y(0)+27,'ℓ','ink',{i:0,z:21});
+   txt(X(5.1),Y(3.55)+32,'y = f(x)','navy',{a:'start',z:18});txt(X(4.3)-14,Y(4.3)-2,'y = x','mut',{a:'end'})};
 /* F[nom] : max, durée, dessin(v, ligne) */
 const F={
- debut:{m:6,f:v=>{plane(-.6,5,-.4,5);yx(-.4,5);poly(curve(f1,0,5),'navy',3.4);web(U1,v,null);ticksY([2,4]);
-   txt(X(2.3),Y(f1(2.3))-16,'y = f(x)','navy',{a:'end'});txt(X(1.35)+12,Y(1.35)+16,'y = x','mut',{a:'start'});line(0,4,5,4,'mut',1.2,'stroke-dasharray="2 5"')}},
  m2:{m:1,f:(v,L)=>{curveBase();
-   if(L<=1)return web(U1,6*v,null);
-   web(U1,0,4);poly([[0,0],...U1.slice(0,12).flatMap((u,k)=>[[u,U1[k+1]],[U1[k+1],U1[k+1]]])],'or',1.4,'opacity=".6"');
-   const q=L<=3?2:6,n=Math.floor(q+1e-6),x=U1[n]+(U1[n+1]-U1[n])*ease(q-n),y=f1(x),near=X(4)-X(x)<34;
-   line(4,0,4,4,'ink',1.4,DASH);
-   if(L<=3){line(x,0,x,y,'navy',2);line(x,0,4,0,'navy',7,'opacity=".45"');dot(x,0,'navy',5);dot(x,y,'or',5.5);
-     txt(X(x)-(near?20:0),Y(0)+26,sub('u','n'),'navy',{a:near?'end':'middle'})}
-   if(L>=3){line(0,4,4,4,'ink',1.4,DASH);txt(X(0)+10,Y(4)-10,L>=4?'f(ℓ) = ℓ':'f(ℓ)','ink',{a:'start'})}
-   if(L===3){line(x,y,0,y,'mag',2);line(0,y,0,4,'mag',7,'opacity=".45"');dot(0,y,'mag',5);txt(X(0)+10,Y(y)+26,'f('+sub('u','n',')'),'mag',{a:'start'})}
-   dot(4,4,L>=4?'or':'ink',L===4?6+5*Math.sin(Math.PI*clamp(v*3,0,1)):6);
-   txt(X(4)+2,Y(0)+27,L>=6?'ℓ = 4':'ℓ',L>=6?'or':'ink',{i:0,z:22})}},
- cont:{m:7,two:1},
- rang:{m:5,f:v=>{plane(-.25,2.6,-.2,2.6);yx(-.2,2.6);
-   const n=Math.min(Math.floor(v),5),t=v-n,done=v>=5;
-   const k=done?4:n,tt=done?1:t;
-   const mv=k?ease(clamp(tt/.35,0,1)):1,c=k?1/k+(1/(k+1)-1/k)*mv:1;
-   for(let j=0;j<k;j++)line(0,1/(j+1),2.6,1.3+1/(j+1)>2.6?2.6:1.3+1/(j+1),'navy',1.4,'opacity=".22"');
-   line(0,c,2.6,1.3+c,'navy',3.4);
-   txt(X(0)-8,Y(c)+6,nb(c),'navy',{a:'end',z:15,i:0});
-   const g=clamp((tt-.35)/.65,0,1);
-   /* étapes passées */
-   const p=[[U5[0],0]];for(let j=0;j<k;j++)p.push([U5[j],U5[j+1]],[U5[j+1],U5[j+1]]);
-   const a=U5[k],b=U5[k+1],base=k?a:0,s=ease(clamp(g/.55,0,1)),h=ease(clamp((g-.55)/.45,0,1));
-   if(g>0){p.push([a,base+(b-base)*s]);if(h>0)p.push([a+(b-a)*h,b])}
-   poly(p,'or',2.2);
-   if(v>=.99||done)dot(2,2,'mag',6.5);
-   if(v>=1.75){dot(2,1.5,'mag',6.5);const z=W<520?15:18;
-     txt(X(2)+12,Y(2)+6,'(2 ; 2)','mag',{a:'start',i:0,z});txt(X(2)+12,Y(1.5)-10,'(2 ; 1,5)','mag',{a:'start',i:0,z});}
-   const top=k+(tt>=1?1:0);for(let j=0;j<=top;j++)dot(U5[j],0,'or',4);
-   txt(X(2),Y(0)+25,top>=1?sub('u',0)+'<tspan dy="-4"> = u</tspan><tspan font-size=".7em" dy="4">1</tspan>':sub('u',0),'or',{z:18});
-   for(let j=2;j<=Math.min(top,4);j++)if(Math.abs(X(U5[j])-X(U5[j-1]))>24)txt(X(U5[j]),Y(0)+25,sub('u',j),'or',{z:18});
-   const lab=`n = ${k} : y = ½x + ${k?'1/'+(k+1):'1'}`;
-   txt(X(.12),Y(2.4),lab,'navy',{a:'start',i:0,z:W<520?17:21});
-   txt(X(2.32)-12,Y(2.32)-4,'y = x','mut',{a:'end'});}}
+   if(L<=1){web(U1,6*v,v>.7?3:null);if(v>.7){line(3,0,3,3,'ink',1.4,DASH);txt(X(3)+2,Y(0)+27,'ℓ','ink',{i:0,z:22})}return}
+   web(U1,0,4);poly([[0,0],...U1.slice(0,12).flatMap((u,k)=>[[u,U1[k+1]],[U1[k+1],U1[k+1]]])],'or',1.4,'opacity=".45"');
+   const q=L===2?1:L===3?1+v:6,n=Math.floor(q+1e-6),x=U1[n]+(U1[n+1]-U1[n])*ease(q-n),y=f1(x),g=L===2?v:1,near=X(3)-X(x)<34;
+   line(3,0,3,3,'ink',1.4,DASH);
+   if(L<=3){dot(x,0,'navy',5);txt(X(x)-(near?20:0),Y(0)+26,sub('u','n'),'navy',{a:near?'end':'middle'});
+     line(x,0,x,y*clamp(g*2,0,1),'navy',2);if(g>=.5){const h=clamp(g*2-1,0,1);line(x,y,x*(1-h),y,'mag',2);dot(x,y,'or',5.5);
+       if(h===1){dot(0,y,'mag',5);txt(X(0)+10,Y(y)+26,'f('+sub('u','n',')'),'mag',{a:'start'})}}}
+   if(L===3){line(x,0,3,0,'navy',7,'opacity=".45"');line(0,y,0,3,'mag',7,'opacity=".45"')}
+   if(L>=3){line(0,3,3,3,'ink',1.4,DASH);txt(X(0)+10,Y(3)-10,L>=4?'f(ℓ) = ℓ':'f(ℓ)','ink',{a:'start'})}
+   dot(3,3,L>=4?'or':'ink',L>=4?6+6*Math.sin(Math.PI*clamp(v*2,0,1)):6);
+   txt(X(3)+2,Y(0)+27,L>=4&&v>=.5?'ℓ = 3':'ℓ',L>=4&&v>=.5?'or':'ink',{i:0,z:22})}},
+ cont:{two:1}
 };
 const pg=()=>pages[st.s];
 function paint(el,f){svg=el;f();el.innerHTML=out.join('')}
+const cur={x:6};
 function render(){
   const k=pg().dataset.f;if(!k)return;const c=F[k];
-  if(c.two){paint($('#ga'),()=>contFig(st.v,1));paint($('#gb'),()=>contFig(st.v,0))}
-  else{paint($('#g'),()=>c.f(st.v,3));$('#g').setAttribute('aria-label',pg().dataset.t)}
+  if(c.two){const n=+$('#cn').value,fin=n===9;paint($('#ga'),()=>contFig(cur.x,Math.min(n,8),fin&&cur.x===2,1));paint($('#gb'),()=>contFig(cur.x,Math.min(n,8),fin&&cur.x===2,0))}
+  else{paint($('#g'),()=>c.f(st.v,st.e));$('#g').setAttribute('aria-label',pg().dataset.t)}
 }
-function play(){const c=F[pg().dataset.f];if(c){st.v=c.m;render()}}
+const film=(ms,f)=>{cancelAnimationFrame(st.raf);if(reduce||!ms){f(1);return}let t0;const g=t=>{t0??=t;const p=clamp((t-t0)/ms,0,1);f(p);if(p<1)st.raf=requestAnimationFrame(g)};f(0);st.raf=requestAnimationFrame(g)};
+/* étape e de la page ; anime = faux : état final, sans mouvement */
+const vols=[];
+function etape(e,anime){
+  const p=pg(),n=+p.dataset.n||1;st.e=e;clearTimeout(st.t);vols.splice(0).forEach(v=>v.remove());
+  $('#prev').disabled=st.s===main[0]&&e===1;p.classList.toggle('fige',!anime);for(let k=1;k<=n;k++)p.classList.toggle('e'+k,k<=e);void p.offsetWidth;
+  const c=F[p.dataset.f];if(p.dataset.f==='m2')film(anime?[0,3600,1800,2600,1800][e]:0,v=>{st.v=v;render()});else if(c){cancelAnimationFrame(st.raf);st.v=c.m;render()}
+  const q=p.querySelector('.a'+e);if(anime&&q&&innerWidth<=860&&q.getBoundingClientRect().bottom>innerHeight-90)q.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});
+  if(p.id==='uni'&&e===3&&anime&&!reduce)st.t=setTimeout(()=>{vole('#s1','#d1');vole('#s2','#d2')},950);
+}
+/* une copie de la limite surlignée descend dans la conclusion */
+function vole(a,b){const A=$(a),B=$(b),r=A.getBoundingClientRect(),q=B.getBoundingClientRect(),v=document.createElement('span');
+  v.className='vol';v.innerHTML=A.innerHTML;v.style.fontSize=getComputedStyle(A).fontSize;document.body.append(v);vols.push(v);
+  const w=v.getBoundingClientRect(),m=(o)=>[o.left+o.width/2-w.width/2,o.top+o.height/2-w.height/2],[x,y]=m(r),[X2,Y2]=m(q);
+  v.style.left=x+'px';v.style.top=y+'px';void v.offsetWidth;v.style.transform=`translate(${X2-x}px,${Y2-y}px)`;setTimeout(()=>v.remove(),1250)}
+/* curseur de la page « Pourquoi f doit être continue en ℓ » */
+function lire(){
+  const n=+$('#cn').value,fin=n===9,U=fin?2:U6[n],b=$('#cb'),d=cur.x;b.classList.remove('bug');$('#mor').classList.remove('vu');
+  $('#cl').innerHTML=fin?'<i>n</i> → +∞':`<i>n</i> = ${n}`;$('#cn').setAttribute('aria-valuetext',fin?'n tend vers plus l’infini':'n = '+n);
+  const t=`<i>u</i><sub>${n}</sub> ${n>5?'≈':'='} ${nb(U,3)} &nbsp; et &nbsp; <i>f</i>(<i>u</i><sub>${n}</sub>) ${n>4?'≈':'='} ${nb(U/2+1,3)}`;
+  if(!fin)for(const q of ['#la','#lb']){$(q).className='lu';$(q).innerHTML=t}
+  film(d===U?0:320,p=>{cur.x=p===1?U:d+(U-d)*ease(p);render();
+    if(p===1&&fin){$('#la').className='lu ok';$('#la').innerHTML='<i>f</i>(ℓ) = <i>f</i>(2) = 2 = ℓ';$('#lb').className='lu ko';$('#lb').innerHTML='<i>f</i>(ℓ) = <i>f</i>(2) = 3 ≠ ℓ';b.classList.add('bug');$('#mor').classList.add('vu')}});
+}
+$('#cn').oninput=lire;
 const main=pages.filter(p=>!('sub' in p.dataset)).map(p=>pages.indexOf(p));
 /* une page annexe (data-sub) ne s'ouvre que par le lien de la page qui la précède */
-function go(s){
-  st.s=s;const sub='sub' in pg().dataset,k=main.indexOf(sub?s-1:s);
+function go(s,fini){
+  pg().classList.remove('e1','e2','e3','e4');st.s=s;const sub='sub' in pg().dataset,k=main.indexOf(sub?s-1:s);
   pages.forEach((p,i)=>p.hidden=i!==s);const w='w' in pg().dataset;
   $('#stage').classList.toggle('wide',w);$('#fig').hidden=w;
   $$('#steps button').forEach((b,i)=>i===k?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
   $('#prev').disabled=!s;$('#prev').hidden=sub;$('#next').disabled=k===main.length-1;
-  $('#next').textContent=sub?'← Retour à la 2e méthode':'Suivant →';scrollTo(0,0);play();
+  $('#next').textContent=sub?'← Retour':'Suivant →';scrollTo(0,0);
+  if(pg().dataset.f==='cont'){$('#cn').value=0;cur.x=6;lire()}else etape(fini?+pg().dataset.n||1:1,!fini&&!!pg().dataset.n);
 }
-const pas=d=>{if('sub' in pg().dataset)return go(st.s-1);const k=main.indexOf(st.s)+d;if(main[k]!=null)go(main[k])};
+const pas=d=>{if('sub' in pg().dataset)return go(st.s-1,1);const n=+pg().dataset.n||1,e=st.e+d;if(e>=1&&e<=n)return etape(e,d>0);
+  const k=main.indexOf(st.s)+d;if(main[k]!=null)go(main[k],d<0)};
 main.forEach((q,i)=>{const p=pages[q],b=document.createElement('button');b.textContent=i+1;b.title=p.dataset.t;b.setAttribute('aria-label',`Étape ${i+1} : ${p.dataset.t}`);b.onclick=()=>go(q);$('#steps').append(b)});
 $('#prev').onclick=()=>pas(-1);$('#next').onclick=()=>pas(1);
 $('#par').onclick=()=>go(st.s+1);
 if(document.documentElement.requestFullscreen)$('#fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();else $('#fs').hidden=true;
-addEventListener('keydown',e=>{if(e.key==='ArrowRight')pas(1);if(e.key==='ArrowLeft')pas(-1)});
+addEventListener('keydown',e=>{if(e.target.type==='range')return;if(e.key==='ArrowRight')pas(1);if(e.key==='ArrowLeft')pas(-1)});
 const ro=new ResizeObserver(render);['#g','#ga','#gb'].forEach(q=>ro.observe($(q)));
 
 
-/* DATA */
-const O=[
- {t:[`On sait que <span class="mt"><span class="lim">lim<small><i>n</i>→+∞</small></span> <i>u</i><sub><i>n</i></sub> = ℓ</span>, avec <span class="mt">ℓ ∈ [0 ; 4]</span>. Or <span class="mt">(<i>u</i><sub><i>n</i>+1</sub>)</span> est la suite <span class="mt">(<i>u</i><sub><i>n</i></sub>)</span> décalée d’un rang, donc <span class="mt"><span class="lim">lim<small><i>n</i>→+∞</small></span> <i>u</i><sub><i>n</i>+1</sub> = ℓ</span>.`,
-  `D’autre part, pour tout entier naturel <i>n</i>, <span class="mt"><i>u</i><sub><i>n</i>+1</sub> = <span class="rac">√<span>3<i>u</i><sub><i>n</i></sub> + 4</span></span></span>. Par opérations sur les limites, <span class="mt"><span class="lim">lim<small><i>n</i>→+∞</small></span> <i>u</i><sub><i>n</i>+1</sub> = <span class="rac">√<span>3ℓ + 4</span></span></span>.`,
-  `Par unicité de la limite, <span class="mt">ℓ = <span class="rac">√<span>3ℓ + 4</span></span></span> : ℓ est solution de l’équation <span class="mt"><i>x</i> = <span class="rac">√<span>3<i>x</i> + 4</span></span></span>.`,
-  `<span class="mt">(<i>u</i><sub><i>n</i></sub>)</span> est majorée par 4, donc <span class="mt">ℓ = 4</span>.`],
-  p:[[],[0],[0,1]],m:[2,1,3,0],
-  x:`Une ligne est fausse : un majorant n’est pas forcément la limite. La suite est aussi majorée par 5 !`,
-  w:[``,`Il faut d’abord avoir dit que <span class="mt">(<i>u</i><sub><i>n</i></sub>)</span> converge vers ℓ.`,`L’unicité de la limite s’utilise après les <b>deux</b> calculs de la limite de <span class="mt"><i>u</i><sub><i>n</i>+1</sub></span>.`]},
- {t:[`Pour tout entier naturel <i>n</i>, <span class="mt"><i>u</i><sub><i>n</i>+1</sub> = <i>f</i>(<i>u</i><sub><i>n</i></sub>)</span>, avec <span class="mt"><i>f</i>(<i>x</i>) = <span class="rac">√<span>3<i>x</i> + 4</span></span></span>.`,
-  `La suite <span class="mt">(<i>u</i><sub><i>n</i></sub>)</span> converge vers un réel <span class="mt">ℓ ∈ [0 ; 4]</span>.`,
-  `<i>f</i> est continue sur <span class="mt">[0 ; 4]</span> car dérivable, donc <i>f</i> est continue en ℓ.`,
-  `Donc ℓ est solution de l’équation <span class="mt"><i>f</i>(<i>x</i>) = <i>x</i></span>, c’est-à-dire <span class="mt"><span class="rac">√<span>3<i>x</i> + 4</span></span> = <i>x</i></span>.`,
-  `<i>f</i> est croissante, donc <span class="mt">(<i>u</i><sub><i>n</i></sub>)</span> est croissante.`],
-  p:[[],[],[0,1],[0,1,2]],m:[3,1,4,0,2],
-  x:`Une ligne est fausse : le sens de variation de <span class="mt">(<i>u</i><sub><i>n</i></sub>)</span> ne se déduit pas de celui de <i>f</i>.`,
-  w:[``,``,`Il faut d’abord avoir présenté <i>f</i> et ℓ avant de dire que <i>f</i> est continue en ℓ.`,`On conclut après avoir justifié les <b>trois</b> points.`]}];
 const Q=[
  {q:`<span class="eq"><span class="mt"><i>u</i><sub>0</sub> = 1</span> &nbsp;et&nbsp; <span class="mt"><i>u</i><sub><i>n</i>+1</sub> = <span class="fr"><span>1</span><span>2</span></span><i>u</i><sub><i>n</i></sub> + 3</span></span><p>On a montré que <span class="mt">(<i>u</i><sub><i>n</i></sub>)</span> converge vers un réel ℓ.</p>`,r:'up',
   a:`<span class="mt"><i>u</i><sub><i>n</i>+1</sub> = <i>f</i>(<i>u</i><sub><i>n</i></sub>)</span> avec <span class="mt"><i>f</i>(<i>x</i>) = <span class="fr"><span>1</span><span>2</span></span><i>x</i> + 3</span>, continue sur ℝ : les deux méthodes conviennent.`,o:['3','6','0'],l:'6',z:`<span class="mt">ℓ = <span class="fr"><span>1</span><span>2</span></span>ℓ + 3</span>, donc <span class="mt"><span class="fr"><span>1</span><span>2</span></span>ℓ = 3</span> et <span class="mt">ℓ = 6</span>.`},
@@ -351,26 +352,6 @@ const Q=[
   a:`<span class="mt"><i>u</i><sub>1</sub> = 3</span>, <span class="mt"><i>u</i><sub>2</sub> = 1</span>, <span class="mt"><i>u</i><sub>3</sub> = 3</span>… La suite alterne entre 1 et 3 : elle n’a pas de limite. L’équation <span class="mt"><i>f</i>(<i>x</i>) = <i>x</i></span> a pourtant une solution, 2.`}];
 /* FIN */
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
-
-/* remettre dans l'ordre */
-$$('.ordre').forEach(box=>{
-  const o=O[+box.dataset.o],faux=o.t.length-1;let pose=[],vu=null;
-  box.innerHTML='<p>Touchez les lignes dans l’ordre où vous les écririez. <b>Attention, une ligne est fausse</b> : laissez-la de côté.</p><div class="ord2"><div><h3>Lignes mélangées</h3><div class="pool"></div></div><div><h3>Votre copie</h3><div class="feuille"></div></div></div><p class="rep" aria-live="polite"></p><div class="seg"><button class="btn go">Vérifier</button><button class="btn">Recommencer</button></div>';
-  const [pool,fe,rep]=['.pool','.feuille','.rep'].map(q=>box.querySelector(q)),[ver,rec]=box.querySelectorAll('.seg button');
-  const dit=(t,c='')=>{rep.className='rep '+c;rep.innerHTML=t};
-  const maj=()=>{pool.textContent=fe.textContent='';
-    o.m.filter(i=>!pose.includes(i)).forEach(i=>{const b=el('button','lig',`<span>${o.t[i]}</span>`);b.onclick=()=>{pose.push(i);vu=null;dit('');maj()};pool.append(b)});
-    pose.forEach((i,k)=>{const b=el('button','lig'+(vu?(vu[k]?' ok':' ko'):''),`<b>${k+1}</b><span>${o.t[i]}</span>`);b.title='Retirer cette ligne';b.onclick=()=>{pose.splice(k,1);vu=null;dit('');maj()};fe.append(b)});
-    if(!pose.length)fe.append(el('div','vide','Votre rédaction s’écrira ici. Touchez une ligne posée pour la retirer.'));
-    ver.disabled=!pose.length};
-  ver.onclick=()=>{vu=pose.map((i,k)=>i!==faux&&o.p[i].every(j=>pose.slice(0,k).includes(j)));maj();
-    const k=vu.indexOf(false);
-    if(pose.includes(faux))dit(o.x,'o');
-    else if(k>=0)dit(`Ligne ${k+1} : ${o.w[pose[k]]}`,'o');
-    else if(pose.length<faux)dit(`Bon début ! Il reste ${faux-pose.length} ligne${faux-pose.length>1?'s':''} à placer.`,'n');
-    else dit(`Bravo, la rédaction est complète et bien ordonnée. ${o.x.replace('Une ligne est fausse','La ligne laissée de côté était fausse')}`,'n')};
-  rec.onclick=()=>{pose=[];vu=null;dit('');maj()};maj();
-});
 
 /* quelle méthode choisir ? */
 {
