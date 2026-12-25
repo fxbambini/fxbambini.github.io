@@ -103,6 +103,11 @@
       "qcm": []
     },
     {
+      "dossier": "09-racines-puissances",
+      "titre": "Puissances et racines carrées",
+      "qcm": []
+    },
+    {
       "dossier": "08-transformations",
       "titre": "Symétries, translation et rotation",
       "qcm": [],
@@ -110,11 +115,6 @@
         "01-quatre-transformations.html": "Les quatre transformations",
         "02-construire-une-rotation.html": "Construire l’image par une rotation"
       }
-    },
-    {
-      "dossier": "09-racines-puissances",
-      "titre": "Puissances et racines carrées",
-      "qcm": []
     },
     {
       "dossier": "10-homotheties",
