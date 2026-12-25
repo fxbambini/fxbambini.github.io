@@ -927,6 +927,7 @@ MODELE = """<!DOCTYPE html>
   .tableau li:last-child {{ margin-bottom:.6rem; }}
   /* évaluations à venir (aucun sujet publié) : toute la ligne est pâle */
   [id$=evaluations] .tableau li:not(:has(a.b)) {{ opacity:.45; }}
+  [id$=evaluations] .tableau a.b {{ font-weight:600; }}
   .cel.une {{ grid-column:2 / -1; }} .meme {{ flex:1; text-align:center; font-size:.94rem; color:var(--c-doux); }}
   .seul .entete, .seul li {{ grid-template-columns:1fr 17rem; }}
   @media (max-width:900px) {{
