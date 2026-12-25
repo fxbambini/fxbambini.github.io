@@ -100,7 +100,11 @@
     {
       "dossier": "07-triangles",
       "titre": "Triangles égaux – Triangles semblables – Agrandissement / réduction",
-      "qcm": []
+      "qcm": [],
+      "noms": {
+        "01-triangles-egaux.html": "Triangles égaux",
+        "02-triangles-semblables.html": "Triangles semblables"
+      }
     },
     {
       "dossier": "09-racines-puissances",
@@ -127,7 +131,11 @@
     {
       "dossier": "11-fonctions-affines",
       "titre": "Fonctions affines et linéaires",
-      "qcm": []
+      "qcm": [],
+      "noms": {
+        "01-de-lineaire-a-affine.html": "De la fonction linéaire à la fonction affine",
+        "02-coefficient-directeur.html": "Coefficient directeur"
+      }
     },
     {
       "dossier": "12-pourcentages",

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="anim">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coefficient directeur</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--lum:light-dark(#fff3cf,#3a3418);--lum2:light-dark(#ffd257,#8d7418);--reg:light-dark(#e3e9fb,#2a3560);--f1:light-dark(#3a55b5,#8ea2f0);--f2:light-dark(#7f97de,#5c70bd);--or:light-dark(#d4500a,#ff9d52);--orf:light-dark(#fdeee2,#3d2716);--lk:light-dark(#24357f,#4a5fae);--gris:light-dark(#dfe2ec,#2f385c);--tab:light-dark(#22305f,#0c1022);--cad:light-dark(#9aa6cc,#4b578a);--pla:light-dark(#c9d1ea,#39457a)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-size:18px;line-height:1.45;overflow-x:clip}
+[hidden]{display:none!important}
+.mt{font-family:var(--c-maths);white-space:nowrap}
+.top{padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
+.top h1{margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.tabs button{font-weight:600;font-size:16px;padding:8px 15px;min-height:42px;cursor:pointer}
+main{max-width:1700px;margin:0 auto;padding:12px max(2vw,14px) 18px}
+.sc{position:relative;margin:0 auto}
+.sc svg,.sc canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sc svg{overflow:hidden}
+.btn{font-weight:600;font-size:17px;min-height:46px;padding:8px 18px;border-radius:8px;cursor:pointer;border:1px solid var(--navy);color:var(--navy);background:var(--bg)}
+.btn.p{background:var(--navy);color:var(--bg)}
+.btn:hover:not(:disabled,.p){background:var(--c-accent-fond)}
+.btn:disabled{opacity:.35;cursor:default}
+.nav{display:flex;gap:10px;justify-content:center}
+svg text{font-family:var(--c-police);fill:var(--ink)}
+svg .m{font-family:var(--c-maths);font-style:italic}
+svg .r{font-style:normal}
+.sit{margin:8px 0 6px;text-align:center;font-size:1.3em;font-weight:600;min-height:1.45em;text-wrap:balance}
+.sit i{font-family:var(--c-maths);font-weight:600}
+.reg{display:flex;align-items:center;gap:18px;max-width:900px;margin:8px auto 0}
+.reg input{flex:1;accent-color:var(--navy);height:44px;cursor:pointer}
+.aide{margin:2px 0 0;text-align:center;color:var(--mut);font-size:15px}
+@media(max-width:760px){.sit{font-size:1.12em;min-height:4.4em;display:grid;place-content:center}.reg{gap:12px}.tabs{margin-left:0}.tabs button{padding:6px 11px;font-size:15px}}
+.duo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;align-items:center;max-width:1350px;margin:0 auto}
+.duo .sc{margin:0 0 0 auto}
+.cote table{border-collapse:collapse;font-size:1.2em;margin:0}
+.cote th,.cote td{border:1.5px solid var(--cad);padding:12px 0;text-align:center;min-width:3.1em;font-weight:600}
+.cote th{padding:12px 16px;text-align:left;white-space:nowrap;background:var(--panel)}
+.cote th i{font-family:var(--c-maths)}
+.cote .x td{color:var(--f1)}.cote .y td{color:var(--or)}
+.cote td span{opacity:0;transition:opacity .4s}.cote td.v span{opacity:1}
+.cote td.ici{background:var(--orf)}.cote .x td.ici{background:var(--reg)}
+.fin{margin:26px 0 0;font-size:1.25em;font-weight:600;line-height:2.1;opacity:0;transition:opacity .5s}.fin.v{opacity:1}
+.fr{display:inline-grid;vertical-align:middle;text-align:center;line-height:1.25;margin:0 4px}.fr span{padding:0 7px}.fr span:first-child{border-bottom:2px solid var(--ink);color:var(--or)}.fr span:last-child{color:var(--f1)}
+.tabs button i{font-family:var(--c-maths)}
+.poi{cursor:grab;touch-action:none}
+@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr);gap:14px}.duo .sc{margin:0 auto}.cote table{margin:0 auto;font-size:1em}.cote th{padding:8px 10px}.cote td{min-width:2.5em;padding:8px 0}.fin{text-align:center;margin:10px 0 0;font-size:1.05em}.sit{min-height:2.9em}.fin{line-height:1.7}}
+</style>
+</head>
+<body>
+<header class="top"><h1>Coefficient directeur</h1><nav class="tabs" id="tabs"></nav></header>
+<main>
+  <p class="sit" id="ph" aria-live="polite"></p>
+  <div class="duo">
+    <div class="sc" data-h="235"><svg id="g" role="img" aria-label="Les accroissements de x et de f(x) le long d’une droite"></svg></div>
+    <div class="cote">
+      <table><tbody><tr class="x"><th><i>x</i> augmente de</th></tr><tr class="y"><th><i>f</i>(<i>x</i>) augmente de</th></tr></tbody></table>
+      <p class="fin" id="fin"></p>
+    </div>
+  </div>
+  <div class="reg"><button class="btn p" id="go">Rejouer</button><input type="range" id="h" min="1" max="4" step="1" value="1" aria-label="Accroissement de x"></div>
+  <p class="aide">On peut déplacer le point <i>A</i> sur la droite.</p>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),mix=(a,b,u)=>a+(b-a)*u,ez=p=>p*p*(3-2*p);
+const svg=$('#g');let mob=false,VW=1200,VH=560,K=80,X0=0,Y0=0,FS=26;
+/* cadrage : la zone [x1,x2]×[y1,y2] (en unités de la figure) remplit la scène */
+function cadre(z,h=560,hm=600,w=1200){mob=innerWidth<=760;[VW,VH]=mob?[600,hm]:[w,h];const [x1,x2,y1,y2]=z;K=Math.min(VW/(x2-x1),VH/(y2-y1));X0=VW/2-K*(x1+x2)/2;Y0=VH/2+K*(y1+y2)/2;FS=mob?30:27;
+  svg.setAttribute('viewBox',`0 0 ${VW} ${VH}`);const s=$('.sc');s.style.aspectRatio=VW+'/'+VH;s.style.width=mob?'100%':`min(100%,calc(max(260px,100svh - ${s.dataset.h}px)*${(VW/VH).toFixed(4)}))`}
+const px=([x,y])=>[X0+K*x,Y0-K*y],f=v=>v.toFixed(1),pt=p=>px(p).map(f).join(' ');
+const add=(p,q,t=1)=>[p[0]+t*q[0],p[1]+t*q[1]],sub=(p,q)=>[p[0]-q[0],p[1]-q[1]],lon=v=>Math.hypot(...v),uni=v=>{const l=lon(v)||1;return [v[0]/l,v[1]/l]},per=v=>[-v[1],v[0]];
+const tourne=(p,o,a)=>{const c=Math.cos(a),s=Math.sin(a),[x,y]=sub(p,o);return [o[0]+c*x-s*y,o[1]+s*x+c*y]};
+/* dessins élémentaires */
+const poly=(P,st)=>`<path d="M${P.map(pt).join('L')}Z" style="${st}"/>`;
+const seg=(a,b,st)=>`<path d="M${pt(a)}L${pt(b)}" style="fill:none;${st}"/>`;
+const arc=(o,p,a,st)=>{const q=tourne(p,o,a),r=f(lon(sub(p,o))*K);return `<path d="M${pt(p)}A${r} ${r} 0 ${Math.abs(a)>Math.PI?1:0} ${a>0?0:1} ${pt(q)}" style="fill:none;${st}"/>`};
+const dot=(p,c='--ink',r=5.5)=>`<circle cx="${f(px(p)[0])}" cy="${f(px(p)[1])}" r="${r}" style="fill:var(${c})"/>`;
+/* nom d'un point, placé à l'opposé du point c */
+const nom=(t,p,c,col='--ink',d=26)=>{const [x,y]=px(p),v=uni(sub(p,c));return `<text class="m" x="${f(x+v[0]*d)}" y="${f(y-v[1]*d+FS*.33)}" text-anchor="middle" font-size="${FS}" font-weight="600" style="fill:var(${col});stroke:var(--bg);stroke-width:5;stroke-opacity:.75;paint-order:stroke">${t}</text>`};
+const pointe=(p,v,col)=>{const [x,y]=px(p),a=Math.atan2(-v[1],v[0])*180/Math.PI;return `<path d="M0 0L-19 7.500L-14 0L-19-7.500Z" transform="translate(${f(x)} ${f(y)}) rotate(${f(a)})" style="fill:var(${col})"/>`};
+/* n petits traits au milieu du segment [ab] : « même longueur » */
+const codes=(a,b,n,col='--ink')=>{const m=px([(a[0]+b[0])/2,(a[1]+b[1])/2]),v=uni(sub(px(b),px(a))),w=[-v[1],v[0]];let d='';for(let i=0;i<n;i++){const t=(i-(n-1)/2)*7,x=m[0]+v[0]*t,y=m[1]+v[1]*t;d+=`M${f(x-w[0]*9-v[0]*3)} ${f(y-w[1]*9-v[1]*3)}L${f(x+w[0]*9+v[0]*3)} ${f(y+w[1]*9+v[1]*3)}`}return `<path d="${d}" style="fill:none;stroke:var(${col});stroke-width:2.500"/>`};
+const equerre=(p,u,v,t=14)=>{const [x,y]=px(p),a=[u[0]*t,-u[1]*t],b=[v[0]*t,-v[1]*t];return `<path d="M${f(x+a[0])} ${f(y+a[1])}l${f(b[0])} ${f(b[1])}l${f(-a[0])} ${f(-a[1])}" style="fill:none;stroke:var(--ink);stroke-width:1.800"/>`};
+/* repère : quadrillage sur toute la scène, axes, 0 et 1 */
+const repere=(d0=0)=>{const x1=-X0/K,x2=(VW-X0)/K,y1=(Y0-VH)/K,y2=Y0/K;let d='';for(let i=Math.ceil(x1);i<=x2;i++)d+=`M${f(X0+K*i)} 0V${VH}`;for(let j=Math.ceil(y1);j<=y2;j++)d+=`M0 ${f(Y0-K*j)}H${VW}`;
+  const t=(s,x,y,a)=>`<text x="${f(x)}" y="${f(y)}" text-anchor="${a}" font-size="${FS*.8}" style="fill:var(--mut)">${s}</text>`;
+  return `<path d="${d}" style="fill:none;stroke:var(--gris);stroke-width:1.500"/><path d="M0 ${f(Y0)}H${VW}M${f(X0)} ${VH}V0" style="fill:none;stroke:var(--ink);stroke-width:2"/>`+pointe([x2,0],[1,0],'--ink')+pointe([0,y2],[0,1],'--ink')+(d0?t(0,X0+9,Y0+FS*.9,'start'):t(0,X0-9,Y0+FS*.9,'end'))+t(1,X0+K,Y0+FS*.9,'middle')+t(1,X0-9,Y0-K+FS*.28,'end')};
+/* droite y = ax + b, coupée aux bords de la scène */
+const droite=(a,b,st)=>{const x1=-X0/K-1,x2=(VW-X0)/K+1;return seg([x1,a*x1+b],[x2,a*x2+b],st+';stroke-linecap:round')};
+const nb=v=>String(Math.round(Math.abs(v)*100)/100).replace('.',','),sg=v=>(v<0?'−':'')+nb(v);
+const ax=a=>a===0?'0':(a<0?'−':'')+(Math.abs(a)===1?'':nb(a))+'<i>x</i>',axb=(a,b)=>b===0?ax(a):a===0?sg(b):ax(a)+(b<0?' − ':' + ')+nb(b);
+const dit=t=>{const p=$('#ph');if(p.dataset.t!==t){p.innerHTML=`<span>${t.replace(/ ([:;?!])/g,'\u00a0$1')}</span>`;p.dataset.t=t}};
+const F=[{a:2,b:-1,x0:1},{a:.5,b:2,x0:1},{a:-1,b:8,x0:1}];
+let s=0,x0=1,h=1,k=1,vu=0,anim=0; /* h : accroissement choisi, k : accroissement dessiné, vu : colonnes déjà remplies */
+const V=c=>`stroke:var(${c});`,plus=v=>(v<0?'−':'+')+nb(v);
+$('#tabs').innerHTML=F.map(o=>`<button><i>f</i>(<i>x</i>) = ${axb(o.a,o.b)}</button>`).join('');
+for(let i=1;i<=4;i++){$('.x').insertAdjacentHTML('beforeend',`<td><span>${i}</span></td>`);$('.y').insertAdjacentHTML('beforeend','<td><span></span></td>')}
+const txt=(t,[x,y],c,an)=>`<text x="${f(x)}" y="${f(y)}" text-anchor="${an}" font-size="${FS*1.15}" font-weight="700" style="fill:var(${c});stroke:var(--bg);stroke-width:7;paint-order:stroke">${t}</text>`;
+function dessine(){const {a,b}=F[s],y=x=>a*x+b,A=[x0,y(x0)],B=[x0+k,y(x0+k)],C=[x0+k,A[1]],e=Math.sign(a);let g=repere();
+  g+=droite(a,b,V('--cad')+'stroke-width:4');
+  /* les marches : 1 vers la droite, a vers le haut (ou vers le bas) */
+  for(let i=0;i<Math.ceil(k-1e-6)&&h>1;i++){const p=[x0+i,y(x0+i)],l=Math.min(1,k-i);g+=seg(p,[p[0]+l,p[1]],V('--mut')+'stroke-width:2;stroke-dasharray:6 6')+seg([p[0]+l,p[1]],[p[0]+l,p[1]+a*l],V('--mut')+'stroke-width:2;stroke-dasharray:6 6')}
+  g+=seg(A,C,V('--f1')+'stroke-width:5')+pointe(C,[1,0],'--f1')+seg(C,B,V('--or')+'stroke-width:5')+pointe(B,[0,e],'--or');
+  if(k===h){const [mx,my]=px([x0+k/2,A[1]]),[nx,ny]=px([x0+k,(A[1]+B[1])/2]);g+=txt(plus(h),[mx,my+(e>0?FS*1.25:-FS*.55)],'--f1','middle')+txt(plus(a*h),[nx+16,ny+FS*.4],'--or','start')}
+  g+=dot(B,'--ink',7)+`<g class="poi"><circle cx="${f(px(A)[0])}" cy="${f(px(A)[1])}" r="34" fill="transparent"/>${dot(A,'--ink',9)}${nom('A',A,add(A,[1,-e*.9]),'--ink',30)}</g>`;
+  svg.innerHTML=g;$('#h').value=h;
+  $$('.x td').forEach((t,i)=>{t.classList.toggle('v',i<vu);t.classList.toggle('ici',i===h-1)});
+  $$('.y td').forEach((t,i)=>{t.classList.toggle('v',i<vu);t.classList.toggle('ici',i===h-1);t.firstChild.textContent=sg(a*(i+1))});
+  $('#fin').classList.toggle('v',vu===4);
+  $('#fin').innerHTML=`<span class="fr"><span>${sg(a*h)}</span><span>${h}</span></span> = ${sg(a)} : on multiplie toujours par ${sg(a)}.<br>C’est le coefficient directeur.`;
+  if(k===h)dit(`Quand <i>x</i> augmente de ${h}, <i>f</i>(<i>x</i>) ${a<0?'diminue':'augmente'} de ${nb(a*h)}.`)}
+function va(n,fin){const me=++anim,d=k;h=n;if(calme){k=h;vu=Math.max(vu,h);dessine();fin?.();return}let t0;
+  const g=t=>{if(me!==anim)return;t0??=t;const p=clamp((t-t0)/700,0,1);k=p<1?mix(d,h,ez(p)):h;if(p===1)vu=Math.max(vu,h);dessine();if(p<1)requestAnimationFrame(g);else if(fin)setTimeout(()=>me===anim&&fin(),1500)};requestAnimationFrame(g)}
+function joue(){anim++;vu=0;x0=F[s].x0;k=0.001;h=1;dessine();const suite=n=>va(n,n<4?()=>suite(n+1):null);suite(1)}
+function choix(i){s=i;$$('#tabs button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));joue()}
+$$('#tabs button').forEach((b,i)=>b.onclick=()=>choix(i));$('#go').onclick=joue;
+$('#h').oninput=e=>{vu=4;va(+e.target.value)};
+/* déplacer le point A : l'accroissement ne change pas */
+const loc=e=>{const r=svg.getBoundingClientRect();return [((e.clientX-r.left)/r.width*VW-X0)/K,(Y0-(e.clientY-r.top)/r.height*VH)/K]};let tient=false;
+svg.addEventListener('pointerdown',e=>{if(!e.target.closest('.poi'))return;anim++;k=h;vu=4;tient=true;svg.setPointerCapture(e.pointerId);e.preventDefault();dessine()});
+svg.addEventListener('pointermove',e=>{if(!tient)return;const {a,b}=F[s],[X,Y]=loc(e);x0=clamp(Math.round(((X+a*(Y-b))/(1+a*a))*4)/4,a===2?0:-1,a===2?5-h:8-h);dessine()});
+for(const x of ['pointerup','pointercancel'])svg.addEventListener(x,()=>tient=false);
+const vue=()=>cadre([-1.6,9.6,-1.7,9.5],800,600,820);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{vue();dessine()},120)});
+vue();choix(0);
+}
+</script>
+</body>
+</html>
