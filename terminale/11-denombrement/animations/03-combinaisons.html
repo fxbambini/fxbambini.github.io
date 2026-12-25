@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="anim">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pourquoi diviser par 3! ?</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--f1:light-dark(#3a55b5,#8ea2f0);--f2:light-dark(#7f97de,#5c70bd);--or:light-dark(#d4500a,#ff9d52);--orf:light-dark(#fdeee2,#3d2716);--lk:light-dark(#24357f,#4a5fae);--gris:light-dark(#dfe2ec,#2f385c);--tab:light-dark(#22305f,#0c1022);--cad:light-dark(#9aa6cc,#4b578a);--pla:light-dark(#c9d1ea,#39457a)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-size:18px;line-height:1.45;overflow-x:clip}
+[hidden]{display:none!important}
+.mt{font-family:var(--c-maths);white-space:nowrap}
+.top{padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
+.top h1{margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.tabs button{font-weight:600;font-size:16px;padding:8px 15px;min-height:42px;cursor:pointer}
+main{max-width:1700px;margin:0 auto;padding:12px max(2vw,14px) 18px}
+.sc{position:relative;margin:0 auto}
+.sc svg,.sc canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sc svg{overflow:hidden}
+.btn{font-weight:600;font-size:17px;min-height:46px;padding:8px 18px;border-radius:8px;cursor:pointer;border:1px solid var(--navy);color:var(--navy);background:var(--bg)}
+.btn.p{background:var(--navy);color:var(--bg)}
+.btn:hover:not(:disabled,.p){background:var(--c-accent-fond)}
+.btn:disabled{opacity:.35;cursor:default}
+.nav{display:flex;gap:10px;justify-content:center}
+.fr{display:inline-flex;margin:0 .15em;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.35}.fr>span{padding:0 .3em}.fr>span+span{border-top:1.6px solid currentColor}
+.bin{display:inline-flex;vertical-align:middle;align-items:center;margin:0 .1em}.bin::before,.bin::after{font-size:2.1em;line-height:1;font-weight:400}.bin::before{content:"("}.bin::after{content:")"}.bin>span{display:grid;text-align:center;line-height:1.1;margin:0 -.05em}
+.o{color:var(--or)}
+svg text{font-family:var(--c-police);fill:var(--ink)}
+svg .m{font-family:var(--c-maths)}
+.sit{margin:8px 0 6px;text-align:center;font-size:1.3em;font-weight:600;min-height:1.45em;text-wrap:balance}
+.fo{display:flex;align-items:center;justify-content:center;gap:.35em;flex-wrap:wrap;font-family:var(--c-maths);font-size:1.75em;font-weight:600;min-height:3.05em;text-align:center;line-height:1.3;margin:2px 0 8px}
+.fo.app{animation:ap .5s}@keyframes ap{from{opacity:0;transform:translateY(8px)}}
+.fo sup{font-size:.65em;line-height:0}.fo sub{font-size:.65em;line-height:0}
+.fo i{padding-right:.05em}
+@media(max-width:760px){.sit{font-size:1.12em;min-height:2.9em}.fo{font-size:1.12em;min-height:4.4em}}
+@media(prefers-reduced-motion:reduce){.fo.app{animation:none}}
+.duo{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:26px;align-items:center}
+.duo .sc{max-width:100%}
+.pan{border:1.5px solid var(--line);border-radius:14px;background:var(--panel);padding:20px 18px;text-align:center;display:grid;gap:12px;min-height:400px;align-content:center}
+.pan p{margin:0;font-size:1.05em;line-height:1.3}
+.pan b{display:block;white-space:nowrap;font-family:var(--c-maths);font-size:clamp(1.2em,2.75vw,1.75em);font-weight:600;line-height:1.3}
+.pan{transition:border-color .5s,background .5s}.pan[data-k="0"]{border-color:transparent;background:none}
+.bar{height:0;border-top:3px solid var(--navy);margin:2px 6%}
+.res{color:var(--navy)}.res b{font-size:clamp(1.4em,3.2vw,2.1em)}
+.gen{border-top:1px solid var(--line);padding-top:12px;font-family:var(--c-maths);font-size:1.5em;font-weight:600;white-space:nowrap}
+.v1,.v2,.v4,.v5{opacity:0;transition:opacity .6s}
+.pan:is([data-k="1"],[data-k="2"],[data-k="3"],[data-k="4"],[data-k="5"]) .v1,.pan:is([data-k="2"],[data-k="3"],[data-k="4"],[data-k="5"]) .v2,.pan:is([data-k="4"],[data-k="5"]) .v4,.pan[data-k="5"] .v5{opacity:1}
+.nav{margin-top:12px}
+@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr);gap:10px}.pan{min-height:0;padding:12px;gap:7px}.pan p{font-size:1em}.pan b{font-size:1.4em}.res b{font-size:1.7em}.gen{font-size:1.25em}}
+</style>
+</head>
+<body>
+<header class="top"><h1>Pourquoi diviser par 3! ?</h1></header>
+<main>
+  <p class="sit" id="ph" aria-live="polite"></p>
+  <div class="duo">
+    <div class="sc" data-h="190"><canvas id="c" hidden></canvas><svg id="g" role="img" aria-label=""></svg></div>
+    <div class="pan" id="pan" data-k="0">
+      <div class="v1"><p>Nombre d’arrangements</p><b>30 × 29 × 28 = 24 360</b></div>
+      <div class="bar v2"></div>
+      <div class="v2"><p>Nombre de permutations<br>de chaque arrangement</p><b>3! = 6</b></div>
+      <div class="v4 res"><b>= 4 060 groupes</b></div>
+      <div class="gen v5"><span class="bin"><span><span><i>n</i></span><span><i>p</i></span></span></span> = <span class="fr"><span><i>n</i>!</span><span><i>p</i>! (<i>n</i> − <i>p</i>)!</span></span></div>
+    </div>
+  </div>
+  <div class="nav"><button class="btn" id="prev" aria-label="Étape précédente">←</button><button class="btn p" id="next">Suite</button></div>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],NS='http://www.w3.org/2000/svg';
+const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),mix=(a,b,u)=>a+(b-a)*u,ez=p=>p*p*(3-2*p);
+const nb=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u202f');
+/* run : numéro de la scène en cours (une scène remplacée s'arrête) ; fast : on reconstruit un état sans mouvement */
+let run=0,fast=false,mob=false,VW=1200,VH=440;
+const T=(ms,f)=>{const me=run;if(fast||calme){f(1);return Promise.resolve()}
+  return new Promise(ok=>{let t0;const g=t=>{if(me!==run)return;t0??=t;const p=clamp((t-t0)/ms,0,1);f(p);p<1?requestAnimationFrame(g):ok()};requestAnimationFrame(g)})};
+const wait=ms=>T(ms,()=>{});
+const svg=$('#g');
+/* un objet de la scène : x, y, échelle s, rotation r, opacité o */
+const mk=(html,o={})=>{const el=document.createElementNS(NS,'g');el.innerHTML=html;const n={el,x:0,y:0,s:1,r:0,o:1,...o};
+  n.set=()=>{el.setAttribute('transform',`translate(${n.x.toFixed(1)} ${n.y.toFixed(1)}) rotate(${n.r}) scale(${Math.max(.001,n.s).toFixed(3)})`);el.style.opacity=n.o;return n};
+  n.front=()=>{svg.append(el);return n};n.del=()=>el.remove();svg.append(el);return n.set()};
+const to=(n,p,ms=600,{d=0,arc=0}={})=>{const a={};for(const k in p)a[k]=n[k];
+  return T(ms+d,q=>{const u=ez(clamp((q*(ms+d)-d)/ms,0,1));for(const k in p)n[k]=mix(a[k],p[k],u);if(arc)n.y-=arc*4*u*(1-u);n.set()})};
+const all=(L,f)=>Promise.all(L.map(f));
+const pop=(n,s=1)=>{n.front();return T(420,p=>{n.o=clamp(p*3,0,1);n.s=s*(p<.6?mix(0,1.18,ez(p/.6)):mix(1.18,1,ez((p-.6)/.4)));n.set()})};
+const shake=(n,k=9)=>{const x=n.x;return T(480,p=>{n.x=x+Math.sin(p*18.85)*k*(1-p);n.set()})};
+/* ---- les 30 élèves : 0 Alice, 1 Bob, 2 Chloé */
+const SK=['#f7d6bd','#e9b78f','#cc8f63','#ad7650','#8a5b3e'],HR=['#2b2430','#5b3b24','#8c5c2e','#dba94a','#b9552c','#3c2b25'],SH=['#e8792f','#3f6fd9','#2f9c78','#8f6bd0','#d9a92f','#c2497c','#2a9bb0','#6c7aa8'];
+const HD={ // cheveux : [derrière, devant]
+  court:['','<path d="M-17-10C-19-31 19-31 17-10 13-18 5-20-3-19-9-18-14-16-17-10Z"/>'],
+  long:['<path d="M-18-12C-21-35 21-35 18-12L20 11C12 17-12 17-20 11Z"/>','<path d="M-16.500-9C-18-30 18-30 16.500-9 12-17 4-21-2-21-6-17-12-13-16.500-9Z"/>'],
+  chignon:['<circle cy="-30" r="8"/>','<path d="M-17-9C-19-31 19-31 17-9 12-19-12-19-17-9Z"/>'],
+  boucle:['<circle cx="-13" cy="-16" r="8"/><circle cx="13" cy="-16" r="8"/><circle cx="-7" cy="-25" r="8.500"/><circle cx="7" cy="-25" r="8.500"/>','<path d="M-15-14C-14-27 14-27 15-14 8-20-8-20-15-14Z"/>'],
+  carre:['<path d="M-18-12C-21-34 21-34 18-12L18 0C12 4-12 4-18 0Z"/>','<path d="M-16.500-9C-18-31 18-31 16.500-9L12-15-12-15Z"/>'],
+  meche:['','<path d="M-17-8C-20-32 14-34 17-12 10-13 2-16-3-21-6-14-12-11-17-8Z"/>']};
+const COI=Object.keys(HD);
+const QUI=[['long',3,0,0],['court',0,2,1],['chignon',4,1,2]];
+for(let i=3;i<30;i++)QUI.push([COI[(i*5+(i>>2))%6],(i*7+1)%6,(i*3+(i>>1))%5,3+(i*4+(i>>3))%5]);
+const NOM=['Alice','Bob','Chloé'];
+/* dessin d'un élève, centré, environ 56 × 72 ; nom : 1 dessous, -1 au-dessus */
+const eleve=(i,nom=0,halo=0)=>{const [c,h,s,t]=QUI[i],H=HD[c];
+  return `${halo?'<circle cy="-2" r="38" style="fill:var(--orf);stroke:var(--or);stroke-width:3.500"/>':''}<g fill="${HR[h]}">${H[0]}</g><path d="M-26 34C-26 15-15 9 0 9 15 9 26 15 26 34Z" fill="${SH[t]}"/><path d="M-6 0H6V11C3 15-3 15-6 11Z" fill="${SK[s]}"/><circle cy="-10" r="15.500" fill="${SK[s]}"/><g fill="${HR[h]}">${H[1]}</g><circle cx="-5.500" cy="-8" r="1.900" fill="#2a2230"/><circle cx="5.500" cy="-8" r="1.900" fill="#2a2230"/><path d="M-5-2.500C-2 .8 2 .8 5-2.500" fill="none" stroke="#2a2230" stroke-width="1.700" stroke-linecap="round"/>${nom&&NOM[i]?`<text y="${nom>0?53:-44}" text-anchor="middle" font-size="17" font-weight="600">${NOM[i]}</text>`:''}`};
+/* grille de n places dans un rectangle centré */
+const grille=(n,c,cx,cy,dx,dy)=>Array.from({length:n},(_,i)=>{const r=Math.ceil(n/c);return [cx+(i%c-(c-1)/2)*dx,cy+(Math.floor(i/c)-(r-1)/2)*dy]});
+/* taille de la scène : deux cadrages, ordinateur et téléphone */
+const cadre=(A,B)=>{const s=$('.sc'),m=innerWidth<=760;mob=m;[VW,VH]=m?B:A;svg.setAttribute('viewBox',`0 0 ${VW} ${VH}`);
+  s.style.aspectRatio=VW+'/'+VH;s.style.width=m?'100%':`min(100%,calc(max(300px,100svh - ${s.dataset.h}px)*${(VW/VH).toFixed(4)}))`};
+/* ---- nuage de points : n1 choix, puis pour chacun n2 choix… */
+const can=$('#c'),ctx=can.getContext('2d',{willReadFrequently:true});
+const taille=()=>{const d=Math.min(2,devicePixelRatio||1),r=can.getBoundingClientRect();can.width=Math.round(r.width*d);can.height=Math.round(r.height*d)};
+const coul=v=>{can.style.color=`var(${v})`;return getComputedStyle(can).color};
+const decoupe=(w,h,n)=>{let b=null;for(let c=1;c<=n;c++){const r=Math.ceil(n/c),k=Math.abs(Math.log(w/c/(h/r)))+(c*r-n)/n*8;if(!b||k<b[0])b=[k,c,r]}return b};
+/* niveaux[k] : centres x, y et taille w, h des cases du niveau k */
+function champ(R,N){let P={x:Float32Array.of(R.x+R.w/2),y:Float32Array.of(R.y+R.h/2),w:R.w,h:R.h,n:1};const L=[P];
+  N.forEach((n,k)=>{const m=k?.93:1,w=P.w*m,h=P.h*m,[,c,r]=decoupe(w,h,n),q={x:new Float32Array(P.n*n),y:new Float32Array(P.n*n),w:w/c,h:h/r,n:P.n*n,f:n};
+    for(let i=0;i<P.n;i++)for(let j=0;j<n;j++){q.x[i*n+j]=P.x[i]-w/2+(j%c+.5)*w/c;q.y[i*n+j]=P.y[i]-h/2+(Math.floor(j/c)+.5)*h/r}
+    L.push(q);P=q});return L}
+/* ---- pas à pas : AN[s] = {t: phrases, f: formules, p: [mise en place, étape 1, étape 2…]} */
+let sn=0,et=0,vue=0;/* vue = 1 : avec l'arbre (A.q, phrases A.tq) */
+async function va(s2,k,anime){
+  run++;const me=run,A=AN[s2],P=vue&&A.q||A.p,Ph=vue&&A.tq||A.t;sn=s2;et=k;svg.replaceChildren();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,can.width,can.height);
+  const fo=$('#fo')||document.createElement('div'),pa=$('#pan'),ph=$('#ph'),dit=(i)=>{ph.innerHTML=Ph[i].replace(/ ([:?!])/g,'\u00a0$1')},fin=P.length-1;if(pa)pa.dataset.k=anime&&k?k-1:k;
+  $('#prev').disabled=k===0;$('#next').textContent=k===fin?'Recommencer':'Suite';$$('#tabs button').forEach((b,i)=>b.setAttribute('aria-selected',i===sn));
+  fast=true;const S=A.S={};for(let i=0;i<(anime&&k?k:k+1);i++)await P[i](S);fast=false;if(me!==run)return;
+  dit(k);svg.setAttribute('aria-label',ph.textContent);
+  if(anime&&k){fo.classList.remove('app');await P[k](S);if(me!==run)return;if(pa)pa.dataset.k=k;if(A.f[k]!==A.f[k-1]){fo.innerHTML=A.f[k]||'';void fo.offsetWidth;fo.classList.add('app')}}else{fo.classList.remove('app');fo.innerHTML=A.f[k]||''}
+}
+const suite=()=>et===AN[sn].p.length-1?va(sn,0):va(sn,et+1,1),retour=()=>et&&va(sn,et-1);
+const CADRES=[[760,480],[600,560]];
+const RG=[4,11,23],rang=i=>i<3?RG[i]:[...Array(30).keys()].filter(r=>!RG.includes(r))[i-3];
+const PM=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+/* numéro de la liste ordonnée (a, b, c) dans le nuage */
+const num=(a,b,c)=>(a*29+b-(b>a))*28+c-(c>a)-(c>b);
+const R=()=>mob?{x:6,y:40,w:588,h:514}:{x:6,y:40,w:748,h:434};
+/* le nuage : 30 rectangles, que des traits couleur du fond découpent en 29, puis chacun en 28 */
+const nuage=S=>{const [,A,B]=S.L,W=A.w*.93,H=A.h*.93,[,c,r]=decoupe(W,H,29),w=B.w*.93,h=B.h*.93,[,c3,r3]=decoupe(w,h,28),n=(v,k=2)=>+v.toFixed(k),
+    cut=(x,y,w,h,c,r)=>{let d='';for(let i=1;i<c;i++)d+=`M${n(x+i*w/c)} ${n(y)}v${n(h)}`;for(let i=1;i<r;i++)d+=`M${n(x)} ${n(y+i*h/r)}h${n(w)}`;return d};
+  let t='';for(let a=0;a<30;a++){const x=A.x[a]-W/2,y=A.y[a]-H/2,k=c*r-29;let d='';for(let b=0;b<29;b++)d+=cut(B.x[a*29+b]-w/2,B.y[a*29+b]-h/2,w,h,c3,r3);
+    t+=`<rect x="${n(x)}" y="${n(y)}" width="${n(W)}" height="${n(H)}" rx="3" fill="var(--f1)"/><path class="k3" d="${d}" stroke-width="0"/><path class="k2" d="${cut(x,y,W,H,c,r)}" stroke-width="0"/>`+(k?`<rect class="kv" x="${n(x+W-k*W/c)}" y="${n(y+H-H/r)}" width="${n(k*W/c+1)}" height="${n(H/r+1)}" fill="var(--bg)" opacity="0"/>`:'')}
+  const N=mk(`<g fill="none" stroke="var(--bg)">${t}</g>`,{o:0});N.el.querySelectorAll('rect').forEach(e=>e.setAttribute('stroke','none'));svg.prepend(N.el);
+  const e2=[...N.el.querySelectorAll('.k2')],e3=[...N.el.querySelectorAll('.k3')],ev=[...N.el.querySelectorAll('.kv')],t2=Math.max(2,B.w*.09),t3=Math.min(w/c3,h/r3)*.3,u=(p,a)=>ez(clamp(p*1.6-.6*a/30,0,1));
+  N.coupe2=p=>{e2.forEach((e,a)=>e.setAttribute('stroke-width',n(t2*u(p,a))));ev.forEach((e,a)=>e.setAttribute('opacity',n(u(p,a))))};N.coupe3=p=>e3.forEach((e,a)=>e.setAttribute('stroke-width',n(t3*u(p,a),3)));return N};
+const titre=(S,t)=>{S.ti.el.firstChild.textContent=t};
+const bul=()=>mob?[300,130,1]:[380,122,.98],bc=()=>mob?[300,290,1.55]:[380,250,1.55];
+const pl=(i,[x,y,k])=>{const t=(-90+120*i)*Math.PI/180;return {x:x+Math.cos(t)*66*k,y:y+Math.sin(t)*56*k+2,s:1.02*k}};
+const rond=([x,y,k])=>mk('<circle r="118" style="fill:var(--c-accent-fond);stroke:var(--navy);stroke-width:4"/>',{x,y,s:k});
+const carte=()=>PM.map((_,j)=>mob?[153+294*(j%2),120+160*((j/2)|0),.92]:[190+380*(j%2),108+140*((j/2)|0),1]);
+const cadreL=(x,y,k)=>mk('<rect x="-158" y="-58" width="316" height="122" rx="14" style="fill:var(--bg);stroke:var(--or);stroke-width:3"/><path d="M-128-44C-148-18-148 24-128 50M128-44C148-18 148 24 128 50" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>',{x,y,s:k});
+const AN=[{t:['On forme un groupe de 3 élèves dans une classe de 30. Combien de groupes possibles ?','On compte d’abord en tenant compte de l’ordre : 30 choix, puis 29, puis 28.','Le groupe {Alice, Bob, Chloé} figure 6 fois dans ce nuage : 3! = 6 ordres.','Sans tenir compte de l’ordre, c’est un seul groupe.','Chaque groupe correspond à 6 listes ordonnées : il y a 6 fois moins de groupes que de listes.','Dans le cas général, chaque groupe de <span class="mt"><i>p</i></span> éléments est compté <span class="mt"><i>p</i>!</span> fois :'],
+ p:[async S=>{const P=mob?grille(30,10,300,420,57,92):grille(30,10,380,362,74,76);S.L=champ(R(),[30,29,28]);S.N=nuage(S);S.ti=mk('<text text-anchor="middle" font-size="22" font-weight="600" style="fill:var(--navy)"></text>',{x:VW/2,y:25});
+   S.B=rond(bul());S.R=[];for(let i=29;i>=0;i--){const [x,y]=P[rang(i)];S.R[i]=mk(eleve(i,1),{x,y,s:mob?.74:.84,x0:x,y0:y})}
+   for(const i of [2,1,0])Object.assign(S.R[i].front(),pl(i,bul())).set()},
+  async S=>{const {L,B}=S,A=L[1],k=Math.min(A.w/72,A.h/96);await Promise.all([to(B,{o:0,s:.6},500),...[0,1,2].map(i=>to(S.R[i],{x:S.R[i].x0,y:S.R[i].y0,s:mob?.74:.84},600))]);
+    S.R.slice(0,3).forEach((n,i)=>n.el.innerHTML=eleve(i));await all(S.R,(n,i)=>to(n,{x:A.x[rang(i)],y:A.y[rang(i)]-4*k,s:k},900));titre(S,'30 choix pour le premier élève');
+    await to(S.N,{o:1},500);await wait(500);titre(S,'30 × 29 choix pour les deux premiers');
+    await Promise.all([all(S.R,n=>to(n,{o:0},500)),T(1900,S.N.coupe2)]);await wait(400);titre(S,'Chaque point est une liste ordonnée de 3 élèves');await T(2300,S.N.coupe3)},
+  async S=>{const B=S.L[3];S.d=PM.map(q=>{const n=num(RG[q[0]],RG[q[1]],RG[q[2]]);return mk('<circle r="9" style="fill:var(--or);stroke:var(--bg);stroke-width:2.500"/>',{x:B.x[n],y:B.y[n],o:0})});
+    await Promise.all([to(S.N,{o:.2},600),...S.d.map(d=>pop(d,1))]);await wait(500);titre(S,'');const C=carte();S.C=[];S.A=[];
+    for(let j=0;j<6;j++){const [x,y,k]=C[j],d=S.d[j],c=cadreL(d.x,d.y,.02);S.C[j]=c;const a=PM[j].map((i,r)=>{const n=mk(eleve(i,1),{x:d.x,y:d.y,s:.02});n.i=i;n.dx=(r-1)*84;return n});S.A[j]=a;
+      const go=T(700,p=>{const u=ez(p);c.x=mix(d.x,x,u);c.y=mix(d.y,y,u);c.s=mix(.03,k,u);c.set();a.forEach(n=>{n.x=c.x+n.dx*c.s;n.y=c.y-4*c.s;n.s=c.s*.92;n.set()});d.o=1-u;d.set()});await (j<2?go:wait(330));if(j===5)await go}},
+  async S=>{const b=bc();S.G=rond([b[0],b[1],.02]);S.G.el.after(...[]);S.A.flat().forEach(n=>n.front());await Promise.all([...S.C.map(c=>to(c,{o:0},500)),to(S.G,{s:b[2]},900),...S.A.flat().map(n=>to(n,pl(n.i,b),1300,{d:150}))]);S.A.slice(1).flat().forEach(n=>n.del())},
+  async S=>{const L=S.G,D=S.A[0],m=mob,xg=m?205:252,xd=m?530:668,Y=m?[118,250,382]:[112,218,324],cw=m?130:160,dy=m?56:48,k=m?.52:.6;
+    /* rangée r : à gauche les 6 listes d'un groupe, à droite le groupe */
+    const lot=r=>mk(`<rect x="${-cw*1.5-8}" y="${-dy-5}" width="${cw*3+16}" height="${2*dy+10}" rx="12" style="fill:var(--orf)"/>`,{x:xg,y:Y[r],o:0});
+    const liste=(r,j,g)=>{const x=xg+(j%3-1)*cw,y=Y[r]+(j<3?-.5:.5)*dy;const c=mk(`<rect x="${-cw/2+4}" y="${-dy/2+3}" width="${cw-8}" height="${dy-6}" rx="8" style="fill:var(--bg);stroke:var(--or);stroke-width:1.500"/>`,{x,y,o:0});const a=PM[j].map((q,i)=>{const n=mk(eleve(g[q]),{x:x+(i-1)*(m?38:44),y:y+1,s:k*.98*(dy-8)/40*.98,o:0});n.q=q;return n});return [c,...a]};
+    const fl=r=>mk(`<path d="M-24 0H20M9-10L21 0 9 10" fill="none" stroke="var(--navy)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`,{x:(xg+cw*1.5+8+xd-(m?50:52))/2,y:Y[r],o:0,s:m?.75:1});
+    const pd=(i,r)=>{const t=(-90+120*i)*Math.PI/180,R=m?.44:.42;return {x:xd+Math.cos(t)*62*R*1.05,y:Y[r]+Math.sin(t)*56*R*1.05+1,s:m?.5:.5}};
+    const tg=mk(`<text text-anchor="middle" font-size="${m?21:22}" font-weight="700" style="fill:var(--or)">6 listes ordonnées</text>`,{x:xg,y:m?40:36,o:0}),td=mk(`<text text-anchor="middle" font-size="${m?21:22}" font-weight="700" style="fill:var(--navy)">1 groupe</text>`,{x:xd,y:m?40:36,o:0});
+    await Promise.all([to(S.N,{o:0},700),to(L,{x:xd,y:Y[0],s:m?.43:.41},900),...D.map(n=>(n.el.innerHTML=eleve(n.i),to(n,pd(n.i,0),900))),to(tg,{o:1},700),to(td,{o:1},700)]);
+    const R0=lot(0);await to(R0,{o:1},250);for(let j=0;j<6;j++){const l=liste(0,j,[0,1,2]);const t=all(l,n=>to(n,{o:1},260));if(j===5)await t;else await wait(110)}await pop(fl(0),m?.75:1);await wait(500);
+    /* deux autres groupes : les 6 listes, puis le groupe */
+    for(const [r,g] of [[1,[0,1,8]],[2,[12,15,20]]]){const b=lot(r);await to(b,{o:1},200);const Q=[];for(let j=0;j<6;j++){const l=liste(r,j,g);Q.push(l);const t=all(l,n=>to(n,{o:1},240));if(j===5)await t;else await wait(90)}
+      await pop(fl(r),m?.75:1);const B=rond([xd,Y[r],.02]),V=Q.flatMap(l=>l.slice(1).map(n=>{const v=mk(eleve(g[n.q]),{x:n.x,y:n.y,s:n.s});v.q=n.q;return v}));await Promise.all([to(B,{s:m?.43:.41},700),...V.map(v=>to(v,pd(v.q,r),900))]);V.slice(3).forEach(v=>v.del());await wait(250)}
+    const y=m?478:418,p3=x=>mk('<g fill="var(--mut)"><circle cy="-13" r="4"/><circle r="4"/><circle cy="13" r="4"/></g>',{x,y:y-(m?16:18),o:0});await all([p3(xg),p3(xd)],n=>to(n,{o:1},350));
+    const y2=m?530:462,gr=(x,t,c)=>mk(`<text text-anchor="middle" font-size="${m?23:26}" font-weight="700" style="fill:var(${c})">${t}</text>`,{x,y:y2,o:0});
+    await pop(gr(xg,'24 360 listes ordonnées','--or'));await wait(400);
+    const o=mk(`<path d="M-30 0H26M14-11L28 0 14 11" fill="none" stroke="var(--ink)" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/><text y="-16" text-anchor="middle" font-size="25" font-weight="700">÷ 6</text>`,{x:(m?.545:.68)*(m?0:760)+(m?422:0),y:y2-8,o:0});await pop(o,m?.8:1);await pop(gr(m?xd-10:xd,'4 060 groupes','--navy'),m?.82:.95)},
+  async()=>{}]}];
+AN[0].f=AN[0].t.map(()=>'');
+$('#next').onclick=suite;$('#prev').onclick=retour;$$('#tabs button').forEach((b,i)=>b.onclick=()=>va(i,0));
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&et<AN[sn].p.length-1)suite();if(e.key==='ArrowLeft')retour()});
+const pose=()=>{cadre(...CADRES);taille()};pose();
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{pose();va(sn,et)},120)});can.addEventListener('contextrestored',()=>va(sn,et));matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>va(sn,et));
+va(0,0);
+}
+</script>
+</body>
+</html>

@@ -85,7 +85,13 @@
     {
       "dossier": "11-denombrement",
       "titre": "Dénombrement et combinatoire",
-      "qcm": []
+      "qcm": [],
+      "noms": {
+        "01-quatre-situations.html": "Quatre situations de dénombrement",
+        "02-methode-des-cases.html": "La méthode des cases",
+        "03-combinaisons.html": "Combinaisons : pourquoi diviser par 3! ?",
+        "04-exercice-62.html": "Exercice 62 : avec ou sans Lucas"
+      }
     },
     {
       "dossier": "12-loi-binomiale",

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="anim">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quatre situations de dénombrement</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--f1:light-dark(#3a55b5,#8ea2f0);--f2:light-dark(#7f97de,#5c70bd);--or:light-dark(#d4500a,#ff9d52);--orf:light-dark(#fdeee2,#3d2716);--lk:light-dark(#24357f,#4a5fae);--gris:light-dark(#dfe2ec,#2f385c);--tab:light-dark(#22305f,#0c1022);--cad:light-dark(#9aa6cc,#4b578a);--pla:light-dark(#c9d1ea,#39457a)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-size:18px;line-height:1.45;overflow-x:clip}
+[hidden]{display:none!important}
+.mt{font-family:var(--c-maths);white-space:nowrap}
+.top{padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
+.top h1{margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.tabs button{font-weight:600;font-size:16px;padding:8px 15px;min-height:42px;cursor:pointer}
+main{max-width:1700px;margin:0 auto;padding:12px max(2vw,14px) 18px}
+.sc{position:relative;margin:0 auto}
+.sc svg,.sc canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sc svg{overflow:hidden}
+.btn{font-weight:600;font-size:17px;min-height:46px;padding:8px 18px;border-radius:8px;cursor:pointer;border:1px solid var(--navy);color:var(--navy);background:var(--bg)}
+.btn.p{background:var(--navy);color:var(--bg)}
+.btn:hover:not(:disabled,.p){background:var(--c-accent-fond)}
+.btn:disabled{opacity:.35;cursor:default}
+.nav{display:flex;gap:10px;justify-content:center}
+.fr{display:inline-flex;margin:0 .15em;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.35}.fr>span{padding:0 .3em}.fr>span+span{border-top:1.6px solid currentColor}
+.bin{display:inline-flex;vertical-align:middle;align-items:center;margin:0 .1em}.bin::before,.bin::after{font-size:2.1em;line-height:1;font-weight:400}.bin::before{content:"("}.bin::after{content:")"}.bin>span{display:grid;text-align:center;line-height:1.1;margin:0 -.05em}
+.o{color:var(--or)}
+svg text{font-family:var(--c-police);fill:var(--ink)}
+svg .m{font-family:var(--c-maths)}
+.cartes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cartes button{text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer;display:grid;gap:3px}
+.cartes button:hover{background:var(--panel)}
+.cartes b{font-size:1.08em;color:var(--navy)}
+.cartes span{font-size:16px;color:var(--mut)}
+.cartes u{text-decoration:none;display:inline-block;margin-right:.7em;white-space:nowrap}
+.cartes i{font-style:normal;font-weight:700}
+.cartes button[aria-current=true]{border-color:var(--navy);background:var(--c-accent-fond);box-shadow:inset 0 0 0 1px var(--navy)}
+.oui{color:var(--navy)}.non{color:var(--or)}
+.sit{margin:12px 0 4px;text-align:center;font-size:1.3em;font-weight:600}
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.q{border:1.5px solid var(--navy);border-radius:12px;background:var(--bg);padding:12px 18px;min-height:92px;display:grid;align-content:center;gap:4px;cursor:pointer;font:inherit;color:var(--ink);text-align:center}
+.q:hover{background:var(--c-accent-fond)}
+.q b{font-size:1.18em;color:var(--navy)}
+.q .r{font-size:1.06em;min-height:1.45em}
+.q .r strong{font-size:1.15em}
+.q[aria-pressed=true]{background:var(--c-accent-fond)}
+.fen{fill:var(--bg)}
+.ch{font-family:var(--c-maths);font-size:66px;font-weight:600;text-anchor:middle}
+@media(max-width:760px){.cartes{grid-template-columns:1fr 1fr}.cartes button{padding:8px 10px}.cartes span{font-size:15px}.sit{font-size:1.12em}.qs{grid-template-columns:1fr;gap:8px}.q{min-height:78px;padding:8px 12px}}
+</style>
+</head>
+<body>
+<header class="top"><h1>Quatre situations de dénombrement</h1></header>
+<main>
+  <nav class="cartes" id="ca" aria-label="Les quatre situations"></nav>
+  <p class="sit" id="sit"></p>
+  <div class="sc" data-h="334"><svg id="g" role="img" aria-label=""></svg></div>
+  <div class="qs">
+    <button class="q" id="qo" aria-pressed="false"><b>L’ordre compte-t-il ?</b><span class="r" aria-live="polite"></span></button>
+    <button class="q" id="qr" aria-pressed="false"><b>Peut-on répéter ?</b><span class="r" aria-live="polite"></span></button>
+  </div>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],NS='http://www.w3.org/2000/svg';
+const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),mix=(a,b,u)=>a+(b-a)*u,ez=p=>p*p*(3-2*p);
+const nb=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u202f');
+/* run : numéro de la scène en cours (une scène remplacée s'arrête) ; fast : on reconstruit un état sans mouvement */
+let run=0,fast=false,mob=false,VW=1200,VH=440;
+const T=(ms,f)=>{const me=run;if(fast||calme){f(1);return Promise.resolve()}
+  return new Promise(ok=>{let t0;const g=t=>{if(me!==run)return;t0??=t;const p=clamp((t-t0)/ms,0,1);f(p);p<1?requestAnimationFrame(g):ok()};requestAnimationFrame(g)})};
+const wait=ms=>T(ms,()=>{});
+const svg=$('#g');
+/* un objet de la scène : x, y, échelle s, rotation r, opacité o */
+const mk=(html,o={})=>{const el=document.createElementNS(NS,'g');el.innerHTML=html;const n={el,x:0,y:0,s:1,r:0,o:1,...o};
+  n.set=()=>{el.setAttribute('transform',`translate(${n.x.toFixed(1)} ${n.y.toFixed(1)}) rotate(${n.r}) scale(${Math.max(.001,n.s).toFixed(3)})`);el.style.opacity=n.o;return n};
+  n.front=()=>{svg.append(el);return n};n.del=()=>el.remove();svg.append(el);return n.set()};
+const to=(n,p,ms=600,{d=0,arc=0}={})=>{const a={};for(const k in p)a[k]=n[k];
+  return T(ms+d,q=>{const u=ez(clamp((q*(ms+d)-d)/ms,0,1));for(const k in p)n[k]=mix(a[k],p[k],u);if(arc)n.y-=arc*4*u*(1-u);n.set()})};
+const all=(L,f)=>Promise.all(L.map(f));
+const pop=(n,s=1)=>{n.front();return T(420,p=>{n.o=clamp(p*3,0,1);n.s=s*(p<.6?mix(0,1.18,ez(p/.6)):mix(1.18,1,ez((p-.6)/.4)));n.set()})};
+const shake=(n,k=9)=>{const x=n.x;return T(480,p=>{n.x=x+Math.sin(p*18.85)*k*(1-p);n.set()})};
+/* ---- les 30 élèves : 0 Alice, 1 Bob, 2 Chloé */
+const SK=['#f7d6bd','#e9b78f','#cc8f63','#ad7650','#8a5b3e'],HR=['#2b2430','#5b3b24','#8c5c2e','#dba94a','#b9552c','#3c2b25'],SH=['#e8792f','#3f6fd9','#2f9c78','#8f6bd0','#d9a92f','#c2497c','#2a9bb0','#6c7aa8'];
+const HD={ // cheveux : [derrière, devant]
+  court:['','<path d="M-17-10C-19-31 19-31 17-10 13-18 5-20-3-19-9-18-14-16-17-10Z"/>'],
+  long:['<path d="M-18-12C-21-35 21-35 18-12L20 11C12 17-12 17-20 11Z"/>','<path d="M-16.500-9C-18-30 18-30 16.500-9 12-17 4-21-2-21-6-17-12-13-16.500-9Z"/>'],
+  chignon:['<circle cy="-30" r="8"/>','<path d="M-17-9C-19-31 19-31 17-9 12-19-12-19-17-9Z"/>'],
+  boucle:['<circle cx="-13" cy="-16" r="8"/><circle cx="13" cy="-16" r="8"/><circle cx="-7" cy="-25" r="8.500"/><circle cx="7" cy="-25" r="8.500"/>','<path d="M-15-14C-14-27 14-27 15-14 8-20-8-20-15-14Z"/>'],
+  carre:['<path d="M-18-12C-21-34 21-34 18-12L18 0C12 4-12 4-18 0Z"/>','<path d="M-16.500-9C-18-31 18-31 16.500-9L12-15-12-15Z"/>'],
+  meche:['','<path d="M-17-8C-20-32 14-34 17-12 10-13 2-16-3-21-6-14-12-11-17-8Z"/>']};
+const COI=Object.keys(HD);
+const QUI=[['long',3,0,0],['court',0,2,1],['chignon',4,1,2]];
+for(let i=3;i<30;i++)QUI.push([COI[(i*5+(i>>2))%6],(i*7+1)%6,(i*3+(i>>1))%5,3+(i*4+(i>>3))%5]);
+const NOM=['Alice','Bob','Chloé'];
+/* dessin d'un élève, centré, environ 56 × 72 ; nom : 1 dessous, -1 au-dessus */
+const eleve=(i,nom=0,halo=0)=>{const [c,h,s,t]=QUI[i],H=HD[c];
+  return `${halo?'<circle cy="-2" r="38" style="fill:var(--orf);stroke:var(--or);stroke-width:3.500"/>':''}<g fill="${HR[h]}">${H[0]}</g><path d="M-26 34C-26 15-15 9 0 9 15 9 26 15 26 34Z" fill="${SH[t]}"/><path d="M-6 0H6V11C3 15-3 15-6 11Z" fill="${SK[s]}"/><circle cy="-10" r="15.500" fill="${SK[s]}"/><g fill="${HR[h]}">${H[1]}</g><circle cx="-5.500" cy="-8" r="1.900" fill="#2a2230"/><circle cx="5.500" cy="-8" r="1.900" fill="#2a2230"/><path d="M-5-2.500C-2 .8 2 .8 5-2.500" fill="none" stroke="#2a2230" stroke-width="1.700" stroke-linecap="round"/>${nom&&NOM[i]?`<text y="${nom>0?53:-44}" text-anchor="middle" font-size="17" font-weight="600">${NOM[i]}</text>`:''}`};
+/* grille de n places dans un rectangle centré */
+const grille=(n,c,cx,cy,dx,dy)=>Array.from({length:n},(_,i)=>{const r=Math.ceil(n/c);return [cx+(i%c-(c-1)/2)*dx,cy+(Math.floor(i/c)-(r-1)/2)*dy]});
+/* taille de la scène : deux cadrages, ordinateur et téléphone */
+const cadre=(A,B)=>{const s=$('.sc'),m=innerWidth<=760;mob=m;[VW,VH]=m?B:A;svg.setAttribute('viewBox',`0 0 ${VW} ${VH}`);
+  s.style.aspectRatio=VW+'/'+VH;s.style.width=m?'100%':`min(100%,calc(max(300px,100svh - ${s.dataset.h}px)*${(VW/VH).toFixed(4)}))`};
+const S=[
+ {t:'Le cadenas',p:'On choisit le code à 4 chiffres d’un cadenas.',o:[1,'1 2 3 4 et 4 3 2 1 sont deux codes différents.'],r:[1,'le code 7 7 7 7 est permis.']},
+ {t:'Au tableau',p:'Classe de 30 : on envoie 3 élèves corriger les exercices 1, 2 et 3.',o:[1,'l’exercice 1 ou l’exercice 3, ce n’est pas le même rôle.'],r:[0,'un élève ne corrige pas deux exercices.']},
+ {t:'Le plan de classe',p:'On place les 30 élèves de la classe sur les 30 places.',o:[1,'changer deux élèves de place donne un autre plan.'],r:[0,'un élève occupe une seule place.']},
+ {t:'Le groupe de 3',p:'Classe de 30 : on forme un groupe de 3 élèves pour présenter la spécialité.',o:[0,'c’est le même groupe, quel que soit l’ordre.'],r:[0,'un élève n’est pas deux fois dans le groupe.']}];
+const vu=S.map(()=>({}));let s=0,mode='';
+/* ---- objets */
+const signe=(eg,x,y)=>mk(`<circle r="42" style="fill:var(${eg?'--or':'--navy'})"/><path d="M-19-9H19M-19 9H19${eg?'':'M11-25L-11 25'}" fill="none" stroke="var(--bg)" stroke-width="6.500" stroke-linecap="round"/>`,{x,y,o:0});
+const refus=(x,y)=>mk('<circle r="27" style="fill:var(--bg);stroke:var(--or);stroke-width:4"/><path d="M-11-11L11 11M11-11L-11 11" stroke="var(--or)" stroke-width="7" stroke-linecap="round"/>',{x,y,o:0});
+const accord=(x,y)=>mk('<circle r="32" style="fill:var(--navy)"/><path d="M-14 1L-4 12 15-10" fill="none" stroke="var(--bg)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>',{x,y,o:0});
+const cadenas=(x,y,k)=>{const n=mk(`<path class="an" d="M-72-40V-112A72 72 0 0 1 72-112V-76" fill="none" stroke="var(--cad)" stroke-width="24"/><rect x="-158" y="-78" width="316" height="160" rx="24" fill="var(--lk)"/>${[0,1,2,3].map(i=>`<g transform="translate(${-108+72*i} 2)"><rect class="fen" x="-31" y="-50" width="62" height="100" rx="10"/><g clip-path="url(#cl)"><text class="ch"></text><text class="ch"></text></g></g>`).join('')}`,{x,y,s:k});
+  n.v=[0,0,0,0];n.a=0;const t=[...n.el.querySelectorAll('.ch')],an=n.el.querySelector('.an');
+  n.dess=()=>{n.v.forEach((v,i)=>{const e=Math.floor(v),f=v-e;t[2*i].textContent=e%10;t[2*i+1].textContent=(e+1)%10;t[2*i].setAttribute('y',23-f*86);t[2*i+1].setAttribute('y',23+(1-f)*86)});an.setAttribute('transform',`translate(0 ${-30*n.a})`);return n};
+  n.roule=(c,ms=1700)=>{const a=n.v.map(v=>v%10),b=c.map((d,i)=>{let q=d;while(q<a[i]+8)q+=10;return q});return T(ms,p=>{n.v=a.map((u,i)=>mix(u,b[i],ez(clamp(p*1.45-.15*i,0,1))));if(p===1)n.v=[...c];n.dess()})};
+  n.ouvre=(o,ms=350)=>{const a=n.a;return T(ms,p=>{n.a=mix(a,o,ez(p));n.dess()})};
+  return n.dess()};
+const tableau=(x,y,k)=>mk(`<rect x="-286" y="-112" width="572" height="190" rx="8" fill="var(--cad)"/><rect x="-276" y="-102" width="552" height="170" rx="3" fill="var(--tab)"/>${[-1,0,1].map(i=>`<text class="m" x="${i*184}" y="-66" text-anchor="middle" font-size="31" font-weight="600" style="fill:#fff">Ex. ${i+2}</text>`+[0,1,2].map(j=>`<path d="M${i*184-62}${-42+j*21}h${[118,96,124][(i+j+3)%3]}" stroke="#fff" stroke-opacity=".34" stroke-width="3.500" stroke-linecap="round" stroke-dasharray="${[26,40,18][j]} 9"/>`).join('')).join('')}<path d="M-92-90V56M92-90V56" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>`,{x,y,s:k});
+const bulle=(x,y,k)=>mk('<circle r="120" style="fill:var(--c-accent-fond);stroke:var(--navy);stroke-width:4"/>',{x,y,s:k});
+const bureau=(x,y,k)=>mk('<rect x="-42" y="20" width="84" height="24" rx="5" fill="var(--pla)"/>',{x,y,s:k});
+/* places */
+const RG=[4,11,23];/* rang d'Alice, Bob, Chloé dans la classe */
+const rang=i=>i<3?RG[i]:[...Array(30).keys()].filter(r=>!RG.includes(r))[i-3];
+const classe=()=>mob?grille(30,10,300,478,57,78):grille(30,15,600,374,76,78);
+const kc=()=>mob?.72:.86;
+/* un élève au rang de la classe */
+const range=(noms=1)=>{const C=classe(),R=[];for(let i=29;i>=0;i--){const [x,y]=C[rang(i)];R[i]=mk(eleve(i,i<3?noms:0),{x,y,s:kc()})}return R};
+const gauche=()=>mob?[300,160]:[295,220],droite=()=>mob?[300,490]:[905,220],milieu=()=>mob?[300,325]:[600,220];
+/* un double essaie d'entrer à la place (x ; y), puis revient */
+async function essai(n,i,x,y,k,nom=1){const g=mk(eleve(i,nom),{x:n.x,y:n.y,s:n.s,o:.55});await to(g,{x,y,s:k},900,{arc:40});const c=refus(x,y-4);await pop(c,mob?1.1:1.15);await shake(g);await wait(250);await Promise.all([to(g,{x:n.x,y:n.y,s:n.s,o:0},700,{arc:40})]);g.del();return c}
+/* ---- les scènes : entrée, ordre, répétition */
+const SC=[
+ {async e(){const n=this.n=cadenas(VW/2,VH/2+58,mob?1.2:1.15);await wait(250);await n.roule([1,2,3,4]);await n.ouvre(1)},
+  async o(){const n=this.n,[a,b]=gauche(),[c,d]=droite(),k=mob?.88:1,m=cadenas(n.x,n.y,n.s);m.v=[1,2,3,4];m.a=1;m.dess();
+    await Promise.all([to(n,{x:a,y:b+(mob?42:58),s:k},800),to(m,{x:c,y:d+(mob?52:58),s:k},800)]);await m.ouvre(0);await wait(150);await m.roule([4,3,2,1]);await shake(m,7);const [x,y]=milieu();await pop(signe(0,x,mob?y-6:y+58),mob?.8:1)},
+  async r(){const n=this.n;await n.ouvre(0);await n.roule([7,7,7,7],2000);await n.ouvre(1);await pop(accord(n.x+(mob?190:225)*n.s,n.y+(mob?-110:0)),1.15)}},
+ {t:()=>mob?[300,150,1]:[600,132,1.05],
+  pl(i,T){const [x,y,k]=T;return {x:x+(i-1)*184*k,y:y+74*k,s:1.28*k}},
+  async e(){const R=this.R=range(),B=this.B=tableau(...this.t());svg.prepend(B.el);await wait(350);await all([0,1,2],i=>(R[i].front(),to(R[i],this.pl(i,this.t()),1000,{d:i*260})))},
+  async o(){const {R,B}=this,k=mob?.86:.92,[a,b]=gauche(),[c,d]=droite(),G=[a,b-(mob?38:0),k],D=[c,d,k];
+    const B2=tableau(B.x,B.y,B.s),M=[0,1,2].map(i=>mk(eleve(i,1),{x:R[i].x,y:R[i].y,s:R[i].s}));all(R.slice(3),n=>to(n,{o:0},400));
+    await Promise.all([to(B,{x:G[0],y:G[1],s:k},900),to(B2,{x:D[0],y:D[1],s:k},900),...[0,1,2].flatMap(i=>[to(R[i],this.pl(i,G),900),to(M[i],this.pl(i,D),900)])]);await wait(250);
+    M[1].front();await Promise.all([to(M[0].front(),this.pl(2,D),1300,{arc:-46}),to(M[2].front(),this.pl(0,D),1300,{arc:58})]);await pop(signe(0,300*(mob?1:2),mob?318:220),mob?.8:1)},
+  async r(){const {R}=this,C=classe();await all([1,2],i=>to(R[i],{x:C[rang(i)][0],y:C[rang(i)][1],s:kc()},700));const q=this.pl(1,this.t()),c=await essai(R[0],0,q.x,q.y,q.s);
+    await wait(500);await to(c,{o:0},250);await all([1,2],i=>to(R[i].front(),this.pl(i,this.t()),800,{d:(i-1)*200}))}},
+ {P:()=>mob?grille(30,6,300,322,97,124):grille(30,10,600,226,114,140),k:()=>mob?1:1.08,
+  async e(){const P=this.P(),k=this.k();this.R=[];this.D=[];for(let i=29;i>=0;i--){const [x,y]=P[rang(i)];this.R[i]=mk(eleve(i,i<3?-1:0),{x:VW/2+(i%10-4.5)*VW/11,y:VH+70+(i%3)*50,s:k,tx:x,ty:y})}
+    for(const [x,y] of P)this.D.push(bureau(x,y,k));await all(this.R,(n,i)=>to(n,{x:n.tx,y:n.ty},900,{d:rang(n===this.R[0]?0:this.R.indexOf(n))*38}))},
+  async o(){const g=mob?.62:.74,PL=(cx,cy)=>mob?grille(30,10,cx,cy,57,90):grille(30,6,cx,cy,86,86),[a]=gauche(),[c]=droite(),G=mob?PL(300,135):PL(a-20,226),D=mob?PL(300,520):PL(c+20,226);
+    const M=[],E=[];for(let i=29;i>=0;i--){const n=this.R[i];M[i]=mk(eleve(i,i<3?-1:0),{x:n.x,y:n.y,s:n.s})}this.D.forEach((d,r)=>{d.front();E[r]=bureau(d.x,d.y,d.s)});
+    await Promise.all([...this.R.flatMap((n,i)=>[to(n,{x:G[rang(i)][0],y:G[rang(i)][1],s:g},1000),to(M[i],{x:D[rang(i)][0],y:D[rang(i)][1],s:g},1000)]),...this.D.flatMap((d,r)=>[to(d,{x:G[r][0],y:G[r][1],s:g},1000),to(E[r],{x:D[r][0],y:D[r][1],s:g},1000)])]);
+    for(const L of [this.R,M])for(const i of [0,1])L[i].el.innerHTML=eleve(i,-1,1);await wait(350);
+    const [p,q]=[M[0],M[1]].map(n=>[n.x,n.y]);await Promise.all([to(M[0].front(),{x:q[0],y:q[1]},1300,{arc:mob?-24:-34}),to(M[1].front(),{x:p[0],y:p[1]},1300,{arc:mob?40:44})]);E.forEach(d=>d.front());await pop(signe(0,...(mob?[300,328]:[600,226])),mob?.95:1)},
+  async r(){const {R}=this,P=this.P(),L=[P[4],P[5]],k=this.k(),v=this.R.findIndex((n,i)=>rang(i)===5);await to(R[v],{y:P[5][1]-40,o:0},500);R[0].el.innerHTML=eleve(0,-1,1);await wait(200);
+    const c=await essai(R[0],0,L[1][0],L[1][1],k,-1);await wait(400);await to(c,{o:0},250);this.D[5].el.before(R[v].el);await to(R[v],{x:L[1][0],y:L[1][1],o:1},700)}},
+ {b:()=>mob?[300,170,1.2]:[600,152,1.14],
+  pl(i,B,a=0){const [x,y,k]=B,t=(-90+120*i+a)*Math.PI/180;return {x:x+Math.cos(t)*66*k,y:y+Math.sin(t)*56*k+(1-0)*2,s:1.02*k}},
+  async e(){const R=this.R=range(),B=this.B=bulle(...this.b());svg.prepend(B.el);await wait(350);await all([0,1,2],i=>(R[i].front(),to(R[i],this.pl(i,this.b()),1000,{d:i*260})))},
+  async o(){const {R,B}=this,k=mob?1.08:1.5,[a,b]=gauche(),[c,d]=droite(),G=[a,b,k],D=[c,d,k];const B2=bulle(B.x,B.y,B.s),M=[0,1,2].map(i=>mk(eleve(i,1),{x:R[i].x,y:R[i].y,s:R[i].s}));all(R.slice(3),n=>to(n,{o:0},400));
+    await Promise.all([to(B,{x:G[0],y:G[1],s:k},900),to(B2,{x:D[0],y:D[1],s:k},900),...[0,1,2].flatMap(i=>[to(R[i],this.pl(i,G),900),to(M[i],this.pl(i,D),900)])]);await wait(250);
+    await T(2600,p=>{M.forEach((n,i)=>{Object.assign(n,this.pl(i,D,240*ez(p)));n.set()})});await pop(signe(1,...milieu()),mob?.9:1)},
+  async r(){const {R}=this,C=classe(),B=this.b();await to(R[2],{x:C[rang(2)][0],y:C[rang(2)][1],s:kc()},700);const q=this.pl(2,B),c=await essai(R[0],0,q.x,q.y,q.s);await wait(500);await to(c,{o:0},250);await to(R[2].front(),q,800)}}];
+/* ---- commandes */
+const mot=v=>v?'<strong class="oui">Oui</strong>':'<strong class="non">Non</strong>';
+function maj(){
+  $('#sit').textContent=S[s].p.replace(/ ([:?!])/g,'\u00a0$1');svg.setAttribute('aria-label',S[s].p);
+  $('#ca').innerHTML=S.map((c,i)=>`<button data-i="${i}" aria-current="${i===s}"><b>${c.t}</b><span><u>Ordre : ${vu[i].o?`<i class="${c.o[0]?'oui':'non'}">${c.o[0]?'oui':'non'}</i>`:'…'}</u> <u>Répétition : ${vu[i].r?`<i class="${c.r[0]?'oui':'non'}">${c.r[0]?'oui':'non'}</i>`:'…'}</u></span></button>`).join('');
+  $$('#ca button').forEach(b=>b.onclick=()=>joue(+b.dataset.i,''));
+  for(const k of ['o','r']){const b=$('#q'+k);b.setAttribute('aria-pressed',mode===k);b.lastChild.innerHTML=vu[s][k]?`${mot(S[s][k][0])} : ${S[s][k][1]}`:''}
+}
+/* on repart de l'état de départ de la scène, puis on joue la question */
+async function joue(i,m){
+  const neuf=i!==s||!svg.childElementCount;run++;const me=run;s=i;mode=m;maj();
+  svg.innerHTML='<defs><clipPath id="cl"><rect x="-31" y="-50" width="62" height="100" rx="10"/></clipPath></defs>';
+  const c=SC[s];fast=!!m;await c.e();fast=false;if(!m||me!==run)return;await c[m]();if(me!==run)return;vu[s][m]=1;maj()}
+$('#qo').onclick=()=>joue(s,'o');$('#qr').onclick=()=>joue(s,'r');
+addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d&&s+d>=0&&s+d<4)joue(s+d,'')});
+const pose=()=>{const m=mob;cadre([1200,460],[600,650]);return m!==mob};
+pose();addEventListener('resize',()=>{if(pose()){const m=mode;joue(s,'')}});joue(0,'');
+}
+</script>
+</body>
+</html>
