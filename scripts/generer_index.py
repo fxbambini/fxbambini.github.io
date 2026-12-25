@@ -1075,6 +1075,8 @@ MODELE = """<!DOCTYPE html>
   .bs {{ display:flex; flex-wrap:wrap; gap:.5rem; align-items:flex-start; }}
   .b {{ display:inline-block; padding:.4rem .8rem; border:1px solid var(--bord); border-radius:8px;
        font-size:.92rem; line-height:1.3; text-decoration:none; color:var(--accent); cursor:pointer; }}
+  /* Cours, Exercices et Corrections ressortent par rapport aux QCM et aux animations */
+  :is(#terminale, #troisieme) .bs > a.b, .b.bcor {{ font-weight:600; }}
   .b:hover, .b:focus-visible, details[open] > .b {{ background:var(--accent); color:var(--carte); }}
   /* repères des pages interactives : coche des QCM, triangle des animations */
   .ic {{ display:inline-block; width:.95em; height:.95em; margin-right:.38em; vertical-align:-.12em; background:currentColor; -webkit-mask:var(--i) center/contain no-repeat; mask:var(--i) center/contain no-repeat; }}
