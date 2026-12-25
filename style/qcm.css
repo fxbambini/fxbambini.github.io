@@ -91,3 +91,33 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:10px;paddi
 .cor .src{margin-top:12px;font-size:.86em;color:var(--mut)}
 .cor,.stem{overflow-x:auto;overflow-y:hidden}
 blockquote{margin:12px 0;padding:10px 16px;border-left:4px solid var(--bul);background:var(--card);border-radius:0 8px 8px 0}
+
+/* formule à reconstituer : choix de la forme, puis étiquettes à placer */
+.et1 { margin: 14px 0 8px; }
+.fchs, .ets { display: flex; flex-wrap: wrap; gap: 10px; }
+.fch { display: inline-block; text-align: center; min-height: 74px; padding: 8px 16px; border: 1.5px solid var(--c-trait); border-radius: 8px; background: var(--c-fond); color: var(--c-texte); cursor: pointer; }
+:root[data-s] :is(.fch, .form) { font-family: var(--c-maths); font-size: 1.2rem; white-space: nowrap; }
+.fch.sel { border-color: var(--c-accent); background: var(--c-accent-fond); box-shadow: inset 0 0 0 1px var(--c-accent); }
+.fch:disabled { cursor: default; opacity: 1; }
+.fch.good { border-color: var(--c-juste); background: var(--c-juste-fond); } .fch.bad { border-color: var(--c-faux); background: var(--c-faux-fond); }
+.vide { display: inline-block; width: 1em; height: .85em; border: 1.5px dashed currentColor; border-radius: 3px; vertical-align: -.08em; }
+.fch sup .vide { width: .75em; height: .65em; vertical-align: .25em; }
+.ff { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 .2em; }
+.ff > span { padding: .22em .3em; } .ff > span + span { border-top: 1.6px solid currentColor; }
+.form { padding: 12px 0; overflow-x: auto; }
+.form sup { font-size: .8em; line-height: 0; vertical-align: 1.1em; }
+.slot { display: inline-block; min-width: 5.4em; min-height: 38px; padding: 6px 9px; border: 1.5px dashed var(--c-doux); border-radius: 7px; background: var(--c-carte); color: var(--c-texte); text-align: center; vertical-align: middle; cursor: pointer; }
+:root[data-s] :is(.slot, .etq) { font: 600 1rem/1.25 var(--c-police); }
+.form sup .slot { min-height: 32px; padding: 4px 7px; font-size: .9rem; }
+.slot.act { border-color: var(--c-accent); box-shadow: 0 0 0 2px var(--c-accent-fond); }
+.slot.mis { border-style: solid; border-color: var(--c-accent); background: var(--c-accent-fond); }
+.slot.ok { border-style: solid; border-color: var(--c-juste); background: var(--c-juste-fond); }
+.slot.ko { border-style: solid; border-color: var(--c-faux); background: var(--c-faux-fond); }
+.slot:disabled, span.slot { cursor: default; opacity: 1; }
+span.slot { min-width: 0; }
+.etq { padding: 9px 14px; min-height: 42px; border: 1.5px solid var(--c-accent); border-radius: 8px; background: var(--c-carte); color: var(--c-accent); cursor: grab; }
+.etq:hover { background: var(--c-accent-fond); }
+@media (max-width: 520px) { :root[data-s] .form { font-size: 1rem; } :root[data-s] .slot { min-width: 3.6em; padding: 5px 5px; font-size: .8rem; } :root[data-s] .form sup .slot { font-size: .8rem; padding: 3px 4px; } .form .ff { margin: 0; } .form .ff > span { padding: .25em .1em; } }
+.cor .slot { min-height: 0; padding: 4px 8px; }
+.parts.fixe .lab { min-width: 9.5em; }
+@media (max-width: 520px) { :root[data-s] .cor .slot { font-size: .7rem; padding: 3px 4px; } :root[data-s] .cor .form { font-size: .9rem; } .parts.fixe .lab { flex-basis: 100%; } .parts.fixe .pch { padding: 6px 9px; } }

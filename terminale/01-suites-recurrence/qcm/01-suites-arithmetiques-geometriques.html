@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="qcm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Suites arithmétiques, géométriques et sommes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/qcm.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Suites arithmétiques, géométriques et sommes</h1>
+<span class="sub">Terminale spécialité · suites numériques</span>
+</header>
+<div class="serie"><span id="serie"></span><button class="btn" data-new>Nouvelle série</button><span>Les questions changent à chaque série.</span></div>
+<nav class="nav" id="nav" aria-label="Questions"></nav>
+<main id="main"><p>Chargement des questions…</p></main>
+</div>
+<script src="../../../style/qcm.js"></script>
+<script>
+(()=>{
+const Q=(q,ok,ds,hint,expl)=>({q:`<p>${q}</p>`,opts:[{t:ok,ok:true},...ds.map(([t,why])=>({t,why}))],hint,expl});
+const dec=x=>String(Math.round(x*1e6)/1e6).replace('.','{,}'), pn=x=>x<0?`(${dec(x)})`:dec(x), U='u_{n+1}', PT='pour tout entier naturel $n$';
+const T=(q,F,hint,expl)=>({mot:'formule',q:`<p>${q}</p>`,parts:F.map(f=>({label:f[0],ch:[{t:m(f[1]),ok:true},...shuffle(f[2].slice()).slice(0,2).map(t=>({t:m(t)}))]})),hint,expl:'<p>Les bonnes formules :</p>'+F.map(f=>`<p>${f[0]} ${m(f[1])}</p>`).join('')+(expl||'')});
+const SG=(a,b,t)=>R`\displaystyle\sum_{k=${a}}^{${b}}${t}`;
+/* ----- reconnaître ----- */
+const NAT=['arithmétique','géométrique','ni l’une ni l’autre'];
+const reco=()=>{const d=(a,b,e=1)=>{let v;do v=rint(a,b);while(v===e);return v},a=d(2,9),b=rint(2,9),c=d(2,6),q=pick(['0{,}9','1{,}2','0{,}5','3','4']),e=rint(2,9),f=d(2,5);
+ const A=[[R`u_{n+1}=u_n-${a}`,R`on ajoute $-${a}$ à chaque étape, raison $-${a}$`],[R`u_n=${b}-${c}n`,R`de la forme $u_0+nr$, raison $-${c}$`],[R`u_n=${e}n+${b}`,R`de la forme $u_0+nr$, raison $${e}$`],[R`u_{n+1}-u_n=${a}`,R`la différence est constante, raison $${a}$`],[R`u_n=\dfrac{n}{${c}}+1`,R`de la forme $u_0+nr$, raison $\dfrac{1}{${c}}$`]];
+ const G=[[R`u_{n+1}=\dfrac{u_n}{${a}}`,R`on multiplie par $\dfrac{1}{${a}}$, qui est la raison`],[R`u_{n+1}=${q}\,u_n`,R`on multiplie par $${q}$, qui est la raison`],[R`u_n=${b}\times ${q}^n`,R`de la forme $u_0\times q^n$, raison $${q}$`],[R`u_n=\left(-${f}\right)^n`,R`de la forme $u_0\times q^n$ avec $u_0=1$, raison $-${f}$`],[R`u_{n+1}=-u_n`,R`on multiplie par $-1$, qui est la raison`]];
+ const N=[[R`u_n=n^2`,R`$0\,;1\,;4$ : ni la même différence, ni le même facteur`],[R`u_{n+1}=${f}u_n+1`,R`on multiplie <b>et</b> on ajoute`],[R`u_{n+1}=u_n+n`,R`on ajoute $n$, qui n'est pas constant`],[R`u_n=\dfrac{1}{n+1}`,R`$1\,;\frac12\,;\frac13$ : ni la même différence, ni le même facteur`],[R`u_{n+1}=u_n^2+1`,R`ni une addition, ni une multiplication par une constante`]];
+ const S=shuffle([[A,2],[G,2],[N,2]].flatMap(([L,n],t)=>shuffle(L.slice()).slice(0,n).map(([x,w])=>[x,w,t])));
+ return {mot:'réponse',fixe:true,q:R`<p>Au premier coup d'œil, ces suites sont-elles arithmétiques, géométriques, ou ni l'une ni l'autre ?</p><p>Quand la suite est définie par récurrence, on prend $u_0=1$.</p>`,
+ parts:S.map(([x,w,t])=>({label:m(x),ch:NAT.map((z,k)=>({t:z,ok:k===t}))})),hint:R`On <b>ajoute</b> toujours le même nombre : arithmétique. On <b>multiplie</b> toujours par le même nombre : géométrique.`,
+ expl:S.map(([x,w,t])=>`<p>${m(x)} : <b>${NAT[t]}</b>, ${w}.</p>`).join('')}};
+/* ----- formule explicite à partir d'un terme quelconque ----- */
+const nk=p=>p?`(n-${p})`:'n', ek=p=>p?`{n-${p}}`:'n';
+const fExpl=()=>{const [p1,p2,p3]=shuffle([2,3,4,5,6,8,10]),r=(p,g)=>{const u=`u_{${p}}`;return [`${g?'Géométrique de raison $q$':'Arithmétique de raison $r$'}, on connaît ${m(u)} : $\\ u_n=$`,
+  g?R`${u}\times q^${ek(p)}`:`${u}+${nk(p)}r`,
+  g?[p?R`${u}\times q^n`:R`${u}\times q^{n-1}`,R`${u}\times q^{n+${p||1}}`,R`${u}+${nk(p)}q`]:[p?`${u}+nr`:`${u}+(n-1)r`,`${u}+(n+${p||1})r`,R`${u}\times r^${ek(p)}`]]};
+ const z=pick([0,1]);return T(`Pour chaque ligne, choisis la formule explicite, puis valide.`,shuffle([r(z,0),r(p1,0),r(1-z,1),r(p2,1)]),R`Combien d'étapes y a-t-il du terme connu jusqu'à $u_n$ ? Vérifie en remplaçant $n$ par le rang du terme connu.`,R`<p>Du terme $u_p$ au terme $u_n$, il y a $n-p$ étapes. On ajoute $n-p$ fois $r$, ou on multiplie $n-p$ fois par $q$.</p>`)};
+const xA=()=>{let a,r;do{a=nz(-9,9);r=nz(-6,6)}while(a===r||Math.abs(r)===1);const p=pick([1,5,5,3,8,10]);return Q(R`$(u_n)$ est arithmétique de raison $${r}$ et $u_{${p}}=${a}$. Pour tout entier naturel $n$ :`,m(R`u_n=${a}+(n-${p})\times ${pn(r)}`),[
+ [m(R`u_n=${a}+n\times ${pn(r)}`),R`Cette formule est valable quand on part de $u_0$. Ici, elle donnerait $u_{${p}}=${a+p*r}$.`],[m(R`u_n=${a}+(n+${p})\times ${pn(r)}`),R`De $u_{${p}}$ à $u_n$, il y a $n-${p}$ étapes.`],[m(R`u_n=${a}\times ${pn(r)}^{n-${p}}`),`C'est la formule d'une suite géométrique.`]],
+ R`Combien d'étapes y a-t-il de $u_{${p}}$ à $u_n$ ?`,R`<p>De $u_{${p}}$ à $u_n$, il y a $n-${p}$ étapes : on ajoute $n-${p}$ fois la raison.</p>$$\boxed{u_n=${a}+(n-${p})\times ${pn(r)}}$$<p>Vérification avec $n=${p}$ : la parenthèse vaut $0$, et on retrouve bien $u_{${p}}=${a}$.</p>`)};
+const xG=()=>{let a,q;do{a=nz(-9,9);q=pick([2,3,5,.5,.9,1.1])}while(a===q||a===1);const D=dec(q),p=pick([1,5,5,3,8,10]);return Q(R`$(u_n)$ est géométrique de raison $${D}$ et $u_{${p}}=${a}$. Pour tout entier naturel $n$ :`,m(R`u_n=${a}\times ${D}^{n-${p}}`),[
+ [m(R`u_n=${a}\times ${D}^n`),R`Cette formule est valable quand on part de $u_0$. Ici, on part de $u_{${p}}$.`],[m(R`u_n=${a}\times ${D}^{n+${p}}`),R`De $u_{${p}}$ à $u_n$, il y a $n-${p}$ étapes.`],[m(R`u_n=${a}+(n-${p})\times ${D}`),`C'est la formule d'une suite arithmétique.`]],
+ R`Combien d'étapes y a-t-il de $u_{${p}}$ à $u_n$ ?`,R`<p>De $u_{${p}}$ à $u_n$, il y a $n-${p}$ étapes : on multiplie $n-${p}$ fois par la raison.</p>$$\boxed{u_n=${a}\times ${D}^{n-${p}}}$$<p>Vérification avec $n=${p}$ : l'exposant vaut $0$, et on retrouve bien $u_{${p}}=${a}$.</p>`)};
+/* ----- prouver ----- */
+const RD=s=>R`« pour tout $n$ de $\mathbb{N}$, $\ ${s}$ »`;
+const pGeo=()=>{const a=pick([.5,.8,2,3]),l=nz(-6,8),b=l*(1-a),A=dec(a),B=(b>0?'+':'-')+dec(Math.abs(b)),L=l>0?`-${l}`:`+${-l}`;return Q(R`On a, ${PT}, $u_{n+1}=${A}u_n${B}$ et $v_n=u_n${L}$. Quelle rédaction choisir pour prouver que $(v_n)$ est géométrique ?`,RD(R`v_{n+1}=\ldots=${A}\times v_n`),[
+ [RD(R`\dfrac{v_{n+1}}{v_n}=\ldots=${A}`),R`Rien ne garantit que $v_n\neq0$ : on n'a pas le droit de diviser par $v_n$ sans l'avoir vérifié.`],
+ [R`« $\dfrac{v_1}{v_0}=${A}$ et $\dfrac{v_2}{v_1}=${A}$ »`,R`On ne vérifie que les premiers termes : cela ne prouve rien pour les suivants.`],
+ [RD(R`v_{n+1}-v_n=\ldots=${A}`),`C'est la rédaction pour une suite <b>arithmétique</b>.`]],R`Quelle écriture ne demande aucune division ?`,
+ R`<p>Pour tout $n$ de $\mathbb{N}$ :</p>$$\begin{aligned}v_{n+1}&=u_{n+1}${L}\\ &=${A}u_n${B}${L}\\ &=${A}u_n${-a*l>0?'+':'-'}${dec(Math.abs(a*l))}\\ &=${A}\left(u_n${L}\right)\\ &=\boxed{${A}\times v_n}\end{aligned}$$<p>$(v_n)$ est géométrique de raison $${A}$.</p><p><span class="att">Attention :</span> si $u_0=${l}$, alors tous les $v_n$ sont nuls. Le quotient n'existe pas, et pourtant la suite est bien géométrique.</p>`)};
+const pAri=()=>{let a,b;do{a=nz(-6,6);b=nz(-9,9)}while(Math.abs(a)===1);const V=`${cx(a,'n')}${sg(b)}`;return Q(R`On a, ${PT}, $v_n=${V}$. Quelle rédaction choisir pour prouver que $(v_n)$ est arithmétique ?`,RD(R`v_{n+1}-v_n=\ldots=${a}`),[
+ [R`« $v_1-v_0=${a}$ et $v_2-v_1=${a}$ »`,R`On ne vérifie que les premiers termes : cela ne prouve rien pour les suivants.`],
+ [RD(R`v_{n+1}=\ldots=${pn(a)}\times v_n`),`C'est la rédaction pour une suite <b>géométrique</b>.`],
+ [RD(R`v_{n+1}-v_n=\ldots=${cx(a,'n')}`),R`La raison doit être une <b>constante</b> : elle ne peut pas dépendre de $n$.`]],R`Une suite est arithmétique quand la différence entre deux termes consécutifs est constante.`,
+ R`<p>Pour tout $n$ de $\mathbb{N}$ :</p>$$\begin{aligned}v_{n+1}-v_n&=${cx(a,'(n+1)')}${sg(b)}-\left(${V}\right)\\ &=${cx(a,'n')}${sg(a)}${sg(b)}${st(-a,'n')}${sg(-b)}\\ &=\boxed{${a}}\end{aligned}$$<p>La différence est constante : $(v_n)$ est arithmétique de raison $${a}$.</p>`)};
+/* ----- formule de somme à reconstituer ----- */
+const PT1='premier terme',DT='dernier terme',NT='nombre de termes',RA='raison';
+const puz=(g)=>({q:`<p>Reconstitue la formule de la somme des termes consécutifs d'une suite <b>${g?'géométrique':'arithmétique'}</b>${g?R` (de raison différente de $1$)`:''}.</p>`,opts:[{t:'1',ok:true},{t:'2'}],
+ forme:{ok:g?'g':'a',ord:shuffle(['a','g','x']),et:shuffle([PT1,DT,NT,RA]),sol:g?[[PT1],[RA],[NT],[RA]]:[[PT1,DT],[PT1,DT],[NT]]},
+ hint:g?R`Pense à $1+q+q^2+\ldots+q^n=\dfrac{1-q^{n+1}}{1-q}$ : combien y a-t-il de termes ?`:R`Pense à $1+2+\ldots+n=\dfrac{n(n+1)}{2}$, que l'on peut écrire $\dfrac{(1+n)\times n}{2}$.`,
+ expl:(g?formule('g',[PT1,RA,NT,RA])+`<p>Le dernier terme ne sert pas : il faut la raison et le nombre de termes.</p>`:formule('a',[PT1,DT,NT])+`<p>C'est la moyenne du premier et du dernier terme, multipliée par le nombre de termes. La raison ne sert pas directement.</p>`)+R`<p>De $u_p$ à $u_n$, il y a $n-p+1$ termes.</p>`});
+/* ----- sommes ----- */
+const sNb=()=>{const p=rint(2,9),n=p+rint(8,30),N=n-p+1;return Q(R`Combien de termes y a-t-il dans la somme $u_{${p}}+u_{${p+1}}+\ldots+u_{${n}}$ ?`,m(N),[[m(N-1),R`$u_{${p}}$ et $u_{${n}}$ sont tous les deux comptés : il faut ajouter $1$ à $${n}-${p}$.`],[m(n),R`La somme ne commence pas à $u_1$, mais à $u_{${p}}$.`],[m(N-2),R`$u_{${p}}$ et $u_{${n}}$ font partie de la somme.`]],R`Il y a $n-p+1$ termes de $u_p$ à $u_n$.`,R`<p>De $u_p$ à $u_n$, il y a $n-p+1$ termes : $${n}-${p}+1=\boxed{${N}}$.</p>`)};
+const sEnt=()=>{const n=pick([10,12,15,20,30,40,50,100]);return Q(R`Que vaut $1+2+3+\ldots+${n}$ ?`,m(n*(n+1)/2),[[m(n*(n-1)/2),R`C'est la somme des entiers de $1$ à $${n-1}$ : la formule est $\dfrac{n(n+1)}{2}$, avec un signe $+$.`],[m(n*(n+1)),R`Il manque la division par $2$.`],[m(n*n/2),R`La formule est $\dfrac{n(n+1)}{2}$, pas $\dfrac{n^2}{2}$.`]],R`$1+2+\ldots+n=\dfrac{n(n+1)}{2}$.`,R`$$1+2+\ldots+${n}=\dfrac{${n}\times ${n+1}}{2}=\boxed{${n*(n+1)/2}}$$`)};
+const sPui=()=>{const q=pick([2,3,4,5]),n=rint(6,12);return Q(R`Que vaut $1+${q}+${q}^2+\ldots+${q}^{${n}}$ ?`,m(R`\dfrac{1-${q}^{${n+1}}}{1-${q}}`),[[m(R`\dfrac{1-${q}^{${n}}}{1-${q}}`),R`De $${q}^0$ à $${q}^{${n}}$, il y a $${n+1}$ termes : l'exposant est $${n+1}$.`],[m(R`\dfrac{1-${q}^{${n+1}}}{1+${q}}`),R`Le dénominateur est $1-q$.`],[m(R`\dfrac{${n}\times ${n+1}}{2}`),R`C'est la formule de $1+2+\ldots+n$.`]],R`Combien y a-t-il de termes, en comptant $1=${q}^0$ ?`,R`<p>C'est la somme $1+q+\ldots+q^n=\dfrac{1-q^{n+1}}{1-q}$ avec $q=${q}$ et $n=${n}$ :</p>$$1+${q}+\ldots+${q}^{${n}}=\boxed{\dfrac{1-${q}^{${n+1}}}{1-${q}}}$$<p>L'exposant $${n+1}$ est le <b>nombre de termes</b>.</p>`)};
+const sAri=()=>{const a=rint(1,9),r=rint(2,6),n=pick([9,10,14,19,20]),z=a+n*r,N=n+1,S=(a+z)*N/2;return Q(R`$(u_n)$ est arithmétique de raison $${r}$ et $u_0=${a}$. Que vaut $u_0+u_1+\ldots+u_{${n}}$ ?`,m(S),[[m(dec((a+z)*n/2)),R`De $u_0$ à $u_{${n}}$, il y a $${N}$ termes, pas $${n}$.`],[m((a+z)*N),R`Il manque la division par $2$.`],[m(z),R`C'est $u_{${n}}$, le dernier terme, pas la somme.`]],R`$\dfrac{(1^{\text{er}}\text{ terme}+\text{dernier})\times\text{nombre de termes}}{2}$.`,R`<p>Le dernier terme est $u_{${n}}=${a}+${n}\times ${r}=${z}$. De $u_0$ à $u_{${n}}$, il y a $${N}$ termes.</p>$$u_0+\ldots+u_{${n}}=\dfrac{(${a}+${z})\times ${N}}{2}=\boxed{${S}}$$`)};
+const sGeo=()=>{const c=rint(2,9),q=pick([2,3,.5,.9]),n=rint(6,20),D=dec(q),f=e=>R`${c}\times\dfrac{1-${D}^{${e}}}{1-${D}}`;return Q(R`$(u_n)$ est géométrique de raison $${D}$ et $u_1=${c}$. Que vaut $u_1+u_2+\ldots+u_{${n}}$ ?`,m(f(n)),[[m(f(n+1)),R`De $u_1$ à $u_{${n}}$, il y a $${n}$ termes : l'exposant est $${n}$.`],[m(R`\dfrac{1-${D}^{${n}}}{1-${D}}`),R`Il manque le premier terme $u_1=${c}$.`],[m(f(n-1)),R`De $u_1$ à $u_{${n}}$, il y a $${n}$ termes : l'exposant est $${n}$.`]],R`$1^{\text{er}}\text{ terme}\times\dfrac{1-\text{raison}^{\text{nombre de termes}}}{1-\text{raison}}$.`,R`<p>Le premier terme est $u_1=${c}$ et il y a $${n}-1+1=${n}$ termes :</p>$$u_1+\ldots+u_{${n}}=\boxed{${f(n)}}$$`)};
+QCM({chap:'(chapitre 1)',serie(){return [
+['Reconnaître',1,[['Arithmétique ou géométrique ?',reco]]],
+['Formule explicite',2,[['Avec un terme connu',fExpl],{une:[['Exemple',xA],['Exemple',xG]]}]],
+['Prouver',2,[['Suite arithmétique',pAri],['Suite géométrique',pGeo]]],
+['Sommes',3,[{une:[['Formule à reconstituer',()=>puz(0)],['Formule à reconstituer',()=>puz(1)]]},{une:[['Nombre de termes',sNb],['Somme d’entiers',sEnt],['Somme de puissances',sPui]]},{une:[['Somme arithmétique',sAri],['Somme géométrique',sGeo]]}]]
+]}});
+})();
+</script>
+</body>
+</html>

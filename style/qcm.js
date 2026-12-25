@@ -1242,7 +1242,7 @@ const L='ABCD',$=id=>document.getElementById(id);
 let Q=[],N=0,order=[],ans=[],sel=[],aide=[],txt=[],cur=0,view='q',pool=null,serie=0;
 function ouvrir(only){
  pool=only||null;
- Q.forEach((q,i)=>{if(!only||only.includes(i)){order[i]=q.parts?q.parts.map(p=>shuffle(p.ch.map((_,j)=>j))):shuffle(q.opts.map((_,j)=>j));sel[i]=q.parts?q.parts.map(()=>null):null;ans[i]=null;aide[i]=false;txt[i]=''}});
+ Q.forEach((q,i)=>{if(!only||only.includes(i)){order[i]=q.parts?q.parts.map(p=>q.fixe?p.ch.map((_,j)=>j):shuffle(p.ch.map((_,j)=>j))):shuffle(q.opts.map((_,j)=>j));sel[i]=q.parts?q.parts.map(()=>null):null;ans[i]=null;aide[i]=false;txt[i]=''}});
  cur=only?only[0]:0;view='q';render();
 }
 function nouvelle(){Q=buildSet();N=Q.length;serie++;ouvrir()}
@@ -1268,11 +1268,29 @@ const nombre=(t,u)=>{t=t.replace(/[\s\u00a0\u202f]/g,'').replace(/,/g,'.').repla
  if(t.endsWith('%')){t=t.slice(0,-1);if(u!=='%')k=.01}else if(u&&t.endsWith(u.toLowerCase()))t=t.slice(0,-u.length);
  const f=t.match(/^(-?\d*\.?\d+|-?\d+\.)(?:\/(\d*\.?\d+))?$/);return !f||(f[2]&&!+f[2])?null:k*f[1]/(f[2]||1)};
 const norme=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ\s'"’.;]/g,'');
+/* formule à reconstituer : la question porte forme:{ok, et:[étiquettes], sol:[[étiquettes acceptées], …], ord}.
+   On choisit une forme, puis on place les étiquettes (clic ou glisser). État : sel[i]={f, s:[…], a:case active}. */
+const frac=(a,b)=>`<span class="ff"><span>${a}</span><span>${b}</span></span>`;
+const FORMES={a:{n:3,h:s=>frac(`(${s(0)} + ${s(1)}) × ${s(2)}`,'2')},g:{n:4,h:s=>`${s(0)} × `+frac(`1 − ${s(1)}<sup>${s(2)}</sup>`,`1 − ${s(3)}`)},x:{n:3,h:s=>`${s(0)} + ${s(1)} × ${s(2)}`}};
+const formule=(k,l)=>`<div class="form">${FORMES[k].h(i=>`<span class="slot ok">${l[i]}</span>`)}</div>`;
+const formeOk=(q,e)=>e.f===q.forme.ok&&e.s.every((v,i)=>q.forme.sol[i].includes(v))&&(e.f!=='a'||e.s[0]!==e.s[1]);
+const formePlein=e=>!!e&&!!e.f&&[...Array(FORMES[e.f].n).keys()].every(i=>e.s[i]);
+function placer(et,i){const e=sel[cur];if(!e||!e.f||ans[cur]!=null)return;
+ if(i==null)i=e.a!=null&&!e.s[e.a]?e.a:[...Array(FORMES[e.f].n).keys()].find(k=>!e.s[k]);
+ if(i==null)return;e.s[i]=et;e.a=null;render()}
+function choixForme(q,done){const e=sel[cur]||{s:[]},F=q.forme;
+ const f=F.ord.map(k=>`<button class="fch ${done?(k===F.ok?'good':k===e.f?'bad':''):e.f===k?'sel':''}" data-fo="${k}" aria-pressed="${e.f===k}" ${done?'disabled':''}>${FORMES[k].h(()=>'<span class="vide"></span>')}</button>`).join('');
+ let h=`<p class="et1"><b>1.</b> Choisis la forme de la formule.</p><div class="fchs">${f}</div>`;
+ if(e.f){h+=`<p class="et1"><b>2.</b> Place les étiquettes. Une étiquette peut servir plusieurs fois, ou pas du tout.</p><div class="form">`+FORMES[e.f].h(i=>{const v=e.s[i],k=done?(e.f===F.ok&&F.sol[i].includes(v)&&!(i===1&&e.f==='a'&&v===e.s[0])?'ok':'ko'):v?'mis':e.a===i?'act':'';
+   return `<button class="slot ${k}" data-sl="${i}" ${done?'disabled':''} aria-label="${v?v+', retirer':'case vide'}">${v||'&nbsp;'}</button>`})+'</div>';
+  if(!done)h+=`<div class="ets">${F.et.map(t=>`<button class="etq" draggable="true" data-et="${t}">${t}</button>`).join('')}</div>`}
+ return h}
 function choix(q,done){
+ if(q.forme)return choixForme(q,done);
  if(q.rep)return `<form class="rep" id="rep"><input id="txt" type="text" aria-label="Ta réponse" placeholder="Ta réponse" ${q.clavier?`inputmode="${q.clavier}"`:''} autocomplete="off" autocapitalize="off" spellcheck="false" class="${done?(ans[cur]===0?'good':'bad'):''}" ${done?'disabled':''}>${q.unite?`<span>${q.unite}</span>`:''}${done?(ans[cur]===0?'':`<span>Réponse attendue : ${q.num==null?`<code>${q.rep[0]}</code>`:`<b>${q.rep[0]}</b>`}</span>`):'<button class="btn p">Valider</button>'}</form>${done&&ans[cur]!==0&&q.err?(e=>e?`<span class="why">${e[1]}</span>`:'')(q.err.find(e=>Math.abs(e[0]-nombre(txt[cur],q.unite))<1e-6)):''}`;
  if(q.parts){
   const cs=done?ans[cur]:sel[cur];
-  return '<div class="parts">'+q.parts.map((p,k)=>`<div class="part"><span class="lab">${p.label}</span>`+order[cur][k].map(j=>{
+  return `<div class="parts${q.fixe?' fixe':''}">`+q.parts.map((p,k)=>`<div class="part"><span class="lab">${p.label}</span>`+order[cur][k].map(j=>{
    let c='';if(done)c=p.ch[j].ok?'good':j===cs[k]?'bad':'';else if(cs[k]===j)c='sel';
    return `<button class="pch ${c}" data-p="${k}" data-c="${j}" aria-pressed="${cs[k]===j}" ${done?'disabled':''}>${p.ch[j].t}</button>`}).join('')+'</div>').join('')+'</div>';
  }
@@ -1292,7 +1310,7 @@ function render(){
   ${choix(q,done)}
   ${!done&&aide[cur]&&q.hint?`<div class="aide"><b>Indice.</b> ${q.hint}</div>`:''}
   ${done?`<p class="verdict ${ok?'ok':'ko'}">${verd}</p><div class="cor"><h3>Correction</h3>${/^\s*<p/.test(q.expl)?q.expl:`<p>${q.expl}</p>`}</div>`:''}
-  ${done||(!q.parts&&!q.hint)?'':`<div class="sous">${q.parts?`<button class="btn p" id="val" ${sel[cur].every(v=>v!=null)?'':'disabled'}>Valider</button>`:''}${aide[cur]||!q.hint?'':'<button class="btn" id="aide">Un indice</button>'}</div>`}
+  ${done||(!q.parts&&!q.forme&&!q.hint)?'':`<div class="sous">${q.forme?`<button class="btn p" id="val" ${formePlein(sel[cur])?'':'disabled'}>Valider</button>`:''}${q.parts?`<button class="btn p" id="val" ${sel[cur].every(v=>v!=null)?'':'disabled'}>Valider</button>`:''}${aide[cur]||!q.hint?'':'<button class="btn" id="aide">Un indice</button>'}</div>`}
  </section>
  <div class="bar">
   <button class="btn" id="prev" ${prevIdx()==null?'disabled':''}>← Précédente</button>
@@ -1334,6 +1352,10 @@ document.addEventListener('click',e=>{
  if(t.dataset.o!=null){answer(+t.dataset.o);return}
  if(t.dataset.p!=null){sel[cur][+t.dataset.p]=+t.dataset.c;render();return}
  if(t.dataset.go!=null){cur=+t.dataset.go;view='q';pool=null;render();window.scrollTo({top:0});return}
+ if(t.dataset.fo!=null){sel[cur]={f:t.dataset.fo,s:[],a:null};render();return}
+ if(t.dataset.et!=null){placer(t.dataset.et);return}
+ if(t.dataset.sl!=null){const e=sel[cur],i=+t.dataset.sl;e.s[i]=undefined;e.a=i;render();return}
+ if(t.id==='val'&&Q[cur].forme){answer(formeOk(Q[cur],sel[cur])?0:1);return}
  if(t.id==='val'){ans[cur]=sel[cur].slice();render()}
  if(t.id==='aide'){aide[cur]=true;render()}
  if(t.id==='prev'){const p=prevIdx();if(p!=null){cur=p;render()}}
@@ -1341,6 +1363,9 @@ document.addEventListener('click',e=>{
  if(t.id==='fin'){view='end';render();window.scrollTo({top:0})}
  if(t.id==='redo'){ouvrir(seq().filter(i=>!juste(i)))}
 });
+document.addEventListener('dragstart',e=>{const b=e.target.closest&&e.target.closest('[data-et]');if(b)e.dataTransfer.setData('text/plain',b.dataset.et)});
+document.addEventListener('dragover',e=>{if(e.target.closest&&e.target.closest('[data-sl]'))e.preventDefault()});
+document.addEventListener('drop',e=>{const b=e.target.closest&&e.target.closest('[data-sl]');if(!b)return;e.preventDefault();const v=e.dataTransfer.getData('text/plain');if(Q[cur].forme&&Q[cur].forme.et.includes(v))placer(v,+b.dataset.sl)});
 document.addEventListener('input',e=>{if(e.target.id==='txt')txt[cur]=e.target.value});
 document.addEventListener('submit',e=>{e.preventDefault();const q=Q[cur];
  if(q.num!=null){const x=nombre(txt[cur]||'',q.unite);if(x==null){$('txt').select();return}answer(Math.abs(x-q.num)<=(q.tol||1e-9)?0:1);return}
@@ -1349,7 +1374,7 @@ document.addEventListener('keydown',e=>{
  if(e.target.tagName==='INPUT'&&!e.target.disabled)return;
  if(e.altKey||e.ctrlKey||e.metaKey)return;
  const k=e.key.toUpperCase();
- if(view==='q'&&L.includes(k)&&k.length===1){if(!Q[cur].parts&&!Q[cur].rep)answer(order[cur][L.indexOf(k)]);return}
+ if(view==='q'&&L.includes(k)&&k.length===1){if(!Q[cur].parts&&!Q[cur].rep&&!Q[cur].forme)answer(order[cur][L.indexOf(k)]);return}
  if(e.key==='ArrowRight'){const n=nextIdx();if(view==='q'&&n!=null){cur=n;render()}}
  if(e.key==='ArrowLeft'){const p=prevIdx();if(view==='q'&&p!=null){cur=p;render()}}
 });
