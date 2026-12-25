@@ -9,7 +9,7 @@ from pathlib import Path
 ACTIF = True
 FICHIERS = ("cours.pdf", "exercices.pdf", "corrections/*.pdf")   # seuls ces fichiers sont marqués, dans tous les chapitres
 LIGNE = "mathsfxb.fr – réutilisation interdite sans autorisation"
-INTENSITE = 0.06                            # 0 : invisible ; 0.13 : bien visible
+INTENSITE = 0.04                            # 0 : invisible ; 0.13 : bien visible
 ENCRE = (0x24, 0x35, 0x7F)
 
 # f(x) = b en écriture cursive (police Playwrite France Traditionnelle, licence OFL) : lettres, puis parenthèses
