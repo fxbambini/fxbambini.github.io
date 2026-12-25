@@ -18,13 +18,13 @@ body{background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5;overfl
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
 .tabs button{font-weight:600;font-size:16px;padding:8px 15px;min-height:42px;cursor:pointer}
 .stage{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);max-width:1500px;margin:0 auto}
-.fig{position:relative;height:clamp(460px,calc(100svh - 78px),860px)}
+.fig{position:sticky;top:0;height:clamp(460px,calc(100svh - 78px),860px)}
 .fig svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
-.panel{padding:22px max(2.6vw,16px) 26px;border-left:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;gap:14px}
+.panel{padding:14px max(2.6vw,16px) 14px;border-left:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;gap:9px}
 .panel h2{margin:0;font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.2;text-wrap:balance}
 .panel p{margin:0;max-width:60ch}
 [hidden]{display:none!important}
-.pg{display:grid;gap:14px}
+.pg{display:grid;gap:9px}
 .box{border:1.5px solid var(--navy);border-radius:10px;padding:12px 16px;background:var(--bg)}
 .box b:first-child{color:var(--navy)}
 .box p+p{margin-top:6px}
@@ -35,7 +35,7 @@ body{background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5;overfl
 .chip:hover:not([aria-pressed=true]),.btn:hover:not(.p){background:var(--c-accent-fond)}
 .sl{display:flex;align-items:center;gap:14px}
 .sl label{min-width:5.4em;font-family:var(--c-maths);font-size:1.12em;font-weight:600;white-space:nowrap}
-.sl input{flex:1;height:36px;accent-color:var(--navy);cursor:pointer}
+.sl input{flex:1;height:30px;accent-color:var(--navy);cursor:pointer}
 #msg{border-left:4px solid var(--or);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 15px;}
 .cf{color:var(--f);font-weight:600}.cF{color:var(--navy);font-weight:600}.co{color:var(--or);font-weight:600}.c1{color:var(--k1);font-weight:600}.c2{color:var(--k2);font-weight:600}
 .eq{display:block;text-align:center;margin:6px 0}
@@ -46,14 +46,14 @@ svg text{font-family:var(--c-maths);fill:var(--ink);paint-order:stroke;stroke:va
 .tg{stroke:var(--or);stroke-width:3;stroke-linecap:round}.ds{stroke:var(--or);stroke-width:1.5;stroke-dasharray:5 5}
 .pt{fill:var(--or);stroke:var(--bg);stroke-width:2}
 .env{fill:none;stroke:var(--mut);stroke-width:1.4;stroke-dasharray:6 5}
-@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.fig{height:min(125vw,620px)}.panel{border-left:0;border-top:1px solid var(--line)}.tabs{margin-left:0}body{font-size:17px}}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.fig{position:relative;height:min(125vw,620px)}.panel{border-left:0;border-top:1px solid var(--line)}.tabs{margin-left:0}body{font-size:17px}}
 .qu{font-weight:600;font-size:1.12em}
 .rep{background:var(--bg);border-radius:8px;padding:10px 15px;border-left:4px solid var(--navy)}.rep:empty{display:none}
 .imp{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 16px;font-weight:600;font-size:1.12em;background:var(--bg);border:1.5px solid var(--navy);border-radius:10px;padding:12px 14px}
 .fl{position:relative;font-size:1.5em;line-height:1;color:var(--navy)}.non{color:var(--c-faux)}
 .non::after{content:"";position:absolute;left:50%;top:-.12em;height:1.3em;width:3px;margin-left:-1px;background:var(--c-faux);transform:rotate(24deg);border-radius:2px}
-.acc{display:inline-flex;align-items:center;vertical-align:middle;text-align:left}.acc>b{font:400 3.1em/1 var(--c-maths);margin-right:.12em;transform:translateY(-.06em)}.acc>span{line-height:1.7}
-.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.3}.fr>span{padding:0 .3em}.fr>span+span{border-top:1.3px solid currentColor}.pa{font-size:1.7em;vertical-align:-.12em;font-weight:300}
+.acc{display:inline-flex;align-items:center;vertical-align:middle;text-align:left}.acc>b{font:400 4.5em/1 var(--c-maths);margin-right:.12em;transform:translateY(-.06em)}.acc>span{line-height:1.9}
+.fr{display:inline-flex;font-size:.9em;margin:0 .12em;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.3}.fr>span{padding:0 .3em}.fr>span+span{border-top:1.3px solid currentColor}.pa{font-size:1.7em;vertical-align:-.12em;font-weight:300}
 details summary{cursor:pointer;color:var(--navy);font-weight:600}details p{margin-top:6px}
 </style>
 </head>
@@ -95,18 +95,18 @@ details summary{cursor:pointer;color:var(--navy);font-weight:600}details p{margi
       <div data-q="0" class="pg"><p><b>Exemple :</b> <span class="mt"><i>f</i>(<i>x</i>) = |<i>x</i>|</span></p>
         <p><span class="mt"><i>f</i></span> est bien continue sur ℝ (mais pas dérivable en 0), donc elle est primitivable sur ℝ.</p>
         <p>L’une de ses primitives est :</p>
-        <p class="eq"><span class="mt"><i>F</i>(<i>x</i>) =</span> <span class="acc"><b>{</b><span><span class="mt">−½<i>x</i>²</span>&ensp;si <span class="mt"><i>x</i> &lt; 0</span><br><span class="mt">½<i>x</i>²</span>&ensp;si <span class="mt"><i>x</i> ≥ 0</span></span></span></p></div>
+        <p class="eq"><span class="mt"><i>F</i>(<i>x</i>) =</span> <span class="acc"><b>{</b><span><span class="mt">−<span class="fr"><span>1</span><span>2</span></span><i>x</i>²</span>&ensp;si <span class="mt"><i>x</i> &lt; 0</span><br><span class="mt"><span class="fr"><span>1</span><span>2</span></span><i>x</i>²</span>&ensp;si <span class="mt"><i>x</i> ≥ 0</span></span></span></p></div>
       <div class="row" data-q="0"><button class="btn p" id="pri1">Tracer <i class="mt">F</i></button></div>
       <div class="imp" data-q="1"><span><span class="mt"><i>f</i></span> primitivable sur ℝ</span><span class="fl non">⟹</span><span><span class="mt"><i>f</i></span> continue sur ℝ</span></div>
-      <p class="eq" data-q="1"><span class="mt"><i>f</i>(<i>x</i>) =</span> <span class="acc"><b>{</b><span><span class="mt">2<i>x</i> sin(1/<i>x</i>) − cos(1/<i>x</i>)</span>&ensp;si <span class="mt"><i>x</i> ≠ 0</span><br><span class="mt">0</span>&ensp;si <span class="mt"><i>x</i> = 0</span></span></span></p>
+      <p class="eq" data-q="1"><span class="mt"><i>f</i>(<i>x</i>) =</span> <span class="acc"><b>{</b><span><span class="mt">2<i>x</i> sin<span class="pa">(</span><span class="fr"><span>1</span><span><i>x</i></span></span><span class="pa">)</span> − cos<span class="pa">(</span><span class="fr"><span>1</span><span><i>x</i></span></span><span class="pa">)</span></span>&ensp;si <span class="mt"><i>x</i> ≠ 0</span><br><span class="mt">0</span>&ensp;si <span class="mt"><i>x</i> = 0</span></span></span></p>
       <div data-q="1" class="pg"><p><b>1. <i class="mt">f</i> est primitivable sur ℝ.</b> L’une de ses primitives est :</p>
-        <p class="eq"><span class="mt"><i>F</i>(<i>x</i>) =</span> <span class="acc"><b>{</b><span><span class="mt"><i>x</i>² sin(1/<i>x</i>)</span>&ensp;si <span class="mt"><i>x</i> ≠ 0</span><br><span class="mt">0</span>&ensp;si <span class="mt"><i>x</i> = 0</span></span></span></p>
+        <p class="eq"><span class="mt"><i>F</i>(<i>x</i>) =</span> <span class="acc"><b>{</b><span><span class="mt"><i>x</i>² sin<span class="pa">(</span><span class="fr"><span>1</span><span><i>x</i></span></span><span class="pa">)</span></span>&ensp;si <span class="mt"><i>x</i> ≠ 0</span><br><span class="mt">0</span>&ensp;si <span class="mt"><i>x</i> = 0</span></span></span></p>
         <details><summary>Pourquoi <span class="mt"><i>F</i>′(0) = 0</span> ?</summary>
           <p>Pour tout réel <span class="mt"><i>h</i> ≠ 0</span> :</p>
-          <p class="eq"><span class="mt"><span class="fr"><span><i>F</i>(0 + <i>h</i>) − <i>F</i>(0)</span><span><i>h</i></span></span> = <span class="fr"><span><i>h</i>² sin(1/<i>h</i>) − 0</span><span><i>h</i></span></span> = <i>h</i> sin<span class="pa">(</span><span class="fr"><span>1</span><span><i>h</i></span></span><span class="pa">)</span></span></p>
-          <p>Or <span class="mt">−1 ⩽ sin(1/<i>h</i>) ⩽ 1</span>, donc :</p>
-          <p>• si <span class="mt"><i>h</i> &gt; 0</span>, &ensp;<span class="mt">−<i>h</i> ⩽ <i>h</i> sin(1/<i>h</i>) ⩽ <i>h</i></span></p>
-          <p>• si <span class="mt"><i>h</i> &lt; 0</span>, &ensp;<span class="mt"><i>h</i> ⩽ <i>h</i> sin(1/<i>h</i>) ⩽ −<i>h</i></span></p>
+          <p class="eq"><span class="mt"><span class="fr"><span><i>F</i>(0 + <i>h</i>) − <i>F</i>(0)</span><span><i>h</i></span></span> = <span class="fr"><span><i>h</i>² sin<span class="pa">(</span><span class="fr"><span>1</span><span><i>h</i></span></span><span class="pa">)</span> − 0</span><span><i>h</i></span></span> = <i>h</i> sin<span class="pa">(</span><span class="fr"><span>1</span><span><i>h</i></span></span><span class="pa">)</span></span></p>
+          <p>Or <span class="mt">−1 ⩽ sin<span class="pa">(</span><span class="fr"><span>1</span><span><i>h</i></span></span><span class="pa">)</span> ⩽ 1</span>, donc :</p>
+          <p>• si <span class="mt"><i>h</i> &gt; 0</span>, &ensp;<span class="mt">−<i>h</i> ⩽ <i>h</i> sin<span class="pa">(</span><span class="fr"><span>1</span><span><i>h</i></span></span><span class="pa">)</span> ⩽ <i>h</i></span></p>
+          <p>• si <span class="mt"><i>h</i> &lt; 0</span>, &ensp;<span class="mt"><i>h</i> ⩽ <i>h</i> sin<span class="pa">(</span><span class="fr"><span>1</span><span><i>h</i></span></span><span class="pa">)</span> ⩽ −<i>h</i></span></p>
           <p>Dans les deux cas, d’après le théorème d’encadrement, la limite quand <span class="mt"><i>h</i> → 0</span> est 0.</p></details>
         <p><b>2. <i class="mt">f</i> n’est pas continue en 0 :</b> elle oscille sans fin entre −1 et 1, elle n’a pas de limite en 0.</p></div>
       <div class="row" data-q="1"><button class="btn p" id="zoom">Zoomer sur 0</button></div>
@@ -122,7 +122,7 @@ details summary{cursor:pointer;color:var(--navy);font-weight:600}details p{margi
       <div class="sl" data-q="0"><label for="k" id="lk" class="cF"></label><input type="range" id="k" min="-2" max="2" step="0.1" value="0"></div>
       <p data-q="0"><b>Pourquoi ?</b> Si <span class="mt"><i>G</i></span> est une autre primitive, <span class="mt">(<i>G</i> − <i>F</i>)′ = <i>f</i> − <i>f</i> = 0</span> sur l’intervalle <span class="mt"><i>I</i></span>, donc <span class="mt"><i>G</i> − <i>F</i></span> est constante.</p>
       <div class="box att" data-q="1"><b>Attention</b><p>ℝ* n’est pas un intervalle : c’est la réunion de <span class="mt">]−∞ ; 0[</span> et de <span class="mt">]0 ; +∞[</span>. Il faut <b>une constante par intervalle</b>.</p></div>
-      <p data-q="1"><span class="mt"><i>f</i>(<i>x</i>) = 1/<i>x</i>²</span> a pour primitives sur ℝ* les fonctions :<span class="eq mt"><i>F</i>(<i>x</i>) = −1/<i>x</i> + <span class="c1" id="v1"></span> si <i>x</i> &lt; 0</span><span class="eq mt"><i>F</i>(<i>x</i>) = −1/<i>x</i> + <span class="c2" id="v2"></span> si <i>x</i> &gt; 0</span></p>
+      <p data-q="1"><span class="mt"><i>f</i>(<i>x</i>) = <span class="fr"><span>1</span><span><i>x</i>²</span></span></span> a pour primitives sur ℝ* les fonctions :<span class="eq"><span class="mt"><i>F</i>(<i>x</i>) =</span> <span class="acc"><b>{</b><span><span class="mt">−<span class="fr"><span>1</span><span><i>x</i></span></span> + <span class="c1" id="v1"></span></span>&ensp;si <span class="mt"><i>x</i> &lt; 0</span><br><span class="mt">−<span class="fr"><span>1</span><span><i>x</i></span></span> + <span class="c2" id="v2"></span></span>&ensp;si <span class="mt"><i>x</i> &gt; 0</span></span></span></span></p>
       <div data-q="1"><div class="sl"><label for="k1" id="l1" class="c1"></label><input type="range" id="k1" min="-3" max="3" step="0.5" value="0" style="accent-color:var(--k1)"></div>
       <div class="sl"><label for="k2" id="l2" class="c2"></label><input type="range" id="k2" min="-3" max="3" step="0.5" value="0" style="accent-color:var(--k2)"></div></div>
       <div class="row" data-q="1"><button class="btn p" id="dec">Décaler la branche de droite</button></div>
@@ -137,15 +137,16 @@ details summary{cursor:pointer;color:var(--navy);font-weight:600}details p{margi
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),svg=$('#g');
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const M=s=>`<span class="mt">${s}</span>`,F_='<i class="cF">F</i>',f_='<i class="cf">f</i>',X='<i>x</i>';
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
 const nb=(v,d=2)=>{const r=Math.round(v*10**d)/10**d;return (r<0?'−':'')+String(Math.abs(r)).replace('.',',')};
 const sg=v=>Math.abs(v)<1e-9?'':(v>0?' + ':' − ')+nb(Math.abs(v));
 const FN={
-  id:{f:x=>x,F:x=>x*x/2,x:[-2.6,2.6],Y:[-1,3.4],y:[-2.8,2.8],nF:'F(x) = ½x²',nf:'f(x) = x',LF:-2.05,Lf:1.7},
+  id:{f:x=>x,F:x=>x*x/2,x:[-2.6,2.6],Y:[-1,3.4],y:[-2.8,2.8],nF:'F(x) = {1|2}x²',nf:'f(x) = x',LF:-2.05,Lf:1.7},
   cu:{f:x=>3*x*x,F:x=>x*x*x,x:[-1.6,1.6],Y:[-3.6,3.6],y:[-1.2,7.2],nF:'F(x) = x³',nf:'f(x) = 3x²',LF:.75,Lf:.95},
   af:{f:x=>2*x-2,F:x=>x*x-2*x,x:[-2.2,4.2],Y:[-2.2,5],y:[-5,5],nF:'F(x) = x² − 2x',nf:'f(x) = 2x − 2'},
   ab:{f:Math.abs,F:x=>x*Math.abs(x)/2,x:[-2.6,2.6],Y:[-3,3],y:[-.7,2.8],nF:'F',nf:'f(x) = |x|',LF:1.7,Lf:-1.7},
   os:{f:x=>x?2*x*Math.sin(1/x)-Math.cos(1/x):0,F:x=>x?x*x*Math.sin(1/x):0,osc:1,y:[-2.1,2.1],nF:'F',nf:'f'},
-  iv:{f:x=>1/x/x,F:x=>-1/x,x:[-4,4],Y:[-6,6],y:[-.8,5],nF:'F',nf:'f(x) = 1/x²',LF:-2.6,Lf:1.2,trou:1}
+  iv:{f:x=>1/x/x,F:x=>-1/x,x:[-4,4],Y:[-6,6],y:[-.8,5],nF:'F',nf:'f(x) = {1|x²}',LF:-2.6,Lf:1.2,trou:1}
 };
 const st={p:0,e:0,m1:0,m2:0,u:.75,dir:'pri',pr:1,k:0,k1:0,k2:0,r:.5,raf:0,et:0};
 const cur=()=>st.p===0?[FN.id,FN.cu,FN.af][st.e]:st.p===1?(st.m1?FN.os:FN.ab):(st.m2?FN.iv:FN.id);
@@ -209,8 +210,14 @@ function draw(){
     }else o+=tx(L+w/2,t1+h*.36,'F(x) = ?','font-size="44" font-weight="600" font-style="italic" text-anchor="middle" style="fill:var(--navy)"');
   }
   // noms des courbes et sens de lecture
-  const cap=(t,s,col,d)=>tx(d?L+w-8:sx(0)+16,t+22,s,`${d?'text-anchor="end" ':''}font-size="22" font-style="italic" font-weight="600" style="fill:${col}"`);
-  const nF=st.p===2&&!st.m2?`F(x) = ½x²${sg(st.k)}`:c===FN.ab?'F':c.nF;
+  // nom d'une courbe, avec de vraies fractions : {1|2}
+  const cap=(t,s,col,d)=>{const z=22,cx=cap.c||(cap.c=document.createElement('canvas').getContext('2d')),fam=getComputedStyle(document.documentElement).getPropertyValue('--c-maths');
+    const la=(u,k)=>{cx.font=`italic 600 ${k}px ${fam}`;return cx.measureText(u).width};
+    const m=s.split(/[{}]/).map((u,i)=>i%2?{f:u.split('|'),l:Math.max(...u.split('|').map(v=>la(v,z*.8)))+6}:{u,l:la(u,z)}),lt=m.reduce((q,u)=>q+u.l,0);
+    let X=d?L+w-8-lt:sx(0)+16,q='';const y=t+(s.includes('{')?28:22),at=(k,an)=>`font-size="${k}" font-style="italic" font-weight="600" xml:space="preserve" ${an||''} style="fill:${col};white-space:pre"`;
+    for(const u of m){q+=u.f?tx(X+u.l/2,y-10,u.f[0],at(z*.8,'text-anchor="middle"'))+tx(X+u.l/2,y+11,u.f[1],at(z*.8,'text-anchor="middle"'))+`<line x1="${X+1}" x2="${X+u.l-1}" y1="${y-6}" y2="${y-6}" style="stroke:${col};stroke-width:1.6"/>`:tx(X,y,u.u,at(z));X+=u.l}
+    return q};
+  const nF=st.p===2&&!st.m2?`F(x) = {1|2}x²${sg(st.k)}`:c===FN.ab?'F':c.nF;
   o+=(st.p===0&&st.et===0?'':cap(t1,nF,'var(--navy)'))+cap(t2,c.nf,'var(--f)',c.trou);
   const m=t1+h+gap/2+6,on=k=>st.pr<1&&st.dir===k||st.pr>=1?1:.35;
   o+=tx(L+w*.5-14,m,'↓ dériver',`font-size="17" text-anchor="end" style="font-family:var(--c-police);fill:var(--mut);opacity:${on('der')}"`)+tx(L+w*.5+14,m,'↑ primitiver',`font-size="17" style="font-family:var(--c-police);fill:var(--mut);opacity:${on('pri')}"`);
@@ -220,7 +227,7 @@ function say(){
   const x=xv(),c=cur(),p=c.f(x);let t='';
   $('#lx').textContent='x = '+nb(x);$('#slx').hidden=!!c.osc||st.p===0&&st.et===0;
   if(st.p===0){
-    const G=[[`½${X}²`,X],[`${X}³`,`3${X}²`],[`${X}² − 2${X}`,`2${X} − 2`]][st.e];
+    const G=[[`${fr(1,2)}${X}²`,X],[`${X}³`,`3${X}²`],[`${X}² − 2${X}`,`2${X} − 2`]][st.e];
     $('#pri').textContent=st.et?'Refaire le tracé':'Trouver une fonction F';
     $('#suite').hidden=st.et===0||st.pr<1;$('#seule').parentNode.hidden=st.et===2;
     $('#rep1').innerHTML=st.et&&st.pr>=1?`Par exemple ${M(`${F_}(${X}) = ${G[0]}`)}, car sa dérivée est ${M(G[1])}.`:'';
@@ -230,8 +237,8 @@ function say(){
   }else if(st.p===1&&!st.m1)t=`${M(`${F_}′(${nb(x)}) = ${f_}(${nb(x)}) = ${nb(p)}`)}`;
   else if(st.p===1)t=`Fenêtre : ${M(X)} entre ${M('−'+nb(st.r,3))} et ${M(nb(st.r,3))}. `+(st.r>.1?`${M(F_)} reste entre les courbes de ${M(`−${X}²`)} et ${M(`${X}²`)}.`:`En haut, ${M(F_)} se confond avec sa tangente horizontale. En bas, ${M(f_)} oscille toujours autant : elle n’a pas de limite en 0.`);
   else if(!st.m2)t=`Ajouter ${M('<i>k</i>')} déplace la courbe de ${M(F_)} vers le haut ou vers le bas. La dérivée ne change pas : ${M(`${F_}′(${nb(x)}) = ${f_}(${nb(x)}) = ${nb(p)}`)}.`;
-  else t=st.k1===st.k2?`Même constante des deux côtés : ${M(F_)} est de la forme ${M(`−1/${X} + <i>k</i>`)}. Mais ce ne sont pas les seules primitives sur ℝ*…`
-    :`La dérivée n’a pas changé : ${M(`${F_}′(${X}) = 1/${X}²`)} pour tout ${M(`${X} ≠ 0`)}. C’est <b>encore une primitive</b>, et pourtant elle n’est pas de la forme ${M(`−1/${X} + <i>k</i>`)} avec un seul ${M('<i>k</i>')}.`;
+  else t=st.k1===st.k2?`Même constante des deux côtés : ${M(F_)} est de la forme ${M(`−${fr(1,X)} + <i>k</i>`)}. Mais ce ne sont pas les seules primitives sur ℝ*…`
+    :`La dérivée n’a pas changé : ${M(`${F_}′(${X}) = ${fr(1,X+'²')}`)} pour tout ${M(`${X} ≠ 0`)}. C’est <b>encore une primitive</b>, et pourtant elle n’est pas de la forme ${M(`−${fr(1,X)} + <i>k</i>`)} avec un seul ${M('<i>k</i>')}.`;
   $('#msg').hidden=!t;$('#msg').innerHTML=t.replace(/ ([:;?!…])/g,'\u00a0$1');
   $('#lk').textContent='k = '+nb(st.k);$('#l1').textContent='k₁ = '+nb(st.k1);$('#l2').textContent='k₂ = '+nb(st.k2);
   $('#v1').textContent=st.k1<0?`(${nb(st.k1)})`:nb(st.k1);$('#v2').textContent=st.k2<0?`(${nb(st.k2)})`:nb(st.k2);
