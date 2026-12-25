@@ -1070,7 +1070,7 @@ MODELE = """<!DOCTYPE html>
        text-align:right; color:var(--accent); font-variant-numeric:tabular-nums; }}
   h3 {{ font-size:1.1rem; line-height:1.45; margin:0 0 .6rem; }}
   .bs {{ display:flex; flex-wrap:wrap; gap:.5rem; align-items:flex-start; }}
-  .b {{ display:inline-block; padding:.4rem .8rem; border:1px solid var(--accent); border-radius:8px;
+  .b {{ display:inline-block; padding:.4rem .8rem; border:1px solid var(--bord); border-radius:8px;
        font-size:.92rem; line-height:1.3; text-decoration:none; color:var(--accent); cursor:pointer; }}
   .b:hover, .b:focus-visible, details[open] > .b {{ background:var(--accent); color:var(--carte); }}
   /* repères des pages interactives : coche des QCM, triangle des animations */
