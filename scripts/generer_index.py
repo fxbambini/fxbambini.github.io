@@ -22,7 +22,7 @@ Il suffit de déposer un fichier au bon endroit pour que le bouton s'active :
         (style/qcm.js : moteur commun des QCM de Terminale, questions tirées au sort)
 Sujets du bac : bac-2027/<centre>/sujet-1.pdf, corrige-1.pdf, sujet-2.pdf, corrige-2.pdf
 Sujets du brevet : brevet-2027/<centre>/sujet.pdf, corrige.pdf
-(centres, nombre de sujets et texte d'introduction dans le centres.json de chaque dossier).
+(centres, nombre de sujets, texte d'introduction et « encarts » comme les fiches de révision dans le centres.json de chaque dossier).
 Évaluations : <niveau>/evaluations.json (rubriques, dates, durées, thèmes) et les fichiers
 <niveau>/evaluations/<fichier>-sujet.pdf et -corrige.pdf. Sans ce .json, la page est « En construction ».
 Dans chapitres.json, « encarts » décrit les rubriques hors chapitres (rappels, Python) ; « noms » donne le titre affiché d'un fichier. Un QCM commun à deux
@@ -197,9 +197,10 @@ def encarts(racine, conf):
                 print(f"  ! {f} : fichier introuvable", file=sys.stderr)
             boutons += bouton(html.escape(b["nom"]),
                               [(b["nom"], urllib.parse.quote(f.as_posix()))] if f.exists() else [])
-        blocs.append(f'      <details class="encart rub"><summary><h3>{html.escape(e["titre"])}</h3></summary>'
+        blocs.append(f'      <details class="encart rub"{" open" if e.get("ouvert") else ""}><summary><h3>{html.escape(e["titre"])}</h3></summary>'
                      f'<div class="bs">{boutons or "Contenu à venir"}</div></details>')
-    return '    <div class="encarts">\n' + "\n".join(blocs) + "\n    </div>\n" if blocs else ""
+    seul = ' style="grid-template-columns:1fr"' if len(blocs) == 1 else ""  # une seule rubrique : toute la largeur
+    return f'    <div class="encarts"{seul}>\n' + "\n".join(blocs) + "\n    </div>\n" if blocs else ""
 
 
 def deroule(niveau, racine, depots):
@@ -328,7 +329,7 @@ def sujets_examen(racine, conf):
                      f'<div class="bs sujets">{paires}</div></div></li>')
     shutil.copytree(racine, Path("_site") / racine, dirs_exist_ok=True,
                     ignore=shutil.ignore_patterns("*.json", ".*"))
-    return (f'  <section id="{racine}">\n    <h2>{html.escape(conf["titre"])}</h2>\n'
+    return (f'  <section id="{racine}">\n    <h2>{html.escape(conf["titre"])}</h2>\n{encarts(racine, conf)}'
             f'    <p class="encart">{html.escape(conf["intro"])}</p>\n'
             f'    <ul class="chapitres">\n' + "\n".join(blocs) + "\n    </ul>\n  </section>")
 

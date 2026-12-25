@@ -1,6 +1,18 @@
 {
   "titre": "Bac 2027",
   "intro": "Les sujets de spécialité mathématiques du bac 2027 seront publiés ici au fur et à mesure, en commençant par ceux tombés à l’étranger. Chaque sujet sera accompagné d’un corrigé détaillé.",
+  "encarts": [
+    {"titre": "Fiches de révision", "ouvert": true, "boutons": [
+      {"nom": "Suites", "fichier": "fiches/01-suites.pdf"},
+      {"nom": "Fonctions", "fichier": "fiches/02-fonctions.pdf"},
+      {"nom": "Trigonométrie", "fichier": "fiches/03-trigonometrie.pdf"},
+      {"nom": "Intégration, équations différentielles", "fichier": "fiches/04-integration-equations-differentielles.pdf"},
+      {"nom": "Probabilités", "fichier": "fiches/05-probabilites.pdf"},
+      {"nom": "Combinatoire", "fichier": "fiches/06-combinatoire.pdf"},
+      {"nom": "Géométrie", "fichier": "fiches/07-geometrie.pdf"},
+      {"nom": "Algorithmique", "fichier": "fiches/08-algorithmique.pdf"}
+    ]}
+  ],
   "sujets": 2,
   "centres": [
     {"dossier": "amerique-du-nord", "titre": "Amérique du Nord"},
