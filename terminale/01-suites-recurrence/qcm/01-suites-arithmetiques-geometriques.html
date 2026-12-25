@@ -50,17 +50,17 @@ const xG=()=>{let a,q;do{a=nz(-9,9);q=pick([2,3,5,.5,.9,1.1])}while(a===q||a===1
  [m(R`u_n=${a}\times ${D}^n`),R`Cette formule est valable quand on part de $u_0$. Ici, on part de $u_{${p}}$.`],[m(R`u_n=${a}\times ${D}^{n+${p}}`),R`De $u_{${p}}$ à $u_n$, il y a $n-${p}$ étapes.`],[m(R`u_n=${a}+(n-${p})\times ${D}`),`C'est la formule d'une suite arithmétique.`]],
  R`Combien d'étapes y a-t-il de $u_{${p}}$ à $u_n$ ?`,R`<p>De $u_{${p}}$ à $u_n$, il y a $n-${p}$ étapes : on multiplie $n-${p}$ fois par la raison.</p>$$\boxed{u_n=${a}\times ${D}^{n-${p}}}$$<p>Vérification avec $n=${p}$ : l'exposant vaut $0$, et on retrouve bien $u_{${p}}=${a}$.</p>`)};
 /* ----- prouver ----- */
-const RD=s=>R`« pour tout $n$ de $\mathbb{N}$, $\ ${s}$ »`;
+const RD=s=>R`« pour tout entier naturel $n$, $\ ${s}$ »`;
 const pGeo=()=>{const a=pick([.5,.8,2,3]),l=nz(-6,8),b=l*(1-a),A=dec(a),B=(b>0?'+':'-')+dec(Math.abs(b)),L=l>0?`-${l}`:`+${-l}`;return Q(R`On a, ${PT}, $u_{n+1}=${A}u_n${B}$ et $v_n=u_n${L}$. Quelle rédaction choisir pour prouver que $(v_n)$ est géométrique ?`,RD(R`v_{n+1}=\ldots=${A}\times v_n`),[
  [RD(R`\dfrac{v_{n+1}}{v_n}=\ldots=${A}`),R`Rien ne garantit que $v_n\neq0$ : on n'a pas le droit de diviser par $v_n$ sans l'avoir vérifié.`],
  [R`« $\dfrac{v_1}{v_0}=${A}$ et $\dfrac{v_2}{v_1}=${A}$ »`,R`On ne vérifie que les premiers termes : cela ne prouve rien pour les suivants.`],
  [RD(R`v_{n+1}-v_n=\ldots=${A}`),`C'est la rédaction pour une suite <b>arithmétique</b>.`]],R`Quelle écriture ne demande aucune division ?`,
- R`<p>Pour tout $n$ de $\mathbb{N}$ :</p>$$\begin{aligned}v_{n+1}&=u_{n+1}${L}\\ &=${A}u_n${B}${L}\\ &=${A}u_n${-a*l>0?'+':'-'}${dec(Math.abs(a*l))}\\ &=${A}\left(u_n${L}\right)\\ &=\boxed{${A}\times v_n}\end{aligned}$$<p>$(v_n)$ est géométrique de raison $${A}$.</p><p><span class="att">Attention :</span> si $u_0=${l}$, alors tous les $v_n$ sont nuls. Le quotient n'existe pas, et pourtant la suite est bien géométrique.</p>`)};
+ R`<p>Pour tout entier naturel $n$ :</p>$$\begin{aligned}v_{n+1}&=u_{n+1}${L}\\ &=${A}u_n${B}${L}\\ &=${A}u_n${-a*l>0?'+':'-'}${dec(Math.abs(a*l))}\\ &=${A}\left(u_n${L}\right)\\ &=\boxed{${A}\times v_n}\end{aligned}$$<p>$(v_n)$ est géométrique de raison $${A}$.</p><p><span class="att">Attention :</span> si $u_0=${l}$, alors tous les $v_n$ sont nuls. Le quotient n'existe pas, et pourtant la suite est bien géométrique.</p>`)};
 const pAri=()=>{let a,b;do{a=nz(-6,6);b=nz(-9,9)}while(Math.abs(a)===1);const V=`${cx(a,'n')}${sg(b)}`;return Q(R`On a, ${PT}, $v_n=${V}$. Quelle rédaction choisir pour prouver que $(v_n)$ est arithmétique ?`,RD(R`v_{n+1}-v_n=\ldots=${a}`),[
  [R`« $v_1-v_0=${a}$ et $v_2-v_1=${a}$ »`,R`On ne vérifie que les premiers termes : cela ne prouve rien pour les suivants.`],
  [RD(R`v_{n+1}=\ldots=${pn(a)}\times v_n`),`C'est la rédaction pour une suite <b>géométrique</b>.`],
  [RD(R`v_{n+1}-v_n=\ldots=${cx(a,'n')}`),R`La raison doit être une <b>constante</b> : elle ne peut pas dépendre de $n$.`]],R`Une suite est arithmétique quand la différence entre deux termes consécutifs est constante.`,
- R`<p>Pour tout $n$ de $\mathbb{N}$ :</p>$$\begin{aligned}v_{n+1}-v_n&=${cx(a,'(n+1)')}${sg(b)}-\left(${V}\right)\\ &=${cx(a,'n')}${sg(a)}${sg(b)}${st(-a,'n')}${sg(-b)}\\ &=\boxed{${a}}\end{aligned}$$<p>La différence est constante : $(v_n)$ est arithmétique de raison $${a}$.</p>`)};
+ R`<p>Pour tout entier naturel $n$ :</p>$$\begin{aligned}v_{n+1}-v_n&=${cx(a,'(n+1)')}${sg(b)}-\left(${V}\right)\\ &=${cx(a,'n')}${sg(a)}${sg(b)}${st(-a,'n')}${sg(-b)}\\ &=\boxed{${a}}\end{aligned}$$<p>La différence est constante : $(v_n)$ est arithmétique de raison $${a}$.</p>`)};
 /* ----- formule de somme à reconstituer ----- */
 const PT1='premier terme',DT='dernier terme',NT='nombre de termes',RA='raison';
 const puz=(g)=>({q:`<p>Reconstitue la formule de la somme des termes consécutifs d'une suite <b>${g?'géométrique':'arithmétique'}</b>${g?R` (de raison différente de $1$)`:''}.</p>`,opts:[{t:'1',ok:true},{t:'2'}],
