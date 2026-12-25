@@ -9,8 +9,7 @@
       {"nom": "Intégration, équations différentielles", "fichier": "fiches/04-integration-equations-differentielles.pdf"},
       {"nom": "Probabilités", "fichier": "fiches/05-probabilites.pdf"},
       {"nom": "Combinatoire", "fichier": "fiches/06-combinatoire.pdf"},
-      {"nom": "Géométrie", "fichier": "fiches/07-geometrie.pdf"},
-      {"nom": "Algorithmique", "fichier": "fiches/08-algorithmique.pdf"}
+      {"nom": "Géométrie", "fichier": "fiches/07-geometrie.pdf"}
     ]}
   ],
   "sujets": 2,
