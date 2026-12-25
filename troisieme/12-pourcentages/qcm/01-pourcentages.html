@@ -73,7 +73,7 @@ const gPart=neuf(()=>{ let n,t;do{n=pick([20,40,60,80,100,120,200]);t=pick([10,2
   R`$$${n}\times\dfrac{${t}}{100}=${n}\times ${de(t/100)}=${k}$$<p>Donc $\boxed{${k}\text{ élèves}}$ portent des lunettes.</p>`,
   {...DEC,unite:'élèves',err:[...(k===n-k||t===k?[]:[[n-k,'C’est le nombre d’élèves qui n’en portent <b>pas</b>.']]),...(t===k?[]:[[t,R`$${t}$ est le pourcentage, pas le nombre d'élèves.`]])]})});
 
-QCM({chap:'(chapitre 12)',serie(){ vues=new Set(); return [
+QCM({chap:'(chapitre 14)',serie(){ vues=new Set(); return [
 ['Proportions',5,[['Calculer une proportion',gProp],['Calculer une proportion',gProp],['Calculer un pourcentage',gPct],['Calculer un pourcentage',gPct],['Calculer un pourcentage',gPct]]],
 ['Coefficients',6,[['Prendre un pourcentage',gPrendre],['Prendre un pourcentage',gPrendre],['Augmenter',gVar(1)],['Augmenter',gVar(1)],['Diminuer',gVar(-1)],['Diminuer',gVar(-1)]]],
 ['Retrouver le pourcentage',4,[['Prendre un pourcentage',gLire(0,[10,20,25,30,40,50,75,80])],['Augmentation',gLire(1,[4,5,6,8,10,12,15,20,25])],['Diminution',gLire(-1,[5,8,10,12,15,20,25,30])],['Diminution',gLire(-1,[5,8,10,12,15,20,25,30])]]],
