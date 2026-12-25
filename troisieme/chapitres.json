@@ -121,14 +121,6 @@
       }
     },
     {
-      "dossier": "10-homotheties",
-      "titre": "Homothéties",
-      "qcm": [],
-      "noms": {
-        "01-comprendre-l-homothetie.html": "Comprendre l’homothétie"
-      }
-    },
-    {
       "dossier": "11-fonctions-affines",
       "titre": "Fonctions affines et linéaires",
       "qcm": [],
@@ -138,17 +130,17 @@
       }
     },
     {
-      "dossier": "12-pourcentages",
-      "titre": "Pourcentages et ratio",
-      "qcm": [],
-      "noms": {
-        "01-pourcentages.html": "Entraînement pourcentages"
-      }
-    },
-    {
       "dossier": "13-statistiques",
       "titre": "Statistiques",
       "qcm": []
+    },
+    {
+      "dossier": "10-homotheties",
+      "titre": "Homothéties",
+      "qcm": [],
+      "noms": {
+        "01-comprendre-l-homothetie.html": "Comprendre l’homothétie"
+      }
     },
     {
       "dossier": "14-probabilites",
@@ -156,6 +148,14 @@
       "qcm": [],
       "noms": {
         "01-probabilites.html": "Test du cours : probabilités"
+      }
+    },
+    {
+      "dossier": "12-pourcentages",
+      "titre": "Pourcentages et ratio",
+      "qcm": [],
+      "noms": {
+        "01-pourcentages.html": "Entraînement pourcentages"
       }
     },
     {
