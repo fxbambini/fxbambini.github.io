@@ -11,8 +11,7 @@
       {"nom": "Triangles, droites, quadrilatères", "fichier": "fiches/06-triangles-droites-quadrilateres.pdf"},
       {"nom": "Pythagore, Thalès, trigonométrie", "fichier": "fiches/07-pythagore-thales-trigonometrie.pdf"},
       {"nom": "Transformations du plan", "fichier": "fiches/08-transformations.pdf"},
-      {"nom": "Aires, volumes, espace", "fichier": "fiches/09-aires-volumes-espace.pdf"},
-      {"nom": "Scratch", "fichier": "fiches/10-scratch.pdf"}
+      {"nom": "Aires, volumes, espace", "fichier": "fiches/09-aires-volumes-espace.pdf"}
     ]}
   ],
   "sujets": 1,
