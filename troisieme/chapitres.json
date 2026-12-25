@@ -105,7 +105,11 @@
     {
       "dossier": "08-transformations",
       "titre": "Symétries, translation et rotation",
-      "qcm": []
+      "qcm": [],
+      "noms": {
+        "01-quatre-transformations.html": "Les quatre transformations",
+        "02-construire-une-rotation.html": "Construire l’image par une rotation"
+      }
     },
     {
       "dossier": "09-racines-puissances",
@@ -115,7 +119,10 @@
     {
       "dossier": "10-homotheties",
       "titre": "Homothéties",
-      "qcm": []
+      "qcm": [],
+      "noms": {
+        "01-comprendre-l-homothetie.html": "Comprendre l’homothétie"
+      }
     },
     {
       "dossier": "11-fonctions-affines",
