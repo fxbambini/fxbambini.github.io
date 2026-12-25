@@ -23,6 +23,10 @@
       "titre": "Algorithmie avec Scratch",
       "boutons": [
         {
+          "nom": "Fiche de cours",
+          "fichier": "scratch/cours.pdf"
+        },
+        {
           "nom": "Exercices",
           "fichier": "scratch/exercices.pdf"
         },

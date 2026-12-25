@@ -1,6 +1,20 @@
 {
   "titre": "Brevet 2027",
   "intro": "Les sujets de mathématiques du brevet 2027 seront publiés ici au fur et à mesure, en commençant par ceux tombés à l’étranger. Chaque sujet sera accompagné d’un corrigé détaillé.",
+  "encarts": [
+    {"titre": "Fiches de révision", "ouvert": true, "boutons": [
+      {"nom": "Nombres et calculs", "fichier": "fiches/01-nombres-et-calculs.pdf"},
+      {"nom": "Calcul littéral, équations", "fichier": "fiches/02-calcul-litteral-equations.pdf"},
+      {"nom": "Fonctions", "fichier": "fiches/03-fonctions.pdf"},
+      {"nom": "Proportionnalité, pourcentages", "fichier": "fiches/04-proportionnalite-pourcentages.pdf"},
+      {"nom": "Statistiques, probabilités", "fichier": "fiches/05-statistiques-probabilites.pdf"},
+      {"nom": "Triangles, droites, quadrilatères", "fichier": "fiches/06-triangles-droites-quadrilateres.pdf"},
+      {"nom": "Pythagore, Thalès, trigonométrie", "fichier": "fiches/07-pythagore-thales-trigonometrie.pdf"},
+      {"nom": "Transformations du plan", "fichier": "fiches/08-transformations.pdf"},
+      {"nom": "Aires, volumes, espace", "fichier": "fiches/09-aires-volumes-espace.pdf"},
+      {"nom": "Scratch", "fichier": "fiches/10-scratch.pdf"}
+    ]}
+  ],
   "sujets": 1,
   "centres": [
     {"dossier": "amerique-du-nord", "titre": "Amérique du Nord"},
