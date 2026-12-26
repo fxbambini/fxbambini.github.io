@@ -63,6 +63,25 @@
 :root[data-s=anim] .top button:is([aria-current=step], [aria-selected=true]) { background: var(--c-accent); color: var(--c-carte); border-color: var(--c-accent); }
 :root[data-s=anim] :is(.btn, .chip, .nav .btn, .flip, .lien) { border-radius: 8px; font-family: var(--c-police); }
 
+/* Animations avec des onglets ou des numéros d'étapes : le titre en haut, les boutons dessous, au centre.
+   --bandeau : hauteur ajoutée par cette deuxième ligne, à retirer de la hauteur des figures (100svh - …). */
+@media (min-width: 861px) {
+  :root[data-s]:has(.top > :is(.tabs, .steps):not(:empty, [hidden])) { --bandeau: 40px; }
+  :root[data-s][data-s][data-s][data-s] .top:has(> :is(.tabs, .steps):not(:empty, [hidden])) { position: static; padding-top: 9px !important; padding-bottom: 10px; gap: 6px 22px; }
+  :root[data-s][data-s][data-s][data-s] .top:has(> :is(.tabs, .steps):not(:empty, [hidden])) > h1 { flex: 1; margin: 0 !important; }
+  :root[data-s][data-s][data-s][data-s] .top:has(> :is(.tabs, .steps):not(:empty, [hidden])) > .fs { order: 1; margin: 0; height: 34px; min-height: 0; padding: 0 12px; }
+  .top:has(> :is(.tabs, .steps):not(:empty, [hidden])) > .retour { position: static !important; min-height: 34px !important; padding-right: 16px !important; border-right: 1px solid var(--c-trait) !important; font-size: 16px !important; }
+  :root[data-s][data-s][data-s][data-s] .top > :is(.tabs, .steps) { order: 2; flex: none; width: 100%; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; }
+  :root[data-s][data-s][data-s][data-s] .top > :is(.tabs, .steps) button { width: auto; max-width: none; height: auto; min-height: 44px; padding: 4px 22px; border-radius: 9px; font-size: 18px; }
+  :root[data-s=pas][data-s] .wrap > header:has(> .tabs) > .tabs { width: 100%; justify-content: center; gap: 6px 10px; }
+  :root[data-s=pas][data-s] .wrap > header > .tabs button { min-width: 46px; min-height: 44px; border-radius: 9px; font-size: 18px; }
+  :root[data-s][data-s][data-s][data-s] .top > :is(.steps, #dots) button { min-width: 46px; padding: 4px 14px; }
+}
+@media (max-width: 860px) {
+  :root[data-s][data-s][data-s][data-s] .top > :is(.tabs, .steps) { justify-content: center; }
+  :root[data-s][data-s][data-s][data-s] .top > :is(.tabs, .steps) button { border-radius: 9px; }
+}
+
 /* Troisième : le même bandeau que les animations, en haut de chaque page */
 :root[data-s]:is([data-s=pas], [data-s=entrainement], [data-s=questions]) body { margin: 0; overflow-x: clip; }
 :root[data-s]:is([data-s=pas], [data-s=entrainement]) .wrap { padding-top: 0; }

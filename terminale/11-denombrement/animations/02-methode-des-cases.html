@@ -96,7 +96,7 @@ const eleve=(i,nom=0,halo=0)=>{const [c,h,s,t]=QUI[i],H=HD[c];
 const grille=(n,c,cx,cy,dx,dy)=>Array.from({length:n},(_,i)=>{const r=Math.ceil(n/c);return [cx+(i%c-(c-1)/2)*dx,cy+(Math.floor(i/c)-(r-1)/2)*dy]});
 /* taille de la scène : deux cadrages, ordinateur et téléphone */
 const cadre=(A,B)=>{const s=$('.sc'),m=innerWidth<=760;mob=m;[VW,VH]=m?B:A;svg.setAttribute('viewBox',`0 0 ${VW} ${VH}`);
-  s.style.aspectRatio=VW+'/'+VH;s.style.width=m?'100%':`min(100%,calc(max(300px,100svh - ${s.dataset.h}px)*${(VW/VH).toFixed(4)}))`};
+  s.style.aspectRatio=VW+'/'+VH;s.style.width=m?'100%':`min(100%,calc(max(300px,100svh - ${s.dataset.h}px - var(--bandeau, 0px))*${(VW/VH).toFixed(4)}))`};
 /* ---- nuage de points : n1 choix, puis pour chacun n2 choix… */
 const can=$('#c'),ctx=can.getContext('2d',{willReadFrequently:true});
 const taille=()=>{const d=Math.min(2,devicePixelRatio||1),r=can.getBoundingClientRect();can.width=Math.round(r.width*d);can.height=Math.round(r.height*d)};

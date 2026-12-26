@@ -25,7 +25,7 @@ i{font-family:"STIX Two Text",Georgia,serif}
 .steps button[aria-current=step]{background:#fff;color:#1f2a8a}
 button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 .stage{flex:1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);width:100%;max-width:1440px;margin:0 auto}
-.fig{position:relative;height:clamp(360px,calc(100svh - 150px),760px)}
+.fig{position:relative;height:clamp(360px,calc(100svh - 150px - var(--bandeau, 0px)),760px)}
 .fig svg{position:absolute;inset:0;width:100%;height:100%}
 .panel{padding:22px max(2.4vw,16px) 22px;background:var(--panel);border-left:1px solid var(--line)}
 .pg[hidden],.ctl[hidden],.fig[hidden]{display:none}

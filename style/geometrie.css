@@ -28,7 +28,7 @@
 
 /* figure et texte */
 [data-geo] .stage { flex: 1; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); width: 100%; max-width: 1440px; margin: 0 auto; }
-[data-geo] .fig { display: flex; flex-direction: column; height: clamp(420px, calc(100svh - 150px), 800px); position: sticky; top: 0; }
+[data-geo] .fig { display: flex; flex-direction: column; height: clamp(420px, calc(100svh - 150px - var(--bandeau, 0px)), 800px); position: sticky; top: 0; }
 [data-geo] .vue { flex: 1; position: relative; min-height: 0; overflow: hidden; touch-action: none; cursor: grab; }
 [data-geo] .vue:active { cursor: grabbing; }
 [data-geo] .vue > :is(svg, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; }

@@ -76,7 +76,7 @@ const pop=(n,s=1)=>{n.front();return T(420,p=>{n.o=clamp(p*3,0,1);n.s=s*(p<.6?mi
 const shake=(n,k=9)=>{const x=n.x;return T(480,p=>{n.x=x+Math.sin(p*18.85)*k*(1-p);n.set()})};
 /* taille de la scène : deux cadrages, ordinateur et téléphone */
 const cadre=(A,B)=>{const s=$('.sc'),m=innerWidth<=760;mob=m;[VW,VH]=m?B:A;svg.setAttribute('viewBox',`0 0 ${VW} ${VH}`);
-  s.style.aspectRatio=VW+'/'+VH;s.style.width=m?'100%':`min(100%,calc(max(300px,100svh - ${s.dataset.h}px)*${(VW/VH).toFixed(4)}))`};
+  s.style.aspectRatio=VW+'/'+VH;s.style.width=m?'100%':`min(100%,calc(max(300px,100svh - ${s.dataset.h}px - var(--bandeau, 0px))*${(VW/VH).toFixed(4)}))`};
 /* ---- pas à pas : AN[s] = {t: phrases, f: formules, p: [mise en place, étape 1, étape 2…]} */
 let sn=0,et=0,vue=0;/* vue = 1 : avec l'arbre (A.q, phrases A.tq) */
 async function va(s2,k,anime){

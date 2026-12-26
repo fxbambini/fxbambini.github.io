@@ -46,7 +46,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-off
 
 <style>
 .stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0;max-width:1400px;margin:0 auto}
-.fig{position:relative;height:clamp(380px,calc(100svh - 90px),760px)}
+.fig{position:relative;height:clamp(380px,calc(100svh - 90px - var(--bandeau, 0px)),760px)}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .panel{padding:22px max(3vw,16px) 28px;border-left:1px solid var(--line);background:var(--panel)}
 .panel h2{margin:0 0 10px;font:600 clamp(24px,2.4vw,32px)/1.1 "STIX Two Text",Georgia,serif;text-wrap:balance}

@@ -56,7 +56,7 @@ const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),mix=(a,b,u)=>a+(b-a)*u,ez=p=>p*p*
 const svg=$('#g');let mob=false,VW=1200,VH=560,K=80,X0=0,Y0=0,FS=26;
 /* cadrage : la zone [x1,x2]×[y1,y2] (en unités de la figure) remplit la scène */
 function cadre(z,h=560,hm=600){mob=innerWidth<=760;[VW,VH]=mob?[600,hm]:[1200,h];const [x1,x2,y1,y2]=z;K=Math.min(VW/(x2-x1),VH/(y2-y1));X0=VW/2-K*(x1+x2)/2;Y0=VH/2+K*(y1+y2)/2;FS=mob?30:27;
-  svg.setAttribute('viewBox',`0 0 ${VW} ${VH}`);const s=$('.sc');s.style.aspectRatio=VW+'/'+VH;s.style.width=mob?'100%':`min(100%,calc(max(260px,100svh - ${s.dataset.h}px)*${(VW/VH).toFixed(4)}))`}
+  svg.setAttribute('viewBox',`0 0 ${VW} ${VH}`);const s=$('.sc');s.style.aspectRatio=VW+'/'+VH;s.style.width=mob?'100%':`min(100%,calc(max(260px,100svh - ${s.dataset.h}px - var(--bandeau, 0px))*${(VW/VH).toFixed(4)}))`}
 const px=([x,y])=>[X0+K*x,Y0-K*y],f=v=>v.toFixed(1),pt=p=>px(p).map(f).join(' ');
 const add=(p,q,t=1)=>[p[0]+t*q[0],p[1]+t*q[1]],sub=(p,q)=>[p[0]-q[0],p[1]-q[1]],lon=v=>Math.hypot(...v),uni=v=>{const l=lon(v)||1;return [v[0]/l,v[1]/l]},per=v=>[-v[1],v[0]];
 const tourne=(p,o,a)=>{const c=Math.cos(a),s=Math.sin(a),[x,y]=sub(p,o);return [o[0]+c*x-s*y,o[1]+s*x+c*y]};

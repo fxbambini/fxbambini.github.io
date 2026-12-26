@@ -18,7 +18,7 @@ body{background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5;overfl
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
 .tabs button{font-weight:600;font-size:16px;padding:8px 15px;min-height:42px;cursor:pointer}
 .stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);max-width:1500px;margin:0 auto}
-.fig{position:sticky;top:0;height:clamp(440px,calc(100svh - 78px),820px)}
+.fig{position:sticky;top:0;height:clamp(440px,calc(100svh - 78px - var(--bandeau, 0px)),820px)}
 .fig svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
 .panel{padding:18px max(2.6vw,16px);border-left:1px solid var(--line);background:var(--panel)}
 .pg{display:grid;gap:14px;align-content:start}
