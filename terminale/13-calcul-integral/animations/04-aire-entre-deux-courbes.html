@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="anim">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aire entre deux courbes</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--f1:light-dark(#3a55b5,#8ea2f0);--f2:light-dark(#7f97de,#5c70bd);--or:light-dark(#d4500a,#ff9d52);--orf:light-dark(#fdeee2,#3d2716);--lk:light-dark(#24357f,#4a5fae);--gris:light-dark(#dfe2ec,#2f385c);--tab:light-dark(#22305f,#0c1022);--cad:light-dark(#9aa6cc,#4b578a);--pla:light-dark(#c9d1ea,#39457a)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-size:18px;line-height:1.45;overflow-x:clip}
+[hidden]{display:none!important}
+.mt{font-family:var(--c-maths);white-space:nowrap}
+.top{padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
+.top h1{margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.tabs button{font-weight:600;font-size:16px;padding:8px 15px;min-height:42px;cursor:pointer}
+main{max-width:1700px;margin:0 auto;padding:12px max(2vw,14px) 18px}
+.sc{position:relative;margin:0 auto}
+.sc svg,.sc canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sc svg{overflow:hidden}
+.btn{font-weight:600;font-size:17px;min-height:46px;padding:8px 18px;border-radius:8px;cursor:pointer;border:1px solid var(--navy);color:var(--navy);background:var(--bg)}
+.btn.p{background:var(--navy);color:var(--bg)}
+.btn:hover:not(:disabled,.p){background:var(--c-accent-fond)}
+.btn:disabled{opacity:.35;cursor:default}
+.nav{display:flex;gap:10px;justify-content:center}
+.fr{display:inline-flex;margin:0 .15em;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.35}.fr>span{padding:0 .3em}.fr>span+span{border-top:1.6px solid currentColor}
+.bin{display:inline-flex;vertical-align:middle;align-items:center;margin:0 .1em}.bin::before,.bin::after{font-size:2.1em;line-height:1;font-weight:400}.bin::before{content:"("}.bin::after{content:")"}.bin>span{display:grid;text-align:center;line-height:1.1;margin:0 -.05em}
+.o{color:var(--or)}
+svg text{font-family:var(--c-police);fill:var(--ink)}
+svg .m{font-family:var(--c-maths)}
+.sit{margin:8px 0 6px;text-align:center;font-size:1.3em;font-weight:600;min-height:1.45em;text-wrap:balance}
+.fo{display:flex;align-items:center;justify-content:center;gap:.35em;flex-wrap:wrap;font-family:var(--c-maths);font-size:1.75em;font-weight:600;min-height:3.05em;text-align:center;line-height:1.3;margin:2px 0 8px}
+.fo.app{animation:ap .5s}@keyframes ap{from{opacity:0;transform:translateY(8px)}}
+.fo sup{font-size:.65em;line-height:0}.fo sub{font-size:.65em;line-height:0}
+.fo i{padding-right:.05em}
+@media(max-width:760px){.sit{font-size:1.12em;min-height:2.9em}.fo{font-size:1.12em;min-height:4.4em}}
+@media(prefers-reduced-motion:reduce){.fo.app{animation:none}}
+.fo{min-height:2.75em}.nb{text-decoration:overline}
+.tabs button[aria-selected=true]{background:var(--navy);color:var(--bg)}
+.nav{margin-top:8px}
+@media(max-width:760px){.tabs{margin-left:0}.tabs button{padding:6px 10px;font-size:15px}.fo{font-size:1.1em;min-height:3.4em}.sit{min-height:4.4em}}
+.in{display:inline-flex;align-items:center;margin:0 .1em 0 .05em;vertical-align:middle}.in .sg{font-size:2em;line-height:1;font-weight:400}.in .bo{display:flex;flex-direction:column;justify-content:space-between;height:2.65em;font-size:.62em;line-height:1;margin-left:-.35em;font-weight:500}.in .bo span:first-child{margin-left:.55em}
+.fo .mt{display:inline-flex;align-items:center;white-space:pre}.sit{min-height:1.63em}.sit .mt{font-weight:600;font-size:1.06em}.ec{display:inline-block;width:1.6em}
+.fo{font-family:var(--c-police);font-size:1.45em;min-height:3.75em;margin:0}.fo .mt{font-size:1.16em}.fo>span{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.1em .35em}
+:root{--ve:light-dark(#14806a,#5fd3b6)}
+@media(max-width:760px){.fo{font-size:1.02em;min-height:5.4em}.sit{min-height:4.95em}}
+</style>
+</head>
+<body>
+<header class="top"><h1>Aire entre deux courbes</h1></header>
+<main>
+  <p class="sit" id="ph" aria-live="polite"></p>
+  <div class="sc" data-h="303"><svg id="g" role="img" aria-label=""></svg></div>
+  <div class="fo" id="fo"></div>
+  <div class="nav"><button class="btn" id="prev" aria-label="Étape précédente">←</button><button class="btn p" id="next">Suite</button></div>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],NS='http://www.w3.org/2000/svg';
+const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),mix=(a,b,u)=>a+(b-a)*u,ez=p=>p*p*(3-2*p);
+const nb=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u202f');
+/* run : numéro de la scène en cours (une scène remplacée s'arrête) ; fast : on reconstruit un état sans mouvement */
+let run=0,fast=false,mob=false,VW=1200,VH=440;
+const T=(ms,f)=>{const me=run;if(fast||calme){f(1);return Promise.resolve()}
+  return new Promise(ok=>{let t0;const g=t=>{if(me!==run)return;t0??=t;const p=clamp((t-t0)/ms,0,1);f(p);p<1?requestAnimationFrame(g):ok()};requestAnimationFrame(g)})};
+const wait=ms=>T(ms,()=>{});
+const svg=$('#g');
+/* un objet de la scène : x, y, échelle s, rotation r, opacité o */
+const mk=(html,o={})=>{const el=document.createElementNS(NS,'g');el.innerHTML=html;const n={el,x:0,y:0,s:1,r:0,o:1,sx:1,...o};
+  n.set=()=>{el.setAttribute('transform',`translate(${n.x.toFixed(1)} ${n.y.toFixed(1)}) rotate(${n.r}) scale(${(Math.max(.001,n.s)*n.sx).toFixed(3)} ${Math.max(.001,n.s).toFixed(3)})`);el.style.opacity=n.o;return n};
+  n.front=()=>{svg.append(el);return n};n.del=()=>el.remove();svg.append(el);return n.set()};
+const to=(n,p,ms=600,{d=0,arc=0}={})=>{const a={};for(const k in p)a[k]=n[k];
+  return T(ms+d,q=>{const u=ez(clamp((q*(ms+d)-d)/ms,0,1));for(const k in p)n[k]=mix(a[k],p[k],u);if(arc)n.y-=arc*4*u*(1-u);n.set()})};
+const all=(L,f)=>Promise.all(L.map(f));
+const pop=(n,s=1)=>{n.front();return T(420,p=>{n.o=clamp(p*3,0,1);n.s=s*(p<.6?mix(0,1.18,ez(p/.6)):mix(1.18,1,ez((p-.6)/.4)));n.set()})};
+const shake=(n,k=9)=>{const x=n.x;return T(480,p=>{n.x=x+Math.sin(p*18.85)*k*(1-p);n.set()})};
+/* taille de la scène : deux cadrages, ordinateur et téléphone */
+const cadre=(A,B)=>{const s=$('.sc'),m=innerWidth<=760;mob=m;[VW,VH]=m?B:A;svg.setAttribute('viewBox',`0 0 ${VW} ${VH}`);
+  s.style.aspectRatio=VW+'/'+VH;s.style.width=m?'100%':`min(100%,calc(max(300px,100svh - ${s.dataset.h}px)*${(VW/VH).toFixed(4)}))`};
+/* ---- pas à pas : AN[s] = {t: phrases, f: formules, p: [mise en place, étape 1, étape 2…]} */
+let sn=0,et=0,vue=0;/* vue = 1 : avec l'arbre (A.q, phrases A.tq) */
+async function va(s2,k,anime){
+  run++;const me=run,A=AN[s2],P=vue&&A.q||A.p,Ph=vue&&A.tq||A.t;sn=s2;et=k;svg.replaceChildren();
+  const fo=$('#fo')||document.createElement('div'),pa=$('#pan'),ph=$('#ph'),dit=(i)=>{ph.innerHTML=Ph[i].replace(/ ([:?!»])/g,'\u00a0$1').replace(/« /g,'«\u00a0').replace(/-(ce|on|t)\b/g,'\u2011$1')},fin=P.length-1;if(pa)pa.dataset.k=anime&&k?k-1:k;
+  $('#prev').disabled=k===0&&s2===0;$('#next').textContent=k===fin&&s2===AN.length-1?'Recommencer':'Suite';$$('#tabs button').forEach((b,i)=>b.setAttribute('aria-selected',i===sn));
+  fast=true;const S=A.S={};for(let i=0;i<(anime?k:k+1);i++)await P[i](S);fast=false;if(me!==run)return;
+  dit(k);svg.setAttribute('aria-label',ph.textContent);
+  if(anime){fo.innerHTML=k&&A.f[k]===A.f[k-1]?fo.innerHTML:'<span></span>';fo.classList.remove('app');await P[k](S);if(me!==run)return;if(pa)pa.dataset.k=k;if(!k||A.f[k]!==A.f[k-1]){fo.innerHTML=`<span>${A.f[k]||''}</span>`;void fo.offsetWidth;fo.classList.add('app')}}else{fo.classList.remove('app');fo.innerHTML=`<span>${A.f[k]||''}</span>`}
+}
+const suite=()=>et<AN[sn].p.length-1?va(sn,et+1,1):entre((sn+1)%AN.length),retour=()=>et?va(sn,et-1):sn&&va(sn-1,AN[sn-1].p.length-1),entre=async i=>{va(i,0,1)};
+const OR='var(--or)',NA='var(--navy)',GR='var(--mut)',VE='var(--ve)',INK='var(--ink)';
+const Q=v=>+v.toFixed(1),sgn=s=>s.replace('-','−'),dec=(v,d=2)=>sgn(v.toFixed(d).replace('.',',')),ent=(v,d=2)=>{if(Math.abs(v-Math.round(v))<1e-9)return sgn(String(Math.round(v)+0));const s=dec(v,d);return /^−0(,0+)?$/.test(s)?s.slice(1):s};
+/* écriture mathématique : $…$ dans les phrases et les formules, ∫[a;b] pour une intégrale */
+const ital=(t,o,f)=>t.replace(/dx|sin|[a-zA-Zμ]+/g,v=>v==='sin'?'sin':v==='dx'?'d'+o+'x'+f:o+v+f);
+const inte=(a,b)=>`<span class="in"><span class="sg">∫</span><span class="bo"><span>${ital(b,'<i>','</i>')}</span><span>${ital(a,'<i>','</i>')}</span></span></span>`;
+const ma=t=>t.replace(/\$([^$]+)\$/g,(m,e)=>`<span class="mt">${e.split(/(∫\[[^;\]]*;[^\]]*\]|<[^>]+>)/).map(p=>p.startsWith('∫[')?inte(...p.slice(2,-1).split(';')):p[0]==='<'?p:ital(p,'<i>','</i>')).join('')}</span>`);
+/* texte dans la scène ; m : mathématique */
+const txt=(t,{f=24,c=INK,w=600,a='middle',x=0,y=0,m=0,fd=0}={})=>`<text ${m?'class="m"':''} x="${x}" y="${y}" text-anchor="${a}" font-size="${f}" font-weight="${w}" style="fill:${c}${fd?';paint-order:stroke;stroke:var(--bg);stroke-width:7px;stroke-linejoin:round':''}">${m?ital(t,'<tspan font-style="italic">','</tspan>'):t}</text>`;
+const label=(t,x,y,o={})=>mk(txt(t,o),{x,y,o:0}),lm=(t,x,y,o={})=>label(t,x,y,{m:1,f:28,...o});
+const plat=L=>[L].flat(5).filter(Boolean);
+const voir=(L,ms=400)=>all(plat(L),n=>to(n,{o:n.op||1},ms)),cache=(L,ms=350)=>all(plat(L),n=>to(n,{o:0},ms));
+/* objet redessiné : n.p contient ses paramètres, vary les fait évoluer */
+const dyn=(d,p,o={})=>{const n=mk('',{o:0,...o});n.p={...p};n.maj=()=>{n.el.innerHTML=d(n.p);return n};return n.maj()};
+const lin=u=>u;
+const vary=(n,P,ms=900,e=ez)=>{const A={};for(const k in P)A[k]=n.p[k];return T(ms,q=>{const u=e(q);for(const k in P)n.p[k]=q===1?P[k]:mix(A[k],P[k],u);n.maj()})};
+/* repère : origine (x0 ; y0) en pixels, unités ux et uy */
+const rep=o=>({...o,X:x=>o.x0+x*o.ux,Y:y=>o.y0-y*o.uy});
+const axes=(R,[x1,x2],[y1,y2],oy=1)=>mk(`<g fill="none" style="stroke:${INK}" stroke-width="2"><path d="M${Q(R.X(x1))} ${R.y0}H${Q(R.X(x2))}"/>${oy?`<path d="M${R.x0} ${Q(R.Y(y1))}V${Q(R.Y(y2))}"/>`:''}</g><path d="M${Q(R.X(x2))+10} ${R.y0}l-13-5.500v11z" style="fill:${INK}"/>${oy?`<path d="M${R.x0} ${Q(R.Y(y2))-10}l-5.500 13h11z" style="fill:${INK}"/>`:''}`,{o:0});
+const pts=(R,f,a,b,n=110)=>Array.from({length:n+1},(_,i)=>{const x=a+(b-a)*i/n;return Q(R.X(x))+' '+Q(R.Y(f(x)))});
+const cb=(R,f,a,b,c=NA,w=4.5,d='')=>`<path d="M${pts(R,f,a,b).join('L')}" fill="none" style="stroke:${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="${d}"/>`;
+const courbe=(R,f,a,b,c,w,d)=>mk(cb(R,f,a,b,c,w,d),{o:0});
+const zone=(R,f,g,a,b,c=NA,k=.22)=>a===b?'':`<path d="M${pts(R,f,a,b).join('L')}L${pts(R,g,a,b).reverse().join('L')}Z" style="fill:${c}" fill-opacity="${k}"/>`;
+/* n lamelles de [a ; b], entre g et f, dessinées de la i0-ième à la i1-ième (i1 peut être décimal) ; val : couleur selon le signe */
+const lame=(R,f,a,b,n,{i0=0,i1=n,g=()=>0,c=NA,k=.3,neg=0,sw,m=0}={})=>{const h=(b-a)/n,D={};for(let i=Math.max(0,i0);i<Math.min(n,i1);i++){const x=a+i*h,v=f(m?x+h/2:x),w=g(m?x+h/2:x),u=clamp(i1-i,0,1),y1=R.Y(w+(v-w)*u),y0=R.Y(w),q=neg&&v<w?neg:c;(D[q]??=[]).push(`M${Q(R.X(x))} ${Q(y0)}V${Q(y1)}H${Q(R.X(x+h))}V${Q(y0)}Z`)}
+  const wp=R.ux*Math.abs(h),s=sw??(wp<1.2?0:clamp(wp/14,.25,1.8));return Object.entries(D).map(([q,d])=>`<path d="${d.join('')}" style="fill:${q};stroke:${q}" fill-opacity="${k}" stroke-width="${s}"/>`).join('')};
+/* bornes : tirets et noms sous l'axe */
+const borne=(R,x,t,f=()=>0,o={})=>{const y=R.Y(f(x)),v=f(x)<0;return mk(`<path d="M0 ${R.y0-R.y0}V${Q(y-R.y0)}" style="stroke:${INK}" stroke-width="2" stroke-dasharray="7 6"/>${txt(t,{f:28,m:1,y:o.haut??(v?-14:32),x:o.dx||0,fd:1})}`,{x:R.X(x),y:R.y0,o:0})};
+/* cote : double flèche entre deux points, avec son nom */
+const cote=(x1,y1,x2,y2,t,{c=OR,f=28,dx=0,dy=0,m=1}={})=>{const L=Math.hypot(x2-x1,y2-y1)||1,ux=(x2-x1)/L,uy=(y2-y1)/L,p=(x,y,s)=>{const s2=Math.min(10,L*.4);return `M${Q(x+s*ux*s2-uy*5)} ${Q(y+s*uy*s2+ux*5)}L${Q(x)} ${Q(y)}L${Q(x+s*ux*s2+uy*5)} ${Q(y+s*uy*s2-ux*5)}`};
+  return `<path d="M${Q(x1)} ${Q(y1)}L${Q(x2)} ${Q(y2)}${p(x1,y1,1)}${p(x2,y2,-1)}" fill="none" style="stroke:${c}" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>${t?txt(t,{f,c,m,x:(x1+x2)/2+dx,y:(y1+y2)/2+dy,fd:1}):''}`};
+/* compteur : une ligne de légende, un nombre */
+const compteur=(x,y,leg,v,{d=2,c=NA,f=54,sig=0}={})=>dyn(p=>txt(p.leg??leg,{f:23,c:GR,w:500,y:-44})+txt((sig&&p.v>.004?'+':'')+ent(p.v,d),{f,c:p.c||c,w:700,m:1,y:12}),{v},{x,y});
+/* ∫ de f entre a et b (Simpson) */
+const Int=(f,a,b,n=400)=>{const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=f(a+i*h)*(i%2?4:2);return s*h/3};
+const somme=(f,a,b,n)=>{let s=0;const h=(b-a)/n;for(let i=0;i<n;i++)s+=f(a+i*h)*h;return s};
+/* résout Int(f, a, x) = v */
+const cherche=(f,a,v,x1)=>{let u=a,w=x1;for(let i=0;i<45;i++){const m=(u+w)/2;Int(f,a,m,200)<v?u=m:w=m}return (u+w)/2};
+/* intégrale dans la scène, avec ses bornes */
+const intS=(t,a,b,f,c)=>txt('∫',{f:f*1.55,m:1,c,x:-f*1.35,y:f*.2,w:400}).replace(/<\/?tspan[^>]*>/g,'')+txt(b,{f:f*.55,m:1,c,x:-f*.82,y:-f*.8})+txt(a,{f:f*.55,m:1,c,x:-f*1.15,y:f*.78})+txt(t,{f,m:1,c,x:f*.78,y:0,w:700});
+const fra=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const CADRES=[[1000,440],[600,640]];
+const PX=()=>mob?300:862,A=1,B=6.1;
+const g=x=>2.6-.55*x+.3*Math.sin(1.4*x),h=x=>1.45+.4*Math.sin(1.1*x-1.2),f=x=>g(x)-h(x),R1=()=>rep(mob?{x0:50,y0:235,ux:79,uy:80}:{x0:75,y0:255,ux:93,uy:90});
+const CX=3.3,g2=x=>1.1+.75*Math.sin(.75*(x-CX))+.12*(x-CX),f2=x=>1.1-.8*Math.sin(.62*(x-CX)),N=30;
+const P=[1.418,3,5.662],r1=v=>Math.round(v*10)/10,par=v=>v<0?`(${dec(v,1)})`:dec(v,1);
+const AN=[{t:['Quelle est l’aire entre les deux courbes ?','Une lamelle va de $f(x)$ à $g(x)$ : sa hauteur est toujours $g(x) − f(x)$.','On découpe tout le domaine en lamelles.','On pose les lamelles sur l’axe : l’aire ne change pas.','Si les courbes se croisent, on découpe au point d’intersection.'],
+ f:['','hauteur = $g(x) − f(x)$','','aire = $∫[a;b] (g(x) − f(x))dx$','aire = $∫[a;c] (f(x) − g(x))dx + ∫[c;b] (g(x) − f(x))dx$'],
+ p:[async S=>{const R=S.R=R1();S.ax=axes(R,[-.2,mob?6.7:6.95],[-1.75,2.35]);S.c=[courbe(R,g,.55,6.35,VE),courbe(R,f,.55,6.35,NA)];S.b=[[A,'a'],[B,'b']].map(([x,t])=>mk(`<path d="M0 ${Q(R.Y(Math.max(0,g(x)))-R.y0)}V${Q(R.Y(Math.min(0,f(x)))-R.y0)}" style="stroke:${INK}" stroke-width="2" stroke-dasharray="7 6"/>${txt(t,{f:28,m:1,x:t==='a'?-16:18,y:t==='a'?30:-12,fd:1})}`,{x:R.X(x),y:R.y0,o:0}));S.n=[lm('g',R.X(.55)-19,R.Y(g(.55))+8,{c:VE,f:32}),lm('f',R.X(.55)-21,R.Y(f(.55))+8,{c:NA,f:32})];await voir([S.ax,S.b,S.c,S.n],500);S.z=dyn(()=>zone(R,g,f,A,B,OR,.22));await voir(S.z,500);S.q=label('?',R.X(1.95),R.Y(.5),{f:62,c:OR,w:700});S.c.forEach(n=>n.front());await pop(S.q)},
+  async S=>{const R=S.R,W=24;await cache([S.q,S.z],300);S.o=[];S.r=[];for(let k=0;k<3;k++){const x=P[k],G=r1(g(x)),F=r1(f(x)),n=dyn(p=>{const X=R.X(x),y=mix(R.Y(f(x)),R.Y(g(x)),p.t);return `<path d="M${Q(X-W/2)} ${Q(R.Y(f(x)))}V${Q(y)}h${W}V${Q(R.Y(f(x)))}Z" style="fill:${OR};stroke:${OR}" fill-opacity=".35" stroke-width="2"/>`},{t:0},{o:1});S.o.push(n);S.c.forEach(m=>m.front());await vary(n,{t:1},600);
+      const L=mk(txt(`<tspan style="fill:${VE}">${dec(G,1)}</tspan> − <tspan style="fill:${NA}">${par(F)}</tspan> = <tspan style="fill:${OR}">${dec(G-F,1)}</tspan>`,{f:mob?31:33}).replace('<text','<text class="m"'),{x:PX(),y:mob?450+k*62:120+k*90,o:0});S.r.push(L);S.t=S.t||[];S.t.push(lm(dec(G-F,1),R.X(x)+(mob?38:42)*(k===2?-1:1),R.Y((f(x)+g(x))/2)+9,{f:28,c:OR,w:700,fd:1}));await voir([L,S.t[k]],350);await wait(700)}},
+  async S=>{const R=S.R;await cache([S.r,S.o,S.t],300);S.l=dyn(p=>{const w=(B-A)/N;let d='';for(let i=0;i<Math.min(N,p.i);i++){const x=A+i*w,m=x+w/2,q=ez(clamp(p.t*1.6-.6*i/N,0,1)),b=f(m)*(1-q),u=clamp(p.i-i,0,1);d+=`M${Q(R.X(x))} ${Q(R.Y(b))}V${Q(R.Y(b+h(m)*u))}H${Q(R.X(x+w))}V${Q(R.Y(b))}Z`}return `<path d="${d}" style="fill:${OR};stroke:${OR}" fill-opacity=".3" stroke-width="1.500"/>`},{i:0,t:0},{o:1});S.c.forEach(n=>n.front());await vary(S.l,{i:N},1500,lin)},
+  async S=>{const R=S.R;await wait(250);S.l.front();await Promise.all([to(S.c[0],{o:.4},500),to(S.c[1],{o:.4},500),cache(S.b[1],300),vary(S.l,{t:1},2400,lin)]);S.d=mk(cb(R,h,A,B,OR,4.5),{o:0});S.m=lm('g − f',R.X(mob?5.3:6.05)+(mob?0:46),R.Y(h(B))-(mob?26:10),{c:OR,f:30,fd:1});await voir([S.d,S.m,S.b[1]],400);S.e=mob?[label('même hauteur, même largeur :',300,520,{f:27}),label('même aire',300,562,{f:31,c:OR,w:700})]:[label('même hauteur',PX(),170,{f:26}),label('même largeur',PX(),208,{f:26}),label('même aire',PX(),256,{f:32,c:OR,w:700})];await voir(S.e,350)},
+  async S=>{const R0=S.R;vide();const R=S.R=rep({...R0,y0:R0.y0+(mob?110:135),uy:R0.uy*1.45}),a=.9,b=6;S.ax=axes(R,[-.2,mob?6.7:6.95],[-.15,2.5]);S.c=[courbe(R,g2,.4,6.4,VE),courbe(R,f2,.4,6.4,NA)];S.n=[lm('g',R.X(6.4)+16,R.Y(g2(6.4))+6,{c:VE,f:32}),lm('f',R.X(6.4)+16,R.Y(f2(6.4))+8,{c:NA,f:32})];const br=(x,t,y)=>mk(`<path d="M0 0V${Q(R.Y(y)-R.y0)}" style="stroke:${INK}" stroke-width="2" stroke-dasharray="7 6"/>${txt(t,{f:28,m:1,y:32})}`,{x:R.X(x),y:R.y0,o:0});S.b=[br(a,'a',f2(a)),br(b,'b',g2(b))];await voir([S.ax,S.c,S.n,S.b],500);
+    S.z=[dyn(p=>lame(R,f2,a,CX,14,{g:g2,i1:p.i,c:NA,m:1,k:.32}),{i:0},{o:1}),dyn(p=>lame(R,g2,CX,b,16,{g:f2,i1:p.i,c:VE,m:1,k:.34}),{i:0},{o:1})];S.c.forEach(n=>n.front());S.k=br(CX,'c',1.1);S.d=mk(`<circle r="8" style="fill:${INK}"/>`,{x:R.X(CX),y:R.Y(1.1),o:0});await voir(S.k,300);await pop(S.d);await vary(S.z[0],{i:14},900,lin);S.t=[lm(mob?'f − g':'f − g',R.X(1.75),R.Y((f2(1.75)+g2(1.75))/2)+9,{f:29,c:NA,fd:1}),lm('g − f',R.X(4.95),R.Y((f2(4.95)+g2(4.95))/2)+9,{f:29,c:VE,fd:1})];await voir(S.t[0],250);await vary(S.z[1],{i:16},900,lin);await voir(S.t[1],250);
+    S.e=mob?[label('toujours :',300,505,{f:26,c:GR}),label('la plus haute − la plus basse',300,548,{f:29})]:[label('toujours :',PX(),170,{f:24,c:GR}),label('la plus haute',PX(),212,{f:29}),label('− la plus basse',PX(),252,{f:29})];await voir(S.e,350)}]}];
+const vide=()=>{for(const n of [...svg.children])n.remove()};
+
+for(const A of AN){A.t=A.t.map(ma);A.f=A.f.map(ma)}
+$('#next').onclick=suite;$('#prev').onclick=retour;$$('#tabs button').forEach((b,i)=>b.onclick=()=>va(i,0,1));
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&(sn<AN.length-1||et<AN[sn].p.length-1))suite();if(e.key==='ArrowLeft')retour()});
+const pose=()=>{cadre(...CADRES)};pose();
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{pose();va(sn,et)},120)});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>va(sn,et));
+va(0,0,1);
+}
+</script>
+</body>
+</html>
