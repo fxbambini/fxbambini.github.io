@@ -1,4 +1,4 @@
-"""Marquage des cours, des feuilles d'exercices, de leurs corrigés et des fiches de révision : f(x) = b en filigrane très léger et une ligne en bas de page.
+"""Marquage des cours, des feuilles d'exercices, de leurs corrigés, des évaluations (sujets et corrigés) et des fiches de révision : f(x) = b en filigrane très léger et une ligne en bas de page.
 
 Lancé après generer_index.py, sur la copie publiée (_site) : les PDF déposés dans le dépôt ne sont jamais modifiés.
 Pour tout enlever : mettre ACTIF = False ci-dessous. Au dépôt suivant, le site republie les PDF d'origine.
@@ -7,7 +7,8 @@ import sys
 from pathlib import Path
 
 ACTIF = True
-FICHIERS = ("cours.pdf", "exercices.pdf", "corrections/*.pdf", "fiches/*.pdf")   # seuls ces fichiers sont marqués, dans tous les chapitres et les fiches de révision
+FICHIERS = ("cours.pdf", "exercices.pdf", "corrections/*.pdf", "fiches/*.pdf",
+            "evaluations/*.pdf", "evaluations/*/*.pdf")   # seuls ces fichiers sont marqués, dans tous les chapitres, les évaluations et les fiches de révision
 LIGNE = "mathsfxb.fr – réutilisation interdite sans autorisation"
 INTENSITE = 0.04                            # 0 : invisible ; 0.13 : bien visible
 ENCRE = (0x24, 0x35, 0x7F)
@@ -45,7 +46,7 @@ def marquer(pymupdf, chemin, motifs):
             page.remove_rotation()
         page.wrap_contents()
         l, h = page.rect.width, page.rect.height
-        for x in (l - 28.35 - large, 28.35):                       # à droite, sinon à gauche, sinon rien
+        for x in (l - 28.35 - large, 28.35, (l - large) / 2):      # à droite, sinon à gauche, sinon au milieu, sinon rien
             if libre(page, pymupdf.Rect(x - 6, h - 27, x + large + 6, h - 11)):
                 texte = pymupdf.TextWriter(page.rect, color=(.45, .48, .58))
                 texte.append((x, h - 17), LIGNE, font=police, fontsize=7.5)
@@ -66,7 +67,7 @@ def main(site):
         return print("filigrane : désactivé")
     import pymupdf
     motifs, n = {}, 0
-    for chemin in sorted(p for nom in FICHIERS for p in Path(site).rglob(nom)):
+    for chemin in sorted({p for nom in FICHIERS for p in Path(site).rglob(nom)}):
         try:
             marquer(pymupdf, chemin, motifs)
             n += 1
