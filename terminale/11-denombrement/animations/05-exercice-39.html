@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="anim">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercice 39 : les mains de cinq cartes</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--f1:light-dark(#3a55b5,#8ea2f0);--f2:light-dark(#7f97de,#5c70bd);--or:light-dark(#d4500a,#ff9d52);--orf:light-dark(#fdeee2,#3d2716);--lk:light-dark(#24357f,#4a5fae);--gris:light-dark(#dfe2ec,#2f385c);--tab:light-dark(#22305f,#0c1022);--cad:light-dark(#9aa6cc,#4b578a);--pla:light-dark(#c9d1ea,#39457a)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-size:18px;line-height:1.45;overflow-x:clip}
+[hidden]{display:none!important}
+.mt{font-family:var(--c-maths);white-space:nowrap}
+.top{padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
+.top h1{margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.tabs button{font-weight:600;font-size:16px;padding:8px 15px;min-height:42px;cursor:pointer}
+main{max-width:1700px;margin:0 auto;padding:12px max(2vw,14px) 18px}
+.sc{position:relative;margin:0 auto}
+.sc svg,.sc canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sc svg{overflow:hidden}
+.btn{font-weight:600;font-size:17px;min-height:46px;padding:8px 18px;border-radius:8px;cursor:pointer;border:1px solid var(--navy);color:var(--navy);background:var(--bg)}
+.btn.p{background:var(--navy);color:var(--bg)}
+.btn:hover:not(:disabled,.p){background:var(--c-accent-fond)}
+.btn:disabled{opacity:.35;cursor:default}
+.nav{display:flex;gap:10px;justify-content:center}
+.fr{display:inline-flex;margin:0 .15em;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.35}.fr>span{padding:0 .3em}.fr>span+span{border-top:1.6px solid currentColor}
+.bin{display:inline-flex;vertical-align:middle;align-items:center;margin:0 .1em}.bin::before,.bin::after{font-size:2.1em;line-height:1;font-weight:400}.bin::before{content:"("}.bin::after{content:")"}.bin>span{display:grid;text-align:center;line-height:1.1;margin:0 -.05em}
+.o{color:var(--or)}
+svg text{font-family:var(--c-police);fill:var(--ink)}
+svg .m{font-family:var(--c-maths)}
+.sit{margin:8px 0 6px;text-align:center;font-size:1.3em;font-weight:600;min-height:1.45em;text-wrap:balance}
+.fo{display:flex;align-items:center;justify-content:center;gap:.35em;flex-wrap:wrap;font-family:var(--c-maths);font-size:1.75em;font-weight:600;min-height:3.05em;text-align:center;line-height:1.3;margin:2px 0 8px}
+.fo.app{animation:ap .5s}@keyframes ap{from{opacity:0;transform:translateY(8px)}}
+.fo sup{font-size:.65em;line-height:0}.fo sub{font-size:.65em;line-height:0}
+.fo i{padding-right:.05em}
+@media(max-width:760px){.sit{font-size:1.12em;min-height:2.9em}.fo{font-size:1.12em;min-height:4.4em}}
+@media(prefers-reduced-motion:reduce){.fo.app{animation:none}}
+.fo{min-height:2.75em}.nb{text-decoration:overline}
+.tabs button[aria-selected=true]{background:var(--navy);color:var(--bg)}
+.nav{margin-top:8px}
+@media(max-width:760px){.tabs{margin-left:0}.tabs button{padding:6px 10px;font-size:15px}.fo{font-size:1.1em;min-height:3.4em}.sit{min-height:4.4em}}
+.fo .s{font-size:.62em;font-weight:600;color:var(--mut)}
+</style>
+</head>
+<body>
+<header class="top"><h1>Exercice 39 : les mains de cinq cartes</h1><div class="tabs" id="tabs" role="tablist"><button role="tab">Question 3</button><button role="tab">Question 4</button></div></header>
+<main>
+  <p class="sit" id="ph" aria-live="polite"></p>
+  <div class="sc" data-h="284"><svg id="g" role="img" aria-label=""></svg></div>
+  <div class="fo" id="fo"></div>
+  <div class="nav"><button class="btn" id="prev" aria-label="Étape précédente">←</button><button class="btn p" id="next">Suite</button></div>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],NS='http://www.w3.org/2000/svg';
+const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),mix=(a,b,u)=>a+(b-a)*u,ez=p=>p*p*(3-2*p);
+const nb=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u202f');
+/* run : numéro de la scène en cours (une scène remplacée s'arrête) ; fast : on reconstruit un état sans mouvement */
+let run=0,fast=false,mob=false,VW=1200,VH=440;
+const T=(ms,f)=>{const me=run;if(fast||calme){f(1);return Promise.resolve()}
+  return new Promise(ok=>{let t0;const g=t=>{if(me!==run)return;t0??=t;const p=clamp((t-t0)/ms,0,1);f(p);p<1?requestAnimationFrame(g):ok()};requestAnimationFrame(g)})};
+const wait=ms=>T(ms,()=>{});
+const svg=$('#g');
+/* un objet de la scène : x, y, échelle s, rotation r, opacité o */
+const mk=(html,o={})=>{const el=document.createElementNS(NS,'g');el.innerHTML=html;const n={el,x:0,y:0,s:1,r:0,o:1,sx:1,...o};
+  n.set=()=>{el.setAttribute('transform',`translate(${n.x.toFixed(1)} ${n.y.toFixed(1)}) rotate(${n.r}) scale(${(Math.max(.001,n.s)*n.sx).toFixed(3)} ${Math.max(.001,n.s).toFixed(3)})`);el.style.opacity=n.o;return n};
+  n.front=()=>{svg.append(el);return n};n.del=()=>el.remove();svg.append(el);return n.set()};
+const to=(n,p,ms=600,{d=0,arc=0}={})=>{const a={};for(const k in p)a[k]=n[k];
+  return T(ms+d,q=>{const u=ez(clamp((q*(ms+d)-d)/ms,0,1));for(const k in p)n[k]=mix(a[k],p[k],u);if(arc)n.y-=arc*4*u*(1-u);n.set()})};
+const all=(L,f)=>Promise.all(L.map(f));
+const pop=(n,s=1)=>{n.front();return T(420,p=>{n.o=clamp(p*3,0,1);n.s=s*(p<.6?mix(0,1.18,ez(p/.6)):mix(1.18,1,ez((p-.6)/.4)));n.set()})};
+const shake=(n,k=9)=>{const x=n.x;return T(480,p=>{n.x=x+Math.sin(p*18.85)*k*(1-p);n.set()})};
+/* taille de la scène : deux cadrages, ordinateur et téléphone */
+const cadre=(A,B)=>{const s=$('.sc'),m=innerWidth<=760;mob=m;[VW,VH]=m?B:A;svg.setAttribute('viewBox',`0 0 ${VW} ${VH}`);
+  s.style.aspectRatio=VW+'/'+VH;s.style.width=m?'100%':`min(100%,calc(max(300px,100svh - ${s.dataset.h}px)*${(VW/VH).toFixed(4)}))`};
+/* ---- pas à pas : AN[s] = {t: phrases, f: formules, p: [mise en place, étape 1, étape 2…]} */
+let sn=0,et=0,vue=0;/* vue = 1 : avec l'arbre (A.q, phrases A.tq) */
+async function va(s2,k,anime){
+  run++;const me=run,A=AN[s2],P=vue&&A.q||A.p,Ph=vue&&A.tq||A.t;sn=s2;et=k;svg.replaceChildren();
+  const fo=$('#fo')||document.createElement('div'),pa=$('#pan'),ph=$('#ph'),dit=(i)=>{ph.innerHTML=Ph[i].replace(/ ([:?!»])/g,'\u00a0$1').replace(/« /g,'«\u00a0').replace(/-(ce|on|t)\b/g,'\u2011$1')},fin=P.length-1;if(pa)pa.dataset.k=anime&&k?k-1:k;
+  $('#prev').disabled=k===0&&s2===0;$('#next').textContent=k===fin&&s2===AN.length-1?'Recommencer':'Suite';$$('#tabs button').forEach((b,i)=>b.setAttribute('aria-selected',i===sn));
+  fast=true;const S=A.S={};for(let i=0;i<(anime?k:k+1);i++)await P[i](S);fast=false;if(me!==run)return;
+  dit(k);svg.setAttribute('aria-label',ph.textContent);
+  if(anime){fo.innerHTML=k?fo.innerHTML:'<span></span>';fo.classList.remove('app');await P[k](S);if(me!==run)return;if(pa)pa.dataset.k=k;if(!k||A.f[k]!==A.f[k-1]){fo.innerHTML=`<span>${A.f[k]||''}</span>`;void fo.offsetWidth;fo.classList.add('app')}}else{fo.classList.remove('app');fo.innerHTML=`<span>${A.f[k]||''}</span>`}
+}
+const suite=()=>et<AN[sn].p.length-1?va(sn,et+1,1):entre((sn+1)%AN.length),retour=()=>et?va(sn,et-1):sn&&va(sn-1,AN[sn-1].p.length-1),entre=async i=>{va(i,0,1)};
+const CADRES=[[1000,470],[600,640]];
+const OR='var(--or)',NA='var(--navy)',RG='light-dark(#d10000,#ff8080)',GR='var(--mut)';
+const txt=(t,{f=22,c='var(--ink)',w=600,a='middle',y=0,x=0}={})=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${f}" font-weight="${w}" style="fill:${c}">${t}</text>`;
+/* ---- les cartes, dessinées comme sur la feuille */
+const K=112.5,Y0=34.5,q=v=>+v.toFixed(1),pt=(x,y)=>[x*K,Y0-y*K];
+const po=(P,f,x='')=>`<path d="M${P.map(p=>pt(...p).map(q).join(' ')).join('L')}Z" fill="${f}" ${x}/>`;
+const cu=(P,f,cl=1,x='')=>{const Q=P.map(p=>pt(...p)),n=Q.length,g=i=>cl?Q[(i+n)%n]:Q[clamp(i,0,n-1)];let d='M'+Q[0].map(q).join(' ');
+  for(let i=0;i<(cl?n:n-1);i++){const [a,b,c,e]=[g(i-1),g(i),g(i+1),g(i+2)];d+=`C${[b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6,c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6,c[0],c[1]].map(q).join(' ')}`}return `<path d="${d}${cl?'Z':''}" fill="${f}" ${x}/>`};
+const ce=(x,y,r,f,s='')=>{const [a,b]=pt(x,y);return `<circle cx="${q(a)}" cy="${q(b)}" r="${r}" fill="${f}" ${s}/>`};
+const NO='stroke="none"',PE='#fdeadb',DO='#fdd017',ROU='#d10000',mir=P=>P.concat([...P].reverse().map(([x,y])=>[-x,y]));
+const VIS=po([[-.035,.1],[-.035,.19],[.035,.19],[.035,.1]],PE,NO)+cu([[0,.335],[-.052,.31],[-.074,.245],[-.052,.18],[0,.155],[.052,.18],[.074,.245],[.052,.31]],PE)+ce(-.045,.222,1.7,'#ffb8b8',NO)+ce(.045,.222,1.7,'#ffb8b8',NO)+ce(-.029,.256,1.1,'#000',NO)+ce(.029,.256,1.1,'#000',NO)
+  +cu([[-.047,.277],[-.03,.285],[-.014,.278]],'none',0)+cu([[.047,.277],[.03,.285],[.014,.278]],'none',0)+cu([[-.02,.203],[0,.196],[.02,.203]],'none',0,`stroke="${ROU}"`);
+const COU=po([[-.083,.318],[-.112,.415],[-.058,.372],[-.036,.432],[0,.375],[.036,.432],[.058,.372],[.112,.415],[.083,.318]],DO)+[[-.112,.418],[-.036,.436],[.036,.436],[.112,.418]].map(p=>ce(...p,1.2,ROU)).join('');
+const FIG={V:cu(mir([[-.09,.34],[-.118,.25],[-.135,.17],[-.08,.15]]),'#86592d')+po([[-.26,-.12],[-.21,.09],[-.07,.13],[.07,.13],[.21,.09],[.26,-.12]],'#5f84d6')+po([[-.17,-.12],[-.13,.11],[-.085,.12],[-.1,-.12]],'#ff9933')+po([[.17,-.12],[.13,.11],[.085,.12],[.1,-.12]],'#ff9933')+VIS+[-2,-1,0,1,2].map(i=>ce(i*.038,.128,2.5,'#fff')).join('')+cu([[.07,.345],[.115,.41],[.185,.43],[.15,.37]],'#ff4d4d')+cu([[-.13,.33],[-.11,.385],[0,.41],[.11,.375],[.125,.325],[0,.335]],'#23479f'),
+ D:cu([[0,.35],[-.095,.32],[-.125,.22],[-.115,.13],[-.155,.05],[-.1,-.01],[0,.08],[.1,-.01],[.155,.05],[.115,.13],[.125,.22],[.095,.32]],'#ffcc33')+po([[-.26,-.12],[-.19,.06],[-.09,.1],[0,.02],[.09,.1],[.19,.06],[.26,-.12]],ROU)+po([[-.085,.103],[-.035,.14],[.035,.14],[.085,.103],[0,.022]],PE,NO)+cu([[-.19,.055],[-.09,.095],[0,.018],[.09,.095],[.19,.055]],'none',0,`stroke="${DO}" stroke-width="2"`)+VIS+COU,
+ R:cu(mir([[-.085,.34],[-.112,.25],[-.125,.17],[-.07,.15]]),'#ccc')+po([[-.26,-.12],[-.21,.09],[-.07,.14],[.07,.14],[.21,.09],[.26,-.12]],'#23479f')+cu([[-.08,.15],[-.17,.09],[-.1,-.005],[0,-.045],[.1,-.005],[.17,.09],[.08,.15]],'#fff')+[[-.12,.085],[-.08,.035],[-.035,0],[.035,0],[.08,.035],[.12,.085]].map(p=>ce(...p,.9,'#000',NO)).join('')+VIS+cu([[-.074,.24],[-.07,.15],[-.035,.08],[0,.055],[.035,.08],[.07,.15],[.074,.24],[.045,.212],[0,.22],[-.045,.212]],'#ddd')+cu([[-.02,.19],[0,.184],[.02,.19]],'none',0,`stroke="${ROU}"`)+COU};
+const EN=['<path d="M0-9.500a5 5 0 0 1 4.200 7.700A5 5 0 1 1 1.200 4.600C1.300 7 2.300 8.700 4.500 9.500H-4.500C-2.300 8.700-1.300 7-1.200 4.600A5 5 0 1 1-4.200-1.800 5 5 0 0 1 0-9.500Z"/>',
+ '<path d="M0-10C7-3 9.500-.500 9.500 3 9.500 7.500 4 8.500 1.200 4.800 1.300 7.200 2.300 8.800 4.500 9.500H-4.500C-2.300 8.800-1.300 7.200-1.200 4.800-4 8.500-9.500 7.500-9.500 3-9.500-.500-7-3 0-10Z"/>',
+ '<path d="M0 10C-5 3.500-10 0-10-4.500-10-10-2.500-11 0-5.500 2.500-11 10-10 10-4.500 10 0 5 3.500 0 10Z"/>','<path d="M0-10.500L7.500 0 0 10.500-7.500 0Z"/>'];/* trèfle, pique, cœur, carreau */
+const VA=['7','8','9','10','V','D','R','A'];
+const ens=(s,x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="${s>1?'#d10000':'#000'}">${EN[s]}</g>`;
+const face=(v,s)=>{const t=VA[v],f=FIG[t];return `<rect x="-30" y="-43.500" width="60" height="87" rx="7" fill="#fff" stroke="#1b1f33" stroke-width="1.600"/><text x="-25" y="-26" font-size="17" font-weight="700" style="fill:${s>1?'#d10000':'#000'};font-family:var(--c-maths)">${t}</text>`+
+  (f?ens(s,18,-32,.62)+`<svg x="-24.700" y="-20.200" width="49.400" height="58.500" viewBox="-24.700 -20.200 49.400 58.500"><rect x="-24.700" y="-20.200" width="49.400" height="58.500" fill="#ebeff9"/><g stroke="#000" stroke-width=".8" stroke-linejoin="round" stroke-linecap="round">${f}</g></svg><rect x="-24.700" y="-20.200" width="49.400" height="58.500" fill="none" stroke="#1b1f33"/>`:ens(s,2,9,t==='A'?1.35:1.15))};
+const carte=(v,s,o={})=>{const n=mk(face(v,s),o);n.v=v;n.c=s;return n};
+const R=6,A=7,TR=0,PI_=1,CO=2,CA=3;
+const cadreO=(x,y,w,h,c=NA,f='var(--c-accent-fond)',d='')=>mk(`<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="14" style="fill:${f};stroke:${c};stroke-width:2.600" stroke-dasharray="${d}"/>`,{x,y,o:0});
+const label=(t,x,y,o={})=>mk(txt(t,o),{x,y,o:0});
+const voir=(L,ms=350)=>all(L.flat(3).filter(Boolean),n=>to(n,{o:1},ms)),cache=(L,ms=350)=>all(L.flat(3).filter(Boolean),n=>to(n,{o:0},ms));
+const vide=()=>{for(const n of [...svg.children])n.remove()};
+/* ==== question 3 : la même main comptée plusieurs fois ==== */
+const G3=()=>mob?{xr:78,x0:213,d:88,y:[190,430],s:1.25,h:134}:{xr:215,x0:425,d:104,y:[140,345],s:1.45,h:150};
+const place=(g,l,i)=>({x:i?g.x0+(i-1)*g.d:g.xr,y:g.y[l]});
+const ligne=(g,l)=>[cadreO(g.xr,g.y[l],g.d+4,g.h,OR,'var(--orf)'),cadreO(g.x0+1.5*g.d,g.y[l],4*g.d+4,g.h)];
+const pose5=async(S,g,l,M)=>{const L=[];for(let i=0;i<5;i++){const p=place(g,l,i),n=carte(...M[i],{x:p.x,y:p.y-70,s:g.s,o:0});L.push(n);const t=to(n,{y:p.y,o:1},420);if(i===0){await t;await wait(450)}else if(i<4)await wait(130);else await t}return L};
+/* ==== question 4 : les quatre sortes de cartes ==== */
+const G4=()=>mob?{s:.86,as:[44,75],a3:[128,75,56],co:[318,75,38],au:[112,214,60,34],m:[90,480,105],ms:1.35,j:[150,374,420,374],la:128,lb:322}
+  :{s:.86,as:[70,85],a3:[185,85,58],co:[402,85,36],au:[708,58,38,27],m:[150,320,98],ms:1.35,j:[790,285,790,350],la:150,lb:168};
+const sorte=(v,s)=>v===A&&s===CO?0:v===A?1:s===CO?2:3;
+const ou=(g,n)=>{const k=n.k,i=n.i;return k===0?{x:g.as[0],y:g.as[1]}:k===1?{x:g.a3[0]+i*g.a3[2],y:g.a3[1]}:k===2?{x:g.co[0]+i*g.co[2],y:g.co[1]}:{x:g.au[0]+(i%7)*g.au[2],y:g.au[1]+Math.floor(i/7)*g.au[3]}};
+const paquet=()=>{const L=[],c=[0,0,0,0];for(let s=0;s<4;s++)for(let v=0;v<8;v++){const k=sorte(v,s),n=carte(v,s);n.k=k;n.i=c[k]++;L.push(n)}return L};
+const grille=(n)=>mob?{x:50+n.v*71,y:140+n.c*108,s:1.12}:{x:255+n.v*70,y:68+n.c*106,s:1.1};
+const LEG=['as de cœur','3 autres as','7 autres cœurs','21 autres cartes'],CL=[OR,NA,RG,GR];
+const rond=(x,y)=>mk(`<circle r="15" style="fill:var(--bg);stroke:${NA};stroke-width:2.600"/><path class="ok" d="M-7 1L-2 6 8-6" fill="none" stroke="${NA}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>`,{x,y,o:0});
+const jauge=(g)=>{const [x,y,x2,y2]=g.j;const J={t:[label('2 as',x-34,y+8,{f:25,a:'end'}),label('1 cœur',x2-34,y2+8,{f:25,a:'end',c:RG})],a:[rond(x,y),rond(x+42,y)],c:[rond(x2,y2)]};J.tout=[...J.t,...J.a,...J.c];return J};
+const coche=async(r,c=NA)=>{const ok=r.el.querySelector('.ok'),ci=r.el.querySelector('circle');ok.setAttribute('opacity',1);ok.style.stroke=c;ci.style.stroke=c;r.front();await pop(r)};
+const main5=(g)=>[0,1,2,3,4].map(i=>cadreO(g.m[0]+i*g.m[2],g.m[1],g.m[2]-10,130,'var(--line)','none','6 6'));
+const vers=(g,n,i,ms=750)=>{n.front();return to(n,{x:g.m[0]+i*g.m[2],y:g.m[1],s:g.ms,o:1},ms,{arc:20})};
+const acc=(g,a,b,t,c)=>{const x1=g.m[0]+a*g.m[2]-38,x2=g.m[0]+b*g.m[2]+38,y=g.m[1]+74;return mk(`<path d="M${x1-(x1+x2)/2} 0V9H${(x2-x1)/2}V0" fill="none" stroke="${c}" stroke-width="2.600"/>${txt(t,{f:mob?19:20,y:33,c})}`,{x:(x1+x2)/2,y,o:0})};
+const range=async(S,ms=700)=>{await Promise.all([cache([...S.ac,...S.J.tout],300),...S.L.filter(n=>n.pris).map(n=>(n.pris=0,to(n,{...ou(S.g,n),s:S.g.s},ms)))]);S.ac.forEach(n=>n.del());S.J.tout.forEach(n=>n.del());S.ac=[];S.L.forEach(n=>{n.front()});S.J=jauge(S.g)};
+const prend=async(S,k,i,p)=>{const n=S.L.find(n=>n.k===k&&n.i===i);n.pris=1;await vers(S.g,n,p)};
+const pale=(S,ks,o=.22)=>all(S.L.filter(n=>!n.pris&&ks.includes(n.k)),n=>to(n,{o},350));
+const N1=[[R,CA],[R,CO],[0,PI_],[1,PI_],[2,PI_]],N2=[[R,CO],[R,CA],[0,PI_],[1,PI_],[2,PI_]];
+const fr=(n,k)=>`<span class="bin"><span><span>${n}</span><span>${k}</span></span></span>`;
+const AN=[
+{t:['L’élève choisit d’abord un roi, puis quatre cartes parmi les 31 restantes.','Un choix possible : le roi de carreau, puis le roi de cœur, 7, 8 et 9 de pique.','Un autre choix : le roi de cœur, puis le roi de carreau, 7, 8 et 9 de pique.','C’est la même main ! Dans une main, il n’y a pas de « premier roi ».','Avec trois rois, c’est pire : chacun peut être le « premier roi ».','Voilà d’où viennent les 125 860 mains de l’élève.'],
+ p:[async S=>{const g=S.g=G3();S.H=[label('1 roi',g.xr,mob?62:36,{f:mob?21:24,c:OR,w:700}),label('4 cartes parmi 31',g.x0+1.5*g.d,mob?62:36,{f:mob?21:24,c:NA,w:700}),label('4 choix',g.xr,mob?88:58,{f:18,w:500})];S.B=[ligne(g,0)];await voir([S.H,S.B[0]],500)},
+  async S=>{S.M=[await pose5(S,S.g,0,N1)]},
+  async S=>{const b=ligne(S.g,1);S.B.push(b);await voir([b],350);S.M.push(await pose5(S,S.g,1,N2))},
+  async S=>{const g=S.g,[a,b]=S.M;const cx=mob?300:500,d=mob?104:112,px=i=>cx+(i-2)*d;await Promise.all([cache([S.H,S.B],400)]);
+    /* chaque ligne se range dans le même ordre : roi de carreau, roi de cœur, 7, 8, 9 */
+    await Promise.all([...a.map((n,i)=>to(n,{x:px(i)},700)),...b.map((n,i)=>to(n,{x:px(i===0?1:i===1?0:i)},900,{arc:i===0?26:i===1?-26:0}))]);await wait(500);
+    const y=mob?300:225;S.C=cadreO(cx,y,5*d+18,g.h+14,OR,'var(--orf)');svg.prepend(S.C.el);await Promise.all([to(S.C,{o:1},700),...a.map(n=>to(n,{y},900)),...b.map(n=>to(n,{y},900))]);b.forEach(n=>n.del());
+    S.T=label('une seule main, comptée 2 fois',cx,y+(mob?125:125),{f:mob?26:29,c:OR,w:700});await pop(S.T)},
+  async S=>{vide();const m=mob,W=[[R,CA],[R,CO],[R,PI_],[0,TR],[1,TR]],cx=m?300:270,y0=m?90:225,d=m?88:84,s=m?1.15:1.2;S.C=cadreO(cx,y0,5*d+14,(m?1.15:1.2)*87+24,OR,'var(--orf)');await voir([S.C],300);const L=W.map((c,i)=>carte(...c,{x:cx+(i-2)*d,y:y0,s,o:0}));await voir(L,400);
+    S.T=label('comptée 3 fois',cx,y0+(m?88:104),{f:26,c:OR,w:700});
+    for(let r=0;r<3;r++){const y=m?258+r*132:78+r*157,s2=m?1.15:1.2,xr=m?84:610,x0=m?212:714,d2=m?86:78;const b=[cadreO(xr,y,m?88:84,m?116:120,OR,'var(--orf)'),cadreO(x0+1.5*d2,y,4*d2+10,m?116:120)];await voir(b,250);
+      const o=[r,...[0,1,2,3,4].filter(i=>i!==r)];await all(o,(i,k)=>{const n=carte(...W[i],{x:L[i].x,y:L[i].y,s});return to(n,{x:k?x0+(k-1)*d2:xr,y,s:s2},800)});await wait(250)}
+    await pop(S.T)},
+  async S=>{vide();const m=mob,X=m?[95,268,408,528]:[210,430,600,800],Y=i=>m?170+i*76:112+i*62,f=m?22:25;
+    const E=m?[['rois dans','la main'],['nombre','de mains'],['comptées',''],['total de','l’élève']]:[['rois dans la main',''],['nombre de mains',''],['comptées',''],['total de l’élève','']];
+    const H=E.map(([a,b],i)=>mk(txt(a,{f:m?19:21,c:i===3?RG:i===1?NA:'var(--ink)'})+(b?txt(b,{f:19,y:22,c:i===3?RG:i===1?NA:'var(--ink)'}):''),{x:X[i],y:m?95:48,o:0}));const tr=(y)=>mk(`<path d="M${m?20:90} 0H${m?580:910}" stroke="var(--line)" stroke-width="2"/>`,{y,o:0});await voir([H,tr(m?132:72)],400);
+    const D=[[1,'81 900','1 fois','81 900'],[2,'19 656','2 fois','39 312'],[3,'1 512','3 fois','4 536'],[4,'28','4 fois','112']];
+    for(let i=0;i<4;i++){const l=D[i].map((t,k)=>label(String(t),X[k],Y(i),{f,c:k===3?RG:k===1?NA:k===2&&i?OR:'var(--ink)',w:k===2&&i?700:600}));await voir(l,320);await wait(260)}
+    const y=Y(4)+(m?14:14);await voir([tr(Y(3)+(m?34:28))],200);await Promise.all([pop(label('103 096',X[1],y,{f:f+5,c:NA,w:700})),pop(label('125 860',X[3],y,{f:f+5,c:RG,w:700}))]);await Promise.all([pop(label('bonne réponse',X[1],y+30,{f:19,c:NA})),pop(label('trop grand',X[3],y+30,{f:19,c:RG}))])}],
+ f:['4 × '+fr(31,4)+' = 125 860 ?','','','','','']},
+{t:['On veut exactement deux as et exactement un cœur. Une carte est particulière…','On trie le jeu en quatre sortes de cartes.','Avec l’as de cœur : à lui seul, il donne un as et le cœur. Il manque un as.','Sans l’as de cœur : il faut prendre deux as parmi les trois autres, puis un cœur.','Une main contient l’as de cœur ou ne le contient pas : on ajoute les deux cas.'],
+ p:[async S=>{S.g=G4();S.L=paquet();S.L.forEach(n=>{Object.assign(n,grille(n));n.o=0;n.set()});S.ac=[];await voir([S.L],500);const c0=grille({v:0,c:CO}),c7=grille({v:7,c:0}),b7=grille({v:7,c:3}),w=c0.s*60+12,h=c0.s*87+10;
+    const vA=mk(`<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${b7.y-c7.y+h}" rx="12" fill="none" stroke="${NA}" stroke-width="5"/>`,{x:c7.x,y:c7.y,o:0}),vC=mk(`<rect x="${-w/2}" y="${-h/2}" width="${c7.x-c0.x+w}" height="${h}" rx="12" fill="none" stroke="${RG}" stroke-width="5"/>`,{x:c0.x,y:c0.y,o:0});
+    const lA=mob?label('4 as',c7.x-4,c7.y-68,{f:26,c:NA,w:700}):label('4 as',c7.x+60,c7.y+8,{f:27,c:NA,w:700,a:'start'}),lC=mob?label('8 cœurs',120,b7.y+86,{f:26,c:RG,w:700}):label('8 cœurs',c0.x-60,c0.y+8,{f:27,c:RG,w:700,a:'end'});
+    await wait(300);await voir([vA,lA],500);await wait(500);await voir([vC,lC],500);await wait(500);const as=S.L.find(n=>n.k===0);as.front();await all(S.L.filter(n=>n!==as),n=>to(n,{o:.3},500));S.h=mk(`<rect x="-34" y="-47.500" width="68" height="95" rx="10" fill="none" stroke="${OR}" stroke-width="6"/>`,{x:as.x,y:as.y,s:as.s,o:0});await Promise.all([pop(as,as.s*1.18),pop(S.h,as.s*1.18)]);
+    S.z=mob?label('un as ET un cœur',410,b7.y+86,{f:26,c:OR,w:700}):mk(txt('un as',{f:27,c:OR,w:700,a:'start',y:-8})+txt('ET un cœur',{f:27,c:OR,w:700,a:'start',y:24}),{x:c7.x+62,y:as.y,o:0});await pop(S.z);S.dec=[vA,vC,lA,lC,S.h,S.z]},
+  async S=>{const g=S.g;await cache([S.dec],350);S.dec.forEach(n=>n.del());S.L.forEach(n=>n.front());await all(S.L,n=>to(n,{...ou(g,n),s:g.s,o:1},900,{d:n.k*180}));
+    const x=[g.as[0]+(mob?4:0),g.a3[0]+g.a3[2],g.co[0]+3*g.co[2],g.au[0]+3*g.au[2]];S.leg=LEG.map((t,k)=>label(mob&&k===0?'as cœur':t,x[k],k===3?(mob?g.lb+16:g.lb+10):mob?142:g.lb-18,{f:mob?19:21,c:CL[k],w:700}));await voir([S.leg],400)},
+  async S=>{const g=S.g;S.slots=main5(g);S.J=jauge(g);await voir([S.slots,S.J.tout],400);await prend(S,0,0,0);await wait(200);S.ac=[acc(g,0,0,'1 choix',OR)];await voir(S.ac,250);await Promise.all([coche(S.J.a[0],OR),coche(S.J.c[0],OR)]);await pale(S,[2]);await wait(900);
+    await prend(S,1,0,1);S.ac.push(acc(g,1,1,'1 parmi 3',NA));await Promise.all([voir([S.ac[1]],250),coche(S.J.a[1])]);await pale(S,[1]);await wait(900);
+    for(const [i,p] of [[4,2],[10,3],[19,4]]){await prend(S,3,i,p)}S.ac.push(acc(g,2,4,'3 parmi 21',GR));await voir([S.ac[2]],250)},
+  async S=>{const g=S.g;await range(S);await all(S.L,n=>to(n,{o:n.k?1:.22},350));const a=ou(g,{k:0});S.cx=mk(`<path d="M-20-28L20 28M20-28L-20 28" stroke="${OR}" stroke-width="7" stroke-linecap="round"/>`,{x:a.x,y:a.y,o:0});await Promise.all([pop(S.cx),voir([S.J.tout],350)]);await wait(400);
+    await prend(S,1,0,0);await coche(S.J.a[0]);await prend(S,1,2,1);S.ac=[acc(g,0,1,'2 parmi 3',NA)];await Promise.all([voir(S.ac,250),coche(S.J.a[1])]);await pale(S,[1]);await wait(900);
+    await prend(S,2,3,2);S.ac.push(acc(g,2,2,'1 parmi 7',RG));await Promise.all([voir([S.ac[1]],250),coche(S.J.c[0],RG)]);await pale(S,[2]);await wait(900);
+    for(const [i,p] of [[2,3],[12,4]])await prend(S,3,i,p);S.ac.push(acc(g,3,4,'2 parmi 21',GR));await voir([S.ac[2]],250)},
+  async S=>{vide();const m=mob,cas=[['avec l’as de cœur',[[A,CO],[A,TR],[4,TR],[3,PI_],[5,CA]],OR,'3 990'],['sans l’as de cœur',[[A,TR],[A,CA],[3,CO],[2,TR],[5,PI_]],NA,'4 410']];
+    for(let r=0;r<2;r++){const [t,M,c,n]=cas[r],y=m?165+r*270:125+r*220,cx=m?300:400,d=m?96:92,s=m?1.35:1.35;const b=cadreO(cx,y,5*d+16,s*87+26,c,r?'var(--c-accent-fond)':'var(--orf)');const l=m?label(`${t} : ${n} mains`,cx,y-88,{f:25,c,w:700}):mk(txt(t,{f:24,c,w:700,a:'start',y:-10})+txt(`${n} mains`,{f:28,c,w:700,a:'start',y:26}),{x:cx+2.5*d+34,y,o:0});await voir([b,...M.map((q,i)=>carte(...q,{x:cx+(i-2)*d,y,s,o:0})),l],500);await wait(300)}}],
+ f:['','','1 × '+fr(3,1)+' × '+fr(21,3)+' = 3 990',fr(3,2)+' × '+fr(7,1)+' × '+fr(21,2)+' = 4 410','3 990 + 4 410 = 8 400 mains']}];
+$('#next').onclick=suite;$('#prev').onclick=retour;$$('#tabs button').forEach((b,i)=>b.onclick=()=>va(i,0,1));
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&(sn<AN.length-1||et<AN[sn].p.length-1))suite();if(e.key==='ArrowLeft')retour()});
+const pose=()=>{cadre(...CADRES)};pose();
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{pose();va(sn,et)},120)});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>va(sn,et));
+va(0,0,1);
+}
+</script>
+</body>
+</html>
