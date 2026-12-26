@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="anim">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercice 1 : ordre, répétition, comptage</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--f1:light-dark(#3a55b5,#8ea2f0);--f2:light-dark(#7f97de,#5c70bd);--or:light-dark(#d4500a,#ff9d52);--orf:light-dark(#fdeee2,#3d2716);--lk:light-dark(#24357f,#4a5fae);--gris:light-dark(#dfe2ec,#2f385c);--tab:light-dark(#22305f,#0c1022);--cad:light-dark(#9aa6cc,#4b578a);--pla:light-dark(#c9d1ea,#39457a)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-size:18px;line-height:1.45;overflow-x:clip}
+[hidden]{display:none!important}
+.mt{font-family:var(--c-maths);white-space:nowrap}
+.top{padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
+.top h1{margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.tabs button{font-weight:600;font-size:16px;padding:8px 15px;min-height:42px;cursor:pointer}
+main{max-width:1700px;margin:0 auto;padding:12px max(2vw,14px) 18px}
+.sc{position:relative;margin:0 auto}
+.sc svg,.sc canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sc svg{overflow:hidden}
+.btn{font-weight:600;font-size:17px;min-height:46px;padding:8px 18px;border-radius:8px;cursor:pointer;border:1px solid var(--navy);color:var(--navy);background:var(--bg)}
+.btn.p{background:var(--navy);color:var(--bg)}
+.btn:hover:not(:disabled,.p){background:var(--c-accent-fond)}
+.btn:disabled{opacity:.35;cursor:default}
+.nav{display:flex;gap:10px;justify-content:center}
+.fr{display:inline-flex;margin:0 .15em;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.35}.fr>span{padding:0 .3em}.fr>span+span{border-top:1.6px solid currentColor}
+.bin{display:inline-flex;vertical-align:middle;align-items:center;margin:0 .1em}.bin::before,.bin::after{font-size:2.1em;line-height:1;font-weight:400}.bin::before{content:"("}.bin::after{content:")"}.bin>span{display:grid;text-align:center;line-height:1.1;margin:0 -.05em}
+.o{color:var(--or)}
+svg text{font-family:var(--c-police);fill:var(--ink)}
+svg .m{font-family:var(--c-maths)}
+.sit{margin:8px 0 6px;text-align:center;font-size:1.3em;font-weight:600;min-height:1.45em;text-wrap:balance}
+.fo{display:flex;align-items:center;justify-content:center;gap:.35em;flex-wrap:wrap;font-family:var(--c-maths);font-size:1.75em;font-weight:600;min-height:3.05em;text-align:center;line-height:1.3;margin:2px 0 8px}
+.fo.app{animation:ap .5s}@keyframes ap{from{opacity:0;transform:translateY(8px)}}
+.fo sup{font-size:.65em;line-height:0}.fo sub{font-size:.65em;line-height:0}
+.fo i{padding-right:.05em}
+@media(max-width:760px){.sit{font-size:1.12em;min-height:2.9em}.fo{font-size:1.12em;min-height:4.4em}}
+@media(prefers-reduced-motion:reduce){.fo.app{animation:none}}
+.fo{min-height:2.75em}.nb{text-decoration:overline}
+.tabs button[aria-selected=true]{background:var(--navy);color:var(--bg)}
+.nav{margin-top:8px}
+@media(max-width:760px){.tabs{margin-left:0}.tabs button{padding:6px 10px;font-size:15px}.fo{font-size:1.1em;min-height:3.4em}.sit{min-height:4.4em}}
+.tabs{gap:5px}.tabs button{padding:6px 0;width:46px;text-align:center}
+.sit{margin:6px 0 8px;font-size:1.32em;min-height:1.45em}
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px auto 0;max-width:1240px}
+.qs.q4{grid-template-columns:repeat(4,1fr);max-width:1400px}.q4 .q{padding:7px 10px}.q4 .r{font-size:.95em}.q4 .r .fc{display:inline-block;margin-top:2px}
+.q{border:1.5px solid var(--navy);border-radius:12px;background:var(--bg);padding:9px 14px;min-height:118px;display:grid;align-content:center;gap:3px;cursor:pointer;font:inherit;color:var(--ink);text-align:center}
+.q:hover,.q[aria-pressed=true]{background:var(--c-accent-fond)}
+.q[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--navy)}
+.q b{font-size:1.18em;color:var(--navy)}
+.q .r{display:none;line-height:1.32;text-wrap:balance}.q.vu .r{display:block}
+.q .r strong{font-size:1.12em;color:var(--or)}
+.q sup{font-size:.65em;line-height:0}
+.nw{white-space:nowrap}.fc{font-family:var(--c-maths);font-size:1.4em;font-weight:600;white-space:nowrap}.fc .s{font:600 .68em var(--c-police)}
+:root{--vr:light-dark(#2b7a4b,#3f9a63);--fx:light-dark(#b23a3a,#c95555);--ve:light-dark(#e3eaf8,#2c3868);--bo:light-dark(#8a5a35,#b98755);--bo2:light-dark(#e8d3bb,#5b4330)}
+@media(max-width:1000px){.fc{font-size:1.2em}}
+@media(max-width:760px){.tabs{display:grid;grid-template-columns:repeat(10,1fr);width:100%;gap:4px}.tabs button{width:auto;padding:6px 0;font-size:14.500px;min-height:38px}.sit{font-size:1.08em;min-height:2.9em;margin:4px 0}.qs,.qs.q4{grid-template-columns:1fr;gap:7px}.q{min-height:64px;padding:7px 12px}.fc{font-size:1.25em}}
+</style>
+</head>
+<body>
+<header class="top"><h1>Exercice 1 : ordre, répétition, comptage</h1><div class="tabs" id="tabs" role="tablist"><button role="tab">(a)</button><button role="tab">(b)</button><button role="tab">(c)</button><button role="tab">(d)</button><button role="tab">(e)</button><button role="tab">(f)</button><button role="tab">(g)</button><button role="tab">(h)</button><button role="tab">(i)</button><button role="tab">(j)</button></div></header>
+<main>
+  <p class="sit" id="ph" aria-live="polite"></p>
+  <div class="sc" data-h="282"><svg id="g" role="img" aria-label=""></svg></div>
+  <div class="qs"><button class="q" data-m="o"><b>Ordre ?</b><span class="r" aria-live="polite"></span></button><button class="q" data-m="r"><b>Répétition ?</b><span class="r" aria-live="polite"></span></button><button class="q" data-m="n"><b>Comptage</b><span class="r" aria-live="polite"></span></button><button class="q" data-m="p" hidden><b>Pourquoi 2 parmi 10 ?</b><span class="r" aria-live="polite"></span></button></div>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],NS='http://www.w3.org/2000/svg';
+const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),mix=(a,b,u)=>a+(b-a)*u,ez=p=>p*p*(3-2*p);
+const nb=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u202f');
+/* run : numéro de la scène en cours (une scène remplacée s'arrête) ; fast : on reconstruit un état sans mouvement */
+let run=0,fast=false,mob=false,VW=1200,VH=440;
+const T=(ms,f)=>{const me=run;if(fast||calme){f(1);return Promise.resolve()}
+  return new Promise(ok=>{let t0;const g=t=>{if(me!==run)return;t0??=t;const p=clamp((t-t0)/ms,0,1);f(p);p<1?requestAnimationFrame(g):ok()};requestAnimationFrame(g)})};
+const wait=ms=>T(ms,()=>{});
+const svg=$('#g');
+/* un objet de la scène : x, y, échelle s, rotation r, opacité o */
+const mk=(html,o={})=>{const el=document.createElementNS(NS,'g');el.innerHTML=html;const n={el,x:0,y:0,s:1,r:0,o:1,sx:1,...o};
+  n.set=()=>{el.setAttribute('transform',`translate(${n.x.toFixed(1)} ${n.y.toFixed(1)}) rotate(${n.r}) scale(${(Math.max(.001,n.s)*n.sx).toFixed(3)} ${Math.max(.001,n.s).toFixed(3)})`);el.style.opacity=n.o;return n};
+  n.front=()=>{svg.append(el);return n};n.del=()=>el.remove();svg.append(el);return n.set()};
+const to=(n,p,ms=600,{d=0,arc=0}={})=>{const a={};for(const k in p)a[k]=n[k];
+  return T(ms+d,q=>{const u=ez(clamp((q*(ms+d)-d)/ms,0,1));for(const k in p)n[k]=mix(a[k],p[k],u);if(arc)n.y-=arc*4*u*(1-u);n.set()})};
+const all=(L,f)=>Promise.all(L.map(f));
+const pop=(n,s=1)=>{n.front();return T(420,p=>{n.o=clamp(p*3,0,1);n.s=s*(p<.6?mix(0,1.18,ez(p/.6)):mix(1.18,1,ez((p-.6)/.4)));n.set()})};
+const shake=(n,k=9)=>{const x=n.x;return T(480,p=>{n.x=x+Math.sin(p*18.85)*k*(1-p);n.set()})};
+/* taille de la scène : deux cadrages, ordinateur et téléphone */
+const cadre=(A,B)=>{const s=$('.sc'),m=innerWidth<=760;mob=m;[VW,VH]=m?B:A;svg.setAttribute('viewBox',`0 0 ${VW} ${VH}`);
+  s.style.aspectRatio=VW+'/'+VH;s.style.width=m?'100%':`min(100%,calc(max(300px,100svh - ${s.dataset.h}px)*${(VW/VH).toFixed(4)}))`};
+/* ---- les 30 élèves : 0 Alice, 1 Bob, 2 Chloé */
+const SK=['#f7d6bd','#e9b78f','#cc8f63','#ad7650','#8a5b3e'],HR=['#2b2430','#5b3b24','#8c5c2e','#dba94a','#b9552c','#3c2b25'],SH=['#e8792f','#3f6fd9','#2f9c78','#8f6bd0','#d9a92f','#c2497c','#2a9bb0','#6c7aa8'];
+const HD={ // cheveux : [derrière, devant]
+  court:['','<path d="M-17-10C-19-31 19-31 17-10 13-18 5-20-3-19-9-18-14-16-17-10Z"/>'],
+  long:['<path d="M-18-12C-21-35 21-35 18-12L20 11C12 17-12 17-20 11Z"/>','<path d="M-16.500-9C-18-30 18-30 16.500-9 12-17 4-21-2-21-6-17-12-13-16.500-9Z"/>'],
+  chignon:['<circle cy="-30" r="8"/>','<path d="M-17-9C-19-31 19-31 17-9 12-19-12-19-17-9Z"/>'],
+  boucle:['<circle cx="-13" cy="-16" r="8"/><circle cx="13" cy="-16" r="8"/><circle cx="-7" cy="-25" r="8.500"/><circle cx="7" cy="-25" r="8.500"/>','<path d="M-15-14C-14-27 14-27 15-14 8-20-8-20-15-14Z"/>'],
+  carre:['<path d="M-18-12C-21-34 21-34 18-12L18 0C12 4-12 4-18 0Z"/>','<path d="M-16.500-9C-18-31 18-31 16.500-9L12-15-12-15Z"/>'],
+  meche:['','<path d="M-17-8C-20-32 14-34 17-12 10-13 2-16-3-21-6-14-12-11-17-8Z"/>']};
+const COI=Object.keys(HD);
+const QUI=[['long',3,0,0],['court',0,2,1],['chignon',4,1,2]];
+for(let i=3;i<35;i++)QUI.push([COI[(i*5+(i>>2))%6],(i*7+1)%6,(i*3+(i>>1))%5,3+(i*4+(i>>3))%5]);
+const NOM=['Alice','Bob'];
+/* dessin d'un élève, centré, environ 56 × 72 ; nom : 1 dessous, -1 au-dessus */
+const eleve=(i,nom=0,halo=0)=>{const [c,h,s,t]=QUI[i],H=HD[c];
+  return `${halo?'<circle cy="-2" r="38" style="fill:var(--orf);stroke:var(--or);stroke-width:3.500"/>':''}<g fill="${HR[h]}">${H[0]}</g><path d="M-26 34C-26 15-15 9 0 9 15 9 26 15 26 34Z" fill="${SH[t]}"/><path d="M-6 0H6V11C3 15-3 15-6 11Z" fill="${SK[s]}"/><circle cy="-10" r="15.500" fill="${SK[s]}"/><g fill="${HR[h]}">${H[1]}</g><circle cx="-5.500" cy="-8" r="1.900" fill="#2a2230"/><circle cx="5.500" cy="-8" r="1.900" fill="#2a2230"/><path d="M-5-2.500C-2 .8 2 .8 5-2.500" fill="none" stroke="#2a2230" stroke-width="1.700" stroke-linecap="round"/>${nom&&NOM[i]?`<text y="${nom>0?53:-44}" text-anchor="middle" font-size="17" font-weight="600">${NOM[i]}</text>`:''}`};
+const OR='var(--or)',NA='var(--navy)',GR='var(--mut)';
+const txt=(t,{f=22,c='var(--ink)',w=600,a='middle',y=0,x=0,m=0}={})=>`<text ${m?'class="m"':''} x="${x}" y="${y}" text-anchor="${a}" font-size="${f}" font-weight="${w}" style="fill:${c}">${t}</text>`;
+/* ---- les cartes, dessinées comme sur la feuille */
+const K=112.5,Y0=34.5,q=v=>+v.toFixed(1),pt=(x,y)=>[x*K,Y0-y*K];
+const po=(P,f,x='')=>`<path d="M${P.map(p=>pt(...p).map(q).join(' ')).join('L')}Z" fill="${f}" ${x}/>`;
+const cu=(P,f,cl=1,x='')=>{const Q=P.map(p=>pt(...p)),n=Q.length,g=i=>cl?Q[(i+n)%n]:Q[clamp(i,0,n-1)];let d='M'+Q[0].map(q).join(' ');
+  for(let i=0;i<(cl?n:n-1);i++){const [a,b,c,e]=[g(i-1),g(i),g(i+1),g(i+2)];d+=`C${[b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6,c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6,c[0],c[1]].map(q).join(' ')}`}return `<path d="${d}${cl?'Z':''}" fill="${f}" ${x}/>`};
+const ce=(x,y,r,f,s='')=>{const [a,b]=pt(x,y);return `<circle cx="${q(a)}" cy="${q(b)}" r="${r}" fill="${f}" ${s}/>`};
+const NO='stroke="none"',PE='#fdeadb',DO='#fdd017',ROU='#d10000',mir=P=>P.concat([...P].reverse().map(([x,y])=>[-x,y]));
+const VIS=po([[-.035,.1],[-.035,.19],[.035,.19],[.035,.1]],PE,NO)+cu([[0,.335],[-.052,.31],[-.074,.245],[-.052,.18],[0,.155],[.052,.18],[.074,.245],[.052,.31]],PE)+ce(-.045,.222,1.7,'#ffb8b8',NO)+ce(.045,.222,1.7,'#ffb8b8',NO)+ce(-.029,.256,1.1,'#000',NO)+ce(.029,.256,1.1,'#000',NO)
+  +cu([[-.047,.277],[-.03,.285],[-.014,.278]],'none',0)+cu([[.047,.277],[.03,.285],[.014,.278]],'none',0)+cu([[-.02,.203],[0,.196],[.02,.203]],'none',0,`stroke="${ROU}"`);
+const COU=po([[-.083,.318],[-.112,.415],[-.058,.372],[-.036,.432],[0,.375],[.036,.432],[.058,.372],[.112,.415],[.083,.318]],DO)+[[-.112,.418],[-.036,.436],[.036,.436],[.112,.418]].map(p=>ce(...p,1.2,ROU)).join('');
+const FIG={V:cu(mir([[-.09,.34],[-.118,.25],[-.135,.17],[-.08,.15]]),'#86592d')+po([[-.26,-.12],[-.21,.09],[-.07,.13],[.07,.13],[.21,.09],[.26,-.12]],'#5f84d6')+po([[-.17,-.12],[-.13,.11],[-.085,.12],[-.1,-.12]],'#ff9933')+po([[.17,-.12],[.13,.11],[.085,.12],[.1,-.12]],'#ff9933')+VIS+[-2,-1,0,1,2].map(i=>ce(i*.038,.128,2.5,'#fff')).join('')+cu([[.07,.345],[.115,.41],[.185,.43],[.15,.37]],'#ff4d4d')+cu([[-.13,.33],[-.11,.385],[0,.41],[.11,.375],[.125,.325],[0,.335]],'#23479f'),
+ D:cu([[0,.35],[-.095,.32],[-.125,.22],[-.115,.13],[-.155,.05],[-.1,-.01],[0,.08],[.1,-.01],[.155,.05],[.115,.13],[.125,.22],[.095,.32]],'#ffcc33')+po([[-.26,-.12],[-.19,.06],[-.09,.1],[0,.02],[.09,.1],[.19,.06],[.26,-.12]],ROU)+po([[-.085,.103],[-.035,.14],[.035,.14],[.085,.103],[0,.022]],PE,NO)+cu([[-.19,.055],[-.09,.095],[0,.018],[.09,.095],[.19,.055]],'none',0,`stroke="${DO}" stroke-width="2"`)+VIS+COU,
+ R:cu(mir([[-.085,.34],[-.112,.25],[-.125,.17],[-.07,.15]]),'#ccc')+po([[-.26,-.12],[-.21,.09],[-.07,.14],[.07,.14],[.21,.09],[.26,-.12]],'#23479f')+cu([[-.08,.15],[-.17,.09],[-.1,-.005],[0,-.045],[.1,-.005],[.17,.09],[.08,.15]],'#fff')+[[-.12,.085],[-.08,.035],[-.035,0],[.035,0],[.08,.035],[.12,.085]].map(p=>ce(...p,.9,'#000',NO)).join('')+VIS+cu([[-.074,.24],[-.07,.15],[-.035,.08],[0,.055],[.035,.08],[.07,.15],[.074,.24],[.045,.212],[0,.22],[-.045,.212]],'#ddd')+cu([[-.02,.19],[0,.184],[.02,.19]],'none',0,`stroke="${ROU}"`)+COU};
+const EN=['<path d="M0-9.500a5 5 0 0 1 4.200 7.700A5 5 0 1 1 1.200 4.600C1.300 7 2.300 8.700 4.500 9.500H-4.500C-2.300 8.700-1.300 7-1.200 4.600A5 5 0 1 1-4.200-1.800 5 5 0 0 1 0-9.500Z"/>',
+ '<path d="M0-10C7-3 9.500-.500 9.500 3 9.500 7.500 4 8.500 1.200 4.800 1.300 7.200 2.300 8.800 4.500 9.500H-4.500C-2.300 8.800-1.300 7.200-1.200 4.800-4 8.500-9.500 7.500-9.500 3-9.500-.500-7-3 0-10Z"/>',
+ '<path d="M0 10C-5 3.500-10 0-10-4.500-10-10-2.500-11 0-5.500 2.500-11 10-10 10-4.500 10 0 5 3.500 0 10Z"/>','<path d="M0-10.500L7.500 0 0 10.500-7.500 0Z"/>'];/* trèfle, pique, cœur, carreau */
+const VA=['7','8','9','10','V','D','R','A'];
+const ens=(s,x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="${s>1?'#d10000':'#000'}">${EN[s]}</g>`;
+const face=(v,s)=>{const t=VA[v],f=FIG[t];return `<rect x="-30" y="-43.500" width="60" height="87" rx="7" fill="#fff" stroke="#1b1f33" stroke-width="1.600"/><text x="-25" y="-26" font-size="17" font-weight="700" style="fill:${s>1?'#d10000':'#000'};font-family:var(--c-maths)">${t}</text>`+
+  (f?ens(s,18,-32,.62)+`<svg x="-24.700" y="-20.200" width="49.400" height="58.500" viewBox="-24.700 -20.200 49.400 58.500"><rect x="-24.700" y="-20.200" width="49.400" height="58.500" fill="#ebeff9"/><g stroke="#000" stroke-width=".8" stroke-linejoin="round" stroke-linecap="round">${f}</g></svg><rect x="-24.700" y="-20.200" width="49.400" height="58.500" fill="none" stroke="#1b1f33"/>`:ens(s,2,9,t==='A'?1.35:1.15))};
+
+const label=(t,x,y,o={})=>mk(txt(t,o),{x,y,o:0});
+const cadreO=(x,y,w,h,c=NA,f='none',d='',r=12)=>mk(`<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${r}" style="fill:${f};stroke:${c};stroke-width:2.600" stroke-dasharray="${d}"/>`,{x,y,o:0});
+const voir=(L,ms=350)=>all([L].flat(4).filter(Boolean),n=>to(n,{o:1},ms)),cache=(L,ms=350)=>all([L].flat(4).filter(Boolean),n=>to(n,{o:0},ms));
+const signe=(eg,x,y)=>mk(`<circle r="42" style="fill:${eg?OR:NA}"/><path d="M-19-9H19M-19 9H19${eg?'':'M11-25L-11 25'}" fill="none" stroke="var(--bg)" stroke-width="6.500" stroke-linecap="round"/>`,{x,y,o:0});
+const refus=(x,y)=>mk(`<circle r="27" style="fill:var(--bg);stroke:${OR};stroke-width:4"/><path d="M-11-11L11 11M11-11L-11 11" stroke="${OR}" stroke-width="7" stroke-linecap="round"/>`,{x,y,o:0});
+const accord=(x,y)=>mk(`<circle r="30" style="fill:${NA}"/><path d="M-14 1L-4 12 15-10" fill="none" stroke="var(--bg)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`,{x,y,o:0});
+const halo=(x,y,r)=>mk(`<circle r="${r}" style="fill:none;stroke:${OR};stroke-width:5"/>`,{x,y,o:0});
+/* ---- dessins */
+const PI=[,[[0,0]],[[-1,-1],[1,1]],[[-1,-1],[0,0],[1,1]],[[-1,-1],[1,-1],[-1,1],[1,1]],[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]];
+const de=n=>`<rect x="-32" y="-32" width="64" height="64" rx="13" fill="#fff" stroke="#24357f" stroke-width="2.500"/>${PI[n].map(([x,y])=>`<circle cx="${x*17}" cy="${y*17}" r="6" fill="#1d2440"/>`).join('')}`;
+const lettre=l=>`<rect x="-30" y="-33" width="60" height="66" rx="10" style="fill:var(--c-accent-fond);stroke:${NA};stroke-width:2"/><text class="m" y="12" text-anchor="middle" font-size="38" font-weight="600">${l}</text>`;
+const vf=l=>`<rect x="-32" y="-32" width="64" height="64" rx="12" style="fill:${l==='V'?'var(--vr)':'var(--fx)'}"/><text y="13" text-anchor="middle" font-size="37" font-weight="700" style="fill:#fff">${l}</text>`;
+const PAR=[['vanille','#f6e3a4'],['fraise','#f2889b'],['menthe','#9fdcc0'],['chocolat','#7b4a2d'],['citron','#f7e35a'],['pistache','#b5c96a'],['café','#b98a5e'],['cassis','#7d4a8f'],['coco','#f7f3ea'],['mangue','#f6ab3c'],['caramel','#d08a3e'],['myrtille','#6574c4']];
+const boule=(i,nom=0)=>`<path d="M-30 6C-32-34 32-34 30 6 31 13 24 16 20 11 16 18 8 18 4 12-1 18-10 18-13 11-19 17-30 14-30 6Z" fill="${PAR[i][1]}" stroke="#4d3a2d" stroke-opacity=".55" stroke-width="1.800"/><ellipse cx="-10" cy="-13" rx="8" ry="4.500" fill="#fff" opacity=".55" transform="rotate(-24 -10 -13)"/>${nom?`<text y="38" text-anchor="middle" font-size="19" font-weight="500">${PAR[i][0]}</text>`:''}`;
+const coupe=(x,y,s)=>mk(`<path d="M-104 0C-98 62-46 84-12 88V122C-34 125-46 130-48 138H48C46 130 34 125 12 122V88C46 84 98 62 104 0Z" style="fill:var(--ve);stroke:${NA};stroke-width:3" stroke-linejoin="round"/><path d="M-84 16C-76 44-56 60-38 67" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="5" stroke-linecap="round"/>`,{x,y,s,o:0});
+const ROB=['#8a5a35','#3b3340','#b98755','#6b4226','#d9c3a5','#54483f'],DOS=['#d4500a','#24357f','#2f9c78','#8f6bd0','#c2497c','#2a7fb0','#a8761a','#c33'];
+/* un cheval au galop et son dossard */
+const cheval=n=>{const r=ROB[(n*5+n%3)%6],c='#2a2230';return `<g stroke-linecap="round" stroke-linejoin="round"><path d="M-30-6C-44-8-50 2-52 12" fill="none" stroke="${c}" stroke-width="6"/><path d="M-26 8L-40 22-50 20M-18 10L-22 26-32 32M20 8L36 18 46 12M14 10L24 26 36 28" fill="none" stroke="${r}" stroke-width="6.500"/><path d="M-30-4C-26-18-8-15 6-15 16-18 24-32 34-41L38-48 42-41C48-38 55-30 58-24 58-19 52-17 48-20L41-23C36-14 32-2 24 9 8 16-14 14-24 12-32 9-33 3-30-4Z" fill="${r}"/><path d="M36-44C26-38 18-26 10-17" fill="none" stroke="${c}" stroke-width="5"/><circle cx="43" cy="-32" r="1.900" fill="#fff"/></g><rect x="-17" y="-19" width="27" height="25" rx="5" fill="#fff" stroke="${DOS[n%8]}" stroke-width="2.500"/><text x="-3.500" y="0" text-anchor="middle" font-size="17" font-weight="700" style="fill:#1d2440">${n}</text>`};
+/* une chaise de face : le dossier derrière l'invité, l'assise devant */
+const chaise=k=>`<path d="M-34 40V-36C-34-48 34-48 34-36V40Z" style="fill:var(--bo2);stroke:var(--bo);stroke-width:4"/><path d="M-37 36H37V46H-37ZM-32 46V86M32 46V86" style="fill:var(--bo);stroke:var(--bo);stroke-width:6" stroke-linejoin="round" stroke-linecap="round"/>${txt(k,{f:24,c:GR,w:700,y:77})}`;
+
+/* une poignée de main entre i (à gauche) et j (à droite) : les bras se rejoignent en (0 ; 0) */
+const bras=(i,j,L)=>`<g fill="none" stroke-linecap="round"><path d="M${-L} 4C${-L*.62} 24-44 10-20 1" stroke="${SH[QUI[i][3]]}" stroke-width="21"/><path d="M${L} 4C${L*.62} 24 44 10 20 1" stroke="${SH[QUI[j][3]]}" stroke-width="21"/><path d="M-17 1L9 1" stroke="${SK[QUI[i][2]]}" stroke-width="19"/><path d="M17 1L1 0" stroke="${SK[QUI[j][2]]}" stroke-width="13"/><path d="M-6-5L3-5M-7 0H2M-6 5H2" stroke="#2a2230" stroke-opacity=".45" stroke-width="1.600"/></g>`;
+const ex=k=>`${k}<tspan font-size=".62em" dy="-.5em">${k===1?'er':'e'}</tspan>`;
+/* ---- les étapes, communes à toutes les situations
+   n éléments, html(i, posé), po(i) place dans la réserve, res résultat montré, pl(k, l) k-ième place (l = 0 seul, 1 et 2 pour comparer),
+   fond(l) décor des places, ech places échangées, copie : la réserve ne se vide pas, cache : réserve montrée au comptage seulement */
+const vol=(C,S,k,ms)=>{const i=C.res[k];let n;if(C.copie)n=mk(C.html(i,1),{...C.po(i)});else{n=S.R[i];n.pris=1;n.el.innerHTML=C.html(i,1)}S.p[k]=n.front();return C.pose?C.pose(n,k,ms):to(n,C.pl(k,0),ms,{arc:20})};
+const base=C=>async S=>{S.F=C.fond(0);S.R=[];S.p=[];for(let i=C.n-1;i>=0;i--)S.R[i]=mk(C.html(i,0),{...C.po(i),o:0});await voir([S.F,C.cache?[]:S.R],350);
+  const L=[],v=C.res.length;for(let k=0;k<v;k++){const t=vol(C,S,k,v>5?500:650);L.push(t);v>5?await wait(k===v-1?1:170):await t}await Promise.all(L)};
+const ordre=(C,eg)=>async S=>{const A=S.p,f1=C.fond(1),f2=C.fond(2);A.forEach(n=>n.front());await Promise.all([cache([S.R.filter(n=>!n.pris),S.F],350),voir(f1,450),...A.map((n,k)=>to(n,C.pl(k,1),600))]);
+  const B=C.res.map((i,k)=>mk(C.html(i,1),{...C.pl(k,1),o:0}));await Promise.all([voir(f2,600),...B.map((n,k)=>to(n,{...C.pl(k,2),o:1},700))]);await wait(450);
+  const [i,j]=C.ech;[B[i],B[j]].forEach(n=>n.front());await Promise.all([to(B[i],C.pl(j,2),950,{arc:C.arc??44}),to(B[j],C.pl(i,2),950,{arc:-(C.arc??44)})]);await wait(250);const [x,y,s]=C.sg();await pop(signe(eg,x,y),s||(mob?.8:1))};
+/* répétition interdite : un double du premier essaie de prendre la deuxième place */
+const interdit=C=>async S=>{const a=S.p[0],b=S.p[1],P=C.pl(1,0),i=C.res[0],k=C.kr||1.1;await wait(200);if(!C.copie)b.el.innerHTML=C.html(C.res[1],0);await (C.copie?to(b,{o:0},350):to(b,C.po(C.res[1]),600,{arc:20}));
+  const src=C.copie?C.po(i):a,g=mk(C.html(i,1),{x:src.x,y:src.y,s:src.s,o:.65});await to(g,P,900,{arc:46});await pop(refus(P.x,P.y),k);await shake(g);await wait(200);await to(g,{x:src.x,y:src.y,s:src.s,o:0},700,{arc:46});g.del()};
+/* comptage par cases : le nombre de choix sous chaque place */
+const cases=(C,nb,lent)=>async S=>{const v=C.res.length;
+  await Promise.all([all(S.p,(n,k)=>C.copie?to(n,{o:0},300):to(n,C.po(C.res[k]),500)),C.cache?voir(S.R,400):0]);if(C.copie)S.p.forEach(n=>n.del());else S.R.forEach((n,i)=>{n.el.innerHTML=C.html(i,0)});S.p=[];const h=C.saut||10;let av;await wait(150);
+  for(let k=0;k<v;k++){const u=lent?1:v<5||k<2?1:.3,D=C.copie?S.R:S.R.filter((n,j)=>!C.res.slice(0,k).includes(j)),q=C.cb(k),l=label(nb[k],q.x,q.y,{f:q.f,c:OR,w:700,m:1});
+    if(av&&av.y===q.y)voir(label('×',(av.x+q.x)/2,q.y-q.f*.06,{f:q.f*.72,c:GR,m:1}),250);av=q;
+    const pp=pop(l);await Promise.all([all(D,n=>to(n,{y:n.y-h},170*u)),u<1?0:pp]);await all(D,n=>to(n,{y:n.y+h},170*u));await vol(C,S,k,600*Math.max(.55,u));await wait(180*u)}};
+/* comptage par combinaison : p éléments entourés parmi les n */
+const parmi=(C,t)=>async S=>{await wait(150);if(!C.copie)C.res.forEach(i=>{S.R[i]=mk(C.html(i,0),{...C.po(i),o:.0001})});const pr=S.R.filter((n,i)=>C.res.includes(i));
+  await Promise.all([all(S.R,n=>to(n,{o:pr.includes(n)?1:.4},400))]);for(const i of C.res){pop(C.ha(C.po(i)),C.po(i).s);await wait(200)}await wait(250);const [x,y]=C.lp();await pop(label(t,x,y,{f:mob?27:30,w:600}))};
+const parm=(a,b)=>`<tspan style="fill:${OR}" font-weight="700">${a}</tspan> parmi ${b}`;
+/* ==== les dix situations ==== */
+const A26='abcdefghijklmnopqrstuvwxyz';
+const Ca={n:26,copie:1,saut:6,res:[...'vacances'].map(c=>A26.indexOf(c)),ech:[0,2],html:i=>lettre(A26[i]),
+  po:i=>mob?{x:56+(i%9)*61,y:48+Math.floor(i/9)*72,s:.84}:{x:92+(i%13)*68,y:52+Math.floor(i/13)*76,s:.98},
+  pl:(k,l)=>({x:VW/2+(k-3.5)*(mob?66:88),y:l===0?(mob?345:262):l===1?(mob?120:88):(mob?400:318),s:mob?.98:1.24}),
+  fond:l=>[cadreO(VW/2,Ca.pl(0,l).y,mob?556:730,mob?92:112,NA,'none','',18)],sg:()=>[VW/2,mob?260:203],cb:k=>({x:Ca.pl(k,0).x,y:Ca.pl(k,0).y+(mob?92:108),f:mob?30:38})};
+const Cb={n:35,res:[0,1],ech:[0,1],html:(i,p)=>eleve(i,p),kr:1.4,arc:60,
+  po:i=>{const r=i<3?[9,18,25][i]:[...Array(35).keys()].filter(r=>![9,18,25].includes(r))[i-3];return mob?{x:40+(r%9)*65,y:38+Math.floor(r/9)*70,s:.78}:{x:60+(r%7)*68,y:44+Math.floor(r/7)*80,s:.92}},
+  pl:(k,l)=>mob?{x:190+k*220,y:l===0?408:l===1?112:410,s:1.35}:l===0?{x:665+k*205,y:190,s:1.75}:{x:(l===1?120:675)+k*205,y:205,s:1.75},
+  fond:l=>[0,1].flatMap(k=>{const p=Cb.pl(k,l),w=mob?170:185,h=mob?146:190;return [cadreO(p.x,p.y+(mob?10:12),w,h,NA,'var(--c-accent-fond)'),label(['délégué','suppléant'][k],p.x,p.y-(mob?74:98),{f:mob?22:24,c:NA,w:700})]}),
+  sg:()=>mob?[300,262]:[500,215],cb:k=>({x:Cb.pl(k,0).x,y:Cb.pl(0,0).y+(mob?122:165),f:mob?36:48})};
+const P3=[[-52,-12],[0,-24],[52,-12]];
+const Cc={n:12,copie:1,res:[0,1,2],ech:[0,2],kr:1.2,html:(i,p)=>boule(i,!p),c:l=>mob?(l===0?[300,370,.92]:l===1?[150,250,1.05]:[450,250,1.05]):l===0?[785,180,1.4]:l===1?[215,175,1.55]:[785,175,1.55],
+  po:i=>mob?{x:75+(i%4)*150,y:40+Math.floor(i/4)*88,s:1.02}:{x:75+(i%4)*132,y:62+Math.floor(i/4)*128,s:1.35},
+  pl:(k,l)=>{const [a,b]=P3[k],c=Cc.c(l);return {x:c[0]+a*c[2],y:c[1]+b*c[2],s:1.05*c[2]}},fond:l=>[coupe(...Cc.c(l))],sg:()=>mob?[300,290,.85]:[500,215],
+  ha:q=>mk(`<rect x="-47" y="-34" width="94" height="80" rx="14" fill="none" stroke="${OR}" stroke-width="4.500"/>`,{x:q.x,y:q.y,o:0}),lp:()=>mob?[300,536]:[785,60]};
+const Cd={n:9,res:[0,3,1,5,4,2,6,8,7],ech:[0,1],html:i=>eleve(i),
+  po:i=>mob?{x:60+(i%5)*120,y:42+Math.floor(i/5)*84,s:.98}:{x:92+i*102,y:56,s:1.15},
+  pl:(k,l)=>mob?{x:54+k*61.5,y:l===0?320:l===1?100:400,s:.88}:{x:92+k*102,y:l===0?220:l===1?62:290,s:1.15},
+  fond:l=>[...Array(9).keys()].map(k=>{const p=Cd.pl(k,l),w=mob?56:88,h=mob?32:35,y=mob?34:44;return mk(`<rect x="${-w/2}" y="${y}" width="${w}" height="${h}" rx="6" style="fill:var(--c-accent-fond);stroke:${NA};stroke-width:2"/>${txt(ex(k+1),{f:mob?20:23,c:NA,w:700,y:y+h*.74})}`,{x:p.x,y:p.y,o:0})}),
+  sg:()=>[VW/2,mob?258:195,mob?.8:.78],cb:k=>({x:Cd.pl(k,0).x,y:Cd.pl(k,0).y+(mob?112:132),f:mob?32:42})};
+const Ce={n:2,copie:1,saut:8,res:[0,1,1,0,0,1,0,1,1,0],ech:[0,1],html:i=>vf('VF'[i]),po:i=>({x:VW/2+(i?1:-1)*(mob?70:80),y:mob?60:52,s:mob?1.25:1.3}),
+  pl:(k,l)=>mob?{x:300+(k%5-2)*112,y:(l===0?205:l===1?60:360)+Math.floor(k/5)*(l===0?175:112),s:1.05}:{x:500+(k-4.5)*94,y:l===0?230:l===1?85:315,s:1.15},
+  fond:l=>[...Array(10).keys()].flatMap(k=>{const p=Ce.pl(k,l);return [cadreO(p.x,p.y,mob?82:84,mob?80:84,GR,'none','6 6'),label(k+1,p.x,p.y-(mob?47:53),{f:mob?18:20,c:GR})]}),
+  sg:()=>[VW/2,mob?268:198,mob?.75:.9],cb:k=>({x:Ce.pl(k,0).x,y:Ce.pl(k,0).y+(mob?78:96),f:mob?34:42})};
+const J32=[];for(let s=0;s<4;s++)for(let v=0;v<8;v++)J32.push([v,s]);
+const Cf={n:32,res:[[6,3],[7,2],[1,0],[3,1],[5,2]].map(([v,s])=>s*8+v),ech:[0,3],kr:1.2,html:i=>face(...J32[i]),
+  po:i=>mob?{x:62+(i%8)*68,y:42+Math.floor(i/8)*82,s:.86}:{x:46+(i%8)*57,y:56+Math.floor(i/8)*92,s:.9},
+  pl:(k,l)=>mob?{x:300+(k-2)*100,y:l===0?420:l===1?110:390,s:1.4}:l===0?{x:758+(k-2)*92,y:190,s:1.38}:{x:500+(k-2)*106,y:l===1?82:322,s:1.5},
+  fond:l=>{const p=Cf.pl(2,l);return [cadreO(p.x,p.y,mob?524:l?556:474,mob?146:l?152:144,OR,'var(--orf)','',16)]},sg:()=>mob?[300,250]:[500,202,.9],
+  ha:q=>mk(`<rect x="-34" y="-47.500" width="68" height="95" rx="10" fill="none" stroke="${OR}" stroke-width="6"/>`,{x:q.x,y:q.y,o:0}),lp:()=>mob?[300,536]:[758,325]};
+const Cg={n:6,res:[2,0,4,1,3,5],ech:[1,3],html:i=>eleve(i),
+  po:i=>mob?{x:55+i*98,y:42,s:1.05}:{x:125+i*150,y:52,s:1.25},
+  pl:(k,l)=>mob?{x:55+k*98,y:l===0?245:l===1?70:395,s:1.05}:{x:125+k*150,y:l===0?205:l===1?55:285,s:l===0?1.25:1.08},
+  fond:l=>[...Array(6).keys()].map(k=>mk(chaise(k+1),{...Cg.pl(k,l),o:0})),sg:()=>mob?[300,262]:[500,190,.7],cb:k=>({x:Cg.pl(k,0).x,y:Cg.pl(k,0).y+(mob?150:165),f:mob?42:52})};
+const Ch={n:16,res:[6,11,2],ech:[0,1],kr:1.3,arc:60,html:i=>cheval(i+1),
+  po:i=>mob?{x:76+(i%4)*148,y:44+Math.floor(i/4)*72,s:1}:{x:84+(i%8)*118,y:48+Math.floor(i/8)*78,s:.96},
+  pl:(k,l)=>mob?{x:105+k*195,y:l===0?392:l===1?118:400,s:1.42}:{x:230+k*270,y:l===0?270:l===1?84:320,s:1.65},
+  fond:l=>[0,1,2].flatMap(k=>{const p=Ch.pl(k,l);return [cadreO(p.x,p.y-(mob?6:8),mob?180:236,mob?112:138,NA,'var(--c-accent-fond)'),label(ex(k+1),p.x-(mob?70:92),p.y-(mob?32:42),{f:mob?23:27,c:NA,w:700})]}),
+  sg:()=>mob?[300,260]:[500,205,.95],cb:k=>({x:Ch.pl(k,0).x,y:Ch.pl(k,0).y+(mob?100:118),f:mob?38:50})};
+const roule=(n,v,ms=800)=>{const a=n.f||1;return T(ms,p=>{const f=p===1?v:(a+Math.floor(p*9)*(v%2?5:4)+Math.floor(p*9))%6+1;if(f!==n.f){n.el.innerHTML=de(f);n.f=f}n.r=p===1?0:-300*(1-ez(p));n.set()})};
+const Ci={n:6,copie:1,cache:1,res:[2,4,2,0],ech:[0,1],html:i=>de(i+1),po:i=>mob?{x:75+i*90,y:52,s:1.05}:{x:VW/2+(i-2.5)*100,y:48,s:1.12},
+  pose:async(n,k,ms)=>{const P=Ci.pl(k,0);Object.assign(n,{...P,o:0});n.set();await Promise.all([to(n,{o:1},200),roule(n,Ci.res[k]+1,900)])},
+  pl:(k,l)=>({x:VW/2+(k-1.5)*(mob?142:175),y:l===0?(mob?255:225):l===1?(mob?110:100):(mob?400:320),s:mob?1.55:l?1.65:1.8}),
+  fond:l=>[0,1,2,3].map(k=>{const p=Ci.pl(k,l);return label(ex(k+1)+'<tspan dy=".31em"> lancer</tspan>',p.x,p.y-(mob?62:70),{f:mob?20:21,c:GR})}),
+  sg:()=>[VW/2,mob?232:207,mob?.8:.85],cb:k=>({x:Ci.pl(k,0).x,y:Ci.pl(k,0).y+(mob?118:128),f:mob?44:52})};
+/* (j) dix amis en cercle */
+const Pj=(k,v)=>{const a=-Math.PI/2+k*Math.PI/5,[x,y,r]=v?(mob?[300,136,104]:[214,206,146]):mob?[300,222,164]:[262,206,142];return {x:x+r*Math.cos(a),y:y+r*Math.sin(a),s:v&&mob?.68:mob?.92:.8}};
+const QJ=[0,1,2,3,4,5,6,7,8,9];
+const trait=(i,j,c=NA,w=2.6,v=0)=>{const a=Pj(i,v),b=Pj(j,v);return mk(`<path d="M${a.x} ${a.y}L${b.x} ${b.y}" pathLength="1" fill="none" stroke-dasharray="1 1" stroke-dashoffset="1" style="stroke:${c};stroke-width:${w}" stroke-linecap="round"/>`)};
+const trace=(n,ms)=>T(ms,p=>n.el.firstChild.setAttribute('stroke-dashoffset',1-ez(p)));
+const duo=(l)=>mob?(l===0?[300,480,1.15,128]:l===1?[300,110,1.7,165]:[300,400,1.7,165]):l===0?[742,205,1.9,150]:l===1?[500,68,1.5,180]:[500,302,1.5,180];
+const paire=(i,j,l)=>{const [x,y,s,d]=duo(l),nm=l||!mob?1:0;return [mk(eleve(i,nm),{x:x-d,y,s,o:0}),mk(eleve(j,nm),{x:x+d,y,s,o:0}),mk(bras(i,j,(d-24*s)),{x,y:y+20*s,s:1,o:0})]};
+const SCj={async e(S){S.t=trait(0,1,OR,5);S.P=QJ.map(k=>mk(eleve(k,0),{...Pj(k),o:0}));await voir(S.P,400);await wait(200);S.H=[0,1].map(k=>halo(Pj(k).x,Pj(k).y,38));await all(S.H,h=>pop(h));await trace(S.t,500);S.d=paire(0,1,0);await voir(S.d.slice(0,2),350);await pop(S.d[2])},
+ async o(S){await cache([S.P,S.H,S.t],350);const [x,y,s,d]=duo(1);await Promise.all([to(S.d[0],{x:x-d,y,s},600),to(S.d[1],{x:x+d,y,s},600),to(S.d[2],{o:0},200)]);S.d.forEach(n=>n.del());const A=paire(0,1,1);A.forEach(n=>{n.o=1;n.set()});
+   const [X,Y]=duo(2),B=[mk(eleve(0,1),{x:x-d,y,s,o:0}),mk(eleve(1,1),{x:x+d,y,s,o:0})];await all(B,n=>to(n,{y:Y,o:1},700));await wait(300);await Promise.all([to(B[0],{x:X+d,y:Y},950,{arc:50}),to(B[1],{x:X-d,y:Y},950,{arc:-50})]);await pop(mk(bras(1,0,d-24*s),{x:X,y:Y+20*s,o:0}));await wait(250);await pop(signe(1,x,mob?262:216),.8)},
+ async r(S){const [x,y,s,d]=duo(0);await cache([S.d[1],S.d[2],S.H[1],S.t],350);const g=mk(eleve(0,!mob),{x:x-d,y,s,o:.6});await to(g,{x:x+d,y},900,{arc:46});await pop(refus(x,y+(mob?0:20)),mob?1:1.5);await shake(g);await wait(200);await to(g,{x:x-d,y,o:0},700,{arc:46});g.del()},
+ async c(S){await cache([S.d,S.H,S.t],300);const h=halo(Pj(0).x,Pj(0).y,mob?42:38),tr=[];S.P.forEach(n=>n.front());let som=null;const [sx,sy]=mob?[300,488]:[728,190];const T1=mob?null:label('',sx,sy-62,{f:24});const nl=[];
+   for(let k=0;k<9;k++){const u=k===0?1:k===1?.8:k===2?.45:.18,vite=k>2,p=Pj(k),cx=mob?300:262,cy=mob?222:206;h.x=p.x;h.y=p.y;h.front();h.s=1;h.o=1;h.set();if(!vite)await pop(h);
+     const deja=tr.filter(t=>t.j===k);if(deja.length&&k<3){await all(deja,t=>{t.el.firstChild.style.stroke=OR;t.el.firstChild.style.strokeWidth=5;return wait(1)});if(k===1&&T1){T1.el.firstChild.textContent='Alice et Bob : déjà comptée';T1.el.firstChild.style.fill=OR;await voir(T1,250)}await wait(k===1?1200:vite?0:600);deja.forEach(t=>{t.el.firstChild.style.stroke=NA;t.el.firstChild.style.strokeWidth=2.6});if(k===1&&T1)await cache(T1,200)}
+     const nv=[];for(let j=k+1;j<10;j++){const t=trait(k,j);t.j=j;tr.push(t);svg.prepend(t.el);nv.push(trace(t,420*u+80));await wait(90*u)}await Promise.all(nv);
+     const q=mob?1.27:1.33,l=label(9-k,cx+(p.x-cx)*q,cy+(p.y-cy)*q+10,{f:mob?28:27,c:OR,w:700,m:1});nl.push(l);const pq=pop(l);if(!vite)await pq;else await wait(140);
+     const n=label([...Array(k+1).keys()].map(i=>9-i).join(' + '),sx,sy,{f:mob?28:31,w:600,m:1});n.o=1;n.set();som&&som.del();som=n;await wait(300*u)}
+   await cache([h],200);await pop(label('45 poignées de main',sx,sy+(mob?44:58),{f:mob?29:34,c:OR,w:700}))}};
+/* une poignée de main = un groupe de 2 amis : les 45 groupes se rangent, un par poignée */
+const groupe=(i,j)=>`<rect x="-31" y="-22" width="62" height="44" rx="9" style="fill:var(--orf);stroke:${OR};stroke-width:2"/><g transform="translate(-14 1) scale(.5)">${eleve(i)}</g><g transform="translate(14 1) scale(.5)">${eleve(j)}</g>`;
+const PJ2=(i,j)=>mob?{x:46+(j-i-1)*63.5,y:290+i*30.5,s:.66}:{x:462+(j-i-1)*62,y:26+i*44.5,s:.93};
+SCj.p=async S=>{await cache([S.d,S.H,S.t],300);await all(S.P,(n,k)=>to(n,Pj(k,1),450));const F=[];for(let i=0;i<9;i++)for(let j=i+1;j<10;j++){const t=trait(i,j,NA,1.8,1);t.o=0;t.set();svg.prepend(t.el);t.el.firstChild.setAttribute('stroke-dashoffset',0);F.push(t)}await all(F,t=>to(t,{o:.32},500));
+  const [zx,zy,zs]=mob?[455,438,2.1]:[838,278,2.9],l1=label('2 amis choisis',zx,zy-(mob?64:88),{f:mob?26:29,c:OR,w:700}),l2=label('1 poignée de main',zx,zy+(mob?80:108),{f:mob?26:29,w:700}),fait=new Set(),hr=mob?31:37;
+  const VIF=[[0,1],[2,6],[4,7]];for(let q=0;q<3;q++){const [i,j]=VIF[q],u=q?.62:1,H=[i,j].map(k=>halo(Pj(k,1).x,Pj(k,1).y,hr));
+    if(q)await all(H,h=>pop(h));else{await pop(H[0]);await pop(H[1])}const g=mk(groupe(i,j),{x:(Pj(i,1).x+Pj(j,1).x)/2,y:(Pj(i,1).y+Pj(j,1).y)/2,s:.6,o:0});await Promise.all([to(g,{x:zx,y:zy,s:zs,o:1},750*u),q?0:voir(l1,400)]);await wait(q?60:350);
+    const t=trait(i,j,OR,6,1);svg.insertBefore(t.el,S.P[9].el);await Promise.all([trace(t,600*u),q?0:voir(l2,500)]);await wait(q?260:900);await Promise.all([to(g,PJ2(i,j),600*u),cache([H,t],450*u)]);H.forEach(h=>h.del());t.del();fait.add(i*10+j)}
+  await cache([l1,l2],250);let k=0;const L=[];for(let i=0;i<9;i++)for(let j=i+1;j<10;j++){k++;if(fait.has(i*10+j))continue;const t=F[k-1],P=PJ2(i,j),g=mk(groupe(i,j),{x:P.x,y:P.y,s:P.s*.3,o:0});L.push(to(g,{s:P.s,o:1},260));L.push(to(t,{o:.95},200));await wait(42)}await Promise.all([...L,...F.map(t=>to(t,{o:.95},200))]);
+  const m=label('45 groupes',zx+(mob?0:28),zy+(mob?8:4),{f:mob?29:34,c:OR,w:700}),m2=label('de 2 amis',zx+(mob?0:28),zy+(mob?42:44),{f:mob?29:34,c:OR,w:700});await pop(m);await pop(m2)};
+/* ==== textes et assemblage ==== */
+const fr=(n,k)=>`<span class="bin"><span><span>${n}</span><span>${k}</span></span></span>`;
+const N9=[9,8,7,6,5,4,3,2,1];
+const oui=C=>({c:C,e:base(C),o:ordre(C,0)}),non=C=>({c:C,e:base(C),o:ordre(C,1),r:interdit(C)});
+const permis=f=>async S=>{await f(S);await pop(accord(...f.a()),mob?.9:1.1)};
+const ra=async S=>{const R=(k)=>{const p=Ca.pl(k,0);return mk(`<rect x="-33" y="-36" width="66" height="72" rx="12" fill="none" style="stroke:${OR};stroke-width:5"/>`,{x:p.x,y:p.y,o:0})};for(const q of [[1,3],[2,5]]){await all(q,k=>pop(R(k),Ca.pl(k,0).s));await wait(350)}};ra.a=()=>[VW/2,mob?455:368];
+const re=async S=>{await wait(200);for(let k=0;k<10;k++)if(Ce.res[k]){const n=S.p[k];await to(n,{sx:.02},110);n.el.innerHTML=vf('V');await to(n,{sx:1},110)}await wait(150)};re.a=()=>[VW/2,mob?500:345];
+const ri=async S=>{await Promise.all(S.p.map(async(n,k)=>{await wait(k*170);await roule(n,6,900)}));await wait(150)};ri.a=()=>[VW/2,mob?400:350];
+const SIT=[
+ {t:'Un mot de passe est formé de 8 lettres minuscules.',o:'Oui : « vacances » et « cavances » sont deux mots de passe différents.',r:'Oui : une même lettre peut servir plusieurs fois.',c:'26<sup>8</sup> ≈ 2,09 × 10<sup>11</sup>',s:{...oui(Ca),r:permis(ra),n:cases(Ca,Array(8).fill(26))}},
+ {t:'On élit un délégué et un suppléant parmi 35 élèves.',o:'Oui : si Alice et Bob échangent leurs rôles, le résultat change.',r:'Non : un élève ne peut pas avoir les deux rôles.',c:'35 × 34 = 1 190',s:{...non(Cb),o:ordre(Cb,0),n:cases(Cb,[35,34])}},
+ {t:'On choisit 3 parfums de glace différents parmi 12.',o:'Non : c’est la même glace.',r:'Non : les trois parfums sont différents.',c:fr(12,3)+' = 220',s:{...non(Cc),n:parmi(Cc,parm('3 parfums',12))}},
+ {t:'On fixe l’ordre de passage de 9 élèves à l’oral.',o:'Oui : si deux élèves échangent leurs places, l’ordre de passage change.',r:'Non : un élève passe une seule fois.',c:'9 × 8 × … × 1 = 9! = 362 880',s:{...non(Cd),o:ordre(Cd,0),n:cases(Cd,N9)}},
+ {t:'On répond au hasard à un vrai-faux de 10 questions.',o:'Oui : répondre V puis F, ou F puis V, ce n’est pas la même copie.',r:'Oui : on peut répondre « vrai » à toutes les questions.',c:'2<sup>10</sup> = 1 024',s:{...oui(Ce),r:permis(re),n:cases(Ce,Array(10).fill(2))}},
+ {t:'On reçoit une main de 5 cartes d’un jeu de 32 cartes.',o:'Non : on range ses cartes comme on veut, c’est la même main.',r:'Non : on ne reçoit pas deux fois la même carte.',c:fr(32,5)+' = 201 376',s:{...non(Cf),n:parmi(Cf,parm('5 cartes',32))}},
+ {t:'On place 6 invités sur 6 chaises alignées.',o:'Oui : ce sont les mêmes invités, mais pas aux mêmes places.',r:'Non : un invité occupe une seule chaise.',c:'6 × 5 × 4 × 3 × 2 × 1 = 6! = 720',s:{...non(Cg),o:ordre(Cg,0),n:cases(Cg,[6,5,4,3,2,1],1)}},
+ {t:'Tiercé dans l’ordre : 3 chevaux à l’arrivée, 16 au départ.',o:'Oui : <span class="nw">7 – 12 – 3</span> et <span class="nw">12 – 7 – 3</span> sont deux tiercés différents.',r:'Non : un cheval ne peut pas être 1<sup>er</sup> et 2<sup>e</sup>.',c:'16 × 15 × 14 = 3 360',s:{...non(Ch),o:ordre(Ch,0),n:cases(Ch,[16,15,14])}},
+ {t:'On lance un dé 4 fois et on note les résultats dans l’ordre.',o:'Oui : <span class="nw">3 – 5 – 3 – 1</span> et <span class="nw">5 – 3 – 3 – 1</span> sont deux résultats différents.',r:'Oui : le même numéro peut sortir plusieurs fois.',c:'6<sup>4</sup> = 1 296',s:{...oui(Ci),r:permis(ri),n:cases(Ci,[6,6,6,6])}},
+ {t:'Poignées de main : dix amis se serrent tous la main.',o:'Non : Alice et Bob, ou Bob et Alice, c’est la même poignée de main.',r:'Non : on ne se serre pas la main à soi-même.',c:'9 + 8 + 7 + … + 1 = 45',p:'Une poignée de main, c’est un groupe de 2 amis.<br><span class="fc">'+fr(10,2)+' = 45</span>',s:{e:SCj.e,o:SCj.o,r:SCj.r,n:SCj.c,p:SCj.p}}];
+const TI={o:'Ordre ?',r:'Répétition ?',n:'Comptage'},CL={o:'o',r:'r',n:'c',p:'p'};
+const vu=SIT.map(()=>({}));let sn=0,md='';
+const fin=t=>t.replace(/ ([:?!»])/g,'\u00a0$1').replace(/« /g,'«\u00a0').replace(/ – /g,'\u00a0–\u00a0');
+const maj=()=>{const S=SIT[sn];$('#ph').innerHTML=fin(S.t);$$('#tabs button').forEach((b,i)=>b.setAttribute('aria-selected',i===sn));
+  $('.qs').classList.toggle('q4',!!S.p);$$('.q').forEach(b=>{const m=b.dataset.m;b.hidden=!S[CL[m]];if(b.hidden)return;const v=vu[sn][m],t=fin(S[CL[m]]);b.setAttribute('aria-pressed',md===m);b.classList.toggle('vu',!!v);b.lastChild.innerHTML=v?(m==='n'?`<span class="fc">${t}</span>`:t.replace(/^(Oui|Non)/,'<strong>$1</strong>')):''})};
+/* une carte : on repart de la situation, puis on joue l'étape */
+async function joue(s,m,anime=1){run++;const me=run;const chg=s!==sn||!svg.children.length;sn=s;md=m;maj();{const h=SIT[s].p?'312':'282',e=$('.sc');if(e.dataset.h!==h){e.dataset.h=h;pose()}}svg.setAttribute('aria-label',SIT[s].t);
+  if(!chg&&anime&&!calme){await T(180,p=>svg.style.opacity=1-p);if(me!==run)return}svg.replaceChildren();svg.style.opacity=1;const S={},A=SIT[s].s;
+  fast=!!m||!anime;await A.e(S);fast=false;if(!m||me!==run)return;fast=!anime;await A[m](S);fast=false;if(me!==run)return;vu[s][m]=1;maj()}
+const CADRES=[[1000,410],[600,550]];
+$$('#tabs button').forEach((b,i)=>b.onclick=()=>joue(i,''));$$('.q').forEach(b=>b.onclick=()=>joue(sn,b.dataset.m));
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'){const m=['o','r','n',...SIT[sn].p?['p']:[]].find(m=>!vu[sn][m]);if(m)joue(sn,md&&!vu[sn][md]?md:m);else if(sn<9)joue(sn+1,'')}if(e.key==='ArrowLeft'&&sn)joue(sn-1,'')});
+const pose=()=>{cadre(...CADRES)};pose();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const m=mob;pose();if(m!==mob){svg.replaceChildren();joue(sn,md,0)}},120)});
+joue(0,'');
+}
+</script>
+</body>
+</html>
