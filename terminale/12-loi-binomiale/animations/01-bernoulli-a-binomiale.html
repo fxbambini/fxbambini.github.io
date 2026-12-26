@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="anim">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De l’épreuve de Bernoulli à la loi binomiale</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--f1:light-dark(#3a55b5,#8ea2f0);--f2:light-dark(#7f97de,#5c70bd);--or:light-dark(#d4500a,#ff9d52);--orf:light-dark(#fdeee2,#3d2716);--lk:light-dark(#24357f,#4a5fae);--gris:light-dark(#dfe2ec,#2f385c);--tab:light-dark(#22305f,#0c1022);--cad:light-dark(#9aa6cc,#4b578a);--pla:light-dark(#c9d1ea,#39457a)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-size:18px;line-height:1.45;overflow-x:clip}
+[hidden]{display:none!important}
+.mt{font-family:var(--c-maths);white-space:nowrap}
+.top{padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
+.top h1{margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.tabs button{font-weight:600;font-size:16px;padding:8px 15px;min-height:42px;cursor:pointer}
+main{max-width:1700px;margin:0 auto;padding:12px max(2vw,14px) 18px}
+.sc{position:relative;margin:0 auto}
+.sc svg,.sc canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sc svg{overflow:hidden}
+.btn{font-weight:600;font-size:17px;min-height:46px;padding:8px 18px;border-radius:8px;cursor:pointer;border:1px solid var(--navy);color:var(--navy);background:var(--bg)}
+.btn.p{background:var(--navy);color:var(--bg)}
+.btn:hover:not(:disabled,.p){background:var(--c-accent-fond)}
+.btn:disabled{opacity:.35;cursor:default}
+.nav{display:flex;gap:10px;justify-content:center}
+.fr{display:inline-flex;margin:0 .15em;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.35}.fr>span{padding:0 .3em}.fr>span+span{border-top:1.6px solid currentColor}
+.bin{display:inline-flex;vertical-align:middle;align-items:center;margin:0 .1em}.bin::before,.bin::after{font-size:2.1em;line-height:1;font-weight:400}.bin::before{content:"("}.bin::after{content:")"}.bin>span{display:grid;text-align:center;line-height:1.1;margin:0 -.05em}
+.o{color:var(--or)}
+svg text{font-family:var(--c-police);fill:var(--ink)}
+svg .m{font-family:var(--c-maths)}
+.sit{margin:8px 0 6px;text-align:center;font-size:1.3em;font-weight:600;min-height:1.45em;text-wrap:balance}
+.fo{display:flex;align-items:center;justify-content:center;gap:.35em;flex-wrap:wrap;font-family:var(--c-maths);font-size:1.75em;font-weight:600;min-height:3.05em;text-align:center;line-height:1.3;margin:2px 0 8px}
+.fo.app{animation:ap .5s}@keyframes ap{from{opacity:0;transform:translateY(8px)}}
+.fo sup{font-size:.65em;line-height:0}.fo sub{font-size:.65em;line-height:0}
+.fo i{padding-right:.05em}
+@media(max-width:760px){.sit{font-size:1.12em;min-height:2.9em}.fo{font-size:1.12em;min-height:4.4em}}
+@media(prefers-reduced-motion:reduce){.fo.app{animation:none}}
+.fo{min-height:2.75em}.nb{text-decoration:overline}
+.tabs button[aria-selected=true]{background:var(--navy);color:var(--bg)}
+.nav{margin-top:8px}
+@media(max-width:760px){.tabs{margin-left:0}.tabs button{padding:6px 10px;font-size:15px}.fo{font-size:1.1em;min-height:3.4em}.sit{min-height:4.4em}}
+</style>
+</head>
+<body>
+<header class="top"><h1>De l’épreuve de Bernoulli à la loi binomiale</h1><div class="tabs" id="tabs" role="tablist"><button role="tab">Épreuve</button><button role="tab">Loi de Bernoulli</button><button role="tab">Schéma</button><button role="tab">Loi binomiale</button></div></header>
+<main>
+  <p class="sit" id="ph" aria-live="polite"></p>
+  <div class="sc" data-h="284"><svg id="g" role="img" aria-label=""></svg></div>
+  <div class="fo" id="fo"></div>
+  <div class="nav"><button class="btn" id="prev" aria-label="Étape précédente">←</button><button class="btn p" id="next">Suite</button></div>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],NS='http://www.w3.org/2000/svg';
+const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),mix=(a,b,u)=>a+(b-a)*u,ez=p=>p*p*(3-2*p);
+const nb=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u202f');
+/* run : numéro de la scène en cours (une scène remplacée s'arrête) ; fast : on reconstruit un état sans mouvement */
+let run=0,fast=false,mob=false,VW=1200,VH=440;
+const T=(ms,f)=>{const me=run;if(fast||calme){f(1);return Promise.resolve()}
+  return new Promise(ok=>{let t0;const g=t=>{if(me!==run)return;t0??=t;const p=clamp((t-t0)/ms,0,1);f(p);p<1?requestAnimationFrame(g):ok()};requestAnimationFrame(g)})};
+const wait=ms=>T(ms,()=>{});
+const svg=$('#g');
+/* un objet de la scène : x, y, échelle s, rotation r, opacité o */
+const mk=(html,o={})=>{const el=document.createElementNS(NS,'g');el.innerHTML=html;const n={el,x:0,y:0,s:1,r:0,o:1,sx:1,...o};
+  n.set=()=>{el.setAttribute('transform',`translate(${n.x.toFixed(1)} ${n.y.toFixed(1)}) rotate(${n.r}) scale(${(Math.max(.001,n.s)*n.sx).toFixed(3)} ${Math.max(.001,n.s).toFixed(3)})`);el.style.opacity=n.o;return n};
+  n.front=()=>{svg.append(el);return n};n.del=()=>el.remove();svg.append(el);return n.set()};
+const to=(n,p,ms=600,{d=0,arc=0}={})=>{const a={};for(const k in p)a[k]=n[k];
+  return T(ms+d,q=>{const u=ez(clamp((q*(ms+d)-d)/ms,0,1));for(const k in p)n[k]=mix(a[k],p[k],u);if(arc)n.y-=arc*4*u*(1-u);n.set()})};
+const all=(L,f)=>Promise.all(L.map(f));
+const pop=(n,s=1)=>{n.front();return T(420,p=>{n.o=clamp(p*3,0,1);n.s=s*(p<.6?mix(0,1.18,ez(p/.6)):mix(1.18,1,ez((p-.6)/.4)));n.set()})};
+const shake=(n,k=9)=>{const x=n.x;return T(480,p=>{n.x=x+Math.sin(p*18.85)*k*(1-p);n.set()})};
+/* taille de la scène : deux cadrages, ordinateur et téléphone */
+const cadre=(A,B)=>{const s=$('.sc'),m=innerWidth<=760;mob=m;[VW,VH]=m?B:A;svg.setAttribute('viewBox',`0 0 ${VW} ${VH}`);
+  s.style.aspectRatio=VW+'/'+VH;s.style.width=m?'100%':`min(100%,calc(max(300px,100svh - ${s.dataset.h}px)*${(VW/VH).toFixed(4)}))`};
+/* ---- pas à pas : AN[s] = {t: phrases, f: formules, p: [mise en place, étape 1, étape 2…]} */
+let sn=0,et=0,vue=0;/* vue = 1 : avec l'arbre (A.q, phrases A.tq) */
+async function va(s2,k,anime){
+  run++;const me=run,A=AN[s2],P=vue&&A.q||A.p,Ph=vue&&A.tq||A.t;sn=s2;et=k;svg.replaceChildren();
+  const fo=$('#fo')||document.createElement('div'),pa=$('#pan'),ph=$('#ph'),dit=(i)=>{ph.innerHTML=Ph[i].replace(/ ([:?!»])/g,'\u00a0$1').replace(/« /g,'«\u00a0').replace(/-(ce|on|t)\b/g,'\u2011$1').replace(/(^|[ \u00a0’])([Xpn])(?=[ \u00a0])/g,'$1<i class="mt">$2</i>')},fin=P.length-1;if(pa)pa.dataset.k=anime&&k?k-1:k;
+  $('#prev').disabled=k===0&&s2===0;$('#next').textContent=k===fin&&s2===AN.length-1?'Recommencer':'Suite';$$('#tabs button').forEach((b,i)=>b.setAttribute('aria-selected',i===sn));
+  fast=true;const S=A.S={};for(let i=0;i<(anime?k:k+1);i++)await P[i](S);fast=false;if(me!==run)return;
+  dit(k);svg.setAttribute('aria-label',ph.textContent);
+  if(anime){fo.innerHTML=k?fo.innerHTML:'<span></span>';fo.classList.remove('app');await P[k](S);if(me!==run)return;if(pa)pa.dataset.k=k;if(!k||A.f[k]!==A.f[k-1]){fo.innerHTML=`<span>${A.f[k]||''}</span>`;void fo.offsetWidth;fo.classList.add('app')}}else{fo.classList.remove('app');fo.innerHTML=`<span>${A.f[k]||''}</span>`}
+}
+const suite=()=>et<AN[sn].p.length-1?va(sn,et+1,1):entre((sn+1)%AN.length),retour=()=>et?va(sn,et-1):sn&&va(sn-1,AN[sn-1].p.length-1),entre=async i=>{va(i,0,1)};
+const CADRES=[[1000,440],[600,600]];
+/* ---- dessins */
+const OR='var(--or)',NA='var(--navy)',RO='#d63b30',BL='#3f6fd9',VE='#2f9c68';
+const txt=(t,{f=24,c='var(--ink)',w=600,a='middle',y=0,x=0}={})=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${f}" font-weight="${w}" style="fill:${c}">${t}</text>`;
+/* lettre S ou S barre */
+const let_=(ok,f=26,c)=>`<g class="lt">${txt('S',{f,y:f*.35,c:c||(ok?OR:NA)})}${ok?'':`<path d="M${-f*.3} ${-f*.48}H${f*.3}" stroke="${c||NA}" stroke-width="${f*.085}"/>`}</g>`;
+const PI={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]};
+const de=n=>`<rect x="-32" y="-32" width="64" height="64" rx="13" fill="#fff" stroke="#24357f" stroke-width="2.500"/>${PI[n].map(([x,y])=>`<circle cx="${x*17}" cy="${y*17}" r="6" fill="#1d2440"/>`).join('')}`;
+const piece=p=>`<circle r="46" fill="#e9b949" stroke="#a87a1c" stroke-width="3"/><circle r="37" fill="none" stroke="#a87a1c" stroke-width="1.800"/><text y="8" text-anchor="middle" font-size="22" font-weight="700" style="fill:#5d4310">${p?'pile':'face'}</text>`;
+const boule=c=>`<circle r="24" fill="${c}"/><ellipse cx="-8" cy="-10" rx="7" ry="4.500" fill="#fff" opacity=".45" transform="rotate(-35 -8 -10)"/>`;
+const COL=[RO,RO,BL,BL,VE],DU=[[-52,62],[2,66],[54,60],[-26,20],[30,20]];
+const urneA='<path d="M-92-40C-96 40-84 96-60 96H60C84 96 96 40 92-40" fill="var(--c-accent-fond)" stroke="var(--navy)" stroke-width="4" stroke-linejoin="round"/>',urneB='<ellipse cy="-40" rx="92" ry="13" fill="none" stroke="var(--navy)" stroke-width="4"/>';
+const urne=(x,y,s=1)=>{const U={x,y,s};U.a=mk(urneA,{x,y,s});U.b=COL.map((c,i)=>mk(boule(c),{x:x+DU[i][0]*s,y:y+DU[i][1]*s,s:s}));U.c=mk(urneB,{x,y,s});return U};
+/* bacs succès / échec */
+const bac=(ok,x,y,w,h)=>mk(`<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="16" style="fill:var(${ok?'--orf':'--c-accent-fond'});stroke:${ok?OR:NA};stroke-width:3"/>${txt(ok?'Succès':'Échec',{f:23,c:ok?OR:NA,y:-h/2-12,w:700})}`,{x,y,o:0});
+const bacs=()=>mob?[bac(1,150,410,270,150),bac(0,450,410,270,150)]:[bac(1,270,300,380,130),bac(0,730,300,380,130)];
+const verdict=(ok)=>{const n=mk(`<g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="${ok?VE:RO}"><path d="${ok?'M-13 1L-4 11 14-11':'M-11-11L11 11M11-11L-11 11'}"/></g>${txt(ok?'Épreuve de Bernoulli':'Pas une épreuve de Bernoulli',{f:mob?25:27,a:'start',x:28,y:9,w:700})}`,{x:0,y:mob?560:410,o:0});n.x=VW/2-(ok?150:200);n.set();return pop(n)};
+const vide=S=>{for(const n of [...svg.children])n.remove();return S};
+const ran=(n,k,cx,y,d)=>cx+(k-(n-1)/2)*d;
+/* répartit les objets dans les bacs */
+const trie=async(L,ok)=>{const B=bacs();B.forEach(b=>svg.prepend(b.el));await all(B,b=>to(b,{o:1},400));const G=[L.filter((_,i)=>ok(i)),L.filter((_,i)=>!ok(i))];
+  await all(G.flatMap((g,j)=>g.map((n,i)=>[n,g.length,i,B[j]])),([n,m,i,b],q)=>{const pas=mob?Math.min(70,250/m):76;return to(n,{x:ran(m,i,b.x),y:b.y,s:n.ob||1,...{x:b.x+(i-(m-1)/2)*pas}},800,{arc:20})})};
+const PIO='<path d="M0-26a11 11 0 0 1 6 20C8 4 12 12 15 20H-15C-12 12-8 4-6-6a11 11 0 0 1 6-20Z" fill="#d4500a" stroke="#fff" stroke-width="2"/>';
+/* ---- arbre pondéré à trois niveaux */
+const geo=T=>{const N=[[{x:T.x,y:T.y}]];for(let k=1;k<4;k++){N[k]=[];for(let i=0;i<2**k;i++){const m=2**(3-k);N[k].push({x:T.x+k*T.dx,y:T.y+((i+.5)*m-4)*T.g})}}return N};
+/* une branche : k niveau d'arrivée, i rang ; i pair = succès */
+const branche=(T,k,i)=>{const N=geo(T),a=N[k-1][i>>1],b=N[k][i],r=T.f||22,ok=i%2===0,L=Math.hypot(b.x-a.x,b.y-a.y),e=r*.8,ax=k===1?a.x:a.x+(b.x-a.x)*e/L,ay=k===1?a.y:a.y+(b.y-a.y)*e/L,bx=b.x-(b.x-a.x)*e/L,by=b.y-(b.y-a.y)*e/L;
+  const n=mk(`<path class="br" d="M${ax} ${ay}L${bx} ${by}" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" fill="none" stroke="${NA}" stroke-width="2.500"/><g class="no" opacity="0"><g transform="translate(${b.x} ${b.y})">${let_(ok,r)}</g><text class="pr" x="${(a.x+b.x)/2-(k===1?6:0)}" y="${(a.y+b.y)/2+(ok?-9-(k===1?4:0):21+(k===1?6:0))}" text-anchor="middle" font-size="${T.pf||17}">${ok?'0,4':'0,6'}</text></g>`);
+  n.br=n.el.querySelector('.br');n.no=n.el.querySelector('.no');n.go=(ms=500)=>T0(ms,p=>{n.br.setAttribute('stroke-dashoffset',1-ez(p));n.no.setAttribute('opacity',clamp(p*2-1,0,1))});
+  n.fort=v=>{n.br.setAttribute('stroke',v?OR:NA);n.br.setAttribute('stroke-width',v?5.5:2.5);if(v)n.front()};return n};
+const T0=(ms,f)=>T(ms,f);
+const arbre=T=>{const A={};for(let k=1;k<4;k++)for(let i=0;i<2**k;i++)A[k+'.'+i]=branche(T,k,i);return A};
+const tout=A=>all(Object.values(A),n=>n.go(1));
+const chemin=j=>['1.'+(j>>2),'2.'+(j>>1),'3.'+j];
+const NS_=j=>3-((j>>2)+(j>>1&1)+(j&1));/* nombre de succès de la feuille j */
+const Sb='<span class="nb">S</span>',vir='<span class="fr"><span>',sl='</span><span>',vf='</span></span>',X='<i>X</i>',bin=(n,k)=>`<span class="bin"><span><span>${n}</span><span>${k}</span></span></span>`;
+/* schéma : tirage k, résultat ok ; la boule sort de l'urne, la branche se trace, la boule y retourne */
+const TS=()=>mob?{x:50,y:405,dx:165,g:46,f:23,pf:17}:{x:350,y:222,dx:190,g:50,f:25,pf:19};
+const tire=async(S,k,b,j)=>{const U=S.U,n=U.b[b],x=n.x,y=n.y,ok=b<2;await to(n,{x:U.x,y:U.y-(mob?95:120)*1},650);await pop(S.res=mk(let_(ok,36),{x:U.x+(mob?70:58),y:n.y,o:0}));
+  await all([...Array(2**k).keys()],i=>S.A[k+'.'+i].go(650));S.A[k+'.'+j].fort(1);await wait(500);await to(n,{x,y},650);S.res.del()};
+const table=(a,b,x,y,s=1)=>mk(`<g fill="none" stroke="var(--ink)" stroke-width="2"><rect x="-220" y="-62" width="440" height="124"/><path d="M-220 0H220M-30-62V62M95-62V62"/></g><g class="m">${`<text x="-125" y="-22" text-anchor="middle" font-size="28" font-style="italic" class="m">x<tspan font-size="19" dy="6">i</tspan></text><text x="-125" y="41" text-anchor="middle" font-size="26" class="m">P(<tspan font-style="italic">X</tspan> = <tspan font-style="italic">x</tspan><tspan font-size="18" dy="6" font-style="italic">i</tspan><tspan dy="-6">)</tspan></text>`}${[['1',32,-22],['0',157,-22],[a,32,41],[b,157,41]].map(([t,x,y],i)=>`<text x="${x}" y="${y}" text-anchor="middle" class="m" font-size="30" font-weight="600" style="fill:${i%2?NA:OR}">${t}</text>`).join('')}</g>`,{x,y,s,o:0});
+const TB=()=>mob?{x:30,y:200,dx:150,g:42,f:22,pf:15}:{x:30,y:220,dx:150,g:51,f:25,pf:18};
+const PB=[.216,.432,.288,.064];
+const AN=[
+{t:['On lance une pièce. Est-ce une épreuve de Bernoulli ?','Deux issues seulement : l’une est le succès, l’autre est l’échec.','Jeu de l’oie : on avance du nombre indiqué par le dé. Est-ce une épreuve de Bernoulli ?','Six issues, et chacune mène à une case différente : on ne peut pas se ramener à deux.','Petits chevaux : il faut un 6 pour sortir de l’écurie. Et maintenant ?','Même dé, mais seule compte la question « a-t-on un 6 ? » : deux issues.','L’urne du cours : on tire une boule et on veut une rouge. Il y a pourtant trois couleurs…','On regroupe : « rouge » est le succès, « bleue ou verte » est l’échec.'],
+ p:[async S=>{S.c=mk(piece(1),{x:VW/2,y:mob?250:200,s:1.5});await T(1300,p=>{const a=p*Math.PI*6;S.c.sx=Math.max(.05,Math.abs(Math.cos(a)));S.c.el.innerHTML=piece(Math.cos(a)>=0);S.c.y=(mob?250:200)-90*4*p*(1-p);S.c.set()})},
+  async S=>{const y=mob?150:110,a=S.c,b=mk(piece(0),{x:a.x,y:a.y,s:1.5});b.sx=1;b.set();a.ob=b.ob=1;await Promise.all([to(a,{x:VW/2-80,y,s:1.1}),to(b,{x:VW/2+80,y,s:1.1})]);await wait(250);await trie([a,b],i=>i===0);await verdict(1)},
+  async S=>{vide(S);S.D=mk(de(1),{x:VW/2,y:mob?170:120,s:1.5});S.k=mob?88:104;S.y0=mob?390:290;S.K=[];for(let i=0;i<7;i++){const x=VW/2+(i-3)*(mob?82:104),w=mob?76:96;S.K.push(mk(`<rect x="${-w/2}" y="-36" width="${w}" height="72" rx="10" style="fill:var(--c-accent-fond);stroke:var(--navy);stroke-width:2.500"/>${i?'':txt('départ',{f:mob?17:19,y:28})}`,{x,y:S.y0}))}
+    S.P=mk(PIO,{x:S.K[0].x,y:S.y0-14});const D=S.D;await T(900,p=>{D.r=p<1?p*360:0;const f=p<1?1+Math.floor(p*17)%6:4;if(D.f!==f){D.f=f;D.el.innerHTML=de(f)}D.set()});for(let i=1;i<5;i++)await to(S.P,{x:S.K[i].x,y:S.y0-14},260,{arc:26})},
+  async S=>{const D=S.D;await Promise.all([to(D,{o:0},300),to(S.P,{x:S.K[0].x},400)]);S.F=[];for(let i=1;i<7;i++){const n=mk(de(i),{x:VW/2+(i-3.5)*(mob?86:112),y:mob?150:90,o:0,s:mob?1:1.1});S.F.push(n);const g=pop(n,mob?1:1.1);i<6?await wait(120):await g}await wait(300);
+    for(let i=0;i<6;i++){const g=to(S.F[i],{x:S.K[i+1].x,y:S.y0-(mob?84:88),s:mob?.95:1.05},420);i<5?await wait(220):await g}S.F.forEach((_,i)=>{});await verdict(0)},
+  async S=>{vide(S);S.F=[];const y=mob?160:120;for(let i=1;i<7;i++){const n=mk(de(i),{x:VW/2+(i-3.5)*(mob?88:118),y,o:0,s:1.1});S.F.push(n);const g=pop(n,mob?1.05:1.3);i<6?await wait(90):await g}},
+  async S=>{S.F.forEach(n=>n.ob=n===S.F[5]?1:mob?.72:.95);await trie(S.F,i=>i===5);await verdict(1)},
+  async S=>{vide(S);S.U=urne(VW/2,mob?230:190,mob?1.35:1.45)},
+  async S=>{const U=S.U;const y=mob?130:100;U.b.forEach(n=>n.front());await Promise.all([to(U.a,{o:0},500),to(U.c,{o:0},500),...U.b.map((n,i)=>to(n,{x:VW/2+(i-2)*(mob?84:100),y,s:1.35},800))]);await wait(250);U.b.forEach(n=>n.ob=mob?1.35:1.5);await trie(U.b,i=>i<2);await verdict(1)}],
+ f:Array(8).fill('')},
+{t:['On note S : « tirer une boule rouge ». Il y a 2 rouges sur 5 boules.','X prend la valeur 1 en cas de succès, et 0 en cas d’échec.','X suit la loi de Bernoulli de paramètre 0,4.','Dans le cas général, X suit la loi de Bernoulli de paramètre p :'],
+ p:[async S=>{const s=mob?1.15:1.4;S.U=urne(mob?300:180,mob?190:215,s)},
+  async S=>{const U=S.U,z=mob?[[150,470],[450,470]]:[[570,130],[570,310]];S.r=[];for(const [b,i] of [[0,0],[4,1]]){const n=U.b[b],x=n.x,y=n.y,[X0,Y0]=z[i],v=mk(boule(COL[b]),{x,y,s:n.s});await to(n,{o:0},1);await to(v,{y:U.y-(mob?100:130)},450);await to(v,{x:X0-(mob?70:60),y:Y0,s:1.4},700);
+     const f=mk(`<path d="M-34 0H28M14-12L30 0 14 12" fill="none" stroke="var(--mut)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`,{x:X0+(mob?12:30),y:Y0,o:0,s:mob?.7:1});await pop(f,mob?.7:1);const q=mk(`<text y="13" text-anchor="middle" class="m" font-size="38" font-weight="700" style="fill:${i?NA:OR}"><tspan font-style="italic">X</tspan> = ${1-i}</text>`,{x:X0+(mob?86:150),y:Y0,o:0});await pop(q);S.r.push(v,f,q);await to(n,{o:1},250)}},
+  async S=>{if(mob){await all(S.r,n=>to(n,{o:0},350));S.T=table('0,4','0,6',300,450,1.2);await pop(S.T,1.2)}else{await Promise.all(S.r.map(n=>to(n,{o:0},350)));S.T=table('0,4','0,6',690,215,1.3);await pop(S.T,1.3)}},
+  async S=>{const k=mob?1.2:1.3;const o=S.T;const n=table('<tspan font-style="italic">p</tspan>','1 − <tspan font-style="italic">p</tspan>',o.x,o.y,k);await Promise.all([to(o,{o:0},400),to(n,{o:1},400),...[S.U.a,S.U.c,...S.U.b].map(e=>to(e,{o:.3},400))])}],
+ f:[`P(S) = ${vir}2${sl}5${vf} = 0,4`,`P(S) = 0,4 &nbsp;&nbsp;&nbsp; P(${Sb}) = 0,6`,`E(${X}) = 0,4 &nbsp;&nbsp;&nbsp; V(${X}) = 0,4 × 0,6 = 0,24`,`E(${X}) = <i>p</i> &nbsp;&nbsp;&nbsp; V(${X}) = <i>p</i>(1 − <i>p</i>)`]},
+{t:['On tire une boule, on note le résultat, puis on la remet dans l’urne.','L’urne n’a pas changé : la deuxième épreuve est identique et indépendante de la première.','Et une troisième fois.','Répéter des épreuves de Bernoulli identiques et indépendantes : c’est un schéma de Bernoulli.'],
+ p:[async S=>{S.A=arbre(TS());S.U=urne(mob?300:145,mob?126:240,mob?.78:1.1);await wait(400);await tire(S,1,1,0)},
+  async S=>{await tire(S,2,3,1)},
+  async S=>{await tire(S,3,0,2)},
+  async S=>{for(const k of chemin(2))S.A[k].fort(0)}],
+ f:['','',`P(S ; ${Sb} ; S) = 0,4 × 0,6 × 0,4`,'']},
+{t:['X compte le nombre de succès : on le lit au bout de chaque chemin.','Quels chemins donnent exactement 2 succès ? Il y en a 3.','Chacun de ces chemins a la même probabilité : 2 succès et 1 échec.','On fait de même pour 0, 1 et 3 succès : X suit la loi binomiale de paramètres 3 et 0,4.','Dans le cas général, avec n épreuves et une probabilité de succès p :'],
+ p:[async S=>{const Tt=TB();S.A=arbre(Tt);await tout(S.A);S.v=[];const N=geo(Tt)[3];S.tx=mk(`<text text-anchor="middle" class="m" font-size="26" font-style="italic" font-weight="700">X</text>`,{x:N[0].x+66,y:N[0].y-(mob?16:18),o:mob?1:1});
+    if(mob){S.tx.x=N[0].x+66;S.tx.y=N[0].y-9;S.tx.set()}S.tx.el.style.opacity=1;for(let j=0;j<8;j++){const n=mk(`<circle r="17" style="fill:var(--c-accent-fond);stroke:var(--navy);stroke-width:2"/><text y="8" text-anchor="middle" class="m" font-size="24" font-weight="700">${NS_(j)}</text>`,{x:N[j].x+66,y:N[j].y+(mob?12:14),o:0});n.y=N[j].y+0;n.set();S.v.push(n)}
+    S.tx.y=N[0].y-(mob?0:0);S.tx.x=N[0].x+66;S.tx.y=N[0].y-24;S.tx.set();for(let j=0;j<8;j++){const g=pop(S.v[j],mob?.92:1);j<7?await wait(170):await g}},
+  async S=>{for(const j of [1,2,4]){for(const k of chemin(j)){S.A[k].fort(1);await wait(130)}S.v[j].el.querySelector('circle').style.cssText='fill:var(--orf);stroke:var(--or);stroke-width:3.5';await pop(S.v[j],mob?1.02:1.15);await wait(300)}},
+  async S=>{const N=geo(TB())[3];S.q=[];for(const j of [1,2,4]){const n=mk(`<text y="8" class="m" font-size="${mob?17:27}" font-weight="600" style="fill:var(--or)">${mob?'0,048…':'0,4² × 0,6'}</text>`,{x:N[j].x+(mob?0:100),y:N[j].y,o:0});if(mob)n.del();else{S.q.push(n);await pop(n)}await wait(150)}},
+  async S=>{await all(S.q,n=>to(n,{o:0},300));for(const k in S.A)S.A[k].fort(0);S.v.forEach(n=>n.el.querySelector('circle').style.cssText='fill:var(--c-accent-fond);stroke:var(--navy);stroke-width:2');
+    const m=mob,x0=m?110:660,dx=m?128:88,yb=m?566:392,H=m?300:640,w=m?70:56;mk(`<path d="M${x0-dx*.6} ${yb}H${x0+dx*3.6}" stroke="var(--ink)" stroke-width="2.500"/>`);S.b=[];
+    for(let k=0;k<4;k++){const x=x0+k*dx,h=PB[k]*H;const g=mk(`<rect x="${-w/2}" width="${w}" y="0" height="0" rx="4" fill="${k===2?OR:'var(--f1)'}"/><text class="v" text-anchor="middle" font-size="21" font-weight="600" opacity="0">${String(PB[k]).replace('.',',')}</text><text y="27" text-anchor="middle" class="m" font-size="25" font-weight="700">${k}</text>`,{x,y:yb});const r=g.el.querySelector('rect'),v=g.el.querySelector('.v');
+      const V=S.v.filter((_,j)=>NS_(j)===k);await Promise.all([...V.map(n=>pop(n,m?1.05:1.15)),T(700,p=>{const u=ez(p)*h;r.setAttribute('height',u);r.setAttribute('y',-u);v.setAttribute('y',-u-8);v.setAttribute('opacity',p)})])}},
+  async S=>{}],
+ f:['',`${bin(3,2)} = 3 chemins`,`P(${X} = 2) = ${bin(3,2)} × 0,4<sup>2</sup> × 0,6 = 0,288`,`P(${X} = 2) = ${bin(3,2)} × 0,4<sup>2</sup> × 0,6 = 0,288`,`P(${X} = <i>k</i>) = ${bin('<i>n</i>','<i>k</i>')} × <i>p</i><sup><i>k</i></sup> × (1 − <i>p</i>)<sup><i>n</i>−<i>k</i></sup>`]}];
+$('#next').onclick=suite;$('#prev').onclick=retour;$$('#tabs button').forEach((b,i)=>b.onclick=()=>va(i,0,1));
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&(sn<AN.length-1||et<AN[sn].p.length-1))suite();if(e.key==='ArrowLeft')retour()});
+const pose=()=>{cadre(...CADRES)};pose();
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{pose();va(sn,et)},120)});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>va(sn,et));
+va(0,0,1);
+}
+</script>
+</body>
+</html>
