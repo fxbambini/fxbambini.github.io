@@ -1226,13 +1226,14 @@ const src=t=>`<p class="src">Question inspirée du bac : ${t}.</p>`;
 
 /* espaces insécables devant ? ! : ; » et après «, hors des formules */
 const insec=s=>typeof s!=='string'?s:s.split(/(\$\$[\s\S]*?\$\$|\$[^$]*\$|<[^>]*>)/).map((t,i)=>i%2?t:t.replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0')).join('');
+/* une question peut porter fin (énoncé affiché après la réponse, par exemple la figure complétée) et cl (classe des réponses) */
 /* une question fixe {ti, s, o (la 1re est la bonne), c, f} -> le format des questions tirées au sort */
 const fixe=x=>({q:(x.f?`<div class="qrow"><div class="stem">${x.s}</div><div class="fig">${FIG[x.f]?FIG[x.f]():cube(x.f)}</div></div>`:`<p>${x.s}</p>`),opts:(x.rep?[x.rep[0],'']:x.o).map((t,i)=>({t,ok:i===0})),expl:x.c});
 /* un élément de série : question fixe, [titre, générateur], ou {une:[…]} (une seule parmi plusieurs) */
 function mk(el,th){
  while(el.une)el=pick(el.une);
  const q=Array.isArray(el)?safe(el[1]):fixQ(fixe(el));q.th=th;q.ti=Array.isArray(el)?el[0]:el.ti;
- if(el.rep)q.rep=el.rep;for(const k of ['q','hint','expl'])q[k]=insec(q[k]);if(q.opts)q.opts.forEach(o=>{o.t=insec(o.t);o.why=insec(o.why)});return q}
+ if(el.rep)q.rep=el.rep;for(const k of ['q','fin','hint','expl'])q[k]=insec(q[k]);if(q.opts)q.opts.forEach(o=>{o.t=insec(o.t);o.why=insec(o.why)});return q}
 /* série : [[thème, nombre de questions tirées, [éléments]], …] */
 let THEMES=[],CHAP='',LIEN='',SERIE=null;
 function buildSet(){const s=SERIE();THEMES=s.map(g=>g[0]);
@@ -1294,9 +1295,9 @@ function choix(q,done){
    let c='';if(done)c=p.ch[j].ok?'good':j===cs[k]?'bad':'';else if(cs[k]===j)c='sel';
    return `<button class="pch ${c}" data-p="${k}" data-c="${j}" aria-pressed="${cs[k]===j}" ${done?'disabled':''}>${p.ch[j].t}</button>`}).join('')+'</div>').join('')+'</div>';
  }
- return '<div class="opts">'+order[cur].map((oi,pos)=>{const o=q.opts[oi],a=ans[cur];
+ return `<div class="opts${q.cl?' '+q.cl:''}">`+order[cur].map((oi,pos)=>{const o=q.opts[oi],a=ans[cur];
   const c=done?(o.ok?'good':oi===a?'bad':''):'';
-  return `<button class="opt ${c}" data-o="${oi}" ${done?'disabled':''}><span class="l">${L[pos]}</span><span class="c">${o.t}${done&&oi===a&&!o.ok&&o.why?`<span class="why">${o.why}</span>`:''}</span></button>`}).join('')+'</div>';
+  return `<button class="opt ${c}" data-o="${oi}" ${done?'disabled':''}><span class="l">${L[pos]}</span><span class="c">${done&&o.fin||o.t}${done&&oi===a&&!o.ok&&o.why?`<span class="why">${o.why}</span>`:''}</span></button>`}).join('')+'</div>';
 }
 function render(){
  nav();
@@ -1306,7 +1307,7 @@ function render(){
  const verd=ok?(q.parts?`Toutes les ${q.mot||'formule'}s sont justes.`:'Bonne réponse.'):q.parts?(n=>`${n} ${q.mot||'formule'}${n>1?'s fausses':' fausse'} sur ${q.parts.length}.`)(ans[cur]?ans[cur].filter((c,k)=>!q.parts[k].ch[c].ok).length:0):'Ce n’est pas la bonne réponse.';
  m.innerHTML=`<section class="box" aria-live="polite">
   <div class="bt"><span class="sq"></span><span class="k">Question ${cur+1}</span><span class="t">(${q.ti})</span></div>
-  <div class="stem">${q.q}</div>
+  <div class="stem">${done&&q.fin||q.q}</div>
   ${choix(q,done)}
   ${!done&&aide[cur]&&q.hint?`<div class="aide"><b>Indice.</b> ${q.hint}</div>`:''}
   ${done?`<p class="verdict ${ok?'ok':'ko'}">${verd}</p><div class="cor"><h3>Correction</h3>${/^\s*<p/.test(q.expl)?q.expl:`<p>${q.expl}</p>`}</div>`:''}

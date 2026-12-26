@@ -95,9 +95,10 @@
       "titre": "Fonction numérique",
       "qcm": [],
       "noms": {
-        "01-vocabulaire-calculs.html": "QCM : vocabulaire et calculs",
+        "01-vocabulaire-calculs.html": "QCM : vocabulaire, définition et calculs",
         "02-lecture-graphique.html": "QCM : lecture graphique",
         "03-probleme-courbe-calcul.html": "QCM : problème, courbe et calcul",
+        "00-qu-est-ce-qu-une-fonction.html": "Qu’est-ce qu’une fonction ?",
         "01-lire-image-antecedents.html": "Lire une image, lire des antécédents"
       }
     },

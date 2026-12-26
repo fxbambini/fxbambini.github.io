@@ -1,5 +1,5 @@
 /* Style commun à tout le site. Changer une couleur ou une police ici la change partout.
-   Chaque page déclare sa famille : <html data-s="qcm">, "anim", "entrainement", "pas", "questions", "test". */
+   Chaque page déclare sa famille : <html data-s="qcm">, "anim", "entrainement", "pas", "test". */
 :root {
   --c-fond: light-dark(#f4f5fa, #12162a);
   --c-carte: light-dark(#ffffff, #1a2038);
@@ -118,16 +118,6 @@
 :root[data-s=pas] .tab[aria-current=true] { color: var(--c-carte); }
 :root[data-s=pas] :is(.opt.math, .opt.expr), :root[data-s=pas][data-maths] .opt.opt { font-family: var(--math); }
 @media (max-width: 860px) { :root[data-s=pas] .tab { min-height: 38px; padding: 0 11px; }  }
-
-/* QCM fonctions de 3e */
-:root[data-s=questions][data-s][data-s] { --papier: var(--c-carte); --encre: var(--c-texte); --gris: var(--c-doux); --filet: var(--c-trait); --carreau: var(--c-bord);
-  --courbe: var(--c-accent); --lecture: light-dark(#c2470a, #ff9d52); --lecture-fond: light-dark(#fdf0e6, #3a2616); --juste: var(--c-juste); --juste-fond: var(--c-juste-fond); --faux: var(--c-faux); --faux-fond: var(--c-faux-fond);
-  --bouton: var(--c-accent); --bouton-texte: var(--c-carte); }
-:root[data-s=questions] body { font-family: var(--c-police); background: var(--c-fond); }
-:root[data-s=questions] :is(.btn, .rep) { border-radius: 8px; }
-:root[data-s=questions] .rep:not(:disabled):hover, :root[data-s=questions] .parties button:hover { border-color: var(--c-accent); background: var(--c-accent-fond); }
-:root[data-s=questions] svg text { font-family: var(--c-maths); }
-:root[data-s=questions] :is(.accueil, .question, .parties, .bilan) { background: var(--c-carte); border: 1px solid var(--c-bord); border-radius: 12px; padding: 22px; margin-top: 16px; }
 
 /* tests de 3e (pourcentages, probabilités) */
 :root[data-s=test] body { background: var(--c-fond); }

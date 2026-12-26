@@ -1,26 +1,37 @@
-<!doctype html>
-<html lang="fr" data-s="questions">
+<!DOCTYPE html>
+<html lang="fr" data-s="qcm">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Lecture graphique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
 <link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/qcm.css">
 <link rel="stylesheet" href="../../../style/qcm-fonctions.css">
 </head>
 <body>
-<div class="haut"><h1>QCM fonctions : lecture graphique</h1></div>
-<main class="page" id="app"></main>
-<noscript><p>Ce QCM a besoin de JavaScript pour fonctionner.</p></noscript>
-
+<div class="wrap">
+<header>
+<h1>Lecture graphique</h1>
+<span class="sub">Troisième · fonctions</span>
+</header>
+<div class="serie"><span id="serie"></span><button class="btn" data-new>Nouvelle série</button><span>Les réponses changent de place à chaque série.</span></div>
+<nav class="nav" id="nav" aria-label="Questions"></nav>
+<main id="main"><p>Chargement des questions…</p></main>
+</div>
+<script src="../../../style/qcm.js"></script>
+<script src="../../../style/qcm-fonctions.js"></script>
 <script>
 /* ============================================================
    LES QUESTIONS : c'est la partie à modifier.
    - Les formules s'écrivent en LaTeX entre deux dollars.
+   - ti : le titre entre parenthèses ; h : l'indice.
    - r : les quatre réponses. La PREMIÈRE est toujours la bonne,
      l'ordre est mélangé à l'affichage. Pour les trois autres :
      [réponse, message affiché à l'élève qui la choisit].
-   - e : l'explication, affichée dans tous les cas.
+   - e : la correction, affichée dans tous les cas.
    ============================================================ */
 const PARTIES = [
   { nom: "Lecture graphique",                  exos: "23 à 28 et 30" }
@@ -29,42 +40,42 @@ const PARTIES = [
 const T = String.raw;
 const QUESTIONS = [
 /* ---------- 1. Lecture graphique ---------- */
-{ p: 0, fig: "courbe", lecture: { image: -2 }, q: T`L'image de $-2$ par $f$ est :`,
+{ p: 0, ti: "Lire une image", h: T`Pars de $-2$ sur l'axe des abscisses, puis lis l'ordonnée du point de la courbe.`, fig: "courbe", lecture: { image: -2 }, q: T`L'image de $-2$ par $f$ est :`,
   r: [T`$2$`,
      [T`$0$ et $2$`, T`Ce sont les <strong>antécédents</strong> de $-2$. Pour lire une image, on part de l'axe des abscisses. De plus, un nombre n'a qu'une seule image.`],
      [T`$-2$`, T`$-2$ est le nombre de départ. Il faut lire l'ordonnée du point de la courbe situé à l'abscisse $-2$.`],
      [T`$-4$`, T`$-4$ a la même image que $-2$, mais ce n'est pas l'image de $-2$.`]],
   e: T`On part de $-2$ sur l'axe des abscisses. Le point de la courbe d'abscisse $-2$ a pour ordonnée $2$.` },
 
-{ p: 0, fig: "courbe", lecture: { image: 0 }, q: T`$f(0)$ est égal à :`,
+{ p: 0, ti: "Lire $f(0)$", h: T`Où la courbe coupe-t-elle l'axe des ordonnées ?`, fig: "courbe", lecture: { image: 0 }, q: T`$f(0)$ est égal à :`,
   r: [T`$-2$`,
      [T`$0$`, T`L'image de $0$ n'est pas forcément $0$ : ici, la courbe ne passe pas par l'origine.`],
      [T`$-1$`, T`$-1$ est un antécédent de $0$. Pour lire $f(0)$, on regarde où la courbe coupe l'axe des ordonnées.`],
      [T`$-5$, $-1$ et $3$`, T`Ce sont les <strong>antécédents</strong> de $0$. Un nombre n'a qu'une seule image.`]],
   e: T`La courbe coupe l'axe des ordonnées au point $(0\,;\,-2)$, donc $f(0)=-2$.` },
 
-{ p: 0, fig: "courbe", lecture: { antecedents: -2 }, q: T`Le ou les antécédents de $-2$ par $f$ sont :`,
+{ p: 0, ti: "Lire des antécédents", h: T`Pars de $-2$ sur l'axe des ordonnées et cherche tous les points de la courbe à cette hauteur.`, fig: "courbe", lecture: { antecedents: -2 }, q: T`Le ou les antécédents de $-2$ par $f$ sont :`,
   r: [T`$0$ et $2$`,
      [T`$2$ seulement`, T`$2$ convient, mais il en manque un. La courbe passe à la hauteur $-2$ en deux points.`],
      [T`$0$ seulement`, T`$0$ convient, mais il en manque un. La courbe passe à la hauteur $-2$ en deux points.`],
      [T`$-2$ seulement`, T`$f(-2)=2$, donc $-2$ n'est pas un antécédent de $-2$.`]],
   e: T`On part de $-2$ sur l'axe des ordonnées. Deux points de la courbe ont pour ordonnée $-2$ : leurs abscisses sont $0$ et $2$.` },
 
-{ p: 0, fig: "courbe", lecture: { antecedents: 0 }, q: T`La ou les solutions de l'équation $f(x)=0$ sont :`,
+{ p: 0, ti: "Résoudre une équation", h: T`Où la courbe rencontre-t-elle l'axe des abscisses ? Regarde-la en entier.`, fig: "courbe", lecture: { antecedents: 0 }, q: T`La ou les solutions de l'équation $f(x)=0$ sont :`,
   r: [T`$-5$, $-1$ et $3$`,
      [T`$-2$ seulement`, T`$-2$ est l'image de $0$, c'est-à-dire $f(0)$. Ici, on cherche les antécédents de $0$.`],
      [T`$-1$ et $3$`, T`Il en manque une : regarde l'extrémité gauche de la courbe.`],
      [T`$0$ seulement`, T`$f(0)=-2$, donc $0$ n'est pas solution.`]],
   e: T`Les solutions sont les antécédents de $0$, c'est-à-dire les abscisses des points où la courbe rencontre l'axe des abscisses : $-5$, $-1$ et $3$.` },
 
-{ p: 0, fig: "courbe", lecture: { antecedents: 4 }, q: T`Quel nombre n'a aucun antécédent par $f$ ?`,
+{ p: 0, ti: "Pas d'antécédent", h: T`Quelle est la plus grande ordonnée lue sur la courbe ? Et la plus petite ?`, fig: "courbe", lecture: { antecedents: 4 }, q: T`Quel nombre n'a aucun antécédent par $f$ ?`,
   r: [T`$4$`,
      [T`$-3$`, T`$-3$ a un antécédent : $1$. C'est l'ordonnée du point le plus bas de la courbe.`],
      [T`$0$`, T`$0$ a trois antécédents : la courbe rencontre trois fois l'axe des abscisses.`],
      [T`$1$`, T`Des points de la courbe ont pour ordonnée $1$ : $1$ a des antécédents, même si on ne peut pas les lire exactement.`]],
   e: T`Le point le plus haut de la courbe a pour ordonnée $3$ : aucun point n'a pour ordonnée $4$. Attention, $4$ a bien une image : $f(4)=2$.` }
 ];
+QCMF('(chapitre 6)');
 </script>
-<script src="../../../style/qcm-fonctions.js"></script>
 </body>
 </html>
