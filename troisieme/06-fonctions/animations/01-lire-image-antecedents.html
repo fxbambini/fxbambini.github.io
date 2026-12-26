@@ -87,7 +87,7 @@ function texte() {
     + (s > 1 ? `<div class="box arrive"><p>${A.length > 1 ? `Les antécédents de ${m(v)} par ${m('f')} sont ${A.join(' et ')}.` : A.length ? `${m(v)} a un seul antécédent par ${m('f')} : ${A[0]}.` : `La droite ne rencontre pas la courbe : ${m(v)} n’a pas d’antécédent par ${m('f')}.`}</p></div>` : '');
 }
 const E = Etapes({
-  n: 2, noms: i => i ? 'Antécédents' : 'Image', pas: () => 3, suite: 'Les antécédents →',
+  n: 2, noms: i => i ? 'Antécédents' : 'Image', pas: () => 3,
   dessine(i, s) {
     st.i = i; st.s = s; $('#texte').innerHTML = texte();
     $('#outil').innerHTML = `<b>${i ? 'Antécédents de' : 'Image de'}</b>` + CH[i].map(v => `<button class="chip" type="button" data-v="${v}" aria-pressed="${v === st.v[i]}">${nb(v)}</button>`).join('');

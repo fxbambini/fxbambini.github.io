@@ -87,7 +87,7 @@ const ETAPES = [
 ];
 let etape = 0, tt = 1;
 function trace(t) { tt = t; const r = $('#g').getBoundingClientRect(); W = r.width; H = r.height; if (!W) return; out = []; ETAPES[etape][1](t); $('#g').innerHTML = out.join(''); }
-const E = Etapes({ n: 4, dessine(i) { etape = i; $('#texte').innerHTML = ETAPES[i][2](); const d = ETAPES[i][0]; anime(d.call ? d() : d, trace); } });
+const E = Etapes({ n: 4, parties: [['Avec les tables', 1], ['Avec les facteurs premiers', 3]], dessine(i) { etape = i; $('#texte').innerHTML = ETAPES[i][2](); const d = ETAPES[i][0]; anime(d.call ? d() : d, trace); } });
 
 const choix = (t, f) => { const x = document.createElement('button'); x.className = 'chip'; x.type = 'button'; x.textContent = t; x.onclick = () => { $$('#outil .chip').forEach(y => y.setAttribute('aria-pressed', y === x)); f(); E.refait(); }; $('#outil').append(x); return x; };
 PAIRES.forEach(([p, q], i) => choix(`${p} et ${q}`, () => { a = p; b = q; }).setAttribute('aria-pressed', !i));

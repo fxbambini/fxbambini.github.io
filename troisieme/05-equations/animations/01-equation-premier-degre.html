@@ -60,14 +60,14 @@ function lignes([a, b, c, d]) {
   const brut = k < 0 ? `{${e}/${k}}` : (e < 0 ? '-' : '') + `{${Math.abs(e)}/${k}}`;
   const der = [eg('x', brut)]; if (brut !== sol) der.push(eg('x', sol));
   L.push(der);
-  return { L, sol };
+  return { L, sol, nom: maths(X(a) + plus(String(b)) + ' = ' + X(c) + plus(String(d))) };
 }
 const fleche = '<svg class="fl" viewBox="0 0 14 26" aria-hidden="true"><path d="M7 2V23M2 17L7 23.5L12 17"/></svg>';
 let EQ;
 const serie = () => { EQ = [COURS, tirage(), tirage(), tirage(), tirage()].map(lignes); };
 serie();
 const E = Etapes({
-  n: 5, pas: () => 8, suite: 'Autre équation →',
+  n: 5, noms: i => EQ[i].nom, pas: () => 8,
   dessine(i, s, avant) {
     const { L, sol } = EQ[i];
     $('#grille').innerHTML = L.slice(0, Math.min(s, 6) + 1).map((bloc, j) => bloc.map(r => {

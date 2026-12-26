@@ -9,13 +9,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
 <style>
-.panel .tabs{flex-direction:column}#cap{min-height:6.5em;font-size:18px;line-height:1.55}@media(max-width:860px){#cap{min-height:0}}
+#cap{min-height:6.5em;font-size:18px;line-height:1.55}@media(max-width:860px){#cap{min-height:0}}
 </style>
 </head>
 <body>
 <header class="top">
   <h1>Projeté orthogonal, distance d’un point à un plan</h1>
-  <nav class="steps" id="dots" aria-label="Étapes"></nav>
+  <nav class="tabs" role="tablist" id="tabs" aria-label="Parties"></nav>
 </header>
 <main class="stage">
   <div class="fig">
@@ -23,7 +23,7 @@
     <div class="outil"><button class="chip" id="play" aria-pressed="false">Lecture auto</button><button class="chip" id="rot" aria-pressed="true">Rotation auto</button><button class="btn" id="reset">Recentrer</button><p class="hint">Glissez la figure pour la faire tourner.</p></div>
   </div>
   <aside class="panel">
-    <div class="tabs" role="tablist" id="tabs"></div>
+    <h2 id="tit"></h2>
     <p id="cap" aria-live="polite"></p>
     <div class="box"><b>Proposition (projeté orthogonal / distance)</b><br>Le projeté orthogonal de <i>M</i> sur 𝒫 est le point <i>H</i> d’intersection de 𝒫 avec sa perpendiculaire passant par <i>M</i>. <i>H</i> est le point de 𝒫 le plus proche de <i>M</i>, et <i>MH</i> est la distance de <i>M</i> au plan 𝒫.</div>
     <span id="count" hidden></span>
@@ -143,23 +143,22 @@ draw(s,t){
 /* ---------- état et interface ---------- */
 let sc=0,st=0,t0=performance.now(),last=t0,playing=false,drag=null,rotT=0;
 let autoRot=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-const cap=$('#cap'),dots=$('#dots'),tabsEl=$('#tabs');
-tabsEl.innerHTML=SCENES.map((s,i)=>`<button role="tab" data-s="${i}">${s.title}</button>`).join('');
+const cap=$('#cap'),tabsEl=$('#tabs');
+tabsEl.innerHTML=['Projeté orthogonal','Distance à un plan'].map((t,i)=>`<button role="tab" data-s="${i}">${t}</button>`).join('');
 const tabs=[...tabsEl.children];
 function setView(){const S=SCENES[sc];yaw=S.yaw??.5;pitch=S.pitch??.38;rotT=0;}
 function ui(){const n=SCENES[sc].steps.length;cap.innerHTML=SCENES[sc].steps[st];$('#count').textContent=`Étape ${st+1} / ${n}`;
- dots.innerHTML=SCENES[sc].steps.map((_,i)=>`<button data-i="${i}" aria-label="Étape ${i+1}"${i===st?' aria-current="step"':''}>${i+1}</button>`).join('');
- tabs.forEach((b,i)=>b.setAttribute('aria-selected',i===sc));
- $('#prev').disabled=sc===0&&st===0;$('#next').disabled=sc===SCENES.length-1&&st===n-1&&!playing;
+ $('#tit').textContent=SCENES[sc].title;
+ tabs.forEach((b,i)=>{b.setAttribute('aria-selected',i===sc);b.classList.toggle('on',i===sc)});
+ $('#prev').disabled=st===0;$('#next').textContent=st===n-1?'Recommencer':'Suivant →';
  $('#play').setAttribute('aria-pressed',playing);$('#play').textContent=playing?'Pause':'Lecture auto';$('#rot').setAttribute('aria-pressed',autoRot);}
 function go(s,i){if(s!==sc){sc=s;setView();}st=i;t0=performance.now();ui();}
-function next(auto){const n=SCENES[sc].steps.length;if(st<n-1)go(sc,st+1);else if(auto)go((sc+1)%SCENES.length,0);else if(sc<SCENES.length-1)go(sc+1,0);}
-function prev(){if(st>0)go(sc,st-1);else if(sc>0)go(sc-1,SCENES[sc-1].steps.length-1);}
-$('#next').addEventListener('click',()=>next(false));
+function next(auto){const n=SCENES[sc].steps.length;if(st<n-1)go(sc,st+1);else if(auto){playing=false;ui();}}
+function prev(){if(st>0)go(sc,st-1);}
+$('#next').addEventListener('click',()=>st===SCENES[sc].steps.length-1?go(sc,0):next(false));
 $('#prev').addEventListener('click',prev);
-dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(sc,+b.dataset.i);});
 tabs.forEach((b,i)=>b.addEventListener('click',()=>go(i,0)));
-$('#play').addEventListener('click',()=>{playing=!playing;t0=performance.now();ui();});
+$('#play').addEventListener('click',()=>{playing=!playing;if(playing&&st===SCENES[sc].steps.length-1)st=0;t0=performance.now();ui();});
 $('#rot').addEventListener('click',()=>{autoRot=!autoRot;ui();});
 $('#reset').addEventListener('click',setView);
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();next(false);}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev();}});

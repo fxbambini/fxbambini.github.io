@@ -56,7 +56,7 @@ svg text{font-family:var(--c-maths);fill:var(--ink);paint-order:stroke;stroke:va
 .gl{font-size:15px;color:var(--mut)}</style>
 </head>
 <body>
-<header class="top"><h1>Volume d’une pyramide</h1><nav class="tabs" id="dots" aria-label="Étapes"></nav></header>
+<header class="top"><h1>Volume d’une pyramide</h1></header>
 <main class="stage">
   <div class="fig"><svg id="g" role="img" aria-label="Un prisme droit coupé en trois pyramides de même volume"></svg></div>
   <aside class="panel"><section class="pg">
@@ -146,17 +146,15 @@ function draw(t){
   if(s.h3>.02)for(const[d,i]of[[s.tb,1],[s.tg,2]])o+=base(['A','B','C'].map(K=>add(P[K],d)),`var(--c${i})`,s.h3)+haut(add(P.D,d),s.h3,-.5);
   svg.innerHTML=o;const n=Math.round(s.n);if(n!==vis){vis=n;$('#te').innerHTML=ET[st].x(s)}
 }
-function pose(i,dir){st=Math.max(0,Math.min(ET.length-1,i));t0=performance.now();vis=null;lean=0;main=false;$('#lean').value=0;$('#ti').textContent=ET[st].t;$('#inc').hidden=st!==5;$('#av').disabled=!st;$('#ap').disabled=st===ET.length-1;$('#re').hidden=!st;
-  $$('#dots button').forEach((b,k)=>b.setAttribute('aria-selected',k===st));if(calme)draw(1e9)}
-$('#dots').innerHTML=ET.map((e,k)=>`<button aria-label="Étape ${k+1} : ${e.t}">${k+1}</button>`).join('');
-$$('#dots button').forEach((b,k)=>b.onclick=()=>pose(k));$('#av').onclick=()=>pose(st-1);$('#ap').onclick=()=>pose(st+1);$('#re').onclick=()=>pose(st);
+function pose(i,dir){st=Math.max(0,Math.min(ET.length-1,i));t0=performance.now();vis=null;lean=0;main=false;$('#lean').value=0;$('#ti').textContent=ET[st].t;$('#inc').hidden=st!==5;$('#av').disabled=!st;$('#ap').textContent=st===ET.length-1?'Recommencer':'Suivant →';$('#re').hidden=!st;if(calme)draw(1e9)}
+$('#av').onclick=()=>pose(st-1);$('#ap').onclick=()=>pose(st===ET.length-1?0:st+1);$('#re').onclick=()=>pose(st);
 let touche=false;$('#lean').oninput=e=>{touche=true;lean=+e.target.value;if(calme)draw(1e9)};
 addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='ArrowRight'&&st<ET.length-1)pose(st+1);if(e.key==='ArrowLeft'&&st)pose(st-1)});
 let gl=null;svg.onpointerdown=e=>{gl=[e.clientX,e.clientY];svg.setPointerCapture(e.pointerId);main=true};svg.onpointermove=e=>{if(!gl)return;yaw+=(e.clientX-gl[0])*.008;pit=Math.max(-.3,Math.min(.9,pit+(e.clientY-gl[1])*.006));gl=[e.clientX,e.clientY];if(calme)draw(1e9)};svg.onpointerup=svg.onpointercancel=()=>{gl=null};
 const pose0=pose;pose(0);
 if(calme)new ResizeObserver(()=>draw(1e9)).observe(svg);
 else{let d0=performance.now();const tour=t=>{horl+=main?0:Math.min(50,t-d0);d0=t;if(st===5&&!touche&&t-t0>1200){lean=1.9*Math.sin((t-t0-1200)/1500);$('#lean').value=lean}draw(Math.max(0,t-t0));requestAnimationFrame(tour)};requestAnimationFrame(tour)}
-$('#dots').addEventListener('click',()=>{touche=false});$('#ap').addEventListener('click',()=>{touche=false});$('#re').addEventListener('click',()=>{touche=false});
+$('#ap').addEventListener('click',()=>{touche=false});$('#re').addEventListener('click',()=>{touche=false});
 }
 </script>
 </body>

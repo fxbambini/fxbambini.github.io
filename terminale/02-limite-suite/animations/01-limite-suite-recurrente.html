@@ -132,7 +132,7 @@ h3.o{color:var(--or)}
 <body>
 <header class="top">
   <h1>Limite d’une suite définie par récurrence</h1>
-  <nav class="steps" id="steps" aria-label="Étapes"></nav>
+  <nav class="steps" id="steps" aria-label="Parties"></nav>
 </header>
 <main class="stage" id="stage">
   <div class="fig" id="fig"><svg id="g" role="img"></svg></div>
@@ -295,7 +295,7 @@ const film=(ms,f)=>{cancelAnimationFrame(st.raf);if(reduce||!ms){f(1);return}let
 const vols=[];
 function etape(e,anime){
   const p=pg(),n=+p.dataset.n||1;st.e=e;clearTimeout(st.t);vols.splice(0).forEach(v=>v.remove());
-  $('#prev').disabled=st.s===main[0]&&e===1;p.classList.toggle('fige',!anime);for(let k=1;k<=n;k++)p.classList.toggle('e'+k,k<=e);void p.offsetWidth;
+  $('#prev').disabled=e===1;$('#next').textContent=n===1||e<n?'Suivant →':'Recommencer';$('#next').disabled=n===1;p.classList.toggle('fige',!anime);for(let k=1;k<=n;k++)p.classList.toggle('e'+k,k<=e);void p.offsetWidth;
   const c=F[p.dataset.f];if(p.dataset.f==='m2')film(anime?[0,3600,1800,2600,1800][e]:0,v=>{st.v=v;render()});else if(c){cancelAnimationFrame(st.raf);st.v=c.m;render()}
   const q=p.querySelector('.a'+e);if(anime&&q&&innerWidth<=860&&q.getBoundingClientRect().bottom>innerHeight-90)q.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});
   if(p.id==='uni'&&e===3&&anime&&!reduce)st.t=setTimeout(()=>{vole('#s1','#d1');vole('#s2','#d2')},950);
@@ -322,14 +322,12 @@ function go(s,fini){
   pages.forEach((p,i)=>p.hidden=i!==s);const w='w' in pg().dataset;
   $('#stage').classList.toggle('wide',w);$('#fig').hidden=w;
   $$('#steps button').forEach((b,i)=>i===k?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
-  $('#prev').disabled=!s;$('#prev').hidden=sub;$('#next').disabled=k===main.length-1;
-  $('#next').textContent=sub?'← Retour':'Suivant →';scrollTo(0,0);
+  $('#prev').hidden=sub;if(sub){$('#next').disabled=false;$('#next').textContent='← Retour'}scrollTo(0,0);
   if(pg().dataset.f==='cont'){$('#cn').value=0;cur.x=6;lire()}else etape(fini?+pg().dataset.n||1:1,!fini&&!!pg().dataset.n);
 }
-const pas=d=>{if('sub' in pg().dataset)return go(st.s-1,1);const n=+pg().dataset.n||1,e=st.e+d;if(e>=1&&e<=n)return etape(e,d>0);
-  const k=main.indexOf(st.s)+d;if(main[k]!=null)go(main[k],d<0)};
-main.forEach((q,i)=>{const p=pages[q],b=document.createElement('button');b.textContent=i+1;b.title=p.dataset.t;b.setAttribute('aria-label',`Étape ${i+1} : ${p.dataset.t}`);b.onclick=()=>go(q);$('#steps').append(b)});
-$('#prev').onclick=()=>pas(-1);$('#next').onclick=()=>pas(1);
+const pas=d=>{if('sub' in pg().dataset)return go(st.s-1,1);const n=+pg().dataset.n||1,e=st.e+d;if(e>=1&&e<=n)etape(e,d>0)};
+main.forEach((q,i)=>{const p=pages[q],b=document.createElement('button');b.textContent=['Unicité de la limite','Point fixe','Quelle méthode choisir ?'][i];b.onclick=()=>go(q);$('#steps').append(b)});
+$('#prev').onclick=()=>pas(-1);$('#next').onclick=()=>{const n=+pg().dataset.n||1;!('sub' in pg().dataset)&&n>1&&st.e===n?etape(1,true):pas(1)};
 $('#par').onclick=()=>go(st.s+1);
 addEventListener('keydown',e=>{if(e.target.type==='range')return;if(e.key==='ArrowRight')pas(1);if(e.key==='ArrowLeft')pas(-1)});
 const ro=new ResizeObserver(render);['#g','#ga','#gb'].forEach(q=>ro.observe($(q)));

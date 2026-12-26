@@ -95,7 +95,6 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:ro
 <body>
 <header class="top">
   <h1>Le raisonnement par récurrence</h1>
-  <nav class="steps" id="steps" aria-label="Étapes"></nav>
 </header>
 <main class="stage" id="stage">
   <div class="fig" id="fig"><svg id="g" role="img"></svg><div class="cap" id="cap" aria-live="polite"></div><div class="outil" id="outil"></div></div>
@@ -243,12 +242,10 @@ choix('#hyp',[['un','pour <b>un</b> entier <i>n</i>'],['tout','pour <b>tout</b> 
 
 /* ---------- navigation ---------- */
 function go(s){st.s=s;pages.forEach((q,i)=>q.hidden=i!==s);const l='w' in pg().dataset;$('#stage').classList.toggle('wide',l);$('#fig').hidden=l;
-  $$('#steps button').forEach((b,i)=>i===s?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
-  $('#prev').disabled=!s;$('#next').disabled=s===pages.length-1;
+  $('#prev').disabled=!s;$('#next').textContent=pages[s+1]?'Suivant →':'Recommencer';
   scrollTo(0,0);joue()}
 const pas=d=>{if(pages[st.s+d])go(st.s+d)};
-pages.forEach((q,i)=>{const b=el('button','',i+1);b.title=q.dataset.t;b.setAttribute('aria-label',`Étape ${i+1} : ${q.dataset.t}`);b.onclick=()=>go(i);$('#steps').append(b)});
-$('#prev').onclick=()=>pas(-1);$('#next').onclick=()=>pas(1);
+$('#prev').onclick=()=>pas(-1);$('#next').onclick=()=>pages[st.s+1]?pas(1):go(0);
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')pas(1);if(e.key==='ArrowLeft')pas(-1)});
 new ResizeObserver(dessin).observe(svg);
 

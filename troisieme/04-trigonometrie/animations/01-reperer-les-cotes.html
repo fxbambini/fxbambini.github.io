@@ -80,7 +80,7 @@ function outils() {
 }
 const joue = () => anime(1.6, t => { st.t = t; trace(); });
 function tourne(r) { const a = st.r; st.t = 1; anime(1.6, t => { st.r = a + (r - a) * doux(t); trace(); }); }
-const E = Etapes({ n: 7, noms: i => i === 6 ? 'À toi' : i + 1, dessine(i, s, avant) {
+const E = Etapes({ n: 7, parties: [['Repérer les côtés', 6], ['À toi', 1]], dessine(i, s, avant) {
   st.i = i; st.x = i < 4 ? 'A' : 'C'; if (i < 5) st.r = 0; if (i === 6 && !jeu.noms) neuf();
   texte(); outils(); if (i === 5) return tourne(2.3); if (i === 6) { st.t = 1; anime(0, trace); return; } joue();
 }, fin: { texte: 'Autre triangle', action() { neuf(); texte(); trace(); } } });

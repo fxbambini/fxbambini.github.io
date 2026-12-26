@@ -46,7 +46,7 @@ svg .r{font-style:normal}
 <main>
   <p class="sit" id="ph" aria-live="polite"></p>
   <div class="sc" data-h="215"><svg id="g" role="img" aria-label=""></svg></div>
-  <div class="nav"><button class="btn" id="prev" aria-label="Étape précédente">←</button><button class="btn p" id="next">Suite</button></div>
+  <div class="nav"><button class="btn" id="prev">← Précédent</button><button class="btn p" id="next">Suivant →</button></div>
 </main>
 <script>
 {
@@ -136,7 +136,7 @@ function dessine(){camera(F[s]);const S=F[s],o=S.o,A=Q.A,sg=Math.sign(S.a),vA=un
   for(const x in Q)if(!(s===1&&x==='B'))h+=dot(Q[x],'--f1',5.5)+nom(x,Q[x],cen,'--f1');
   h+=dot(o,'--ink',6.5)+(s?nom(k>5?'B = B′':'B',o,[o[0]-1,o[1]+.35],'--ink',k>5?58:28):nom('O',o,[o[0]+1,o[1]+.7],'--ink',28));
   svg.innerHTML=h+ou}
-function va(k,joue){const me=++anim,T=txt(F[s]);et=k;$('#ph').innerHTML=`<span>${T[k]}</span>`;svg.setAttribute('aria-label',$('#ph').textContent);$('#prev').disabled=k===0;$('#next').textContent=k===T.length-1?'Recommencer':'Suite';
+function va(k,joue){const me=++anim,T=txt(F[s]);et=k;$('#ph').innerHTML=`<span>${T[k]}</span>`;svg.setAttribute('aria-label',$('#ph').textContent);$('#prev').disabled=k===0;$('#next').textContent=k===T.length-1?'Recommencer':'Suivant →';
   const d=k===6?2300*F[s].r.length:DUR[k];if(!joue||calme||!d){q=1;dessine();return}q=0;dessine();let t0;const g=t=>{if(me!==anim)return;t0??=t;q=clamp((t-t0)/d,0,1);dessine();if(q<1)requestAnimationFrame(g)};requestAnimationFrame(g)}
 const suite=()=>et===7?va(0):va(et+1,1),retour=()=>et&&va(et-1);
 function choix(j){s=j;$$('#tabs button').forEach((b,i)=>b.setAttribute('aria-selected',i===j));cadre(F[s].z,640,640);va(0)}

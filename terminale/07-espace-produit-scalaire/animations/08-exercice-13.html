@@ -20,7 +20,7 @@
 <body>
 <header class="top">
   <h1>Exercice 13 : la pyramide <i>FBGI</i></h1>
-  <nav class="steps" id="dots" aria-label="Étapes"></nav>
+  <nav class="tabs" id="dots" aria-label="Questions"></nav>
 </header>
 <main class="stage">
   <div class="fig">
@@ -180,16 +180,17 @@ $('#show').addEventListener('change',e=>{document.body.classList.toggle('show',e
 
 /* steps & controls */
 let cur=0,prev=0,tStart=performance.now(),playing=false;
-const dots=$('#dots');dots.innerHTML=ST.map((s,i)=>`<button aria-label="Étape ${i+1} : ${s.t}" data-i=${i}>${i+1}</button>`).join('');
+const dots=$('#dots');DEB=[0,5,7,N],qu=()=>DEB.findIndex((d,j)=>cur<DEB[j+1]),fin=()=>cur===DEB[qu()+1]-1;/* première étape de chaque question */
+dots.innerHTML=['Question 1','Questions 2 et 3','Question 4'].map((t,i)=>`<button data-i=${DEB[i]}>${t}</button>`).join('');
 dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b){playing=false;go(+b.dataset.i)}});
 function go(i){if(i<0||i>=N)return;prev=cur;cur=i;tStart=performance.now();camFrom={...cam};caption()}
 function caption(){const s=ST[cur];$('#cnt').textContent=`Étape ${cur+1} sur ${N}`;$('#ttl').textContent=s.t;$('#txt').innerHTML=s.x;
-  [...dots.children].forEach((b,i)=>{b.classList.toggle('on',i===cur);b.classList.toggle('done',i<cur);i===cur?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});btn()}
-function btn(){$('#prev').disabled=cur===0;$('#next').disabled=cur===N-1;$('#play').textContent=playing?'Pause':(cur===N-1?'Rejouer':'Lecture auto')}
-$('#play').addEventListener('click',()=>{if(!playing&&cur===N-1){playing=true;go(0);return}playing=!playing;if(playing)tStart=performance.now()-TR;btn()});
+  [...dots.children].forEach((b,i)=>{b.classList.toggle('on',i===qu());b.setAttribute('aria-current',i===qu())});btn()}
+function btn(){$('#prev').disabled=cur===DEB[qu()];$('#next').textContent=fin()?'Recommencer':'Suivant →';$('#play').textContent=playing?'Pause':'Lecture auto'}
+$('#play').addEventListener('click',()=>{if(!playing&&fin()){playing=true;go(DEB[qu()]);return}playing=!playing;if(playing)tStart=performance.now()-TR;btn()});
 $('#prev').addEventListener('click',()=>{playing=false;go(cur-1);btn()});
-$('#next').addEventListener('click',()=>{playing=false;go(cur+1);btn()});
-document.addEventListener('keydown',e=>{if(e.target.matches('input')||(e.key===' '&&e.target.matches('button')))return;if(e.key==='ArrowRight'){playing=false;go(cur+1);btn()}else if(e.key==='ArrowLeft'){playing=false;go(cur-1);btn()}else if(e.key===' '){e.preventDefault();$('#play').click()}});
+$('#next').addEventListener('click',()=>{playing=false;go(fin()?DEB[qu()]:cur+1);btn()});
+document.addEventListener('keydown',e=>{if(e.target.matches('input')||(e.key===' '&&e.target.matches('button')))return;if(e.key==='ArrowRight'){playing=false;if(!fin())go(cur+1);btn()}else if(e.key==='ArrowLeft'){playing=false;if(cur>DEB[qu()])go(cur-1);btn()}else if(e.key===' '){e.preventDefault();$('#play').click()}});
 caption();
 
 /* loop */

@@ -48,7 +48,7 @@ svg .m{font-family:var(--c-maths)}
   <p class="sit" id="ph" aria-live="polite"></p>
   <div class="sc" data-h="300"><canvas id="c" hidden></canvas><svg id="g" role="img" aria-label=""></svg></div>
   <div class="fo" id="fo" aria-live="polite"></div>
-  <div class="nav"><button class="btn" id="prev" aria-label="Étape précédente">←</button><button class="btn p" id="next">Suite</button></div>
+  <div class="nav"><button class="btn" id="prev">← Précédent</button><button class="btn p" id="next">Suivant →</button></div>
 </main>
 <script>
 {
@@ -107,7 +107,7 @@ let sn=0,et=0,vue=0;/* vue = 1 : avec l'arbre (A.q, phrases A.tq) */
 async function va(s2,k,anime){
   run++;const me=run,A=AN[s2],P=vue&&A.q||A.p,Ph=vue&&A.tq||A.t;sn=s2;et=k;svg.replaceChildren();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,can.width,can.height);
   const fo=$('#fo')||document.createElement('div'),pa=$('#pan'),ph=$('#ph'),dit=(i)=>{ph.innerHTML=Ph[i].replace(/ ([:?!])/g,'\u00a0$1')},fin=P.length-1;if(pa)pa.dataset.k=anime&&k?k-1:k;
-  $('#prev').disabled=k===0;$('#next').textContent=k===fin?'Recommencer':'Suite';$$('#tabs button').forEach((b,i)=>b.setAttribute('aria-selected',i===sn));
+  $('#prev').disabled=k===0;$('#next').textContent=k===fin?'Recommencer':'Suivant →';$$('#tabs button').forEach((b,i)=>b.setAttribute('aria-selected',i===sn));
   fast=true;const S=A.S={};for(let i=0;i<(anime&&k?k:k+1);i++)await P[i](S);fast=false;if(me!==run)return;
   dit(k);svg.setAttribute('aria-label',ph.textContent);
   if(anime&&k){fo.classList.remove('app');await P[k](S);if(me!==run)return;if(pa)pa.dataset.k=k;if(A.f[k]!==A.f[k-1]){fo.innerHTML=A.f[k]||'';void fo.offsetWidth;fo.classList.add('app')}}else{fo.classList.remove('app');fo.innerHTML=A.f[k]||''}

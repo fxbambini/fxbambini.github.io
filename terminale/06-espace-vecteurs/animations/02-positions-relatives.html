@@ -320,6 +320,7 @@ function goCase(k,instant){
   const cs=SCENES[si].cases; ci=(k+cs.length)%cs.length; const c=cs[ci];
   document.getElementById('title').innerHTML=c.title;
   document.getElementById('text').innerHTML=c.text;
+  document.getElementById('prev').disabled=!ci; document.getElementById('next').textContent=ci===cs.length-1?'Recommencer':'Suivant →';
   const bd=document.getElementById('badge'); bd.className='badge '+c.badge[0]; bd.textContent=c.badge[1];
   [...elCases.children].forEach((b,j)=>b.classList.toggle('on',j===ci));
   if(instant){ params=clone(c.p); tw=null; draw(); }
@@ -340,8 +341,8 @@ document.getElementById('resetView').onclick=()=>{
 vecs.onchange=()=>draw();
 document.addEventListener('keydown',e=>{
   if(e.target.tagName==='INPUT') return;
-  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();stopPlay();goCase(ci+1);}
-  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();stopPlay();goCase(ci-1);}
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();stopPlay();if(ci<SCENES[si].cases.length-1)goCase(ci+1);}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();stopPlay();if(ci)goCase(ci-1);}
   if(e.key==='1'||e.key==='2'||e.key==='3') location.hash=SCENES[+e.key-1].hash;
 });
 // rotation

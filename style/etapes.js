@@ -1,11 +1,11 @@
 /* Cadre commun des animations de Troisième : bandeau (titre, étapes) et barre Précédent / Suivant.
-   Etapes({ n, noms, pas, dessine, suite, fin })
-     n        nombre de boutons dans le bandeau
-     noms     i => texte du bouton (par défaut 1, 2, 3…)
+   Etapes({ n, parties, noms, pas, dessine, fin })
+     n        nombre d'étapes
+     parties  [[nom, nombre d'étapes], …] : un bouton par partie dans le bandeau ; « Suivant » reste dans la partie
+     noms     i => nom de l'étape i, quand chaque étape est une partie (sans parties ni noms : une seule animation, aucun bouton)
      pas      i => nombre de pas à l'intérieur de l'étape i (par défaut 1)
      dessine  (i, s, avant) => affiche le pas s de l'étape i ; avant vaut true si l'on vient de faire « Suivant »
-     suite    texte du bouton quand on passe à l'étape suivante
-     fin      { texte, action } : bouton proposé tout à la fin
+     fin      { texte, action } : bouton proposé à la fin de la dernière partie
    maths('2x^2 - {7/3}') écrit une expression : lettres en italique, ^ pour l'exposant, {a/b} pour une fraction, * pour ×. */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -33,32 +33,35 @@ function anime(duree, f) {
 const doux = t => t * t * (3 - 2 * t);
 const borne = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 
-function Etapes({ n, noms = i => i + 1, pas = () => 1, dessine, suite = 'Suivant →', fin }) {
+function Etapes({ n, parties, noms, pas = () => 1, dessine, fin }) {
   let i = 0, s = 0;
-  document.body.insertAdjacentHTML('afterbegin', `<header class="top"><h1>${document.title}</h1><nav class="steps" aria-label="Étapes"></nav></header>`);
+  const P = parties || (noms ? Array.from({ length: n }, () => ['', 1]) : [['', n]]), debut = [0];
+  P.forEach((p, k) => debut.push(debut[k] + p[1]));
+  const partie = () => debut.findIndex((d, k) => i < debut[k + 1]);
+  document.body.insertAdjacentHTML('afterbegin', `<header class="top"><h1>${document.title}</h1><nav class="steps" aria-label="Parties"></nav></header>`);
   const retour = document.querySelector('.retour');  // lien « Accueil » posé par le générateur : il passe devant le titre
   if (retour) { retour.classList.remove('seul'); document.querySelector('.top').prepend(retour); }
   document.body.insertAdjacentHTML('beforeend', '<footer class="nav"><button class="btn" id="prec" type="button">← Précédent</button><button class="btn go" id="suiv" type="button">Suivant →</button></footer>');
-  const boutons = Array.from({ length: n }, (_, k) => {
+  const boutons = P.length < 2 ? [] : P.map((_, k) => {
     const b = document.createElement('button');
-    b.type = 'button'; b.innerHTML = noms(k); b.onclick = () => va(k); $('.steps').append(b);
+    b.type = 'button'; b.onclick = () => va(debut[k]); $('.steps').append(b);
     return b;
   });
-  const bout = () => i === n - 1 && s === pas(i) - 1;
+  const bout = () => i === debut[partie() + 1] - 1 && s === pas(i) - 1, dernier = () => fin && i === n - 1 && bout();
   function va(k, p = 0, avant = false) {
     i = k; s = p;
-    boutons.forEach((b, j) => j === i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
-    $('#prec').disabled = !i && !s;
-    $('#suiv').disabled = bout() && !fin;
-    $('#suiv').textContent = bout() ? (fin ? fin.texte : 'Suivant →') : s === pas(i) - 1 ? suite : 'Suivant →';
+    boutons.forEach((b, j) => { b.innerHTML = noms ? noms(j) : P[j][0]; j === partie() ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); });
+    $('#prec').disabled = i === debut[partie()] && !s;
+    $('#suiv').disabled = $('#prec').disabled && bout() && !dernier();
+    $('#suiv').textContent = dernier() ? fin.texte : bout() && !$('#suiv').disabled ? 'Recommencer' : 'Suivant →';
     dessine(i, s, avant);
   }
-  const suivant = () => bout() ? fin && fin.action() : s < pas(i) - 1 ? va(i, s + 1, true) : (scrollTo(0, 0), va(i + 1, 0, true));
-  const precedent = () => s ? va(i, s - 1) : i && va(i - 1, pas(i - 1) - 1);
-  $('#suiv').onclick = suivant; $('#prec').onclick = precedent;
+  const suivant = () => { if (s < pas(i) - 1) va(i, s + 1, true); else { scrollTo(0, 0); va(i + 1, 0, true); } };
+  const precedent = () => s ? va(i, s - 1) : i > debut[partie()] && va(i - 1, pas(i - 1) - 1);
+  $('#suiv').onclick = () => dernier() ? fin.action() : bout() ? va(debut[partie()]) : suivant(); $('#prec').onclick = precedent;
   addEventListener('keydown', e => {
     if (e.target.closest && e.target.closest('input')) return;
-    if (e.key === 'ArrowRight') suivant(); if (e.key === 'ArrowLeft') precedent();
+    if (e.key === 'ArrowRight' && !bout()) suivant(); if (e.key === 'ArrowLeft') precedent();
   });
   return { va, refait: () => va(i, s), ou: () => [i, s] };
 }

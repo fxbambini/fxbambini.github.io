@@ -71,7 +71,7 @@ main{position:relative;flex:1;display:flex;flex-direction:column}
 </style>
 </head>
 <body>
-<header class="top"><h1>Les tables de logarithmes</h1><nav class="steps" id="steps" aria-label="Étapes"></nav></header>
+<header class="top"><h1>Les tables de logarithmes</h1></header>
 <main id="main">
 <section class="num">
   <div class="cap" aria-live="polite"><h2 id="h"></h2><p id="p"></p></div>
@@ -112,7 +112,6 @@ const S=[
 {h:'On lit la table à l’envers',p:`Au-dessus de 4,674, on lit 107,1. La fonction ln est strictement croissante : deux nombres différents n’ont jamais le même logarithme.`,a:[['valC','lC'],['xC','topC']]},
 {h:'Aucune multiplication !',p:`Trois lectures dans la table et une addition suffisent : ${M('15,3 × 7 ≈ 107,1')}.`}
 ];
-const ronds=S.map((e,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i+1;b.onclick=()=>go(i,false);$('steps').append(b);return b});
 
 /* Trajets colorés : [départ, arrivée, couleur, instant] */
 const W=[['topA','xA','A',3.3],['lA','logA','A',3.9],['topB','xB','B',4.3],['lB','logB','B',4.9],['logC','lC','C',8.3],['xC','topC','C',8.9]];
@@ -138,8 +137,7 @@ const fly=async(a,b)=>{const A=$(a),B=$(b),f=document.createElement('div');
   f.remove()};
 const go=async(n,anim)=>{const id=++run;clear();s=n;const e=S[s];
   $('h').innerHTML=(e.q?'<span class="turn">À vous</span>':'')+e.h;$('p').innerHTML=e.p;
-  $('prev').disabled=!s;$('next').textContent=s==S.length-1?'Recommencer':e.q?'Voir la réponse':'Suivant →';
-  ronds.forEach((b,i)=>i==s?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+  $('prev').disabled=!s;$('next').textContent=s==S.length-1?'Recommencer':'Suivant →';
   if(!anim||!e.a||still.matches){busy=false;draw(s+.95);return}
   busy=true;draw(s);
   for(const [i,[a,b]] of e.a.entries()){await wait(350);if(id!=run)return;await fly(a,b);if(id!=run)return;draw(s+(i?.95:.3))}
@@ -148,7 +146,7 @@ const next=()=>busy?go(s,false):go((s+1)%S.length,true);
 const prev=()=>{if(s)go(s-1,false)};
 $('next').onclick=next;$('prev').onclick=prev;
 addEventListener('keydown',e=>{
-  if(['ArrowRight','ArrowDown','PageDown'].includes(e.key)){e.preventDefault();next()}
+  if(['ArrowRight','ArrowDown','PageDown'].includes(e.key)){e.preventDefault();if(s<S.length-1)next()}
   else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();prev()}
   else if(e.key==' '&&e.target.tagName!='BUTTON'){e.preventDefault();next()}});
 new ResizeObserver(wires).observe(main);

@@ -78,6 +78,6 @@
   [data-geo] .top { gap: 10px; }
   [data-geo] .steps { gap: 4px; flex-wrap: nowrap; width: 100%; margin-left: 0; }
   [data-geo] .steps button { min-width: 0; flex: 1; max-width: 42px; height: 36px; padding: 0; font-size: 15px; }
-  [data-geo] .top .tabs { margin: 0; width: 100%; } [data-geo] .top .tabs button { flex: 1; padding: 0 6px; font-size: 14px; }
+  [data-geo] .top .tabs { margin: 0; width: 100%; flex-wrap: wrap; } [data-geo] .top .tabs button { flex: none; padding: 0 12px; font-size: 15px; white-space: nowrap; }
   [data-geo] .nav { gap: 10px; padding: 10px 14px; } [data-geo][data-s] .nav .btn.btn { padding: 8px 14px; font-size: 16px; min-height: 50px; } [data-geo][data-s] .nav .btn.go { flex: 1; min-width: 0; font-size: 19px; }
 }

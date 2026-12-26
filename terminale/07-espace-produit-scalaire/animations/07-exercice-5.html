@@ -15,12 +15,13 @@
 .st{display:none;overflow-wrap:anywhere}.st.on{display:block}
 .concl{border-left:3px solid var(--ce);padding:4px 0 4px 12px;margin-top:12px}.concl.no{border-color:var(--cfl)}.note{font-size:15px;color:var(--mut)}
 mjx-container{font-size:105%!important}.st mjx-container[display]{overflow-x:auto}
+@media(max-width:860px){.st p{overflow-x:auto;overflow-y:hidden}}
 </style>
 </head>
 <body>
 <header class="top">
   <h1>Exercice 5 : le cube <i>ABCDEFGH</i></h1>
-  <nav class="steps" id="steps" aria-label="Étapes"></nav>
+  <nav class="tabs" id="steps" aria-label="Questions"></nav>
 </header>
 <main class="stage">
   <div class="fig">
@@ -78,15 +79,16 @@ const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
 const seg=(t,a,b)=>ease(Math.max(0,Math.min(1,(t-a)/(b-a))));
 
 // étapes
-$('steps').innerHTML=NAMES.map((n,i)=>`<button data-i="${i}" title="${n}" aria-label="Étape ${i+1} : ${n}">${i+1}</button>`).join('');
+const DEB=[0,4,5,6],qu=()=>DEB.findIndex((d,j)=>step<DEB[j+1]);/* première étape de chaque question */
+$('steps').innerHTML=[1,2,3].map((n,i)=>`<button data-i="${DEB[i]}">Question ${n}</button>`).join('');
 function go(i){step=Math.max(0,Math.min(5,i));p=reduce?1:0;
-  document.querySelectorAll('#steps button').forEach((b,j)=>{if(j===step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+  document.querySelectorAll('#steps button').forEach((b,j)=>{const o=j===qu();b.classList.toggle('on',o);b.setAttribute('aria-current',o)});
   document.querySelectorAll('.st').forEach((e,j)=>e.classList.toggle('on',j===step));
-  $('prev').disabled=step===0;$('next').disabled=step===5;draw()}
+  const d=DEB[qu()],f=DEB[qu()+1]-1;$('prev').disabled=step===d;$('next').disabled=d===f;$('next').textContent=step===f&&d<f?'Recommencer':'Suivant →';draw()}
 $('steps').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
-$('prev').onclick=()=>go(step-1);$('next').onclick=()=>go(step+1);
+$('prev').onclick=()=>go(step-1);$('next').onclick=()=>go(step+1<DEB[qu()+1]?step+1:DEB[qu()]);
 $('replay').onclick=()=>{p=0};
-addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(step+1);if(e.key==='ArrowLeft')go(step-1)});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&step+1<DEB[qu()+1])go(step+1);if(e.key==='ArrowLeft'&&step>DEB[qu()])go(step-1)});
 
 function draw(){
   const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;

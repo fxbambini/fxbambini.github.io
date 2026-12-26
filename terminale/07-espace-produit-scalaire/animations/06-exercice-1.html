@@ -10,7 +10,6 @@
 <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
 <style>
 :root{--yel:light-dark(#f2b400,#f5c542);--soft:light-dark(#fff6d6,#2a2410)}
-.panel .tabs button{display:flex;align-items:center;gap:8px}
 .vue svg text{font:italic 20px "STIX Two Text",Georgia,serif;fill:var(--ink)}
 .legend{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:14px;color:var(--mut)}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:22px;height:4px;border-radius:2px;display:inline-block}
 .chainbox{overflow-x:auto;padding:4px 2px;margin:14px 0}
@@ -29,7 +28,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],macros:{vv:['\\overrightarrow{#1
 <body>
 <header class="top">
   <h1>Produits scalaires dans le cube</h1>
-  <nav class="steps" id="dots" aria-label="Étapes"></nav>
+  <nav class="tabs" role="tablist" id="tabs" aria-label="Questions"></nav>
 </header>
 <main class="stage">
   <div class="fig">
@@ -37,7 +36,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],macros:{vv:['\\overrightarrow{#1
     <div class="outil"><div class="legend"><span><i style="background:var(--red)"></i>premier vecteur</span><span><i style="background:var(--blue)"></i>second vecteur</span><span><i style="background:var(--green)"></i>projections, translations</span></div><button class="btn" id="play">Lecture auto</button><button class="btn" id="reset" hidden>Recentrer</button><p class="hint">Glissez la figure pour la faire tourner.</p></div>
   </div>
   <aside class="panel">
-    <div class="tabs" role="tablist" id="tabs"></div>
     <div class="note" id="note"></div>
     <div class="chainbox"><div class="chain" id="chain"></div></div>
     <p class="hint" id="lead">Cube d'arête \(a>0\) ; \(I\) est le milieu de \([EH]\) et \(J\) le centre de la face \(CDHG\). Chaque produit scalaire est calculé pas à pas en décomposant sur les arêtes du cube.</p><span id="count" hidden></span>
@@ -206,18 +204,16 @@ resetB.addEventListener('click',()=>{viewAnim={y:yaw,p:pitch,t0:performance.now(
 const ro=new ResizeObserver(()=>kick());ro.observe(svg);
 
 /* ---------- formulas & steps ---------- */
-const chain=document.getElementById('chain'),note=document.getElementById('note'),dots=document.getElementById('dots'),count=document.getElementById('count'),tabs=document.getElementById('tabs');
+const chain=document.getElementById('chain'),note=document.getElementById('note'),count=document.getElementById('count'),tabs=document.getElementById('tabs');
 const prevB=document.getElementById('prev'),nextB=document.getElementById('next'),playB=document.getElementById('play');
 let qi=0,si=0,timer=null,MJ=false;
 function tex(t){if(MJ){try{return MathJax.tex2svg('\\displaystyle '+t,{display:false})}catch(e){}}const s=document.createElement('code');s.textContent=t;return s}
 function typeset(el){if(MJ&&MathJax.typesetPromise){MathJax.typesetClear&&MathJax.typesetClear([el]);MathJax.typesetPromise([el]).catch(()=>{})}}
-function buildTabs(){tabs.innerHTML=Q.map((q,i)=>`<button role="tab" id="tab${i+1}" aria-selected="${i===qi}"><span>\\(${q.tab}\\)</span></button>`).join('');
- [...tabs.children].forEach((b,i)=>b.addEventListener('click',()=>go(i,0)));typeset(tabs)}
+function buildTabs(){tabs.innerHTML=Q.map((q,i)=>`<button role="tab" id="tab${i+1}" aria-selected="${i===qi}">Question ${i+1}</button>`).join('');
+ [...tabs.children].forEach((b,i)=>b.addEventListener('click',()=>go(i,0)))}
 function buildChain(){const q=Q[qi];chain.innerHTML='';
  q.lines.forEach((ln,i)=>{const l=document.createElement('div');l.className='l';if(i===0)l.appendChild(tex(q.lhs));
-  const r=document.createElement('div');r.className='rr';r.dataset.i=i;r.appendChild(tex(ln));chain.append(l,r)});
- dots.innerHTML=q.steps.map((_,i)=>`<button aria-label="Étape ${i+1}">${i+1}</button>`).join('');
- [...dots.children].forEach((b,i)=>b.addEventListener('click',()=>{stop();show(i)}));fit()}
+  const r=document.createElement('div');r.className='rr';r.dataset.i=i;r.appendChild(tex(ln));chain.append(l,r)});fit()}
 const box=chain.parentElement;
 function fit(){chain.style.fontSize='';const w=chain.scrollWidth,a=box.clientWidth-6;if(w>a){const f=parseFloat(getComputedStyle(chain).fontSize);chain.style.fontSize=Math.max(11,f*a/w)+'px'}}
 const ro2=new ResizeObserver(()=>fit());ro2.observe(box);
@@ -229,21 +225,19 @@ function show(i){const q=Q[qi];si=Math.max(0,Math.min(q.steps.length-1,i));const
   r.querySelectorAll('g.hl').forEach(g=>g.classList.remove('hl'));
   if(foc)for(const t of st.hl.t)r.querySelectorAll('g.t'+t).forEach(g=>g.classList.add('hl'))});
  note.innerHTML=`<p>${st.n}</p>`;typeset(note);
- [...dots.children].forEach((b,k)=>{b.className=k<si?'done':k===si?'now':''});
  count.textContent=`Étape ${si+1} / ${q.steps.length}`;
- prevB.disabled=si===0&&qi===0;
- nextB.textContent=si<q.steps.length-1?'Suivant →':qi<Q.length-1?'Question suivante →':'Terminé';
- nextB.disabled=si===q.steps.length-1&&qi===Q.length-1;
+ prevB.disabled=si===0;
+ nextB.textContent=si<q.steps.length-1?'Suivant →':'Recommencer';
  setScene(st.s,qi)}
-function go(q,s){qi=q;stop();[...tabs.children].forEach((b,i)=>b.setAttribute('aria-selected',i===qi));
+function go(q,s){qi=q;stop();[...tabs.children].forEach((b,i)=>{b.setAttribute('aria-selected',i===qi);b.classList.toggle('on',i===qi)});
  try{history.replaceState(null,'','#q'+(qi+1))}catch(e){}
  buildChain();show(s==='last'?Q[qi].steps.length-1:s)}
-function next(){if(si<Q[qi].steps.length-1)show(si+1);else if(qi<Q.length-1)go(qi+1,0);else stop()}
-function prev(){if(si>0)show(si-1);else if(qi>0)go(qi-1,'last')}
+function next(){if(si<Q[qi].steps.length-1)show(si+1);else stop()}
+function prev(){if(si>0)show(si-1);}
 function stop(){if(timer){clearInterval(timer);timer=null;playB.textContent='Lecture auto'}}
-nextB.addEventListener('click',()=>{stop();next()});
+nextB.addEventListener('click',()=>{stop();si===Q[qi].steps.length-1?show(0):next()});
 prevB.addEventListener('click',()=>{stop();prev()});
-playB.addEventListener('click',()=>{if(timer)return stop();playB.textContent='Pause';timer=setInterval(()=>{const q=Q[qi];if(si>=q.steps.length-1){stop();return}show(si+1)},4500)});
+playB.addEventListener('click',()=>{if(timer)return stop();if(si===Q[qi].steps.length-1)show(0);playB.textContent='Pause';timer=setInterval(()=>{const q=Q[qi];if(si>=q.steps.length-1){stop();return}show(si+1)},4500)});
 document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;
  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();stop();next()}else if(e.key==='ArrowLeft'){e.preventDefault();stop();prev()}else if(/^[1-5]$/.test(e.key))go(+e.key-1,0)});
 const fromHash=()=>{const m=/^#q([1-5])$/.exec(location.hash);return m?+m[1]-1:0};

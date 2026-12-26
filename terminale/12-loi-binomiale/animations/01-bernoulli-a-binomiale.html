@@ -51,7 +51,7 @@ svg .m{font-family:var(--c-maths)}
   <p class="sit" id="ph" aria-live="polite"></p>
   <div class="sc" data-h="284"><svg id="g" role="img" aria-label=""></svg></div>
   <div class="fo" id="fo"></div>
-  <div class="nav"><button class="btn" id="prev" aria-label="Étape précédente">←</button><button class="btn p" id="next">Suite</button></div>
+  <div class="nav"><button class="btn" id="prev">← Précédent</button><button class="btn p" id="next">Suivant →</button></div>
 </main>
 <script>
 {
@@ -82,12 +82,12 @@ let sn=0,et=0,vue=0;/* vue = 1 : avec l'arbre (A.q, phrases A.tq) */
 async function va(s2,k,anime){
   run++;const me=run,A=AN[s2],P=vue&&A.q||A.p,Ph=vue&&A.tq||A.t;sn=s2;et=k;svg.replaceChildren();
   const fo=$('#fo')||document.createElement('div'),pa=$('#pan'),ph=$('#ph'),dit=(i)=>{ph.innerHTML=Ph[i].replace(/ ([:?!»])/g,'\u00a0$1').replace(/« /g,'«\u00a0').replace(/-(ce|on|t)\b/g,'\u2011$1').replace(/(^|[ \u00a0’])([Xpn])(?=[ \u00a0])/g,'$1<i class="mt">$2</i>')},fin=P.length-1;if(pa)pa.dataset.k=anime&&k?k-1:k;
-  $('#prev').disabled=k===0&&s2===0;$('#next').textContent=k===fin&&s2===AN.length-1?'Recommencer':'Suite';$$('#tabs button').forEach((b,i)=>b.setAttribute('aria-selected',i===sn));
+  $('#prev').disabled=k===0;$('#next').textContent=k===fin?'Recommencer':'Suivant →';$$('#tabs button').forEach((b,i)=>b.setAttribute('aria-selected',i===sn));
   fast=true;const S=A.S={};for(let i=0;i<(anime?k:k+1);i++)await P[i](S);fast=false;if(me!==run)return;
   dit(k);svg.setAttribute('aria-label',ph.textContent);
   if(anime){fo.innerHTML=k?fo.innerHTML:'<span></span>';fo.classList.remove('app');await P[k](S);if(me!==run)return;if(pa)pa.dataset.k=k;if(!k||A.f[k]!==A.f[k-1]){fo.innerHTML=`<span>${A.f[k]||''}</span>`;void fo.offsetWidth;fo.classList.add('app')}}else{fo.classList.remove('app');fo.innerHTML=`<span>${A.f[k]||''}</span>`}
 }
-const suite=()=>et<AN[sn].p.length-1?va(sn,et+1,1):entre((sn+1)%AN.length),retour=()=>et?va(sn,et-1):sn&&va(sn-1,AN[sn-1].p.length-1),entre=async i=>{va(i,0,1)};
+const suite=()=>va(sn,et<AN[sn].p.length-1?et+1:0,1),retour=()=>et&&va(sn,et-1);
 const CADRES=[[1000,440],[600,600]];
 /* ---- dessins */
 const OR='var(--or)',NA='var(--navy)',RO='#d63b30',BL='#3f6fd9',VE='#2f9c68';
@@ -170,7 +170,7 @@ const AN=[
   async S=>{}],
  f:['',`${bin(3,2)} = 3 chemins`,`P(${X} = 2) = ${bin(3,2)} × 0,4<sup>2</sup> × 0,6 = 0,288`,`P(${X} = 2) = ${bin(3,2)} × 0,4<sup>2</sup> × 0,6 = 0,288`,`P(${X} = <i>k</i>) = ${bin('<i>n</i>','<i>k</i>')} × <i>p</i><sup><i>k</i></sup> × (1 − <i>p</i>)<sup><i>n</i>−<i>k</i></sup>`]}];
 $('#next').onclick=suite;$('#prev').onclick=retour;$$('#tabs button').forEach((b,i)=>b.onclick=()=>va(i,0,1));
-addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&(sn<AN.length-1||et<AN[sn].p.length-1))suite();if(e.key==='ArrowLeft')retour()});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&et<AN[sn].p.length-1)suite();if(e.key==='ArrowLeft')retour()});
 const pose=()=>{cadre(...CADRES)};pose();
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{pose();va(sn,et)},120)});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>va(sn,et));
 va(0,0,1);

@@ -69,7 +69,7 @@ function devant(x) {
   return `<span class="fac cf tgt">${fm(commun(x))}</span>${o === '(' ? '<span class="op"> × </span>' : ''}<span class="bk">${o}</span>` + x.t.map((t, k) => signe(t, k) + `<span class="fac rs${t.gh ? ' un' : ''}">${t.f.filter((_, j) => j !== x.c[k]).map(fm).join('')}</span>`).join('') + `<span class="bk">${c}</span>`;
 }
 const E = Etapes({
-  n: EX.length, pas: i => 4 + EX[i].red.length, suite: 'Suivante →',
+  n: EX.length, pas: i => 4 + EX[i].red.length, noms: () => '',
   dessine(i, s, avant) {
     $$('#liste button').forEach((b, k) => k === i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
     const x = EX[i], R = [[fm(x.e), 0]];

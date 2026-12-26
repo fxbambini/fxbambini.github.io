@@ -81,6 +81,9 @@
   :root[data-s][data-s][data-s][data-s] .top > :is(.tabs, .steps) button { border-radius: 9px; }
 }
 
+/* « Suivant » et « Recommencer » : même largeur, pour que les boutons ne bougent pas */
+:root[data-s] .nav > :is(#next, #ap) { min-width: 152px; }
+
 /* Troisième : le même bandeau que les animations, en haut de chaque page */
 :root[data-s]:is([data-s=pas], [data-s=entrainement], [data-s=questions]) body { margin: 0; overflow-x: clip; }
 :root[data-s]:is([data-s=pas], [data-s=entrainement]) .wrap { padding-top: 0; }
