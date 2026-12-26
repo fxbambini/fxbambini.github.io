@@ -62,6 +62,10 @@ svg .m{font-family:var(--c-maths)}
 .cadre{border:3px solid transparent;border-radius:12px;padding:.1em .35em;transition:border-color .4s,background .4s}.cadre.ok2.vu,.crt.ok2{border-color:var(--c-juste);background:var(--c-juste-fond)}.cadre.ko2.vu,.crt.ko2{border-color:var(--c-faux);background:var(--c-faux-fond)}
 .deux{display:grid;grid-template-columns:1fr 1fr;gap:1.2em}.crt{display:block;text-align:center;border:3px solid;border-radius:16px;padding:.7em 1.3em}.crt p{margin:.25em 0}.crt b{font-style:italic}.crt .res{font-size:1.25em}.crt .ver{font:600 .72em var(--c-police)}.fin{color:var(--or)}
 .dem{display:grid;gap:.32em}.dem .lg{transform:none;border-radius:12px;padding:0 .4em}.dem .lg.pas{opacity:.42}.dem .mv{display:inline-block}.k3{color:var(--ve)}.cal .k1{color:var(--navy)}.dem .d4{border:3px solid transparent;padding:.34em .6em .12em .4em;transition:border-color .4s,background .4s}.dem .d4.fini{border-color:var(--navy);background:var(--c-accent-fond)}
+.duel{display:grid;gap:.5em;justify-items:center;font-size:.86em}.tq{font-size:1.1em}.cols{display:grid;grid-template-columns:auto auto;grid-template-rows:repeat(4,auto);gap:0 1.1em}
+.col{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:.3em;align-items:center;border:3px solid var(--line);border-radius:16px;padding:.4em .9em;transition:border-color .5s}.col.ok2.fini{border-color:var(--c-juste)}.col.ko2.fini{border-color:var(--c-faux)}
+.l0{justify-content:center;gap:.3em}.l0 b{font-style:italic}.l0 .et{font:500 .72em var(--c-police);margin:0 .35em}.verd{justify-content:center;font:600 .74em var(--c-police)}.verd .mt{font-size:1.15em}main:has(.duel) .fo{display:none}.cal:has(.duel){min-height:calc(max(398px,100svh - 205px - var(--bandeau,0px)))}
+@media(max-width:760px){.cols{grid-template-columns:1fr;grid-template-rows:none;gap:.7em}.col{grid-row:auto;grid-template-rows:none;padding:.4em .7em}.cal.cal:has(.duel){min-height:calc(44svh + 99px)}.duel{font-size:.92em}.lg.verd.verd,.col .lg.l0.l0{flex-wrap:nowrap}}
 @media(max-width:760px){.dem .ga{min-width:4.4em}.dem .lg:not(.gros,.rap,.crt){flex-wrap:nowrap}.cal{min-height:44svh;font-size:19px;gap:1em}.ga{min-width:0}.lg:not(.gros,.rap,.crt){flex-wrap:wrap}.lg .dr{padding-left:.4em}.deux{grid-template-columns:1fr}}
 .fo .fr .mt{font-size:1.05em}.fo sup{font-size:.62em;line-height:0;vertical-align:super}
 </style>
@@ -157,6 +161,9 @@ const vide=()=>{for(const n of [...svg.children])n.remove()};
 const CADRES=[[1000,440],[600,620]];
 const cal=$('#cal'),sc=$('.sc');
 const ecran=()=>{sc.hidden=true};
+/* les deux choix côte à côte, ligne par ligne */
+const seule=q=>async()=>{ecran();cal.innerHTML=`<div class="gros lg vu">${q} <span class="eg">=</span> ?</div>`};
+const duel=(q,C)=>async()=>{ecran();cal.innerHTML=`<div class="duel"><div class="tq">${q}</div><div class="cols">${C.map(d=>`<div class="col ${d.ok?'ok2':'ko2'}"><div class="lg l0"><b class="cu">u′</b> = ${d.b[0]}<span class="et">et</span><b class="cv">v</b> = ${d.b[1]}</div>${d.h}<div class="lg verd"><span class="${d.ok?'ok':'ko'}">${d.ok?'✓':'✗'}</span><span>${d.v}</span></div></div>`).join('')}</div></div>`;await montre('.l0',900);await montre('.l1',1200);await montre('.l2',1300);await montre('.cadre',700);$$('#cal .col').forEach(e=>e.classList.add('fini'));await montre('.verd',500)};
 const montre=async(s,ms=500)=>{const L=$$('#cal '+s);if(fast||calme){L.forEach(e=>{e.style.transition='none';e.classList.add('vu')});return}L.forEach(e=>{void e.offsetWidth;e.classList.add('vu')});await wait(ms)};
 /* écriture : les noms u′, v, u, v′ au-dessus des fonctions, dans le calcul */
 const EX='<span class="un">e<sup><i>x</i></sup></span>',ab=(t,n)=>`<span class="ab"><b class="${n[0]==='u'?'cu':'cv'}">${n}</b><span>${t}</span></span>`,I=(a,b,t)=>`<span class="gp">${inte(a,b)}<span class="bl">${t}</span></span>`,dX='<span class="mt">d<i>x</i></span>',x_='<i>x</i>',X2=fra('<i>x</i><sup>2</sup>','2');
@@ -169,6 +176,8 @@ const ligne=async(n)=>{const L=$$('#cal .lg');L.forEach((e,i)=>{e.style.transiti
   const C=L[n],P=L[n-1],c=e=>{const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]},M=[...C.querySelectorAll('.mv')].map(e=>{const a=c(P.querySelector(`[data-k="${e.dataset.k}"]`)),b=c(e);return [e,a[0]-b[0],a[1]-b[1]]}),N=[...C.querySelectorAll('.nv,.eg')];
   await T(1100,p=>{const q=ez(p);M.forEach(([e,x,y])=>{e.style.transform=`translate(${x*(1-q)}px,${y*(1-q)+(n===4?({1:34,3:-20}[e.dataset.k]||0)*4*q*(1-q):0)}px)`});N.forEach(e=>{e.style.opacity=clamp(p*2-1,0,1)})})};
 const demo=()=>{ecran(2);cal.innerHTML=`<div class="dem">${DEM.join('')}</div>`};
+const lig=(k,d)=>`<div class="lg ${k}"><span class="eg">=</span><span class="dr">${d}</span></div>`;
+const LN='<span class="un">ln <i>x</i></span>';
 const AN=[
 {t:['On part de la dérivée d’un produit.','On intègre les deux membres entre $a$ et $b$, puis on sépare la somme en deux intégrales.','$uv$ est une primitive de $(uv)′$ : l’intégrale de gauche se calcule tout de suite.','On isole la première intégrale : c’est la formule d’intégration par parties.'],
  f:['','','',''],
@@ -176,16 +185,17 @@ const AN=[
   async()=>{demo();await ligne(1);await wait(700);await ligne(2)},
   async()=>{demo();await ligne(3)},
   async()=>{demo();await ligne(4);$('#cal .d4').classList.add('fini');await wait(300)}]},
-{t:['Pas de primitive évidente, mais c’est un produit. Il faut choisir $u′$ et $v$.','Premier choix : $u′$ = <span class="mt">e<sup><i>x</i></sup></span> et $v$ = $x$.','Deuxième choix : $u′$ = $x$ et $v$ = <span class="mt">e<sup><i>x</i></sup></span>.','Le but : une deuxième intégrale plus simple. On prend pour $v$ la fonction que la dérivée simplifie.','On termine avec le bon choix.'],
- f:['','<span class="tx"><span class="ok">✓</span> On connaît une primitive de '+`<span class="mt"><span class="bl">${EX}</span></span>.</span>`,'<span class="tx"><span class="ko">✗</span> Encore un produit, pire qu’au départ.</span>','',''],
- p:[async()=>{ecran(2);cal.innerHTML=`<div class="gros lg vu">${A1} <span class="eg">=</span> ?</div><div class="rap lg">${I('a','b','<span class="un"><i>u</i>′<i>v</i></span>')}<span class="eg">=</span>${cro('<i>uv</i>','<i>a</i>','<i>b</i>')}<span class="eg">−</span>${I('a','b','<span class="un"><i>uv</i>′</span>')}</div>`;await wait(300);await montre('.rap',500)},
-  async()=>{ecran(2);cal.innerHTML=lg('l1',A1,I('0','1',`${ab(EX,'u′')} × ${ab(x_,'v')} ${dX}`))+lg('l2','',cro(`${ab(EX,'u')} × ${ab(x_,'v')}`,'0','1')+' <span class="eg">−</span> <span class="cadre ok2">'+I('0','1',`${ab(EX,'u')} × ${ab('1','v′')} ${dX}`)+'</span>');await montre('.l1',900);await montre('.l2',900);await montre('.cadre',500)},
-  async()=>{ecran(2);cal.innerHTML=lg('l1',A1,I('0','1',`${ab(x_,'u′')} × ${ab(EX,'v')} ${dX}`))+lg('l2','',cro(`${ab(X2,'u')} × ${ab(EX,'v')}`,'0','1')+' <span class="eg">−</span> <span class="cadre ko2">'+I('0','1',`${ab(X2,'u')} × ${ab(EX,'v′')} ${dX}`)+'</span>');await montre('.l1',900);await montre('.l2',900);await montre('.cadre',500)},
-  async()=>{ecran(2);const c=(k,v,d,r,m)=>`<div class="lg crt ${k}"><p><b class="cv">v</b> = ${v}<span class="fl">→</span><b class="cv">v′</b> = ${d}</p><p class="res">${r}</p><p class="ver">${m}</p></div>`;cal.innerHTML=`<div class="deux">${c('c1 ok2',x_,'1',I('0','1',`${EX} ${dX}`),'<span class="ok">✓</span> plus simple')}${c('c2 ko2',EX,EX,I('0','1',`${X2} ${EX} ${dX}`),'<span class="ko">✗</span> plus compliquée')}</div>`;await montre('.c1',800);await montre('.c2',600)},
+{t:['Pas de primitive évidente, mais c’est un produit. Quel choix pour $u′$ et $v$ ?','Le but : une deuxième intégrale plus simple. On prend pour $v$ la fonction que la dérivée simplifie.','On termine avec le bon choix.'],
+ f:['','',''],
+ p:[seule(A1),duel(A1,[
+   {b:[x_,EX],ok:0,v:'Encore un produit, pire qu’au départ.',h:lig('l1',I('0','1',`${ab(x_,'u′')} × ${ab(EX,'v')} ${dX}`))+lig('l2',cro(`${ab(X2,'u')} × ${ab(EX,'v')}`,'0','1')+' <span class="eg">−</span> <span class="cadre ko2">'+I('0','1',`${ab(X2,'u')} × ${ab(EX,'v′')} ${dX}`)+'</span>')},
+   {b:[EX,x_],ok:1,v:`On connaît une primitive de <span class="mt">${EX}</span>.`,h:lig('l1',I('0','1',`${ab(EX,'u′')} × ${ab(x_,'v')} ${dX}`))+lig('l2',cro(`${ab(EX,'u')} × ${ab(x_,'v')}`,'0','1')+' <span class="eg">−</span> <span class="cadre ok2">'+I('0','1',`${ab(EX,'u')} × ${ab('1','v′')} ${dX}`)+'</span>')}]),
   async()=>{ecran(2);cal.innerHTML=lg('l1',A1,cro(`${x_} ${EX}`,'0','1')+' <span class="eg">−</span> '+I('0','1',`${EX} ${dX}`))+lg('l2','',`e <span class="eg">−</span> ${cro(EX,'0','1')}`)+lg('l3','','e <span class="eg">−</span> (e − 1)')+lg('l4','','<b class="fin">1</b>');for(const k of ['.l1','.l2','.l3','.l4'])await montre(k,800)}]},
-{t:['On sait dériver ln, mais on ne connaît pas de primitive de ln : on prend $v$ = <span class="mt">ln <i>x</i></span>.','La dérivée de ln fait disparaître le logarithme : la deuxième intégrale est simple.'],
- f:['<span class="ok">✓</span> '+`<span class="mt"><span class="bl">${X2} × ${fra('1','<i>x</i>')} = ${fra('<i>x</i>','2')}</span></span>`+'<span class="tx">dont on connaît une primitive.</span>',''],
- p:[async()=>{ecran(2);const L='<span class="un">ln <i>x</i></span>';cal.innerHTML=lg('l1',A2,I('1','e',`${ab(x_,'u′')} × ${ab(L,'v')} ${dX}`))+lg('l2','',cro(`${ab(X2,'u')} × ${ab(L,'v')}`,'1','e')+' <span class="eg">−</span> <span class="cadre ok2">'+I('1','e',`${ab(X2,'u')} × ${ab(fra('1','<i>x</i>'),'v′')} ${dX}`)+'</span>');await montre('.l1',900);await montre('.l2',900);await montre('.cadre',500)},
+{t:['Et avec un logarithme ? Quel choix pour $u′$ et $v$ ?','On sait dériver ln, mais on ne connaît pas de primitive de ln : on prend $v$ = <span class="mt">ln <i>x</i></span>.','La dérivée de ln fait disparaître le logarithme : la deuxième intégrale est simple.'],
+ f:['','',''],
+ p:[seule(A2),duel(A2,[
+   {b:[x_,LN],ok:1,v:`Il reste <span class="mt">${fra('<i>x</i>','2')}</span>, dont on connaît une primitive.`,h:lig('l1',I('1','e',`${ab(x_,'u′')} × ${ab(LN,'v')} ${dX}`))+lig('l2',cro(`${ab(X2,'u')} × ${ab(LN,'v')}`,'1','e')+' <span class="eg">−</span> <span class="cadre ok2">'+I('1','e',`${ab(X2,'u')} × ${ab(fra('1','<i>x</i>'),'v′')} ${dX}`)+'</span>')},
+   {b:[LN,x_],ok:0,v:'On ne connaît pas de primitive de ln : pas de <b class="cu"><i>u</i></b>.',h:lig('l1',I('1','e',`${ab(LN,'u′')} × ${ab(x_,'v')} ${dX}`))+lig('l2',cro(`<span class="cadre ko2">${ab('?','u')}</span> × ${ab(x_,'v')}`,'1','e')+' <span class="eg">−</span> '+I('1','e',`<span class="cadre ko2">${ab('?','u')}</span> × ${ab('1','v′')} ${dX}`))}]),
   async()=>{ecran(2);const E2=n=>fra('e<sup>2</sup>',n);cal.innerHTML=lg('l1',A2,cro(`${X2} <span class="un">ln <i>x</i></span>`,'1','e')+' <span class="eg">−</span> '+I('1','e',`${fra('<i>x</i>','2')} ${dX}`))+lg('l2','',`${E2('2')} <span class="eg">−</span> ${cro(fra('<i>x</i><sup>2</sup>','4'),'1','e')}`)+lg('l3','',`${E2('2')} <span class="eg">−</span> <span class="gp"><span class="par">(</span>${E2('4')} − ${fra('1','4')}<span class="par">)</span></span> <span class="eg">=</span> <b class="fin">${fra('e<sup>2</sup> + 1','4')}</b>`);for(const k of ['.l1','.l2','.l3'])await montre(k,900)}]}];
 
 for(const A of AN){A.t=A.t.map(ma);A.f=A.f.map(ma)}
