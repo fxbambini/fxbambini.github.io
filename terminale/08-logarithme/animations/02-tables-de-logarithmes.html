@@ -15,13 +15,12 @@ body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:va
 .chip{font-family:var(--m)!important;background:var(--c);color:var(--chip);border-radius:.22em;padding:.02em .28em}
 .off{visibility:hidden}
 
-/* bandeau : titre, étapes, plein écran */
+/* bandeau : titre, étapes */
 .top{padding:12px max(3vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px}
 .top h1{margin:0 auto 0 0}
 .top button{min-height:42px;font-size:16px;font-weight:600;cursor:pointer}
 .steps{display:flex;flex-wrap:wrap;gap:6px}
 .steps button{width:42px;padding:0;border-radius:50%}
-.fs{padding:0 14px}
 
 main{position:relative;flex:1;display:flex;flex-direction:column}
 .num{flex:1 0 auto;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:2vh;padding:clamp(14px,2.6vh,32px) max(3vw,16px) clamp(30px,7vh,84px)}
@@ -63,7 +62,7 @@ main{position:relative;flex:1;display:flex;flex-direction:column}
 @media(max-width:640px){
  .tab{flex-direction:column;align-items:center;gap:10px}
  .g,.dots+.g{width:100%;max-width:360px;grid-template-columns:74px repeat(3,minmax(0,1fr));border:1.5px solid var(--line);border-radius:8px;--h:42px;overflow:hidden}
- .dots+.g>.h{display:grid}.g>:nth-child(4n){border-right:0}.dots,#wires,.fs{display:none}
+ .dots+.g>.h{display:grid}.g>:nth-child(4n){border-right:0}.dots,#wires{display:none}
  .num,.log{flex-grow:0;padding-block:18px}.log{flex-grow:1}
  .sum{font-size:min(5vw,22px)}.sum .slot{min-width:0}
  .nav{position:sticky;bottom:0;background:var(--bg)}.nav button{padding:0 14px}.nav #next{flex:1;min-width:0}
@@ -72,7 +71,7 @@ main{position:relative;flex:1;display:flex;flex-direction:column}
 </style>
 </head>
 <body>
-<header class="top"><h1>Les tables de logarithmes</h1><nav class="steps" id="steps" aria-label="Étapes"></nav><button class="fs" id="full" type="button">Plein écran</button></header>
+<header class="top"><h1>Les tables de logarithmes</h1><nav class="steps" id="steps" aria-label="Étapes"></nav></header>
 <main id="main">
 <section class="num">
   <div class="cap" aria-live="polite"><h2 id="h"></h2><p id="p"></p></div>
@@ -148,9 +147,6 @@ const go=async(n,anim)=>{const id=++run;clear();s=n;const e=S[s];
 const next=()=>busy?go(s,false):go((s+1)%S.length,true);
 const prev=()=>{if(s)go(s-1,false)};
 $('next').onclick=next;$('prev').onclick=prev;
-const fs=$('full'),doc=document.documentElement;
-if(doc.requestFullscreen)fs.onclick=()=>document.fullscreenElement?document.exitFullscreen():doc.requestFullscreen().catch(()=>{});else fs.hidden=true;
-document.addEventListener('fullscreenchange',()=>{fs.textContent=document.fullscreenElement?'Quitter le plein écran':'Plein écran'});
 addEventListener('keydown',e=>{
   if(['ArrowRight','ArrowDown','PageDown'].includes(e.key)){e.preventDefault();next()}
   else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();prev()}

@@ -1,4 +1,4 @@
-/* Cadre commun des animations de Troisième : bandeau (titre, étapes, plein écran) et barre Précédent / Suivant.
+/* Cadre commun des animations de Troisième : bandeau (titre, étapes) et barre Précédent / Suivant.
    Etapes({ n, noms, pas, dessine, suite, fin })
      n        nombre de boutons dans le bandeau
      noms     i => texte du bouton (par défaut 1, 2, 3…)
@@ -35,7 +35,7 @@ const borne = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 
 function Etapes({ n, noms = i => i + 1, pas = () => 1, dessine, suite = 'Suivant →', fin }) {
   let i = 0, s = 0;
-  document.body.insertAdjacentHTML('afterbegin', `<header class="top"><h1>${document.title}</h1><nav class="steps" aria-label="Étapes"></nav><button class="fs" type="button">Plein écran</button></header>`);
+  document.body.insertAdjacentHTML('afterbegin', `<header class="top"><h1>${document.title}</h1><nav class="steps" aria-label="Étapes"></nav></header>`);
   const retour = document.querySelector('.retour');  // lien « Accueil » posé par le générateur : il passe devant le titre
   if (retour) { retour.classList.remove('seul'); document.querySelector('.top').prepend(retour); }
   document.body.insertAdjacentHTML('beforeend', '<footer class="nav"><button class="btn" id="prec" type="button">← Précédent</button><button class="btn go" id="suiv" type="button">Suivant →</button></footer>');
@@ -60,7 +60,5 @@ function Etapes({ n, noms = i => i + 1, pas = () => 1, dessine, suite = 'Suivant
     if (e.target.closest && e.target.closest('input')) return;
     if (e.key === 'ArrowRight') suivant(); if (e.key === 'ArrowLeft') precedent();
   });
-  const fs = $('.fs'), racine = document.documentElement;
-  if (racine.requestFullscreen) fs.onclick = () => document.fullscreenElement ? document.exitFullscreen() : racine.requestFullscreen(); else fs.hidden = true;
   return { va, refait: () => va(i, s), ou: () => [i, s] };
 }

@@ -16,7 +16,6 @@
 <header class="top">
   <h1>Droites orthogonales dans l’espace</h1>
   <nav class="steps" id="dots" aria-label="Étapes"></nav>
-  <button class="fs" id="fs">Plein écran</button>
 </header>
 <main class="stage">
   <div class="fig">
@@ -162,7 +161,6 @@ tabs.forEach((b,i)=>b.addEventListener('click',()=>go(i,0)));
 $('#play').addEventListener('click',()=>{playing=!playing;t0=performance.now();ui();});
 $('#rot').addEventListener('click',()=>{autoRot=!autoRot;ui();});
 $('#reset').addEventListener('click',setView);
-$('#fs').addEventListener('click',()=>{try{const d=document;if(d.fullscreenElement)d.exitFullscreen();else{const r=d.documentElement.requestFullscreen();if(r&&r.catch)r.catch(()=>{});}}catch(e){}});
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();next(false);}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev();}});
 cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId);cv.classList.add('drag');if(autoRot){autoRot=false;ui();}});
 cv.addEventListener('pointermove',e=>{if(!drag)return;const S=SCENES[sc];yaw+=(e.clientX-drag.x)*.008;pitch=Math.max(S.pmin??-1.3,Math.min(1.3,pitch+(e.clientY-drag.y)*.008));drag={x:e.clientX,y:e.clientY};});

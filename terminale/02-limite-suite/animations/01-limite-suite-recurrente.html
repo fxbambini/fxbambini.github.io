@@ -25,8 +25,8 @@ i{font-family:"STIX Two Text",Georgia,serif}
 .top{background:#1f2a8a;color:#fff;padding:12px max(3vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px}
 .top h1{margin:0;font:600 clamp(22px,2.4vw,30px)/1.1 "STIX Two Text",Georgia,serif}
 .steps{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
-.steps button,.top .fs{font:600 16px "Source Sans 3",sans-serif;color:#fff;background:transparent;border:1.5px solid rgba(255,255,255,.5);border-radius:22px;min-width:42px;height:42px;padding:0 12px;cursor:pointer}
-.steps button:hover,.top .fs:hover{background:rgba(255,255,255,.14)}
+.steps button{font:600 16px "Source Sans 3",sans-serif;color:#fff;background:transparent;border:1.5px solid rgba(255,255,255,.5);border-radius:22px;min-width:42px;height:42px;padding:0 12px;cursor:pointer}
+.steps button:hover{background:rgba(255,255,255,.14)}
 .steps button[aria-current=step]{background:#fff;color:#1f2a8a}
 button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 .stage{flex:1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);width:100%;max-width:1440px;margin:0 auto}
@@ -133,7 +133,6 @@ h3.o{color:var(--or)}
 <header class="top">
   <h1>Limite d’une suite définie par récurrence</h1>
   <nav class="steps" id="steps" aria-label="Étapes"></nav>
-  <button class="fs" id="fs">Plein écran</button>
 </header>
 <main class="stage" id="stage">
   <div class="fig" id="fig"><svg id="g" role="img"></svg></div>
@@ -332,7 +331,6 @@ const pas=d=>{if('sub' in pg().dataset)return go(st.s-1,1);const n=+pg().dataset
 main.forEach((q,i)=>{const p=pages[q],b=document.createElement('button');b.textContent=i+1;b.title=p.dataset.t;b.setAttribute('aria-label',`Étape ${i+1} : ${p.dataset.t}`);b.onclick=()=>go(q);$('#steps').append(b)});
 $('#prev').onclick=()=>pas(-1);$('#next').onclick=()=>pas(1);
 $('#par').onclick=()=>go(st.s+1);
-if(document.documentElement.requestFullscreen)$('#fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();else $('#fs').hidden=true;
 addEventListener('keydown',e=>{if(e.target.type==='range')return;if(e.key==='ArrowRight')pas(1);if(e.key==='ArrowLeft')pas(-1)});
 const ro=new ResizeObserver(render);['#g','#ga','#gb'].forEach(q=>ro.observe($(q)));
 

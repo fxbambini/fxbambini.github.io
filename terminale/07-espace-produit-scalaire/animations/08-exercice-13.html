@@ -21,7 +21,6 @@
 <header class="top">
   <h1>Exercice 13 : la pyramide <i>FBGI</i></h1>
   <nav class="steps" id="dots" aria-label="Étapes"></nav>
-  <button class="fs" id="fs">Plein écran</button>
 </header>
 <main class="stage">
   <div class="fig">
@@ -191,7 +190,6 @@ $('#play').addEventListener('click',()=>{if(!playing&&cur===N-1){playing=true;go
 $('#prev').addEventListener('click',()=>{playing=false;go(cur-1);btn()});
 $('#next').addEventListener('click',()=>{playing=false;go(cur+1);btn()});
 document.addEventListener('keydown',e=>{if(e.target.matches('input')||(e.key===' '&&e.target.matches('button')))return;if(e.key==='ArrowRight'){playing=false;go(cur+1);btn()}else if(e.key==='ArrowLeft'){playing=false;go(cur-1);btn()}else if(e.key===' '){e.preventDefault();$('#play').click()}});
-$('#fs').addEventListener('click',()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p&&p.catch&&p.catch(()=>{})}catch(err){}});
 caption();
 
 /* loop */

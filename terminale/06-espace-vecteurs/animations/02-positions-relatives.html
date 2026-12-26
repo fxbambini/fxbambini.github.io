@@ -18,7 +18,6 @@
 <header class="top">
   <h1>Positions relatives dans l’espace</h1>
   <div class="tabs" id="tabs"></div>
-  <button class="fs" id="fs">Plein écran</button>
 </header>
 <main class="stage">
   <div class="fig">
@@ -339,7 +338,6 @@ document.getElementById('resetView').onclick=()=>{
   twCam={f:{theta:cam.theta,phi:cam.phi},t:{theta:cam.theta+dt,phi:VIEW0.phi},t0:performance.now()}; kick();
 };
 vecs.onchange=()=>draw();
-document.getElementById('fs').onclick=()=>{ try{ if(!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{}); else document.exitFullscreen().catch(()=>{}); }catch(e){} };
 document.addEventListener('keydown',e=>{
   if(e.target.tagName==='INPUT') return;
   if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();stopPlay();goCase(ci+1);}

@@ -21,7 +21,6 @@ mjx-container{font-size:105%!important}.st mjx-container[display]{overflow-x:aut
 <header class="top">
   <h1>Exercice 5 : le cube <i>ABCDEFGH</i></h1>
   <nav class="steps" id="steps" aria-label="Étapes"></nav>
-  <button class="fs" id="fs">Plein écran</button>
 </header>
 <main class="stage">
   <div class="fig">
@@ -87,7 +86,6 @@ function go(i){step=Math.max(0,Math.min(5,i));p=reduce?1:0;
 $('steps').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
 $('prev').onclick=()=>go(step-1);$('next').onclick=()=>go(step+1);
 $('replay').onclick=()=>{p=0};
-$('fs').onclick=()=>{try{const r=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();r&&r.catch&&r.catch(()=>{})}catch(e){}};
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(step+1);if(e.key==='ArrowLeft')go(step-1)});
 
 function draw(){

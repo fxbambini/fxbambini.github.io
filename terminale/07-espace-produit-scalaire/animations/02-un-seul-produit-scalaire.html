@@ -21,7 +21,6 @@
 <header class="top">
   <h1>Un seul produit scalaire nul ne suffit pas</h1>
   
-  <button class="fs" id="fs">Plein écran</button>
 </header>
 <main class="stage">
   <div class="fig">
@@ -139,7 +138,6 @@ $('play').onclick=()=>setPlay(!playing);
 $('th').oninput=e=>{setPlay(false);th=+e.target.value;draw()};
 $('goN').onclick=()=>{setPlay(false);th=0;$('th').value=0;draw()};
 $('goIn').onclick=()=>{setPlay(false);th=90;$('th').value=90;draw()};
-$('fs').onclick=()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p&&p.catch&&p.catch(()=>{})}catch(e){}};
 
 let drag=null;
 fig.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];fig.setPointerCapture(e.pointerId)});

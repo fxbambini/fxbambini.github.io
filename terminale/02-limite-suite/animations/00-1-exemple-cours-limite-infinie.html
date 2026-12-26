@@ -33,7 +33,7 @@ svg text{font-family:var(--c-maths);font-style:italic;font-size:19px;fill:var(--
 </style>
 </head>
 <body>
-<header class="top"><h1>Exemple du cours animé : limite +∞</h1><button type="button" class="fs" id="fs">Plein écran</button></header>
+<header class="top"><h1>Exemple du cours animé : limite +∞</h1></header>
 <main class="stage">
 <div class="fig" id="fig"></div>
 <div class="panel">
@@ -87,10 +87,6 @@ svg text{font-family:var(--c-maths);font-style:italic;font-size:19px;fill:var(--
   }
   cur.addEventListener("input",()=>{lecture=false;icone();val=+cur.value;dessine(val);});
   pp.addEventListener("click",()=>{lecture=!lecture;avant=0;icone();if(lecture)requestAnimationFrame(boucle);});
-  const fs=$("fs"),doc=document.documentElement;
-  if(!doc.requestFullscreen)fs.hidden=true;
-  fs.addEventListener("click",()=>document.fullscreenElement?document.exitFullscreen():doc.requestFullscreen().catch(()=>{}));
-  document.addEventListener("fullscreenchange",()=>{fs.textContent=document.fullscreenElement?"Quitter le plein écran":"Plein écran";});
   cur.value=val;dessine(val);icone();if(lecture)requestAnimationFrame(boucle);
 }
 </script>

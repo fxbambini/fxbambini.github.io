@@ -19,7 +19,6 @@
 <header class="top">
   <h1>Du plan à l’espace</h1>
   <nav class="steps" id="steps" aria-label="Étapes"></nav>
-  <button class="fs" id="fs">Plein écran</button>
 </header>
 <main class="stage">
   <div class="fig">
@@ -298,7 +297,6 @@ function prev(){ if(si>0) goS(si-1); else if(ti>0) goT(ti-1,stepsOf(ti-1).length
 document.getElementById('next').onclick=next; document.getElementById('prev').onclick=prev;
 document.getElementById('resetView').onclick=()=>{spin=false;document.getElementById('spin').textContent='Faire tourner';goView(cur().view||VIEW0);};
 document.getElementById('spin').onclick=e=>{spin=!spin;e.target.textContent=spin?'Arrêter':'Faire tourner';kick();};
-document.getElementById('fs').onclick=()=>{try{if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else document.exitFullscreen().catch(()=>{});}catch(e){}};
 kin.oninput=()=>{kVal=+kin.value;playing=false;kplay.textContent='▶';kick();};
 kplay.onclick=()=>{playing=!playing;kplay.textContent=playing?'❚❚':'▶';lastNow=performance.now();kick();};
 document.addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT') return;
