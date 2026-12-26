@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="anim">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intégration par parties</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--f1:light-dark(#3a55b5,#8ea2f0);--f2:light-dark(#7f97de,#5c70bd);--or:light-dark(#d4500a,#ff9d52);--orf:light-dark(#fdeee2,#3d2716);--lk:light-dark(#24357f,#4a5fae);--gris:light-dark(#dfe2ec,#2f385c);--tab:light-dark(#22305f,#0c1022);--cad:light-dark(#9aa6cc,#4b578a);--pla:light-dark(#c9d1ea,#39457a)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-size:18px;line-height:1.45;overflow-x:clip}
+[hidden]{display:none!important}
+.mt{font-family:var(--c-maths);white-space:nowrap}
+.top{padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
+.top h1{margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.tabs button{font-weight:600;font-size:16px;padding:8px 15px;min-height:42px;cursor:pointer}
+main{max-width:1700px;margin:0 auto;padding:12px max(2vw,14px) 18px}
+.sc{position:relative;margin:0 auto}
+.sc svg,.sc canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sc svg{overflow:hidden}
+.btn{font-weight:600;font-size:17px;min-height:46px;padding:8px 18px;border-radius:8px;cursor:pointer;border:1px solid var(--navy);color:var(--navy);background:var(--bg)}
+.btn.p{background:var(--navy);color:var(--bg)}
+.btn:hover:not(:disabled,.p){background:var(--c-accent-fond)}
+.btn:disabled{opacity:.35;cursor:default}
+.nav{display:flex;gap:10px;justify-content:center}
+.fr{display:inline-flex;margin:0 .15em;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.35}.fr>span{padding:0 .3em}.fr>span+span{border-top:1.6px solid currentColor}
+.bin{display:inline-flex;vertical-align:middle;align-items:center;margin:0 .1em}.bin::before,.bin::after{font-size:2.1em;line-height:1;font-weight:400}.bin::before{content:"("}.bin::after{content:")"}.bin>span{display:grid;text-align:center;line-height:1.1;margin:0 -.05em}
+.o{color:var(--or)}
+svg text{font-family:var(--c-police);fill:var(--ink)}
+svg .m{font-family:var(--c-maths)}
+.sit{margin:8px 0 6px;text-align:center;font-size:1.3em;font-weight:600;min-height:1.45em;text-wrap:balance}
+.fo{display:flex;align-items:center;justify-content:center;gap:.35em;flex-wrap:wrap;font-family:var(--c-maths);font-size:1.75em;font-weight:600;min-height:3.05em;text-align:center;line-height:1.3;margin:2px 0 8px}
+.fo.app{animation:ap .5s}@keyframes ap{from{opacity:0;transform:translateY(8px)}}
+.fo sup{font-size:.65em;line-height:0}.fo sub{font-size:.65em;line-height:0}
+.fo i{padding-right:.05em}
+@media(max-width:760px){.sit{font-size:1.12em;min-height:2.9em}.fo{font-size:1.12em;min-height:4.4em}}
+@media(prefers-reduced-motion:reduce){.fo.app{animation:none}}
+.fo{min-height:2.75em}.nb{text-decoration:overline}
+.tabs button[aria-selected=true]{background:var(--navy);color:var(--bg)}
+.nav{margin-top:8px}
+@media(max-width:760px){.tabs{margin-left:0}.tabs button{padding:6px 10px;font-size:15px}.fo{font-size:1.1em;min-height:3.4em}.sit{min-height:4.4em}}
+.in{display:inline-flex;align-items:center;margin:0 .1em 0 .05em;vertical-align:middle}.in .sg{font-size:2em;line-height:1;font-weight:400}.in .bo{display:flex;flex-direction:column;justify-content:space-between;height:2.65em;font-size:.62em;line-height:1;margin-left:-.35em;font-weight:500}.in .bo span:first-child{margin-left:.55em}
+.fo .mt{display:inline-flex;align-items:center;white-space:pre}.sit{min-height:1.63em}.sit .mt{font-weight:600;font-size:1.06em}.ec{display:inline-block;width:1.6em}
+.fo{font-family:var(--c-police);font-size:1.45em;min-height:3.75em;margin:0}.fo .mt{font-size:1.16em}.fo>span{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.1em .35em}
+:root{--ve:light-dark(#14806a,#5fd3b6)}
+@media(max-width:760px){.fo{font-size:1.02em;min-height:5.4em}.sit{min-height:4.95em}}
+
+.cr{display:inline-flex;align-items:stretch;vertical-align:middle;margin:0 .1em}.cg,.cd{width:.32em;border:.075em solid currentColor}.cg{border-right:0}.cd{border-left:0}.ct{padding:.12em .22em;display:inline-flex;align-items:center}.cb{display:flex;flex-direction:column;justify-content:space-between;font-size:.62em;line-height:1;margin-left:.2em;font-weight:500}.cb>span:last-child{margin-bottom:-.25em}.cb>span:first-child{margin-top:-.25em}
+.lim{display:inline-flex;flex-direction:column;align-items:center;line-height:1.05;font-family:var(--c-maths);font-size:1.16em}.lim span+span{font-size:.6em;font-weight:500}
+.fl{font-family:var(--c-police);margin:0 .2em}.cb{font-family:var(--c-maths)}.vv{color:var(--ve)}.gp{display:inline-flex;align-items:center;gap:.35em;white-space:nowrap}
+.tx{display:inline-block}.k1{color:var(--navy)}.k2{color:var(--or)}.ok{color:var(--c-juste);font-weight:700}.ko{color:var(--c-faux);font-weight:700}
+:root{--cu:light-dark(#2550b8,#9db4ff);--cv:light-dark(#b3261e,#ff8a80)}.cu{color:var(--cu)}.cv{color:var(--cv)}
+.cal{min-height:calc(max(300px,100svh - 303px - var(--bandeau,0px)));display:grid;align-content:center;justify-content:center;gap:.5em;font-family:var(--c-maths);font-size:clamp(20px,2.55vw,38px);font-weight:500}
+.lg{display:flex;align-items:center;gap:.4em;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}.lg.vu{opacity:1;transform:none}
+.ga{min-width:5.6em;display:flex;justify-content:flex-end}.dr{display:flex;align-items:center;flex-wrap:wrap;gap:.35em}.gros{font-size:1.5em;justify-content:center}.rap{justify-content:center;color:var(--mut);margin-top:.6em}
+.ab{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15;margin:0 .12em}.ab>b{font-style:italic;font-size:.78em;line-height:1.1}.ab::after{content:"";height:.8em}.bl,.un{white-space:nowrap}.cal .bl{display:inline-flex;align-items:center;gap:.2em}.cal .bl.t{display:inline}
+.cal sup{font-size:.62em;line-height:0;vertical-align:.55em}.cal .fr{font-size:.86em}.cal .cr .ct{gap:.2em}.par{font-size:1.9em;font-weight:300;line-height:1}
+.cadre{border:3px solid transparent;border-radius:12px;padding:.1em .35em;transition:border-color .4s,background .4s}.cadre.ok2.vu,.crt.ok2{border-color:var(--c-juste);background:var(--c-juste-fond)}.cadre.ko2.vu,.crt.ko2{border-color:var(--c-faux);background:var(--c-faux-fond)}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:1.2em}.crt{display:block;text-align:center;border:3px solid;border-radius:16px;padding:.7em 1.3em}.crt p{margin:.25em 0}.crt b{font-style:italic}.crt .res{font-size:1.25em}.crt .ver{font:600 .72em var(--c-police)}.fin{color:var(--or)}
+.dem{display:grid;gap:.32em}.dem .lg{transform:none;border-radius:12px;padding:0 .4em}.dem .lg.pas{opacity:.42}.dem .mv{display:inline-block}.k3{color:var(--ve)}.cal .k1{color:var(--navy)}.dem .d4{border:3px solid transparent;padding:.12em .6em .12em .4em;transition:border-color .4s,background .4s}.dem .d4.fini{border-color:var(--navy);background:var(--c-accent-fond)}
+@media(max-width:760px){.dem .ga{min-width:4.4em}.dem .lg:not(.gros,.rap,.crt){flex-wrap:nowrap}.cal{min-height:44svh;font-size:19px;gap:1em}.ga{min-width:0}.lg:not(.gros,.rap,.crt){flex-wrap:wrap}.lg .dr{padding-left:.4em}.deux{grid-template-columns:1fr}}
+.fo .fr .mt{font-size:1.05em}.fo sup{font-size:.62em;line-height:0;vertical-align:super}
+</style>
+</head>
+<body>
+<header class="top"><h1>Intégration par parties</h1><div class="tabs" id="tabs" role="tablist"><button role=tab>D’où vient la formule ?</button><button role=tab>Comment choisir <i class=mt>u</i>′ et <i class=mt>v</i> ?</button><button role=tab>Avec ln</button></div></header>
+<main>
+  <p class="sit" id="ph" aria-live="polite"></p>
+  <div class="sc" data-h="303"><svg id="g" role="img" aria-label=""></svg></div>
+  <div class="cal" id="cal"></div><div class="fo" id="fo"></div>
+  <div class="nav"><button class="btn" id="prev" aria-label="Étape précédente">←</button><button class="btn p" id="next">Suite</button></div>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],NS='http://www.w3.org/2000/svg';
+const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),mix=(a,b,u)=>a+(b-a)*u,ez=p=>p*p*(3-2*p);
+const nb=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u202f');
+/* run : numéro de la scène en cours (une scène remplacée s'arrête) ; fast : on reconstruit un état sans mouvement */
+let run=0,fast=false,mob=false,VW=1200,VH=440;
+const T=(ms,f)=>{const me=run;if(fast||calme){f(1);return Promise.resolve()}
+  return new Promise(ok=>{let t0;const g=t=>{if(me!==run)return;t0??=t;const p=clamp((t-t0)/ms,0,1);f(p);p<1?requestAnimationFrame(g):ok()};requestAnimationFrame(g)})};
+const wait=ms=>T(ms,()=>{});
+const svg=$('#g');
+/* un objet de la scène : x, y, échelle s, rotation r, opacité o */
+const mk=(html,o={})=>{const el=document.createElementNS(NS,'g');el.innerHTML=html;const n={el,x:0,y:0,s:1,r:0,o:1,sx:1,...o};
+  n.set=()=>{el.setAttribute('transform',`translate(${n.x.toFixed(1)} ${n.y.toFixed(1)}) rotate(${n.r}) scale(${(Math.max(.001,n.s)*n.sx).toFixed(3)} ${Math.max(.001,n.s).toFixed(3)})`);el.style.opacity=n.o;return n};
+  n.front=()=>{svg.append(el);return n};n.del=()=>el.remove();svg.append(el);return n.set()};
+const to=(n,p,ms=600,{d=0,arc=0}={})=>{const a={};for(const k in p)a[k]=n[k];
+  return T(ms+d,q=>{const u=ez(clamp((q*(ms+d)-d)/ms,0,1));for(const k in p)n[k]=mix(a[k],p[k],u);if(arc)n.y-=arc*4*u*(1-u);n.set()})};
+const all=(L,f)=>Promise.all(L.map(f));
+const pop=(n,s=1)=>{n.front();return T(420,p=>{n.o=clamp(p*3,0,1);n.s=s*(p<.6?mix(0,1.18,ez(p/.6)):mix(1.18,1,ez((p-.6)/.4)));n.set()})};
+const shake=(n,k=9)=>{const x=n.x;return T(480,p=>{n.x=x+Math.sin(p*18.85)*k*(1-p);n.set()})};
+/* taille de la scène : deux cadrages, ordinateur et téléphone */
+const cadre=(A,B)=>{const s=$('.sc'),m=innerWidth<=760;mob=m;[VW,VH]=m?B:A;svg.setAttribute('viewBox',`0 0 ${VW} ${VH}`);
+  s.style.aspectRatio=VW+'/'+VH;s.style.width=m?'100%':`min(100%,calc(max(300px,100svh - ${s.dataset.h}px - var(--bandeau, 0px))*${(VW/VH).toFixed(4)}))`};
+/* ---- pas à pas : AN[s] = {t: phrases, f: formules, p: [mise en place, étape 1, étape 2…]} */
+let sn=0,et=0,vue=0;/* vue = 1 : avec l'arbre (A.q, phrases A.tq) */
+async function va(s2,k,anime){
+  run++;const me=run,A=AN[s2],P=vue&&A.q||A.p,Ph=vue&&A.tq||A.t;sn=s2;et=k;svg.replaceChildren();
+  const fo=$('#fo')||document.createElement('div'),pa=$('#pan'),ph=$('#ph'),dit=(i)=>{ph.innerHTML=Ph[i].replace(/ ([:?!»])/g,'\u00a0$1').replace(/« /g,'«\u00a0').replace(/-(ce|on|t)\b/g,'\u2011$1')},fin=P.length-1;if(pa)pa.dataset.k=anime&&k?k-1:k;
+  $('#prev').disabled=k===0&&s2===0;$('#next').textContent=k===fin&&s2===AN.length-1?'Recommencer':'Suite';$$('#tabs button').forEach((b,i)=>b.setAttribute('aria-selected',i===sn));
+  fast=true;const S=A.S={};for(let i=0;i<(anime?k:k+1);i++)await P[i](S);fast=false;if(me!==run)return;
+  dit(k);svg.setAttribute('aria-label',ph.textContent);
+  if(anime){fo.innerHTML=k&&A.f[k]===A.f[k-1]?fo.innerHTML:'<span></span>';fo.classList.remove('app');await P[k](S);if(me!==run)return;if(pa)pa.dataset.k=k;if(!k||A.f[k]!==A.f[k-1]){fo.innerHTML=`<span>${A.f[k]||''}</span>`;void fo.offsetWidth;fo.classList.add('app')}}else{fo.classList.remove('app');fo.innerHTML=`<span>${A.f[k]||''}</span>`}
+}
+const suite=()=>et<AN[sn].p.length-1?va(sn,et+1,1):entre((sn+1)%AN.length),retour=()=>et?va(sn,et-1):sn&&va(sn-1,AN[sn-1].p.length-1),entre=async i=>{va(i,0,1)};
+const OR='var(--or)',NA='var(--navy)',GR='var(--mut)',VE='var(--ve)',INK='var(--ink)';
+const Q=v=>+v.toFixed(1),sgn=s=>s.replace('-','−'),dec=(v,d=2)=>sgn(v.toFixed(d).replace('.',',')),ent=(v,d=2)=>{if(Math.abs(v-Math.round(v))<1e-9)return sgn(String(Math.round(v)+0));const s=dec(v,d);return /^−0(,0+)?$/.test(s)?s.slice(1):s};
+/* écriture mathématique : $…$ dans les phrases et les formules, ∫[a;b] pour une intégrale */
+const ital=(t,o,f)=>t.replace(/d[xt]|sin|[a-zA-Zμ]+/g,v=>v==='sin'||v==='e'?v:/^d[xt]$/.test(v)?'d'+o+v[1]+f:o+v+f);
+const inte=(a,b)=>`<span class="in"><span class="sg">∫</span><span class="bo"><span>${ital(b,'<i>','</i>')}</span><span>${ital(a,'<i>','</i>')}</span></span></span>`;
+const ma=t=>t.replace(/\$([^$]+)\$/g,(m,e)=>`<span class="mt">${e.split(/(∫\[[^;\]]*;[^\]]*\]|<[^>]+>)/).map(p=>p.startsWith('∫[')?inte(...p.slice(2,-1).split(';')):p[0]==='<'?p:ital(p,'<i>','</i>')).join('')}</span>`);
+/* texte dans la scène ; m : mathématique */
+const txt=(t,{f=24,c=INK,w=600,a='middle',x=0,y=0,m=0,fd=0}={})=>`<text ${m?'class="m"':''} x="${x}" y="${y}" text-anchor="${a}" font-size="${f}" font-weight="${w}" style="fill:${c}${fd?';paint-order:stroke;stroke:var(--bg);stroke-width:7px;stroke-linejoin:round':''}">${m?ital(t,'<tspan font-style="italic">','</tspan>'):t}</text>`;
+const label=(t,x,y,o={})=>mk(txt(t,o),{x,y,o:0}),lm=(t,x,y,o={})=>label(t,x,y,{m:1,f:28,...o});
+const plat=L=>[L].flat(5).filter(Boolean);
+const voir=(L,ms=400)=>all(plat(L),n=>to(n,{o:n.op||1},ms)),cache=(L,ms=350)=>all(plat(L),n=>to(n,{o:0},ms));
+/* objet redessiné : n.p contient ses paramètres, vary les fait évoluer */
+const dyn=(d,p,o={})=>{const n=mk('',{o:0,...o});n.p={...p};n.maj=()=>{n.el.innerHTML=d(n.p);return n};return n.maj()};
+const lin=u=>u;
+const vary=(n,P,ms=900,e=ez)=>{const A={};for(const k in P)A[k]=n.p[k];return T(ms,q=>{const u=e(q);for(const k in P)n.p[k]=q===1?P[k]:mix(A[k],P[k],u);n.maj()})};
+/* repère : origine (x0 ; y0) en pixels, unités ux et uy */
+const rep=o=>({...o,X:x=>o.x0+x*o.ux,Y:y=>o.y0-y*o.uy});
+const axes=(R,[x1,x2],[y1,y2],oy=1)=>mk(`<g fill="none" style="stroke:${INK}" stroke-width="2"><path d="M${Q(R.X(x1))} ${R.y0}H${Q(R.X(x2))}"/>${oy?`<path d="M${R.x0} ${Q(R.Y(y1))}V${Q(R.Y(y2))}"/>`:''}</g><path d="M${Q(R.X(x2))+10} ${R.y0}l-13-5.500v11z" style="fill:${INK}"/>${oy?`<path d="M${R.x0} ${Q(R.Y(y2))-10}l-5.500 13h11z" style="fill:${INK}"/>`:''}`,{o:0});
+const pts=(R,f,a,b,n=110)=>Array.from({length:n+1},(_,i)=>{const x=a+(b-a)*i/n;return Q(R.X(x))+' '+Q(R.Y(f(x)))});
+const cb=(R,f,a,b,c=NA,w=4.5,d='')=>`<path d="M${pts(R,f,a,b).join('L')}" fill="none" style="stroke:${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="${d}"/>`;
+const courbe=(R,f,a,b,c,w,d)=>mk(cb(R,f,a,b,c,w,d),{o:0});
+const zone=(R,f,g,a,b,c=NA,k=.22)=>a===b?'':`<path d="M${pts(R,f,a,b).join('L')}L${pts(R,g,a,b).reverse().join('L')}Z" style="fill:${c}" fill-opacity="${k}"/>`;
+/* n lamelles de [a ; b], entre g et f, dessinées de la i0-ième à la i1-ième (i1 peut être décimal) ; val : couleur selon le signe */
+const lame=(R,f,a,b,n,{i0=0,i1=n,g=()=>0,c=NA,k=.3,neg=0,sw,m=0}={})=>{const h=(b-a)/n,D={};for(let i=Math.max(0,i0);i<Math.min(n,i1);i++){const x=a+i*h,v=f(m?x+h/2:x),w=g(m?x+h/2:x),u=clamp(i1-i,0,1),y1=R.Y(w+(v-w)*u),y0=R.Y(w),q=neg&&v<w?neg:c;(D[q]??=[]).push(`M${Q(R.X(x))} ${Q(y0)}V${Q(y1)}H${Q(R.X(x+h))}V${Q(y0)}Z`)}
+  const wp=R.ux*Math.abs(h),s=sw??(wp<1.2?0:clamp(wp/14,.25,1.8));return Object.entries(D).map(([q,d])=>`<path d="${d.join('')}" style="fill:${q};stroke:${q}" fill-opacity="${k}" stroke-width="${s}"/>`).join('')};
+/* bornes : tirets et noms sous l'axe */
+const borne=(R,x,t,f=()=>0,o={})=>{const y=R.Y(f(x)),v=f(x)<0;return mk(`<path d="M0 ${R.y0-R.y0}V${Q(y-R.y0)}" style="stroke:${INK}" stroke-width="2" stroke-dasharray="7 6"/>${txt(t,{f:28,m:1,y:o.haut??(v?-14:32),x:o.dx||0,fd:1})}`,{x:R.X(x),y:R.y0,o:0})};
+/* cote : double flèche entre deux points, avec son nom */
+const cote=(x1,y1,x2,y2,t,{c=OR,f=28,dx=0,dy=0,m=1}={})=>{const L=Math.hypot(x2-x1,y2-y1)||1,ux=(x2-x1)/L,uy=(y2-y1)/L,p=(x,y,s)=>{const s2=Math.min(10,L*.4);return `M${Q(x+s*ux*s2-uy*5)} ${Q(y+s*uy*s2+ux*5)}L${Q(x)} ${Q(y)}L${Q(x+s*ux*s2+uy*5)} ${Q(y+s*uy*s2-ux*5)}`};
+  return `<path d="M${Q(x1)} ${Q(y1)}L${Q(x2)} ${Q(y2)}${p(x1,y1,1)}${p(x2,y2,-1)}" fill="none" style="stroke:${c}" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>${t?txt(t,{f,c,m,x:(x1+x2)/2+dx,y:(y1+y2)/2+dy,fd:1}):''}`};
+/* compteur : une ligne de légende, un nombre */
+const compteur=(x,y,leg,v,{d=2,c=NA,f=54,sig=0}={})=>dyn(p=>txt(p.leg??leg,{f:23,c:GR,w:500,y:-44})+txt((sig&&p.v>.004?'+':'')+ent(p.v,d),{f,c:p.c||c,w:700,m:1,y:12}),{v},{x,y});
+/* ∫ de f entre a et b (Simpson) */
+const Int=(f,a,b,n=400)=>{const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=f(a+i*h)*(i%2?4:2);return s*h/3};
+const somme=(f,a,b,n)=>{let s=0;const h=(b-a)/n;for(let i=0;i<n;i++)s+=f(a+i*h)*h;return s};
+/* résout Int(f, a, x) = v */
+const cherche=(f,a,v,x1)=>{let u=a,w=x1;for(let i=0;i<45;i++){const m=(u+w)/2;Int(f,a,m,200)<v?u=m:w=m}return (u+w)/2};
+/* intégrale dans la scène, avec ses bornes */
+const intS=(t,a,b,f,c)=>txt('∫',{f:f*1.55,m:1,c,x:-f*1.35,y:f*.2,w:400}).replace(/<\/?tspan[^>]*>/g,'')+txt(b,{f:f*.55,m:1,c,x:-f*.82,y:-f*.8})+txt(a,{f:f*.55,m:1,c,x:-f*1.15,y:f*.78})+txt(t,{f,m:1,c,x:f*.78,y:0,w:700});
+const fra=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+
+/* crochet [ … ] avec ses bornes ; b : borne du haut */
+const cro=(t,a,b)=>`<span class="cr"><span class="cg"></span><span class="ct"><span class="bl">${t}</span></span><span class="cd"></span><span class="cb"><span>${b}</span><span>${a}</span></span></span>`;
+const LIM='<span class="lim"><span>lim</span><span><i>h</i><span class="fl">→</span>0</span></span>';
+const vide=()=>{for(const n of [...svg.children])n.remove()};
+const CADRES=[[1000,440],[600,620]];
+const cal=$('#cal'),sc=$('.sc');
+const ecran=()=>{sc.hidden=true};
+const montre=async(s,ms=500)=>{const L=$$('#cal '+s);if(fast||calme){L.forEach(e=>{e.style.transition='none';e.classList.add('vu')});return}L.forEach(e=>{void e.offsetWidth;e.classList.add('vu')});await wait(ms)};
+/* écriture : les noms u′, v, u, v′ au-dessus des fonctions, dans le calcul */
+const EX='<span class="un">e<sup><i>x</i></sup></span>',ab=(t,n)=>`<span class="ab"><b class="${n[0]==='u'?'cu':'cv'}">${n}</b><span>${t}</span></span>`,I=(a,b,t)=>`<span class="gp">${inte(a,b)}<span class="bl">${t}</span></span>`,dX='<span class="mt">d<i>x</i></span>',x_='<i>x</i>',X2=fra('<i>x</i><sup>2</sup>','2');
+const lg=(k,g,d)=>`<div class="lg ${k}"><span class="ga">${g}</span><span class="eg">=</span><span class="dr">${d}</span></div>`;
+const A1=I('0','1',`${x_} ${EX} ${dX}`),A2=I('1','e',`${x_} <span class="un">ln ${x_}</span> ${dX}`);
+/* d'où vient la formule : chaque ligne s'écrit sous la précédente, ses morceaux descendent de la ligne du dessus */
+const k=(n,t)=>`<span class="mv k${n}" data-k="${n}">${t}</span>`,UV='<span class="un">(<i>uv</i>)′</span>',U1='<span class="un"><i>u</i>′<i>v</i></span>',U2='<span class="un"><i>uv</i>′</span>',op=t=>`<span class="nv">${t}</span>`,IS=op(inte('a','b')),J=t=>I('a','b',t),CR=cro('<i>uv</i>','<i>a</i>','<i>b</i>');
+const DEM=[lg('d0',k(3,UV),`${k(1,U1)} + ${k(2,U2)}`),lg('d1',`<span class="gp">${IS}${k(3,UV)}</span>`,`<span class="gp">${IS}${op('(')}${k(1,U1)} ${op('+')} ${k(2,U2)}${op(')')}</span>`),lg('d2',k(3,J(UV)),`${k(1,J(U1))} ${op('+')} ${k(2,J(U2))}`),lg('d3',k(3,CR),`${k(1,J(U1))} ${op('+')} ${k(2,J(U2))}`),lg('d4',k(1,J(U1)),`${k(3,CR)} <span class="nv k2">−</span> ${k(2,J(U2))}`)];
+const ligne=async(n)=>{const L=$$('#cal .lg');L.forEach((e,i)=>{e.style.transition='none';e.classList.toggle('vu',i<=n);e.classList.toggle('pas',i<n-1||(i<n&&n===4))});if(!n||fast||calme)return;
+  const C=L[n],P=L[n-1],c=e=>{const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]},M=[...C.querySelectorAll('.mv')].map(e=>{const a=c(P.querySelector(`[data-k="${e.dataset.k}"]`)),b=c(e);return [e,a[0]-b[0],a[1]-b[1]]}),N=[...C.querySelectorAll('.nv,.eg')];
+  await T(1100,p=>{const q=ez(p);M.forEach(([e,x,y])=>{e.style.transform=`translate(${x*(1-q)}px,${y*(1-q)+(n===4?({1:34,3:-20}[e.dataset.k]||0)*4*q*(1-q):0)}px)`});N.forEach(e=>{e.style.opacity=clamp(p*2-1,0,1)})})};
+const demo=()=>{ecran(2);cal.innerHTML=`<div class="dem">${DEM.join('')}</div>`};
+const AN=[
+{t:['On part de la dérivée d’un produit.','On intègre les deux membres entre $a$ et $b$, puis on sépare la somme en deux intégrales.','$uv$ est une primitive de $(uv)′$ : l’intégrale de gauche se calcule tout de suite.','On isole la première intégrale : c’est la formule d’intégration par parties.'],
+ f:['','','',''],
+ p:[async()=>{demo();await ligne(0);await wait(300)},
+  async()=>{demo();await ligne(1);await wait(700);await ligne(2)},
+  async()=>{demo();await ligne(3)},
+  async()=>{demo();await ligne(4);$('#cal .d4').classList.add('fini');await wait(300)}]},
+{t:['Pas de primitive évidente, mais c’est un produit. Il faut choisir $u′$ et $v$.','Premier choix : $u′$ = <span class="mt">e<sup><i>x</i></sup></span> et $v$ = $x$.','Deuxième choix : $u′$ = $x$ et $v$ = <span class="mt">e<sup><i>x</i></sup></span>.','Le but : une deuxième intégrale plus simple. On prend pour $v$ la fonction que la dérivée simplifie.','On termine avec le bon choix.'],
+ f:['','<span class="tx"><span class="ok">✓</span> On connaît une primitive de '+`<span class="mt"><span class="bl">${EX}</span></span>.</span>`,'<span class="tx"><span class="ko">✗</span> Encore un produit, pire qu’au départ.</span>','',''],
+ p:[async()=>{ecran(2);cal.innerHTML=`<div class="gros lg vu">${A1} <span class="eg">=</span> ?</div><div class="rap lg">${I('a','b','<span class="un"><i>u</i>′<i>v</i></span>')}<span class="eg">=</span>${cro('<i>uv</i>','<i>a</i>','<i>b</i>')}<span class="eg">−</span>${I('a','b','<span class="un"><i>uv</i>′</span>')}</div>`;await wait(300);await montre('.rap',500)},
+  async()=>{ecran(2);cal.innerHTML=lg('l1',A1,I('0','1',`${ab(EX,'u′')} × ${ab(x_,'v')} ${dX}`))+lg('l2','',cro(`${ab(EX,'u')} × ${ab(x_,'v')}`,'0','1')+' <span class="eg">−</span> <span class="cadre ok2">'+I('0','1',`${ab(EX,'u')} × ${ab('1','v′')} ${dX}`)+'</span>');await montre('.l1',900);await montre('.l2',900);await montre('.cadre',500)},
+  async()=>{ecran(2);cal.innerHTML=lg('l1',A1,I('0','1',`${ab(x_,'u′')} × ${ab(EX,'v')} ${dX}`))+lg('l2','',cro(`${ab(X2,'u')} × ${ab(EX,'v')}`,'0','1')+' <span class="eg">−</span> <span class="cadre ko2">'+I('0','1',`${ab(X2,'u')} × ${ab(EX,'v′')} ${dX}`)+'</span>');await montre('.l1',900);await montre('.l2',900);await montre('.cadre',500)},
+  async()=>{ecran(2);const c=(k,v,d,r,m)=>`<div class="lg crt ${k}"><p><b class="cv">v</b> = ${v}<span class="fl">→</span><b class="cv">v′</b> = ${d}</p><p class="res">${r}</p><p class="ver">${m}</p></div>`;cal.innerHTML=`<div class="deux">${c('c1 ok2',x_,'1',I('0','1',`${EX} ${dX}`),'<span class="ok">✓</span> plus simple')}${c('c2 ko2',EX,EX,I('0','1',`${X2} ${EX} ${dX}`),'<span class="ko">✗</span> plus compliquée')}</div>`;await montre('.c1',800);await montre('.c2',600)},
+  async()=>{ecran(2);cal.innerHTML=lg('l1',A1,cro(`${x_} ${EX}`,'0','1')+' <span class="eg">−</span> '+I('0','1',`${EX} ${dX}`))+lg('l2','',`e <span class="eg">−</span> ${cro(EX,'0','1')}`)+lg('l3','','e <span class="eg">−</span> (e − 1)')+lg('l4','','<b class="fin">1</b>');for(const k of ['.l1','.l2','.l3','.l4'])await montre(k,800)}]},
+{t:['On sait dériver ln, mais on ne connaît pas de primitive de ln : on prend $v$ = <span class="mt">ln <i>x</i></span>.','La dérivée de ln fait disparaître le logarithme : la deuxième intégrale est simple.'],
+ f:['<span class="ok">✓</span> '+`<span class="mt"><span class="bl">${X2} × ${fra('1','<i>x</i>')} = ${fra('<i>x</i>','2')}</span></span>`+'<span class="tx">dont on connaît une primitive.</span>',''],
+ p:[async()=>{ecran(2);const L='<span class="un">ln <i>x</i></span>';cal.innerHTML=lg('l1',A2,I('1','e',`${ab(x_,'u′')} × ${ab(L,'v')} ${dX}`))+lg('l2','',cro(`${ab(X2,'u')} × ${ab(L,'v')}`,'1','e')+' <span class="eg">−</span> <span class="cadre ok2">'+I('1','e',`${ab(X2,'u')} × ${ab(fra('1','<i>x</i>'),'v′')} ${dX}`)+'</span>');await montre('.l1',900);await montre('.l2',900);await montre('.cadre',500)},
+  async()=>{ecran(2);const E2=n=>fra('e<sup>2</sup>',n);cal.innerHTML=lg('l1',A2,cro(`${X2} <span class="un">ln <i>x</i></span>`,'1','e')+' <span class="eg">−</span> '+I('1','e',`${fra('<i>x</i>','2')} ${dX}`))+lg('l2','',`${E2('2')} <span class="eg">−</span> ${cro(fra('<i>x</i><sup>2</sup>','4'),'1','e')}`)+lg('l3','',`${E2('2')} <span class="eg">−</span> <span class="gp"><span class="par">(</span>${E2('4')} − ${fra('1','4')}<span class="par">)</span></span> <span class="eg">=</span> <b class="fin">${fra('e<sup>2</sup> + 1','4')}</b>`);for(const k of ['.l1','.l2','.l3'])await montre(k,900)}]}];
+
+for(const A of AN){A.t=A.t.map(ma);A.f=A.f.map(ma)}
+$('#next').onclick=suite;$('#prev').onclick=retour;$$('#tabs button').forEach((b,i)=>b.onclick=()=>va(i,0,1));
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&(sn<AN.length-1||et<AN[sn].p.length-1))suite();if(e.key==='ArrowLeft')retour()});
+const pose=()=>{cadre(...CADRES)};pose();
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{pose();va(sn,et)},120)});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>va(sn,et));
+va(0,0,1);
+}
+</script>
+</body>
+</html>
