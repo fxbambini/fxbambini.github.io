@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="anim" data-geo data-etapes>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Utiliser les fonctions en sport</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/geometrie.css">
+<link rel="stylesheet" href="../../../style/etapes.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--herbe:light-dark(#dcefe0,#1d3a2a);--route:light-dark(#c9cfe0,#39436a);--feuille:light-dark(#6fae85,#3f7d58);--ecran:light-dark(#1b2342,#e6e9f5)}
+[data-geo] .panel{font-size:19px}
+.ver{display:flex;gap:12px;align-items:center;border-radius:10px;padding:13px 16px;margin:18px 0 12px;font-weight:600;line-height:1.35;border:1.5px solid var(--green);background:var(--c-juste-fond)}
+.ver::before{content:"✓";flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:var(--c-carte);font-size:18px}
+.gros{font-size:1.5em;margin:6px 0 12px!important}
+.suite{list-style:none;margin:14px 0;padding:0}
+.suite li{padding:8px 0 8px 14px;border-left:5px solid var(--k);margin:0 0 10px;opacity:.45;transition:opacity .3s}
+.suite li.la,.suite.tout li{opacity:1}
+[data-geo] .outil{min-height:66px}
+.outil b{font-weight:600;color:var(--mut);font-size:16px;margin-right:4px}
+.outil #tps{min-width:6.2em;display:inline-block}
+[data-geo][data-s] .outil .chip{min-width:48px}
+.outil input{width:min(380px,48vw);height:42px;cursor:pointer}
+@media(max-width:860px){[data-geo] .panel{font-size:17px;padding-top:16px}.outil b{font-size:14px}.ver{margin:12px 0 8px}[data-geo] .vue{height:clamp(360px,100vw,520px)}.outil input{width:36vw}.outil #tps{min-width:3.4em}[data-geo][data-s] .outil .btn{white-space:nowrap}}
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="fig"><div class="vue"><svg id="g" role="img" aria-label=""></svg></div><div class="outil" id="outil"></div></div>
+  <aside class="panel" id="texte" aria-live="polite"></aside>
+</main>
+<script src="../../../style/etapes.js"></script>
+<script>
+{
+/* les courses : [temps en min, distance en km] à chaque changement d'allure */
+const ENTR = [[0, 0], [15, 2], [20, 2], [40, 6]], C1 = [[0, 0], [20, 5], [40, 8], [55, 10]], C2 = [[0, 0], [50, 10]];
+const dist = (P, t) => { for (let k = 1; k < P.length; k++) if (t <= P[k][0]) { const [a, b] = [P[k - 1], P[k]]; return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]); } return P[P.length - 1][1]; };
+const COUL = ['blue', 'orange', 'green'];                    /* les trois parties de l'entraînement */
+const c = k => `var(--${k})`, F1 = v => +v.toFixed(1), nb = v => String(Math.round(v * 10) / 10).replace('.', ','), m = s => maths(String(s));
+let W, H, out, petit, i = 0, T = 0, p = 1, tv = 25, dv = 4, ox, oy, ux, uy, hr;
+const add = s => out.push(s), ph = (a, b) => doux(borne((p - a) / (b - a))), X = t => ox + t * ux, Y = d => oy - d * uy;
+const txt = (x, y, s, o = {}) => add(`<text x="${F1(x)}" y="${F1(y)}" text-anchor="${o.a || 'middle'}" font-size="${o.z || 16}" font-weight="${o.g || 400}" opacity="${o.o ?? 1}" style="font-family:var(--c-police);fill:${c(o.c || 'ink')}${o.n ? ';stroke:none' : ''}">${s}</text>`);
+const rond = (x, y, r, k, st = '') => add(`<circle cx="${F1(x)}" cy="${F1(y)}" r="${r}" style="fill:${c(k)};${st}"/>`);
+const ligne = (Q, k, e = 2, st = '') => add(`<path d="M${Q.map(q => q.map(F1).join(' ')).join('L')}" style="fill:none;stroke:${c(k)};stroke-width:${e};stroke-linejoin:round;stroke-linecap:round;${st}"/>`);
+const TIRET = 'stroke-dasharray:7 6;stroke-linecap:butt';
+function pointe(x, y, a, k, z = 12) { add(`<path d="M${F1(x)} ${F1(y)}L${F1(x - z * Math.cos(a - .42))} ${F1(y - z * Math.sin(a - .42))}L${F1(x - z * Math.cos(a + .42))} ${F1(y - z * Math.sin(a + .42))}Z" style="fill:${c(k)}"/>`); }
+function fleche(a, b, k, u) { if (u <= 0) return; const q = [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u], w = Math.atan2(b[1] - a[1], b[0] - a[0]); if (Math.hypot(q[0] - a[0], q[1] - a[1]) < 10) return; ligne([a, [q[0] - 9 * Math.cos(w), q[1] - 9 * Math.sin(w)]], k, 3.2, 'stroke-dasharray:9 6;stroke-linecap:butt'); pointe(...q, w, k, 14); }
+
+/* ===== le coureur ===== */
+function coureur(x, y, s, k, d, arret) {
+  const g = Math.PI / 180, de = (P, a, l) => [P[0] + l * s * Math.sin(a * g), P[1] + l * s * Math.cos(a * g)], e = s * .13, w = d * 26;
+  const saut = arret ? 0 : Math.abs(Math.sin(w)) * .05 * s, hanche = [x, y - .86 * s - saut], cou = de(hanche, arret ? 180 : 168, .56), tete = de(cou, arret ? 180 : 166, .2);
+  const jambe = (f, op) => { const a = arret ? f * 5 : 6 + 42 * Math.sin(w + f), b = arret ? 0 : 18 + 62 * borne(.5 - .5 * Math.sin(w + f + 1.1)), G = de(hanche, a, .44), C = de(G, a - b, .44), D = de(C, a - b + 92, .13); ligne([hanche, G, C, D], k, e, `opacity:${op}`); };
+  const bras = (f, op) => { const a = 42 * Math.sin(w + f) - 6, E = de(cou, a, .3), M = de(E, a + 88, .28); ligne([cou, E, M], k, e * .85, `opacity:${op}`); };
+  if (arret) { jambe(-1, .55); jambe(1, 1); ligne([cou, hanche], k, e * 1.35); const E = de(cou, 62, .27), M = de(E, 158, .26); ligne([cou, E, M], k, e * .85); add(`<rect x="${F1(M[0] - .05 * s)}" y="${F1(M[1] - .2 * s)}" width="${F1(.12 * s)}" height="${F1(.24 * s)}" rx="${F1(.04 * s)}" transform="rotate(-62 ${F1(M[0])} ${F1(M[1])})" style="fill:${c('feuille')}"/>`); }
+  else { bras(0, .5); jambe(Math.PI, .5); ligne([cou, hanche], k, e * 1.35); jambe(0, 1); bras(Math.PI, 1); }
+  rond(...tete, F1(.135 * s), k);
+}
+const S = () => petit ? 30 : 47;                             /* taille du coureur */
+/* l'écran de la montre, au-dessus du coureur */
+function montre(x, y, l1, l2, k) {
+  const l = petit ? 74 : 96, h = l2 ? (petit ? 40 : 52) : (petit ? 28 : 34), xc = Math.max(l / 2 + 6, Math.min(W - l / 2 - 6, x));
+  add(`<rect x="${F1(xc - l * .28)}" y="${F1(y - h - 7)}" width="${F1(l * .56)}" height="${h + 14}" rx="6" style="fill:${c(k)};opacity:.55"/><rect x="${F1(xc - l / 2)}" y="${F1(y - h)}" width="${l}" height="${h}" rx="11" style="fill:${c('ecran')};stroke:${c(k)};stroke-width:2.5"/>`);
+  if (!l2) return txt(xc, y - h * .3, l1, { z: petit ? 15 : 19, g: 700, n: 1, c: 'c-carte' });
+  txt(xc, y - h * .56, l1, { z: petit ? 13 : 16, n: 1, c: 'c-carte' }); txt(xc, y - h * .16, l2, { z: petit ? 15 : 19, g: 700, n: 1, c: 'c-carte' });
+}
+function decor(dm, pas, coureurs) {
+  const x0 = petit ? 26 : 56, x1 = W - (petit ? 26 : 56), R = d => x0 + (x1 - x0) * d / dm, y = hr - (petit ? 22 : 28), n = coureurs.length, e = n > 1 ? (petit ? 34 : 46) : (petit ? 20 : 26);
+  add(`<path d="M0 ${y - e - 4}Q${W * .16} ${y - e - (petit ? 26 : 44)} ${W * .36} ${y - e - 8}T${W * .74} ${y - e - 12}T${W} ${y - e - 6}V${y + 4}H0Z" style="fill:${c('herbe')}"/>`);
+  [.045, .2, .33, .47, .64, .79, .93].forEach((a, j) => { const s = (petit ? 15 : 24) * (1 + .22 * (j % 3)), X0 = a * W, Y0 = y - e + 1; add(`<path d="M${F1(X0)} ${F1(Y0)}v${F1(-s * .8)}" style="stroke:${c('mut')};stroke-width:${petit ? 2.5 : 4}"/><ellipse cx="${F1(X0)}" cy="${F1(Y0 - s * 1.25)}" rx="${F1(s * .5)}" ry="${F1(s * .72)}" style="fill:${c('feuille')};opacity:.8"/>`); });
+  add(`<rect x="0" y="${y - e}" width="${W}" height="${e + 6}" style="fill:${c('route')}"/>`); if (n > 1) ligne([[0, y - e / 2 + 2], [W, y - e / 2 + 2]], 'c-carte', 2, 'stroke-dasharray:14 12');
+  for (let d = 0; d <= dm; d += pas) { ligne([[R(d), y + 1], [R(d), y + 9]], 'mut', 2); txt(R(d), y + (petit ? 21 : 26), d === dm && !petit ? `${d} km` : d, { z: petit ? 12 : 15, c: 'mut' }); }
+  add(`<path d="M${F1(R(dm))} ${y - e}V${F1(y - e - (petit ? 34 : 50))}h${petit ? 18 : 26}v${petit ? 12 : 17}h${petit ? -18 : -26}" style="fill:${c('green')};stroke:${c('green')};stroke-width:2.5;stroke-linejoin:round"/>`);
+  coureurs.forEach(([d, k, arret], j) => coureur(R(d) + (n > 1 && arret ? (j ? 13 : -20) : 0), n > 1 ? y - (j ? 2 : e / 2 + 1) : y - e / 3, S(), k, d * (6 / dm) * (petit ? .8 : 1), arret));
+  return { R, pied: n > 1 ? y - e / 2 - 1 : y - e / 3 };
+}
+
+/* ===== le graphique ===== */
+function repere(tm, dm, pt, pd) {
+  const z = petit ? 13 : 16; ox = petit ? 34 : 58; const bas = petit ? 42 : 52, ht = petit ? 26 : 32;
+  ux = (W - ox - (petit ? 14 : 30)) / tm; oy = H - bas; uy = (oy - hr - ht) / dm;
+  for (let t = 0; t <= tm; t += pt) { ligne([[X(t), Y(0)], [X(t), Y(dm)]], 'line', 1); if (t) txt(X(t), oy + z + 6, t, { z }); }
+  for (let d = 0; d <= dm; d += pd) { ligne([[X(0), Y(d)], [X(tm), Y(d)]], 'line', 1); if (d) txt(ox - 8, Y(d) + z * .35, d, { z, a: 'end' }); }
+  txt(ox - 8, oy + z + 4, '0', { z, a: 'end' });
+  ligne([[ox, oy], [X(tm) + 8, oy]], 'ink', 2); pointe(X(tm) + 14, oy, 0, 'ink'); ligne([[ox, oy], [ox, Y(dm) - 8]], 'ink', 2); pointe(ox, Y(dm) - 15, -Math.PI / 2, 'ink');
+  txt(X(tm) + 6, oy + 2 * z + 9, 'Temps (en min)', { z: z - 1, a: 'end', c: 'mut' }); txt(ox + 12, Y(dm) - 9, 'Distance (en km)', { z: z - 1, a: 'start', c: 'mut' });
+}
+const partie = (P, a, b) => [[a, dist(P, a)], ...P.filter(q => q[0] > a && q[0] < b), [b, dist(P, b)]].map(q => [X(q[0]), Y(q[1])]);
+const courbe = (P, a, b, k, e = 4, st = '') => b > a && ligne(partie(P, a, b), k, e, st);
+const pause = t => t > 15 && t < 20, morceau = t => t < 15 ? 0 : t < 20 ? 1 : 2;
+
+function trace() {
+  const r = $('#g').getBoundingClientRect(); W = r.width; H = r.height; if (!W) return; petit = W < 560; out = []; hr = petit ? 140 : Math.max(186, Math.min(215, H * .36));
+  if (i < 4) {
+    const t = i < 2 ? T : i === 2 ? tv : ENTR.length && tpsDe(dv), d = dist(ENTR, t), k = i === 1 ? COUL[morceau(t)] : 'blue', tr = Math.round(t);
+    const D = decor(6, 1, [[d, k, pause(t)]]); montre(D.R(d), D.pied - 1.98 * S(), `${tr} min`, `${nb(dist(ENTR, tr))} km`, k); repere(40, 6, 5, 1);
+    if (i === 0) { courbe(ENTR, 0, T, 'blue'); ligne([[X(T), oy], [X(T), Y(d)], [ox, Y(d)]], 'mut', 1.8, TIRET); rond(X(T), Y(d), petit ? 6 : 7, 'blue'); }
+    if (i === 1) { [[0, 15], [15, 20], [20, 40]].forEach(([a, b], j) => { courbe(ENTR, a, b, COUL[j], 4, 'opacity:.22'); if (T > a) courbe(ENTR, a, Math.min(b, T), COUL[j], 5); }); rond(X(T), Y(d), petit ? 6 : 7, k); }
+    if (i === 2) { courbe(ENTR, 0, 40, 'blue'); rond(X(tv), oy, 6, 'red'); fleche([X(tv), oy], [X(tv), Y(d) + 5], 'red', ph(0, .45)); if (p > .45) rond(X(tv), Y(d), 7, 'red'); fleche([X(tv), Y(d)], [ox + 5, Y(d)], 'red', ph(.5, .95)); if (p > .95) rond(ox, Y(d), 7, 'red'); }
+    if (i === 3) {
+      courbe(ENTR, 0, 40, 'blue'); rond(ox, Y(dv), 6, 'green'); const A = dv === 2 ? [15, 20] : [tpsDe(dv)]; fleche([ox, Y(dv)], [X(A[0]) - 5, Y(dv)], 'green', ph(0, .45));
+      if (p > .45) { if (A[1]) ligne([[X(15), Y(2)], [X(20), Y(2)]], 'green', 7); A.forEach(a => { rond(X(a), Y(dv), 7, 'green'); fleche([X(a), Y(dv)], [X(a), oy - 5], 'green', ph(.5, .95)); }); if (p > .95) { A.forEach(a => rond(X(a), oy, 7, 'green')); if (A[1]) ligne([[X(15), oy], [X(20), oy]], 'green', 7); } }
+    }
+  } else {
+    const t = T, d1 = dist(C1, t), d2 = dist(C2, t), z = petit ? 13 : 16; const D = decor(10, petit ? 2 : 1, [[d1, 'orange', t >= 55], [d2, 'blue', t >= 50]]);
+    montre(W / 2, D.pied - 1.98 * S(), `${Math.round(t)} min`, '', 'mut'); repere(60, 10, 10, petit ? 2 : 1);
+    courbe(C1, 0, Math.min(t, 55), 'orange'); courbe(C2, 0, Math.min(t, 50), 'blue');
+    if (i === 4) { rond(X(Math.min(t, 55)), Y(d1), petit ? 6 : 7, 'orange'); rond(X(Math.min(t, 50)), Y(d2), petit ? 6 : 7, 'blue'); }
+    if (t > 13) txt(X(13) - 8, Y(dist(C1, 13)) - 10, 'Course 1', { z, g: 700, c: 'orange', a: 'end' }); if (t > 27) txt(X(27) + 8, Y(dist(C2, 27)) + 20, 'Course 2', { z, g: 700, c: 'blue', a: 'start' });
+    if (i === 5) {
+      const a = ph(0, .2), b = ph(.35, .5), e = ph(.65, .85);
+      if (a) { ligne([[X(20), oy], [X(20), Y(4)]], 'mut', 1.6, TIRET + `;opacity:${a}`); ligne([[X(20), Y(4)], [X(20), Y(5)]], 'red', 5, `opacity:${a}`); rond(X(20), Y(4), 6, 'blue'); rond(X(20), Y(5), 6, 'orange'); txt(X(20) - 10, Y(5) - 8, '1 km d’avance', { z, g: 700, c: 'red', a: 'end', o: a }); }
+      if (b) { ligne([[X(40), oy], [X(40), Y(8)]], 'mut', 1.6, TIRET + `;opacity:${b}`); add(`<circle cx="${F1(X(40))}" cy="${F1(Y(8))}" r="11" style="fill:none;stroke:${c('green')};stroke-width:3.5;opacity:${b}"/>`); }
+      if (e) { for (const [q, k] of [[50, 'blue'], [55, 'orange']]) { ligne([[X(q), Y(10)], [X(q), oy]], k, 1.8, TIRET + `;opacity:${e}`); rond(X(q), Y(10), 6, k); } ligne([[X(50), oy], [X(55), oy]], 'red', 6, `opacity:${e}`); txt(X(50) - 8, oy - 9, '5 min d’écart', { z, g: 700, c: 'red', o: e, a: 'end' }); }
+    }
+  }
+  $('#g').innerHTML = out.join(''); if ($('#ma')) { $('#ma').value = T; $('#tps').textContent = `${petit ? '' : 'Temps : '}${Math.round(T)} min`; }
+  if (i === 1) $$('.suite li').forEach((l, j) => l.classList.toggle('la', j <= morceau(T) && (T > 0 || !j)));
+}
+const tpsDe = d => d <= 2 ? 7.5 * d : 20 + (d - 2) * 5;
+
+const oui = s => `<p class="ver"><span>${s}</span></p>`, r = s => `<b class="c-r">${s}</b>`, v = s => `<b class="c-v">${s}</b>`, d_ = m('d'), li = (k, s) => `<li style="--k:${c(k)}">${s}</li>`;
+const TEXTE = [
+  () => `<h2>Une montre et une courbe</h2><p>Un coureur s’entraîne pendant 40 min. À chaque instant, sa montre indique la distance parcourue depuis le départ.</p>${oui(`À chaque instant, une seule distance : la distance est une fonction du temps. On la note ${d_}.`)}`,
+  () => `<h2>La courbe raconte l’entraînement</h2><ul class="suite">${li('blue', '<b>De 0 à 15 min :</b> il s’échauffe doucement.')}${li('orange', '<b>De 15 à 20 min :</b> il s’arrête pour boire. La distance ne change pas : la courbe est horizontale.')}${li('green', '<b>De 20 à 40 min :</b> il court plus vite. La courbe monte plus vite.')}</ul>`,
+  () => `<h2>Où est-il au bout de ${tv} min ?</h2><p>On cherche l’${r('image')} de ${m(tv)} par ${d_}.</p><p class="gros">${maths(`d(${tv}) = ${dist(ENTR, tv)}`)}</p><p>Au bout de ${tv} min, il a parcouru ${r(dist(ENTR, tv) + ' km')}.</p>`,
+  () => `<h2>Quand a-t-il parcouru ${dv} km ?</h2><p>On cherche les ${v('antécédents')} de ${m(dv)} par ${d_}.</p>` + (dv === 2 ? `<p>Il est resté à 2 km de ${v('15 min à 20 min')}, pendant sa pause : tous ces instants sont des antécédents de ${m(2)}.</p>` : `<p>${m(dv)} a un seul antécédent : ${v(m(tpsDe(dv)))}.</p><p>Il a parcouru ${dv} km au bout de ${v(tpsDe(dv) + ' min')}.</p>`),
+  () => `<h2>Deux courses de 10 km</h2><p>Le même coureur compare deux de ses courses.</p><ul class="suite tout">${li('orange', '<b>Course 1 :</b> il part très vite, puis il ralentit.')}${li('blue', '<b>Course 2 :</b> il garde la même allure.')}</ul><p>Dans quelle course va-t-il gagner du temps ?</p>`,
+  () => `<h2>Ce que la comparaison lui apprend</h2><ul class="suite tout">${li('red', '<b>À 20 min :</b> il a 1 km d’avance dans la course 1.')}${li('green', '<b>À 40 min :</b> les courbes se coupent. Il a parcouru 8 km dans les deux courses.')}${li('blue', '<b>À l’arrivée :</b> 50 min pour la course 2, 55 min pour la course 1.')}</ul>${oui('En partant moins vite, il gagne 5 min.')}`
+];
+const ALT = ['Un coureur sur une route et la courbe de sa distance en fonction du temps', 'Les trois parties de l’entraînement', 'Lire une image sur la courbe', 'Lire des antécédents sur la courbe', 'Deux courses de 10 km et leurs courbes', 'Comparaison des deux courses'];
+const puces = (b, L, cur, un) => `<b>${b}</b>` + L.map(x => `<button class="chip" type="button" data-v="${x}" aria-pressed="${x === cur}">${x}${un}</button>`).join('');
+const FIN = [40, 40, 0, 0, 55, 55], joue = () => anime([9, 9, 0, 0, 10][i], u => { T = FIN[i] * u; trace(); });
+const E = Etapes({
+  n: 6, parties: [['L’entraînement', 2], ['Lire la courbe', 2], ['Comparer deux courses', 2]],
+  dessine(k) {
+    i = k; $('#texte').innerHTML = TEXTE[i](); $('#g').setAttribute('aria-label', ALT[i]);
+    const film = i < 2 || i === 4;
+    $('#outil').innerHTML = film ? `<button class="btn" id="rej" type="button">Rejouer</button><b id="tps">Temps : 0 min</b><input type="range" id="ma" min="0" max="${FIN[i]}" step="1" value="0" aria-label="Temps en minutes">` : i === 2 ? puces('Temps', [15, 25, 30, 40], tv, ' min') : i === 3 ? puces('Distance', [2, 3, 4, 5], dv, ' km') : '';
+    if (film) { $('#rej').onclick = joue; $('#ma').oninput = e => { const x = +e.target.value; anime(0, () => { T = x; trace(); }); }; return joue(); }
+    $$('#outil .chip').forEach(b => b.onclick = () => { i === 2 ? tv = +b.dataset.v : dv = +b.dataset.v; E.va(i); });
+    T = FIN[i]; anime(i === 5 ? 5 : 1.8, u => { p = u; trace(); });
+  }
+});
+new ResizeObserver(trace).observe($('#g'));
+E.va(0);
+}
+</script>
+</body>
+</html>

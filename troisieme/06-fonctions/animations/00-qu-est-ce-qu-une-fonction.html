@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="anim" data-geo data-etapes>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Qu’est-ce qu’une fonction ?</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/geometrie.css">
+<link rel="stylesheet" href="../../../style/etapes.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--moyen:light-dark(#5f84d6,#6f86cf)}
+[data-geo] .panel{font-size:19px}[data-geo] .panel .hint{font-size:16px}#ar{transition:opacity .3s}
+.ver{display:flex;gap:12px;align-items:center;border-radius:10px;padding:13px 16px;margin:18px 0 12px;font-weight:600;line-height:1.35;border:1.5px solid var(--green);background:var(--c-juste-fond)}
+.ver::before{content:"✓";flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:var(--c-carte);font-size:18px}
+.ver.non{border-color:var(--red);background:var(--c-faux-fond)}.ver.non::before{content:"✗";background:var(--red)}
+.gros{font-size:1.5em;margin:6px 0 12px!important}
+[data-geo] .outil{min-height:66px}
+.outil b{font-weight:600;color:var(--mut);font-size:16px;margin-right:4px}
+[data-geo][data-s] .outil .chip{min-width:48px}
+.outil input{width:min(340px,60vw);height:42px;cursor:pointer}
+.nb{cursor:pointer}.nb:focus-visible{outline:3px solid var(--c-accent);outline-offset:2px}
+[data-geo] .vue.prise{touch-action:none}[data-geo] .vue.prise .pm{cursor:grab}
+@media(max-width:860px){[data-geo] .panel{font-size:17px;padding-top:16px}[data-geo] .vue.prise{height:clamp(280px,74vw,420px)}.outil b{font-size:14px}.ver{margin:12px 0 8px}}
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="fig"><div class="vue"><svg id="g" role="img" aria-label=""></svg></div><div class="outil" id="outil"></div></div>
+  <aside class="panel" id="texte" aria-live="polite"></aside>
+</main>
+<script src="../../../style/etapes.js"></script>
+<script>
+{
+const c = k => `var(--${k})`, nb = n => String(n).replace('-', '−'), m = s => maths(String(s)), F1 = v => +v.toFixed(1);
+let W, H, out, petit, i = 0, t = 1;
+const mix = (a, b, u) => a + (b - a) * u, ph = (a, b) => doux(borne((t - a) / (b - a)));
+const add = s => out.push(s);
+const txt = (x, y, s, o = {}) => add(`<text x="${F1(x)}" y="${F1(y)}" text-anchor="${o.a || 'middle'}" font-size="${o.z || 18}" font-weight="${o.g || 400}" opacity="${o.o ?? 1}" style="fill:${c(o.c || 'ink')}${o.p ? ';font-family:var(--c-police)' : ''}${o.n ? ';stroke:none' : ''}">${s}</text>`);
+const rond = (x, y, r, st) => add(`<circle cx="${F1(x)}" cy="${F1(y)}" r="${F1(r)}" style="${st}"/>`);
+const trait = (x1, y1, x2, y2, k, e = 2, o = '') => add(`<path d="M${F1(x1)} ${F1(y1)}L${F1(x2)} ${F1(y2)}" style="fill:none;stroke:${c(k)};stroke-width:${e};${o}"/>`);
+/* flèche courbe de A vers B, tracée jusqu'à la proportion p ; b : courbure */
+function fleche(A, B, k, p = 1, e = 3, b = 0, op = 1) {
+  if (p <= 0) return;
+  const M = [(A[0] + B[0]) / 2 - (B[1] - A[1]) * b, (A[1] + B[1]) / 2 + (B[0] - A[0]) * b], q = u => [0, 1].map(j => (1 - u) ** 2 * A[j] + 2 * u * (1 - u) * M[j] + u * u * B[j]);
+  const P = q(p), Q = q(Math.max(0, p - .04)), a = Math.atan2(P[1] - Q[1], P[0] - Q[0]), z = 8 + 2 * e; let d = `M${A.map(F1).join(' ')}`;
+  const L = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1, f = Math.max(0, p - z * .6 / L); for (let j = 1; j <= 24; j++) d += `L${q(f * j / 24).map(F1).join(' ')}`;
+  add(`<g opacity="${op}"><path d="${d}" style="fill:none;stroke:${c(k)};stroke-width:${e}"/><path d="M${P.map(F1).join(' ')}L${F1(P[0] - z * Math.cos(a - .42))} ${F1(P[1] - z * Math.sin(a - .42))}L${F1(P[0] - z * Math.cos(a + .42))} ${F1(P[1] - z * Math.sin(a + .42))}Z" style="fill:${c(k)}"/></g>`);
+}
+
+/* ===== 1. Programme de calcul ===== */
+const G = [4, -4, 1, -1, 0], D = [38, 8, 6, 2], f = x => 2 * (x * x + 3), LI = ['Élever au carré', 'Ajouter 3', 'Multiplier par 2'];
+let x0 = 4, xi = 4, ya = 38;
+const RAY = [[1, 1.06, .97, 1.01, .94, 1.05, .95, 1.07], [.95, 1.04, .95, 1.08, 1, 1.03, .97, 1]];
+function patate(cx, cy, rx, ry, k, j) {
+  const P = RAY[j].map((r, a) => [cx + rx * r * Math.cos(a * Math.PI / 4), cy + ry * r * Math.sin(a * Math.PI / 4)]), n = P.length; let d = `M${P[0].map(F1).join(' ')}`;
+  P.forEach((p, a) => { const o = P[(a + n - 1) % n], q = P[(a + 1) % n], s = P[(a + 2) % n]; d += `C${F1(p[0] + (q[0] - o[0]) / 5.4)} ${F1(p[1] + (q[1] - o[1]) / 5.4)} ${F1(q[0] - (s[0] - p[0]) / 5.4)} ${F1(q[1] - (s[1] - p[1]) / 5.4)} ${q.map(F1).join(' ')}`; });
+  add(`<path d="${d}Z" style="fill:${c(k)};fill-opacity:.07;stroke:${c(k)};stroke-width:2.5"/>`);
+}
+function diagramme() {
+  const cy = H * .54, rx = Math.min(W * .132, 112), ry = Math.min(H * .41, 250), cx = [W * .168, W * .832], z = petit ? 21 : 27, r = petit ? 17 : 23;
+  const pg = x => [cx[0], cy + (G.indexOf(x) - 2) * ry * .37], pd = y => [cx[1], cy + (D.indexOf(y) - 1.5) * ry * .44];
+  patate(cx[0], cy, rx, ry, 'blue', 0); patate(cx[1], cy, rx, ry, 'red', 1);
+  const e = petit ? 13.5 : 17; txt(cx[0], cy - ry - 16, petit ? 'Départ' : 'Nombres de départ', { z: e, c: 'blue', g: 600, p: 1 }); txt(cx[1], cy - ry - 16, petit ? 'Arrivée' : 'Nombres d’arrivée', { z: e, c: 'red', g: 600, p: 1 });
+  const nombre = (v, P, k, on, o = 1, cl = 'red') => { add(`<g class="${i === 0 || i === 2 ? (k === 'blue' ? 'nb' : '') : i === 3 && k === 'red' ? 'nb' : ''}" data-n="${v}">`); if (on) rond(P[0], P[1], r, `fill:${c(cl)};fill-opacity:.16;stroke:${c(cl)};stroke-width:2.5`); else rond(P[0], P[1], r, 'fill:transparent'); txt(P[0], P[1] + z * .34, nb(v), { z, g: 600, c: k, o }); add('</g>'); };
+  const A = x => { const p = pg(x); return [p[0] + r + 4, p[1]]; }, B = y => { const p = pd(y); return [p[0] - r - 5, p[1]]; };
+  if (i === 0) {   /* le nombre traverse le programme */
+    const l = petit ? W * .34 : Math.min(W * .34, 270), h = petit ? 58 : 66, x = W / 2 - l / 2, y = cy - 1.5 * h, y3 = f(x0), V = [x0, x0 * x0, x0 * x0 + 3, y3], fs = petit ? 13 : 17;
+    const S = [pg(x0), ...[0, 1, 2].map(k => [x + l - (petit ? 22 : 34), y + h * (k + .5) + (petit ? 11 : 0)]), pd(y3)], T = [.04, .2, .27, .42, .49, .64, .71, .92];
+    add(`<rect x="${F1(x)}" y="${F1(y - (petit ? 30 : 38))}" width="${F1(l)}" height="${F1(3 * h + (petit ? 30 : 38))}" rx="10" style="fill:var(--c-carte);stroke:${c('ink')};stroke-width:2"/>`);
+    txt(W / 2, y - (petit ? 10 : 12), 'Programme', { z: fs, g: 700, p: 1, n: 1 });
+    const seg = t < T[0] ? -1 : [0, 1, 2, 3].findIndex(k => t < T[2 * k + 1]), fait = [0, 1, 2].map(k => t >= T[2 * k + 1]);
+    LI.forEach((s, k) => { trait(x, y + h * k, x + l, y + h * k, 'line', 1.5); const la = fait[k] && !fait[k + 1] && t < .7 + .01; txt(x + (petit ? 8 : 14), y + h * k + (petit ? 20 : h / 2 + 6), s, { z: fs, a: 'start', p: 1, n: 1, g: la ? 700 : 400, c: fait[k] ? 'ink' : 'mut' }); if (fait[k]) txt(S[k + 1][0], S[k + 1][1] + z * .34, nb(V[k + 1]), { z: petit ? 18 : 24, g: 600, n: 1, c: 'blue' }); });
+    G.forEach(v => nombre(v, pg(v), 'blue', v === x0, 1, 'blue')); if (t >= T[7]) nombre(y3, pd(y3), 'red', true);
+    if (t < T[7] && t > 0) { let k = 0; while (k < 3 && t >= T[2 * k + 2]) k++; const u = ph(T[2 * k], T[2 * k + 1]), P = [mix(S[k][0], S[k + 1][0], u), mix(S[k][1], S[k + 1][1], u)], fin = t >= T[2 * k + 1], v = V[fin ? k + 1 : k]; rond(P[0], P[1], r, `fill:${c(k === 3 ? 'red' : 'blue')}`); txt(P[0], P[1] + z * .32, nb(v), { z: z * .85, g: 600, c: 'c-carte', n: 1 }); }
+    return;
+  }
+  const sel = i === 2 ? [xi] : i === 3 ? G.filter(x => f(x) === ya) : [], cl = i === 3 ? 'green' : 'red';
+  G.forEach((x, k) => { const on = sel.includes(x); if (i > 1 && on) return; fleche(A(x), B(f(x)), 'ink', i === 1 ? ph(k * .17, k * .17 + .3) : 1, petit ? 1.8 : 2.4, 0, i > 1 ? .22 : 1); });
+  sel.forEach(x => fleche(...(i === 3 ? [B(ya).map((v, j) => j ? v : v), A(x)].reverse() : [A(x), B(f(x))]), cl, ph(0, .8), petit ? 3 : 4));
+  G.forEach(x => nombre(x, pg(x), 'blue', sel.includes(x), 1, cl));
+  D.forEach(y => { if (y === 2 && i < 3) return; const k = G.findIndex(x => f(x) === y); nombre(y, pd(y), 'red', i === 2 ? y === f(xi) : i === 3 && y === ya, i === 1 && y !== 38 ? ph(k * .17 + .2, k * .17 + .3) : 1, i === 3 ? 'red' : 'red'); });
+}
+
+/* ===== 2. En géométrie ===== */
+const POS = [[.24, .44], [.24, .36], [.36, .72], [.5, .52]];     /* position de M à chaque étape, en proportion de la figure */
+const TH = 78 * Math.PI / 180;
+function geo() {
+  const O = [W * .52, H * .5], u = [Math.cos(TH), -Math.sin(TH)], n = [-u[1], u[0]], L = W + H, z = petit ? 21 : 25, g = i - 4;
+  const P = [POS[g][0] * W, POS[g][1] * H];
+  const point = (p, s, k, d = [-16, -14], cls = '') => { add(`<g class="${cls}">`); if (cls) rond(p[0], p[1], 24, `fill:${c(k)};fill-opacity:.13`); rond(p[0], p[1], petit ? 5.5 : 6.5, `fill:${c(k)}`); if (s) txt(p[0] + d[0], p[1] + d[1], s, { z, g: 600, c: k }); add('</g>'); };
+  /* deux petits traits au milieu de [XY] : longueurs égales */
+  const egal = (X, Y) => { const l = Math.hypot(Y[0] - X[0], Y[1] - X[1]); if (l < 46) return; const v = [(Y[0] - X[0]) / l, (Y[1] - X[1]) / l]; for (const d of [-4, 4]) { const x = (X[0] + Y[0]) / 2 + d * v[0], y = (X[1] + Y[1]) / 2 + d * v[1]; trait(x + 8 * v[1] - 3 * v[0], y - 8 * v[0] - 3 * v[1], x - 8 * v[1] + 3 * v[0], y + 8 * v[0] + 3 * v[1], 'mut', 2); } };
+  if (g < 3) {
+    let Q; const pointille = 'stroke-dasharray:7 6';
+    if (g === 0) {
+      const s = (P[0] - O[0]) * n[0] + (P[1] - O[1]) * n[1], K = [P[0] - s * n[0], P[1] - s * n[1]], sg = s < 0 ? 1 : -1, eq = 14; Q = [P[0] - 2 * s * n[0], P[1] - 2 * s * n[1]];
+      trait(O[0] - L * u[0], O[1] - L * u[1], O[0] + L * u[0], O[1] + L * u[1], 'ink', 2.5); const yd = petit ? 24 : 32, xd = O[0] + u[0] * (O[1] - yd) / Math.sin(TH); txt(xd + 14, yd + 6, '(<tspan font-style="italic">d</tspan>)', { z: z * .95, a: 'start' });
+      add(`<path d="M${F1(K[0] - sg * eq * n[0])} ${F1(K[1] - sg * eq * n[1])}l${F1(eq * u[0])} ${F1(eq * u[1])}l${F1(sg * eq * n[0])} ${F1(sg * eq * n[1])}" style="fill:none;stroke:${c('ink')};stroke-width:1.8"/>`);
+      trait(...P, ...Q, 'mut', 1.8, pointille); egal(P, K); egal(K, Q);
+    } else if (g === 1) {
+      Q = [2 * O[0] - P[0], 2 * O[1] - P[1]]; trait(...P, ...Q, 'mut', 1.8, pointille); egal(P, O); egal(O, Q); point(O, 'O', 'ink', [4, 34]);
+    } else {
+      const V = [W * .3, -H * .17], A = [W * .1, H * .4], B = [A[0] + V[0], A[1] + V[1]]; P[0] = Math.min(P[0], W * .7 - (petit ? 46 : 40)); P[1] = Math.max(P[1], H * .28); Q = [P[0] + V[0], P[1] + V[1]];
+      trait(...A, ...P, 'mut', 1.8, pointille); trait(...B, ...Q, 'mut', 1.8, pointille); fleche(A, B, 'ink', 1, 2.6); point(A, 'A', 'ink', [-16, -12]); point(B, 'B', 'ink', [14, -14]);
+    }
+    const p = ph(0, 1), d = Math.hypot(Q[0] - P[0], Q[1] - P[1]);
+    if (g === 2) fleche([P[0] + 10, P[1] - 5], [Q[0] - 8, Q[1] + 5], 'red', p, 3.5); else if (d > 40) fleche([P[0] + (Q[0] > P[0] ? 6 : -6), P[1] - 12], [Q[0] + (Q[0] > P[0] ? -6 : 6), Q[1] - 13], 'red', p, 3.5, Q[0] > P[0] ? -.22 : .22);
+    if (p > .97) point(Q, 'M′', 'red', [18, 30]); point(P, 'M', 'blue', [-20, 30], 'pm');
+  } else {
+    const r = Math.min(W, H) * .29; P[0] = Math.max(r + 40, Math.min(W - r - 40, P[0])); P[1] = Math.max(r + 34, Math.min(H - r - 34, P[1]));
+    rond(P[0], P[1], r, `fill:none;stroke:${c('mut')};stroke-width:1.8;stroke-dasharray:7 6;opacity:${ph(.35, .6)}`);
+    [28, 100, 172, 230, 305].forEach((a, k) => { const w = a * Math.PI / 180, Q = [P[0] + r * Math.cos(w), P[1] - r * Math.sin(w)], p = k ? ph(.3 + k * .12, .42 + k * .12) : ph(0, .28); fleche([P[0] + 11 * Math.cos(w), P[1] - 11 * Math.sin(w)], [mix(P[0], Q[0], .97), mix(P[1], Q[1], .97)], 'red', p, 3.2); if (p > .95) point(Q, 'ABCDE'[k], 'red', [20 * Math.cos(w), -20 * Math.sin(w) + 8]); });
+    if (t > .28) { const w = 28 * Math.PI / 180; txt(P[0] + r * .56 * Math.cos(w) + 6, P[1] - r * .56 * Math.sin(w) + 28, '3 cm', { z: z * .8, a: 'start' }); }
+    point(P, 'M', 'blue', [-4, 36], 'pm');
+  }
+}
+
+/* ===== 3. Dans la vie courante ===== */
+const TAR = [[1, 20, 2], [21, 100, 3], [101, 250, 5]], EX = { 2: [5, 12, 20], 3: [21, 60, 100], 5: [110, 180, 250] };
+let masse = 35, prix = 3;
+const lettre = (x, y, l, s, k = 'ink') => { const h = l * .62; add(`<g><rect x="${F1(x - l / 2)}" y="${F1(y - h / 2)}" width="${F1(l)}" height="${F1(h)}" rx="4" style="fill:var(--c-carte);stroke:${c('blue')};stroke-width:2.2"/><path d="M${F1(x - l / 2 + 2)} ${F1(y - h / 2 + 2)}L${F1(x)} ${F1(y - h * .02)}L${F1(x + l / 2 - 2)} ${F1(y - h / 2 + 2)}" style="fill:var(--c-accent-fond);stroke:${c('blue')};stroke-width:2;stroke-linejoin:round"/></g>`); txt(x, y + h * .37, s, { z: Math.max(14, l * .185), g: 700, p: 1, n: 1, c: k }); };
+const timbre = (x, y, l, s, k = 'ink') => { const h = l * 1.16; add(`<rect x="${F1(x - l / 2)}" y="${F1(y - h / 2)}" width="${F1(l)}" height="${F1(h)}" style="fill:var(--moyen);stroke:var(--bg);stroke-width:7;stroke-dasharray:0 10.5;stroke-linecap:round"/><rect x="${F1(x - l / 2 + 10)}" y="${F1(y - h / 2 + 10)}" width="${F1(l - 20)}" height="${F1(h - 20)}" style="fill:var(--c-carte)"/>`); txt(x, y + l * .1, s, { z: l * .29, g: 700, p: 1, n: 1, c: k }); };
+function vie() {
+  const A = i === 8, l = Math.min(W * .74, 400), x = W / 2 - l / 2, k = l / 400, y = petit ? 6 : Math.max(14, H * .035), ra = TAR.findIndex(r => A ? masse >= r[0] && masse <= r[1] : r[2] === prix), hl = 38 * k, yt = y + 62 * k;
+  const st = `fill:var(--c-accent-fond);stroke:${c('blue')};stroke-width:2`;
+  add(`<path d="M${F1(x)} ${F1(y + 44 * k)}L${F1(W / 2)} ${F1(y)}L${F1(x + l)} ${F1(y + 44 * k)}Z" style="${st};stroke-linejoin:round"/>`); txt(W / 2, y + 37 * k, 'POSTE', { z: 17 * k, g: 700, p: 1, n: 1, c: 'blue' });
+  add(`<rect x="${F1(x + 8 * k)}" y="${F1(y + 44 * k)}" width="${F1(l - 16 * k)}" height="${F1(8 * k)}" style="${st}"/>`); for (const a of [18, 358]) add(`<rect x="${F1(x + a * k)}" y="${F1(y + 52 * k)}" width="${F1(24 * k)}" height="${F1(174 * k)}" style="${st}"/>`); add(`<rect x="${F1(x)}" y="${F1(y + 226 * k)}" width="${F1(l)}" height="${F1(9 * k)}" style="${st}"/>`);
+  const tx = x + 62 * k, tl = l - 124 * k, zt = Math.max(13, 17 * k); add(`<rect x="${F1(tx)}" y="${F1(yt)}" width="${F1(tl)}" height="${F1(4 * hl)}" style="fill:var(--c-carte);stroke:${c('mut')};stroke-width:1.3"/>`);
+  if (ra >= 0 && t > (A ? .15 : .1)) add(`<rect x="${F1(tx)}" y="${F1(yt + hl * (ra + 1))}" width="${F1(tl)}" height="${F1(hl)}" style="fill:light-dark(#ffe9a8,#5a4a16)"/>`);
+  [['Masse de la lettre', 'Prix'], ...TAR.map(r => [`de ${r[0]} à ${r[1]} g`, `${r[2]} €`])].forEach((r, j) => { if (j) trait(tx, yt + hl * j, tx + tl, yt + hl * j, 'mut', 1.2); txt(tx + 12 * k, yt + hl * (j + .66), r[0], { z: zt, a: 'start', p: 1, n: 1, g: j ? 400 : 700 }); txt(tx + tl * .85, yt + hl * (j + .66), r[1], { z: zt, p: 1, n: 1, g: j ? 400 : 700 }); }); trait(tx + tl * .7, yt, tx + tl * .7, yt + 4 * hl, 'mut', 1.2);
+  const b = y + 235 * k, yc = (b + H) / 2 + 4, le = Math.min(petit ? 104 : 150, (H - b) * .8), ti = Math.min(petit ? 74 : 100, (H - b) * .55), g = W * (petit ? .19 : .22), d = W * (petit ? .81 : .78);
+  if (A) { lettre(g, yc, le, `${masse} g`); fleche([g + le / 2 + 12, yc], [d - ti / 2 - 14, yc], 'ink', ph(.2, .6), 3); timbre(d, yc, ti, t > .55 ? `${TAR[ra][2]} €` : '?', t > .55 ? 'red' : 'mut'); }
+  else { timbre(g, yc, ti, `${prix} €`); const L = Math.min(petit ? 86 : 118, (H - b) / 3 / .62 * .84), dy = L * .62 + (petit ? 7 : 12); EX[prix].forEach((v, j) => { const p = ph(.1 + .25 * j, .35 + .25 * j); fleche([g + ti / 2 + 12, yc + (j - 1) * 10], [d - L / 2 - 10, yc + (j - 1) * dy], 'red', p, 3); if (p > .9) lettre(d, yc + (j - 1) * dy, L, `${v} g`, 'red'); }); }
+}
+
+function trace() {
+  const r = $('#g').getBoundingClientRect(); W = r.width; H = r.height; if (!W) return; petit = W < 560; out = [];
+  i < 4 ? diagramme() : i < 8 ? geo() : vie(); $('#g').innerHTML = out.join('');
+}
+const oui = s => `<p class="ver">${s}</p>`, non = s => `<p class="ver non">${s}</p>`, r = s => `<b class="c-r">${s}</b>`, v = s => `<b class="c-v">${s}</b>`, bl = s => `<b class="c-b">${s}</b>`, fx = m('f'), aide = s => `<p class="hint">${s}</p>`;
+const TEXTE = [
+  () => `<h2>Un programme de calcul</h2><p>On choisit un nombre de départ : ${bl(m(x0))}.</p><p id="ar">Le programme donne un nombre d’arrivée : ${r(m(f(x0)))}.</p>`,
+  () => `<h2>Une seule flèche par nombre de départ</h2><p>Au départ, on peut choisir n’importe quel nombre. À chaque fois, le programme donne <b>un seul</b> résultat.</p>${oui(`<span>Ce programme définit une fonction, que l’on note ${fx}.</span>`)}`,
+  () => `<h2>Image</h2><p>${r(m(f(xi)))} est l’${r('image')} de ${m(xi)} par ${fx}.</p><p class="gros">${maths(`f(${xi}) = ${f(xi)}`)}</p><p>Chaque nombre de départ a <b>une seule</b> image.</p>`,
+  () => { const A = G.filter(x => f(x) === ya).map(x => v(m(x))); return `<h2>Antécédents</h2><p>${A.length > 1 ? `${A.join(' et ')} sont les ${v('antécédents')} de ${m(ya)} par ${fx}.` : A.length ? `${m(ya)} a un seul ${v('antécédent')} par ${fx} : ${A[0]}.` : `${m(ya)} n’a pas d’${v('antécédent')} par ${fx} : aucun nombre de départ ne donne ${m(ya)}.`}</p><p>Un nombre d’arrivée peut avoir plusieurs antécédents, un seul, ou aucun.</p>`; },
+  () => `<h2>Symétrie axiale</h2><p>À un point ${bl('M')}, on associe son symétrique ${r('M′')} par rapport à la droite (${m('d')}).</p><p>${r('M′')} est l’image de ${bl('M')}.</p>${oui('Un seul point M′ possible : c’est une fonction.')}${aide('Déplace le point M.')}`,
+  () => `<h2>Symétrie centrale</h2><p>À un point ${bl('M')}, on associe son symétrique ${r('M′')} par rapport au point O.</p><p>${r('M′')} est l’image de ${bl('M')}.</p>${oui('Un seul point M′ possible : c’est une fonction.')}${aide('Déplace le point M.')}`,
+  () => `<h2>Translation</h2><p>On considère la translation qui transforme A en B. À un point ${bl('M')}, elle associe le point ${r('M′')}.</p><p>${r('M′')} est l’image de ${bl('M')}.</p>${oui('Un seul point M′ possible : c’est une fonction.')}${aide('Déplace le point M.')}`,
+  () => `<h2>À 3 cm de M</h2><p>À un point ${bl('M')}, on associe un point situé à 3 cm de ${bl('M')}.</p><p>${r('A')}, ${r('B')}, ${r('C')}… conviennent, comme tous les points du cercle.</p>${non('Plusieurs points possibles : ce n’est pas une fonction.')}`,
+  () => { const p = TAR.find(r => masse <= r[1])[2]; return `<h2>De la masse au prix</h2><p>À la masse d’une lettre, on associe le prix du timbre.</p><p>Pour ${masse} g, le prix est ${r(p + ' €')}. Il n’y a pas d’autre prix possible.</p>${oui('À chaque masse, on associe un seul prix : c’est une fonction.')}`; },
+  () => `<h2>Du prix à la masse</h2><p>Au prix d’un timbre, on associe la masse de la lettre.</p><p>Avec un timbre à ${prix} €, la lettre peut peser ${EX[prix].map(m => r(m + ' g')).join(', ')}…</p>${non('À un prix, on peut associer plusieurs masses : ce n’est pas une fonction.')}`
+];
+const DUREE = [6.2, 2.6, .9, .9, 1.1, 1.1, 1.1, 3, 1.4, 2], ALT = ['Un nombre traverse un programme de calcul', 'Diagramme : une flèche part de chaque nombre de départ', 'Diagramme : image d’un nombre', 'Diagramme : antécédents d’un nombre', 'Symétrique d’un point par rapport à une droite', 'Symétrique d’un point par rapport à un point', 'Image d’un point par une translation', 'Points situés à 3 cm de M', 'De la masse d’une lettre au prix du timbre', 'Du prix du timbre à la masse de la lettre'];
+const puces = (b, L, cur, un = '') => `<b>${b}</b>` + L.map(x => `<button class="chip" type="button" data-v="${x}" aria-pressed="${x === cur}">${nb(x)}${un}</button>`).join('');
+const choisit = x => { x = +x; i === 0 ? x0 = x : i === 2 ? xi = x : i === 3 ? ya = x : prix = x; E.va(i); };
+const joue = d => anime(d, u => { t = u; const a = $('#ar'); if (a) a.style.opacity = t < .9 ? 0 : 1; trace(); });
+const E = Etapes({
+  n: 10, parties: [['Programme de calcul', 4], ['En géométrie', 4], ['Dans la vie courante', 2]],
+  dessine(k) {
+    i = k; $('#texte').innerHTML = TEXTE[i](); $('#g').setAttribute('aria-label', ALT[i]); $('.vue').classList.toggle('prise', i > 3 && i < 8); $('#outil').hidden = i > 3 && i < 8;
+    $('#outil').innerHTML = [puces(innerWidth < 860 ? 'Départ' : 'Nombre de départ', G, x0), '', puces('Image de', G, xi), puces('Antécédents de', D, ya), '', '', '', '', `<b>Masse : <span id="ms">${masse}</span> g</b><input type="range" id="ma" min="1" max="250" value="${masse}" aria-label="Masse de la lettre">`, puces('Prix', [2, 3, 5], prix, ' €')][i];
+    $$('#outil .chip').forEach(b => b.onclick = () => choisit(b.dataset.v));
+    if ($('#ma')) $('#ma').oninput = e => { masse = +e.target.value; $('#ms').textContent = masse; $('#texte').innerHTML = TEXTE[8](); joue(0); };
+    joue(DUREE[i]);
+  }
+});
+/* cliquer sur un nombre du diagramme ; déplacer le point M */
+const svg = $('#g'); let tient = false;
+const place = e => { const b = svg.getBoundingClientRect(); POS[i - 4] = [borne((e.clientX - b.left) / b.width, .07, .93), borne((e.clientY - b.top) / b.height, .1, .88)]; joue(0); };
+svg.onpointerdown = e => { const g = e.target.closest('.nb'); if (g && g.dataset.n) return choisit(g.dataset.n); if (i > 3 && i < 8) { tient = true; svg.setPointerCapture(e.pointerId); place(e); } };
+svg.onpointermove = e => tient && place(e); svg.onpointerup = svg.onpointercancel = () => tient = false;
+new ResizeObserver(trace).observe(svg);
+E.va(0);
+}
+</script>
+</body>
+</html>

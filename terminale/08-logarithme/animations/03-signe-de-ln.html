@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="anim">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signe de ln</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--neg:light-dark(#c62828,#ff8a80);--pos:light-dark(#1f7a45,#7fd3a1);--grid:light-dark(#e3e9f6,#232c4c);--zn:light-dark(rgba(198,40,40,.09),rgba(255,138,128,.13));--zp:light-dark(rgba(31,122,69,.09),rgba(127,211,161,.12))}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5;overflow-x:clip}
+.mt{font-family:var(--c-maths);font-size:1.1em;white-space:nowrap}
+.top{padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
+.top h1{margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.tabs button{font-weight:600;font-size:16px;padding:8px 15px;min-height:42px;cursor:pointer}
+.stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);max-width:1500px;margin:0 auto}
+.fig{position:sticky;top:0;height:clamp(440px,calc(100svh - 78px),820px)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.panel{padding:18px max(2.6vw,16px);border-left:1px solid var(--line);background:var(--panel)}
+.pg{display:grid;gap:14px;align-content:start}
+.panel h2{margin:0;font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.2;text-wrap:balance}
+.panel p{margin:0;max-width:60ch}
+[hidden]{display:none!important}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{font-weight:600;font-size:17px;min-height:44px;padding:8px 15px;border-radius:8px;cursor:pointer;border:1px solid var(--navy);color:var(--navy);background:var(--bg)}
+.btn[aria-pressed=true]{background:var(--navy);color:var(--bg)}
+.btn:hover:not([aria-pressed=true]){background:var(--c-accent-fond)}
+.sl{display:flex;align-items:center;gap:14px}
+.sl label{min-width:5.2em;font-family:var(--c-maths);font-size:1.15em;font-weight:600;white-space:nowrap}
+.sl input{flex:1;height:32px;accent-color:var(--navy);cursor:pointer}
+.res{border:1.5px solid currentColor;border-radius:10px;padding:12px 16px;background:var(--bg);text-align:center}
+.res .g{display:block;font-family:var(--c-maths);font-size:1.75rem;font-weight:600;line-height:1.35}
+.res .d{display:block;color:var(--ink)}
+.n{color:var(--neg)}.p{color:var(--pos)}.z{color:var(--navy)}
+b.n,b.p{font-weight:700}
+.cle{border-left:4px solid var(--navy);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 15px}
+.fr{display:inline-flex;font-size:.9em;margin:0 .12em;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.3}.fr>span{padding:0 .3em}.fr>span+span{border-top:1.3px solid currentColor}
+.et{display:grid;justify-items:center;gap:5px;font-family:var(--c-maths);font-size:1.45rem;font-weight:600}
+.et small{font:600 1rem/1.35 var(--c-police)}
+.qu{font-weight:600;font-size:1.1em}
+svg text{font-family:var(--c-maths);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.gr{stroke:var(--grid);stroke-width:1}.ax{stroke:var(--ink);stroke-width:1.5}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.fig{position:relative;height:min(105vw,520px)}.panel{border-left:0;border-top:1px solid var(--line)}.tabs{margin-left:0}body{font-size:17px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Signe de ln</h1>
+</header>
+<main class="stage">
+  <div class="fig"><svg id="g" role="img" aria-label="Figure"></svg></div>
+  <aside class="panel">
+    <section class="pg" data-p="0">
+      <h2><span class="mt">ln(0,3)</span> est-il positif ou négatif ?</h2>
+      <div class="row" id="devine"><button class="btn" data-d="1">Positif</button><button class="btn" data-d="0">Négatif</button></div>
+      <div id="r0" class="pg" hidden>
+        <p id="v0" class="qu" aria-live="polite"></p>
+        <div class="res" id="res0"></div>
+        <div class="sl"><label for="a" id="la"></label><input type="range" id="a" min="0.05" max="4" step="0.05" value="0.3"></div>
+        <div class="row" id="ex0"></div>
+        <div class="cle"><p>Pour connaître le signe de <span class="mt">ln(<i>a</i>)</span>, on compare <span class="mt"><i>a</i></span> <b>à 1</b> :</p>
+        <p>• si <span class="mt">0 &lt; <i>a</i> &lt; 1</span>, alors <span class="mt">ln(<i>a</i>)</span> est <b class="n">négatif</b> ;</p>
+        <p>• si <span class="mt"><i>a</i> &gt; 1</span>, alors <span class="mt">ln(<i>a</i>)</span> est <b class="p">positif</b>.</p></div>
+      </div>
+    </section>
+  </aside>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),svg=$('#g');
+const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const nb=(v,d=2)=>{const r=Math.round(v*10**d)/10**d;return (r<0?'−':'')+String(Math.abs(r)).replace('.',',')};
+const M=s=>`<span class="mt">${s}</span>`;
+const li=(x1,y1,x2,y2,st,k='')=>`<line ${k?`class="${k}"`:''} x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="${st||''}"/>`;
+const tx=(x,y,s,st='',an='middle',fs=17)=>`<text x="${x}" y="${y}" text-anchor="${an}" font-size="${fs}" style="${st}">${s}</text>`;
+const S={a:.3,vu:false,raf:0};
+const col=a=>Math.abs(a-1)<1e-9?'var(--navy)':a<1?'var(--neg)':'var(--pos)',cl=v=>Math.abs(v)<1e-9?'z':v<0?'n':'p';
+
+/* 1. la courbe */
+function f0(W,H){
+  const x0=-.25,x1=4.3,y0=-3.2,y1=1.9,L=16,R=16,T=20,B=20,X=x=>L+(x-x0)/(x1-x0)*(W-L-R),Y=y=>T+(y1-y)/(y1-y0)*(H-T-B);
+  let o='';
+  if(S.vu)o+=`<rect x="${X(0)}" y="${Y(0)}" width="${X(1)-X(0)}" height="${Y(y0)-Y(0)}" style="fill:var(--zn)"/><rect x="${X(1)}" y="${Y(y1)}" width="${X(x1)-X(1)}" height="${Y(0)-Y(y1)}" style="fill:var(--zp)"/>`;
+  for(let i=1;i<=4;i++)o+=li(X(i),T,X(i),H-B,'','gr');for(let j=-3;j<=1;j++)o+=li(L,Y(j),W-R,Y(j),'','gr');
+  o+=li(L,Y(0),W-R,Y(0),'','ax')+li(X(0),T,X(0),H-B,'','ax');
+  for(let i=1;i<=4;i++)o+=tx(X(i)+(i===1?12:0),Y(0)+22,i,i===1?'font-weight:600':'','middle',i===1?20:16);
+  for(let j=-3;j<=1;j++)if(j)o+=tx(X(0)-6,Y(j)+5,nb(j),'','end',15);
+  const p=(a,b)=>{let d='';for(let k=0;k<=160;k++){const x=a+(b-a)*k/160;d+=(k?'L':'M')+X(x).toFixed(1)+' '+Y(Math.log(x)).toFixed(1)}return d};
+  const c=(d,s)=>`<path d="${d}" style="fill:none;stroke:${s};stroke-width:3.6;stroke-linecap:round"/>`;
+  if(!S.vu){o+=c(p(Math.exp(y0),1),'var(--navy)')+c(p(1,x1),'var(--navy)');
+    return o+li(X(.3),Y(0)-7,X(.3),Y(0)+7,'stroke:var(--ink);stroke-width:3')+tx(X(.3),Y(0)-16,'0,3','font-weight:600','middle',20)+tx(X(3.1),Y(Math.log(3.1))-16,'courbe de ln','fill:var(--navy);font-style:italic','middle',18)}
+  o+=c(p(Math.exp(y0),1),'var(--neg)')+c(p(1,x1),'var(--pos)');
+  const a=S.a,v=Math.log(a),k=col(a),px=X(a),py=Y(v);
+  o+=tx(X(3.4),Y(.35),'ln positif','fill:var(--pos);font-weight:600','middle',20);
+  o+=tx(X(1)+10,Y(-2.6),'ln négatif','fill:var(--neg);font-weight:600','start',20);
+  if(Math.abs(v)>.02){o+=li(px,Y(0),px,py,`stroke:${k};stroke-width:5`)+li(px,py,X(0),py,`stroke:${k};stroke-width:1.6;stroke-dasharray:5 5`)}
+  o+=`<circle cx="${px}" cy="${Y(0)}" r="5" style="fill:var(--ink)"/><circle cx="${px}" cy="${py}" r="8" style="fill:${k};stroke:var(--bg);stroke-width:2"/>`;
+  o+=tx(px,v<=0?Y(0)-14:Y(0)+44,nb(a),'font-weight:600','middle',21);
+  if(Math.abs(v)>.02)o+=tx(v>0?px-14:px+14,v<0?Math.max(py,Y(0)+42)+6:py-16,`ln(${nb(a)}) ≈ ${nb(v,1)==='−0'||nb(v,1)==='0'?nb(v,2):nb(v,1)}`,`fill:${k};font-weight:600`,v>0&&a>1.7?'end':'start',20);
+  return o}
+
+function draw(){const W=svg.clientWidth,H=svg.clientHeight;if(W&&H)svg.innerHTML=f0(W,H)}
+function txt(){
+  $('#r0').hidden=!S.vu;const v=Math.log(S.a),un=Math.abs(v)<1e-9;$('#la').innerHTML=`<i>a</i> = ${nb(S.a)}`;$('#a').value=S.a;
+    $('#res0').className='res '+(un?'z':v<0?'n':'p');
+    $('#res0').innerHTML=`<span class="g">ln(${nb(S.a)}) ${un?'= 0':'≈ '+nb(v)}</span><span class="d">${un?'1 est la frontière : ln(1) = 0':v<0?`${nb(S.a)} est plus petit que 1 : <b class="n">négatif</b>`:`${nb(S.a)} est plus grand que 1 : <b class="p">positif</b>`}</span>`;
+    $$('#ex0 .btn').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.a===S.a))
+}
+const maj=()=>{txt();draw()};
+const anim=(d,f,fin)=>{cancelAnimationFrame(S.raf);if(calme){f(1);maj();fin&&fin();return}const t0=performance.now();const g=t=>{const p=Math.min(1,(t-t0)/d);f(p<1?p*p*(3-2*p):1);maj();p<1?S.raf=requestAnimationFrame(g):fin&&fin()};S.raf=requestAnimationFrame(g)};
+$('#ex0').innerHTML=[.3,.9,1,1.5,3].map(a=>`<button class="btn" data-a="${a}">${M('ln('+nb(a)+')')}</button>`).join('');
+$('#devine').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.vu=true;const neg=b.dataset.d==='0';$$('#devine .btn').forEach(q=>q.setAttribute('aria-pressed',q===b));
+  $('#v0').innerHTML=neg?'<span class="p">Oui.</span> Il est négatif, même si on ne voit aucun signe « − ».':'<span class="n">Non.</span> Il est négatif, et pourtant on ne voit aucun signe « − ».';
+  anim(1100,p=>{S.a=Math.round((1-.7*p)*100)/100})};
+$('#a').oninput=e=>{cancelAnimationFrame(S.raf);S.a=+e.target.value;maj()};
+$('#ex0').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a0=S.a,a1=+b.dataset.a;anim(700,p=>{S.a=p<1?Math.round((a0+(a1-a0)*p)*100)/100:a1})};
+new ResizeObserver(draw).observe(svg);maj();
+}
+</script>
+</body>
+</html>

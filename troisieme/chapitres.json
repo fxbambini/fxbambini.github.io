@@ -1,0 +1,174 @@
+{
+  "titre": "Troisième",
+  "annee": "2026-2027",
+  "encarts": [
+    {
+      "titre": "Rappels de géométrie",
+      "boutons": [
+        {
+          "nom": "Triangles",
+          "fichier": "rappels/01-triangles.pdf"
+        },
+        {
+          "nom": "Droites parallèles",
+          "fichier": "rappels/02-droites-paralleles.pdf"
+        },
+        {
+          "nom": "Quadrilatères particuliers",
+          "fichier": "rappels/03-quadrilateres-particuliers.pdf"
+        }
+      ]
+    },
+    {
+      "titre": "Algorithmie avec Scratch",
+      "boutons": [
+        {
+          "nom": "Fiche de cours",
+          "fichier": "scratch/cours.pdf"
+        },
+        {
+          "nom": "Exercices",
+          "fichier": "scratch/exercices.pdf"
+        },
+        {
+          "nom": "Ne plus se tromper d'angle",
+          "fichier": "scratch/animations/01-pourquoi-120-degres.html"
+        }
+      ]
+    }
+  ],
+  "chapitres": [
+    {
+      "dossier": "01-arithmetique",
+      "titre": "Arithmétique et calculs",
+      "qcm": [],
+      "noms": {
+        "01-plus-petit-multiple-commun.html": "Trouver le plus petit multiple commun"
+      }
+    },
+    {
+      "dossier": "02-thales-pythagore",
+      "titre": "Théorèmes de Thalès et de Pythagore",
+      "qcm": [],
+      "noms": {
+        "01-reciproque-thales.html": "Réciproque de Thalès : l’ordre des points"
+      }
+    },
+    {
+      "dossier": "03-calcul-litteral",
+      "titre": "Calcul littéral",
+      "qcm": [],
+      "noms": {
+        "01-identites-remarquables.html": "QCM : identités remarquables",
+        "02-developper-reduire.html": "QCM : développer et réduire",
+        "03-factoriser.html": "QCM : factoriser",
+        "01-factorisation-pas-a-pas.html": "Factorisation pas à pas",
+        "02-factoriser-a2-b2.html": "Factoriser avec a² − b²"
+      }
+    },
+    {
+      "dossier": "04-trigonometrie",
+      "titre": "Trigonométrie : cosinus, sinus et tangente d’un angle aigu",
+      "qcm": [],
+      "noms": {
+        "01-calculer-longueur.html": "QCM : calculer une longueur",
+        "02-calculer-angle.html": "QCM : calculer un angle",
+        "01-reperer-les-cotes.html": "Repérer les côtés : hypoténuse, opposé, adjacent",
+        "02-rapports-constants.html": "Cosinus, sinus, tangente : d’où ça vient",
+        "03-exemples-du-cours.html": "Les deux exemples du cours, pas à pas"
+      }
+    },
+    {
+      "dossier": "05-equations",
+      "titre": "Équations",
+      "qcm": [],
+      "noms": {
+        "01-premier-degre.html": "QCM : équations du premier degré",
+        "02-produit-nul.html": "QCM : équations produit nul",
+        "03-problemes.html": "QCM : problèmes",
+        "01-equation-premier-degre.html": "Résoudre une équation du premier degré",
+        "02-produit-nul-ou-pas.html": "Équation produit nul ou pas ?"
+      }
+    },
+    {
+      "dossier": "06-fonctions",
+      "titre": "Fonction numérique",
+      "qcm": [],
+      "noms": {
+        "01-vocabulaire-calculs.html": "QCM : vocabulaire, définition et calculs",
+        "02-lecture-graphique.html": "QCM : lecture graphique",
+        "03-probleme-courbe-calcul.html": "QCM : problème, courbe et calcul",
+        "00-qu-est-ce-qu-une-fonction.html": "Qu’est-ce qu’une fonction ?",
+        "01-lire-image-antecedents.html": "Lire une image, lire des antécédents",
+        "02-utiliser-les-fonctions-en-sport.html": "Utiliser les fonctions en sport"
+      }
+    },
+    {
+      "dossier": "07-triangles",
+      "titre": "Triangles égaux – Triangles semblables – Agrandissement / réduction",
+      "qcm": [],
+      "noms": {
+        "01-triangles-egaux.html": "Triangles égaux",
+        "02-triangles-semblables.html": "Triangles semblables",
+        "03-agrandissement-et-aire.html": "Agrandissement, réduction et aire"
+      }
+    },
+    {
+      "dossier": "09-racines-puissances",
+      "titre": "Puissances et racines carrées",
+      "qcm": []
+    },
+    {
+      "dossier": "08-transformations",
+      "titre": "Symétries, translation et rotation",
+      "qcm": [],
+      "noms": {
+        "01-quatre-transformations.html": "Les quatre transformations",
+        "02-construire-une-rotation.html": "Construire l’image par une rotation"
+      }
+    },
+    {
+      "dossier": "11-fonctions-affines",
+      "titre": "Fonctions affines et linéaires",
+      "qcm": [],
+      "noms": {
+        "01-de-lineaire-a-affine.html": "De la fonction linéaire à la fonction affine",
+        "02-coefficient-directeur.html": "Coefficient directeur"
+      }
+    },
+    {
+      "dossier": "13-statistiques",
+      "titre": "Statistiques",
+      "qcm": []
+    },
+    {
+      "dossier": "10-homotheties",
+      "titre": "Homothéties",
+      "qcm": [],
+      "noms": {
+        "01-comprendre-l-homothetie.html": "Comprendre l’homothétie"
+      }
+    },
+    {
+      "dossier": "14-probabilites",
+      "titre": "Probabilités",
+      "qcm": [],
+      "noms": {
+        "01-probabilites.html": "Test du cours : probabilités"
+      }
+    },
+    {
+      "dossier": "12-pourcentages",
+      "titre": "Pourcentages et ratio",
+      "qcm": [],
+      "noms": {
+        "01-pourcentages.html": "Entraînement pourcentages"
+      }
+    },
+    {
+      "dossier": "15-espace",
+      "titre": "Géométrie dans l’espace",
+      "qcm": []
+    }
+  ]
+}

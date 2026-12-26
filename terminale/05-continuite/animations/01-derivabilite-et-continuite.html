@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="anim">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dérivabilité et continuité</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--neg:light-dark(#c62828,#ff8a80);--pos:light-dark(#1f7a45,#7fd3a1);--f:light-dark(#4a74d8,#7fa2ff);--or:light-dark(#d4500a,#ff9d52);--im:light-dark(#5b86e5,#6f95f5);--by:light-dark(rgba(36,53,127,.07),rgba(185,198,255,.1));--vi:light-dark(#7a3fb5,#c79bff)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5;overflow-x:clip}
+[hidden]{display:none!important}
+.mt{font-family:var(--c-maths);font-size:1.1em;white-space:nowrap}
+.top{padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
+.top h1{margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{font-weight:600;font-size:16px;padding:8px 15px;min-height:42px;cursor:pointer}
+.stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);max-width:1500px;margin:0 auto}
+.fig{position:sticky;top:0;height:clamp(420px,calc(100svh - 78px - var(--bandeau,0px)),800px)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.panel{padding:20px max(2.4vw,16px);border-left:1px solid var(--line);background:var(--panel)}
+.pg{display:grid;gap:15px;align-content:start}
+.panel p{margin:0;max-width:60ch}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{font-weight:600;font-size:17px;min-height:44px;padding:8px 15px;cursor:pointer;border:1px solid var(--navy);color:var(--navy);background:var(--bg)}
+.btn[aria-pressed=true],.btn.p{background:var(--navy);color:var(--bg)}
+.btn:hover:not([aria-pressed=true],.p){background:var(--c-accent-fond)}
+.sl{display:flex;align-items:center;gap:14px;font-weight:600}
+.sl input{flex:1;height:32px;accent-color:var(--or);cursor:pointer}
+.sl .mt{color:var(--or);font-size:1.25em}
+.def{border:1.5px solid var(--navy);border-radius:10px;padding:11px 15px;background:var(--bg)}
+.res{border:1.5px solid currentColor;border-radius:10px;padding:11px 16px;background:var(--bg);text-align:center}
+.res .g{display:block;font-size:1.4rem;font-weight:700;line-height:1.35}
+.res .d{display:block;color:var(--ink)}
+.cle{border-left:4px solid var(--navy);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 15px;display:grid;gap:6px}
+.n{color:var(--neg)}.po{color:var(--pos)}.o{color:var(--or)}.z{color:var(--navy)}.v{color:var(--vi)}.b{color:var(--f)}.dx{color:var(--mut)}
+.lm{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin-right:.25em}.lm small{font-size:.62em;line-height:1.15}.lm u{text-decoration:none;font-family:var(--c-police);font-size:.9em}
+.hy{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hy div{border:1.5px solid currentColor;border-radius:10px;padding:9px 12px;background:var(--bg);text-align:center;line-height:1.35}
+.hy b{display:block}.hy span{color:var(--ink)}.hy s{color:var(--mut)}
+svg text{font-family:var(--c-maths);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.ax{stroke:var(--ink);stroke-width:1.5}
+#pa{display:block;width:100%;height:auto;max-width:450px;margin:0 auto}
+#pa text{stroke:var(--panel)}
+a{color:var(--navy)}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.fig{position:relative;height:min(100vw,500px)}.panel{border-left:0;border-top:1px solid var(--line)}body{font-size:17px}}
+.fr{display:inline-flex;font-size:.9em;margin:0 .12em;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.3}.fr>span{padding:0 .3em}.fr>span+span{border-top:1.3px solid currentColor}
+.fort .g{font-size:1.55rem}.imp{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px .45em}.imp>span:first-child{font-size:.82em}.fort b{font-size:1.1em}.fr .nb,.nb{display:inline-block;border-top:.075em solid currentColor;line-height:.9;padding:.1em .06em 0;margin-left:-.03em;vertical-align:baseline}.hy .gv{font-size:1.75rem;line-height:1.3;font-variant-numeric:tabular-nums}.hy div{display:grid;align-content:space-between;justify-items:center}.hy .mt,.hy .mt span{color:inherit}
+.suite{display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px .3em;font-size:1.2rem!important}
+@media(max-width:560px){</style>
+</head>
+<body>
+<header class="top"><h1>Dérivabilité et continuité</h1>
+  <nav class="tabs" role="tablist"><button role="tab" aria-selected="true">Dérivable ⟹ continue</button><button role="tab" aria-selected="false">La réciproque est fausse</button></nav>
+</header>
+<main class="stage">
+  <div class="fig"><svg id="g" role="img" aria-label="Courbe d’une fonction et corde dont l’extrémité se rapproche d’un point fixe"></svg></div>
+  <aside class="panel"><section class="pg">
+    <div class="def" id="def"></div>
+    <div class="row"><button class="btn p" id="go">Faire tendre <i class="mt">h</i> vers 0</button></div>
+    <div class="sl"><label for="h" id="lh"></label><input type="range" id="h"><span id="rh"></span></div>
+    <div id="cal"></div>
+    <div id="fin" aria-live="polite" class="pg"></div>
+  </section></aside>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),svg=$('#g');
+const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const I=s=>`<i>${s}</i>`,M=s=>`<span class="mt">${s}</span>`;
+const li=(x1,y1,x2,y2,st,k='')=>`<line ${k?`class="${k}"`:''} x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="${st||''}"/>`;
+const tx=(x,y,s,st='',an='middle',fs=20)=>`<text x="${x}" y="${y}" text-anchor="${an}" font-size="${fs}" style="${st}">${s}</text>`;
+const pt=(x,y,c,r=7)=>`<circle cx="${x}" cy="${y}" r="${r}" style="fill:${c};stroke:var(--bg);stroke-width:2"/>`;
+const creux=(x,y,c,r=6.5)=>`<circle cx="${x}" cy="${y}" r="${r}" style="fill:var(--bg);stroke:${c};stroke-width:3"/>`;
+const ital='font-style:italic;font-weight:600;';
+const tir=(c,w=1.6)=>`stroke:${c};stroke-width:${w};stroke-dasharray:7 5`;
+let raf=0;const stop=()=>cancelAnimationFrame(raf);
+const anim=(d,f,fin)=>{stop();if(calme){f(1);fin&&fin();return}const t0=performance.now(),g=t=>{const p=Math.min(1,Math.max(0,(t-t0)/d));f(p);p<1?raf=requestAnimationFrame(g):fin&&fin()};raf=requestAnimationFrame(g)};
+const ez=p=>p*p*(3-2*p);
+/* courbe lisse passant par les points [x, y, pente] */
+const lisse=P=>x=>{let i=0;while(i<P.length-2&&x>P[i+1][0])i++;const [x0,y0,p0]=P[i],[x1,y1,p1]=P[i+1],h=x1-x0,t=(x-x0)/h,u=1-t;return y0*(1+2*t)*u*u+p0*h*t*u*u+y1*t*t*(3-2*t)-p1*h*t*t*u};
+/* repère : la figure s'adapte à la taille de l'écran */
+let W,H,X,Y,pet;
+function repere(x,y){W=svg.clientWidth;H=svg.clientHeight;pet=W<560;const g=pet?6:14,b=pet?10:18;X=v=>g+(v-x[0])/(x[1]-x[0])*(W-2*g);Y=v=>b+(y[1]-v)/(y[1]-y[0])*(H-2*b);return W&&H}
+const axes=(x,y)=>{const fl=(a,b,r)=>`<path d="M${a} ${b}l-11 -5v10z" transform="rotate(${r} ${a} ${b})" style="fill:var(--ink)"/>`;return li(X(x[0]),Y(0),X(x[1])-6,Y(0),'','ax')+li(X(0),Y(y[0]),X(0),Y(y[1])+6,'','ax')+fl(X(x[1]),Y(0),0)+fl(X(0),Y(y[1]),-90)+tx(X(0)-9,Y(0)+20,'0','','end',16)};
+const trace=(f,u,v,c,w=3.6)=>{if(v<=u)return'';let s='';const n=Math.max(8,Math.ceil((v-u)*60));for(let k=0;k<=n;k++){const x=u+(v-u)*k/n;s+=(k?'L':'M')+X(x).toFixed(1)+' '+Y(f(x)).toFixed(1)}return`<path d="${s}" style="fill:none;stroke:${c};stroke-width:${w};stroke-linecap:round;stroke-linejoin:round"/>`};
+/* crochets sur les axes ; s = 1 : l'intervalle est du côté des valeurs plus grandes ; o : crochet ouvert */
+const crX=(v,s,o,c='var(--im)')=>{const x=X(v),y=Y(0),d=(o?-s:s)*8;return`<path d="M${x+d} ${y-11}H${x}V${y+11}H${x+d}" style="fill:none;stroke:${c};stroke-width:3.4"/>`};
+const crY=(v,s,o,c='var(--im)')=>{const x=X(0),y=Y(v),d=(o?s:-s)*8;return`<path d="M${x-11} ${y+d}V${y}H${x+11}V${y+d}" style="fill:none;stroke:${c};stroke-width:3.4"/>`};
+const onglets=f=>{const b=[...$$('.tabs button')];b.forEach((e,k)=>e.onclick=()=>{b.forEach((z,j)=>z.setAttribute('aria-selected',j===k));f(k)})};
+const nb=(v,d=2)=>{const r=Math.round(v*10**d)/10**d;return (r<0?'−':'')+Math.abs(r).toLocaleString('fr-FR',{maximumFractionDigits:d})};
+const fr=(u,v)=>`<span class="fr"><span>${u}</span><span>${v}</span></span>`;
+const lim=(z='')=>`<span class="lm">lim<small>${I('h')} <u>→</u> 0</small>${z?`<small>${z}</small>`:''}</span>`;
+const F=M(I('f')),A=M(I('a')),ff=I('f'),aa=I('a'),hh=I('h');
+let ong=0,h=2,t=0;
+/* 1. dérivable ⟹ continue : h et x = a + h en même temps ; en violet la dérivabilité, en vert la continuité */
+const a=2.4,k=.5,l=.8,f=x=>2+l*(Math.exp(k*(x-a))-1)/k,X1=[-.95,5.25],Y1=[-.5,5.35];
+function implique(){
+  const L=h===0,x=a+h,xa=X(a),ya=Y(2),xb=X(x),yb=Y(f(x)),x0=X(0),y0=Y(0),m=L?l:(f(x)-2)/h,ec=Math.abs(xb-xa);
+  let o=axes(X1,Y1)+trace(f,.2,4.55,'var(--f)',4.2);
+  const p=[Math.max(.15,a+(Y1[0]+.05-2)/m),Math.min(4.85,a+(Y1[1]-.1-2)/m)],u=z=>2+m*(z-a);
+  o+=li(X(p[0]),Y(u(p[0])),X(p[1]),Y(u(p[1])),`stroke:var(--vi);stroke-width:${L?4.5:3.4}`);
+  const c=L?'var(--pos)':'var(--navy)';
+  o+=li(xa,ya,xa,y0,tir(c,L?2.2:1.5))+li(x0,ya,xa,ya,tir(c,L?2.2:1.5));
+  if(!L){
+    o+=li(x0,yb,x0,ya,'stroke:var(--or);stroke-width:7;opacity:.45')+li(xb,yb,xb,y0,tir('var(--or)',1.5))+li(x0,yb,xb,yb,tir('var(--or)',1.5));
+    o+=li(xa,y0,xb,y0,'stroke:var(--or);stroke-width:5');if(ec>34)o+=tx((xa+xb)/2,y0-11,'h','fill:var(--or);'+ital,'middle',22);
+    o+=pt(xb,y0,'var(--or)',6)+pt(x0,yb,'var(--or)',6);
+    const sg=h>0?1:-1;o+=tx(xa+sg*Math.max(ec,22),y0+25,'x','fill:var(--or);'+ital,'middle',24);
+    o+=tx(x0-14,ya-sg*Math.max(Math.abs(yb-ya),25)+6,'f(x)','fill:var(--or);'+ital,'end',pet?17:21);
+    o+=pt(xb,yb,'var(--or)',9);if(ec>26)o+=tx(xb-(h>0?12:10),yb-14,'B','fill:var(--or);font-weight:600','end',22);
+  }else o+=tx(X(3.45)+12,Y(u(3.45))+(pet?22:26),'tangente en A','fill:var(--vi);font-weight:600','start',pet?14:21);
+  o+=tx(xa,y0+25,'a',`fill:${c};`+ital,'middle',22)+tx(x0-14,ya+6,'f(a)',`fill:${c};`+ital,'end',pet?17:L?25:21)+pt(x0,ya,c,L?8:6)+pt(xa,ya,c,9)+tx(xa+(h<0?14:-10),ya+(h<0?26:-15),'A',`fill:${c};font-weight:600`,h<0?'start':'end',22);
+  svg.innerHTML=o;$('#h').value=h;
+  const d=Math.abs(h)<.095?3:2,xx=I('x'),ca=(k,t,v)=>`<div class="${k}"><span class="mt">${t}</span><b class="mt gv">${v}</b></div>`;
+  $('#lh').innerHTML=`<span class="mt">${hh} = ${L?0:nb(h,d)}</span>`;
+  $('#cal').innerHTML=`<div class="pg"><div class="cle"><p>On pose <b class="mt o">${xx} = ${aa} + ${hh}</b>. Quand ${M(hh)} tend vers 0, ${M(xx)} tend vers ${A}.</p></div><div class="hy">${ca('v',fr(`${ff}(${aa} + ${hh}) − ${ff}(${aa})`,hh),L?`→ ${ff}′(${aa})`:nb(m))+ca(L?'po':'o',`${ff}(${aa} + ${hh}) = ${ff}(${xx})`,L?`→ ${ff}(${aa})`:nb(f(x)))}</div></div>`;
+  $('#fin').innerHTML=!L?`<p>La corde (AB) se rapproche de la tangente en&nbsp;A, et B rejoint&nbsp;A.</p>`:
+   `<div class="res po fort"><span class="g imp"><span class="v">${F} est dérivable en ${A}</span><span class="z">⟹</span>${M(`<span class="lm">lim<small>${xx} <u>→</u> ${aa}</small></span>${ff}(${xx}) = ${ff}(${aa})`)}</span><b>${F} est continue en ${A}.</b></div>`;
+}
+/* le bouton reste du côté où l'on est : à droite de a au départ, à gauche si le curseur y est */
+const jouer=()=>{const c=h<0?-1:1,d=Math.abs(h)>.6?Math.abs(h):c>0?2:1.9;anim(5500,p=>{h=p>=1?0:c*Math.max(.012,d*(1-ez(p)));draw()})};
+/* 2. la réciproque est fausse : la racine carrée en 0, comme dans le cours sur la dérivation */
+const X2=[-.8,5.1],Y2=[-.4,2.6],rac=v=>`√<span class="nb">${v}</span>`;
+function contre(){
+  const e=4*Math.pow(.0001/4,t),v=Math.sqrt(e),L=t>=.995,x0=X(0),y0=Y(0);let o=axes(X2,Y2),d='';
+  for(let i=0;i<=160;i++){const x=4.9*(i/160)**2;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(Math.sqrt(x)).toFixed(1)}
+  o+=`<path d="${d}" style="fill:none;stroke:var(--f);stroke-width:4.2;stroke-linecap:round"/>`;
+  if(!L){const m=1/v,p=[Math.max(X2[0]+.05,(Y2[0]+.02)/m),Math.min(X2[1]-.15,(Y2[1]-.1)/m)];
+    o+=li(X(p[0]),Y(m*p[0]),X(p[1]),Y(m*p[1]),'stroke:var(--vi);stroke-width:3.4')+li(X(e),Y(v),X(e),y0,tir('var(--or)',1.5))+li(x0,Y(v),X(e),Y(v),tir('var(--or)',1.5))+pt(X(e),y0,'var(--or)',6)+pt(x0,Y(v),'var(--or)',6)+pt(X(e),Y(v),'var(--or)',9);
+    if(X(e)-x0>26)o+=tx(X(e),y0+25,'h','fill:var(--or);'+ital,'middle',22);
+    if(y0-Y(v)>26)o+=tx(x0-14,Y(v)+6,'f(0 + h)','fill:var(--or);'+ital,'end',pet?12:18);
+  }else o+=li(x0,Y(Y2[0]),x0,Y(Y2[1])+14,'stroke:var(--vi);stroke-width:5')+tx(x0+14,Y(2.4),'tangente verticale','fill:var(--vi);font-weight:600','start',pet?17:21);
+  svg.innerHTML=o+pt(x0,y0,'var(--navy)',8);
+  $('#h').value=t;
+  const q=(a,b)=>`<span class="mt">${lim('&gt;')}${fr(a,b)}</span>`;
+  $('#cal').innerHTML=`<div class="hy"><div class="o"><span class="mt">${ff}(0 + ${hh})</span><b class="mt gv">${L?'→ 0':nb(v,v<.095?3:2)}</b></div><div class="v"><span class="mt">${fr(`${ff}(0 + ${hh}) − ${ff}(0)`,hh)}</span><b class="mt gv">${L?'→ +∞':nb(1/v,1/v<10?2:1)}</b></div></div>`;
+  $('#fin').innerHTML=!L?`<p>Quand ${M(hh)} tend vers 0, la corde se redresse : son coefficient directeur devient de plus en plus grand.</p>`:
+   `<div class="res po"><span class="g">${M(`${lim('&gt;')}${ff}(0 + ${hh}) = ${ff}(0)`)}</span><b>${F} est continue en 0.</b></div><div class="res n"><span class="g suite">${q(`${rac('0 + '+hh)} − ${rac(0)}`,hh)}<span class="mt">= ${lim('&gt;')}${fr(rac(hh),hh)}</span><span class="mt">= ${lim('&gt;')}${fr('1',rac(hh))}</span><span class="mt">= +∞</span></span><span class="d">La limite n’est pas finie.</span><b>${F} n’est pas dérivable en 0.</b></div>`;
+}
+const draw=()=>{const r=ong?[X2,Y2]:[X1,Y1];if(repere(...r))ong?contre():implique()};
+function menu(){
+  const s=$('#h');[s.min,s.max,s.step]=ong?[0,1,.002]:[-1.9,2,.01];
+  $('#def').innerHTML=ong?`La fonction racine carrée ${M(`${ff} : ${I('x')} ↦ ${rac(I('x'))}`)} est <b>continue</b> en 0, mais elle n’y est <b>pas dérivable</b>.`:`Si ${F} est <b>dérivable</b> en ${A}, alors ${F} est <b>continue</b> en ${A}.`;
+  s.setAttribute('aria-label',ong?'Rapprocher h de 0':'Valeur de h');$('#lh').innerHTML=ong?'loin':'';$('#rh').innerHTML=ong?'près':'';
+}
+const debut=()=>{stop();t=0;h=2;menu();draw()};
+$('#h').oninput=e=>{stop();const v=+e.target.value;if(ong)t=v;else h=Math.abs(v)<.035?0:v;draw()};
+$('#go').onclick=()=>ong?anim(6500,p=>{t=p;draw()}):jouer();
+onglets(k=>{ong=k;debut()});
+new ResizeObserver(draw).observe(svg);debut();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="qcm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Probabilités</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/qcm.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Probabilités</h1>
+<span class="sub">Troisième · probabilités</span>
+</header>
+<div class="serie"><span id="serie"></span><button class="btn" data-new>Nouvelle série</button><span>Les questions changent à chaque série.</span></div>
+<nav class="nav" id="nav" aria-label="Questions"></nav>
+<main id="main"><p>Chargement des questions…</p></main>
+</div>
+<script src="../../../style/qcm.js"></script>
+<script>
+/* une réponse à écrire : énoncé, valeur, écriture de la réponse, indice, correction, options (unite, tol, clavier, err) */
+const ecrire=(q,num,rep,hint,expl,o={})=>({q:`<p>${q}</p>`,opts:[{t:'juste',ok:true},{t:'faux'}],num,rep:[rep],hint,expl,...o});
+/* nombre décimal écrit avec une virgule */
+const de=x=>String(+x.toFixed(4)).replace('.','{,}');
+/* jamais deux fois la même question dans une série */
+let vues=new Set();
+const neuf=f=>()=>{let q;for(let t=0;t<60;t++){q=f();if(!vues.has(q.q))break}vues.add(q.q);return q};
+
+const AR='Donner une fraction, ou une valeur arrondie au centième.', AB=R`$\overline{A}$`;
+/* fraction telle quelle, puis simplifiée */
+const pb=(k,n)=>{const g=gcd(k,n);return R`\dfrac{${k}}{${n}}`+(g>1||n===1?`=${fr(k,n)}`:'')};
+/* probabilité k/n : la valeur approchée au centième est acceptée quand le quotient n'est pas décimal */
+const proba=(q,k,n,hint,expl,o={})=>{const ex=Number.isInteger(+(k/n*1000).toFixed(9));return ecrire(q,k/n,R`$${fr(k,n)}$`,hint,expl,{tol:ex?1e-9:.00501,...o})};
+
+const VOC=[
+ {ti:'Vocabulaire',s:`Comment appelle-t-on un résultat possible d'une expérience aléatoire ?`,o:['Une issue','Un événement','Un univers','Une probabilité'],c:`Les résultats possibles d'une expérience aléatoire sont appelés les <b>issues</b>.`},
+ {ti:'Vocabulaire',s:`Comment appelle-t-on l'ensemble de toutes les issues d'une expérience aléatoire ?`,o:[`L'univers`,'Une issue','Un événement élémentaire','Un événement contraire'],c:R`L'ensemble de toutes les issues s'appelle l'<b>univers</b>, souvent noté $\Omega$.`},
+ {ti:'Vocabulaire',s:`Qu'est-ce qu'un événement élémentaire ?`,o:['Un événement qui contient une seule issue',R`Un événement de probabilité $1$`,'Un événement impossible',`L'ensemble de toutes les issues`],c:`Un événement est élémentaire lorsqu'il ne contient qu'<b>une seule issue</b>.`},
+ {ti:'Événement impossible',s:`Que vaut la probabilité d'un événement impossible ?`,o:['$0$',R`$\dfrac12$`,'$1$',`Cela dépend de l'expérience`],c:`Un événement impossible ne se réalise jamais : sa probabilité est $0$.`},
+ {ti:'Événement certain',s:`Que vaut la probabilité d'un événement certain ?`,o:['$1$','$0$','$0{,}5$','$100$'],c:`Un événement certain se réalise toujours : sa probabilité est $1$.`},
+ {ti:'Une probabilité',s:`Une probabilité est toujours un nombre :`,o:['compris entre $0$ et $1$','compris entre $0$ et $100$','supérieur à $1$','entier'],c:`Une probabilité est un nombre compris entre $0$ et $1$.`},
+ {ti:'Somme des probabilités',s:`Que vaut la somme des probabilités de tous les événements élémentaires d'une expérience ?`,o:['$1$','$0$',R`$\dfrac12$`,`Cela dépend du nombre d'issues`],c:`La somme des probabilités des événements élémentaires est toujours égale à $1$.`},
+ {ti:'Équiprobabilité',s:`Dans une situation d'équiprobabilité, comment calcule-t-on $P(A)$ ?`,o:[R`$\dfrac{\text{nombre d'issues réalisant }A}{\text{nombre total d'issues}}$`,R`$\dfrac{\text{nombre total d'issues}}{\text{nombre d'issues réalisant }A}$`,`On multiplie le nombre d'issues réalisant $A$ par le nombre total d'issues`,`On calcule $1$ moins le nombre d'issues réalisant $A$`],c:R`$$P(A)=\dfrac{\text{nombre d'issues réalisant }A}{\text{nombre total d'issues}}$$`},
+ {ti:'Loi des grands nombres',s:`Que dit la loi des grands nombres ?`,o:[`Les fréquences se stabilisent autour des probabilités quand on répète un grand nombre de fois l'expérience.`,`La probabilité d'un événement augmente avec le nombre d'expériences.`,`Plus on lance un dé, plus on a de chances d'obtenir 6 au lancer suivant.`,`La somme des fréquences est toujours égale à $1$.`],c:`Quand on répète un très grand nombre de fois l'expérience, la fréquence de chaque issue se rapproche de sa probabilité.</p><p>La somme des fréquences est bien égale à $1$, mais ce n'est pas ce que dit cette loi.`},
+ {ti:'Événement contraire',s:R`Si $A$ est un événement, que désigne ${AB} (se lit « $A$ barre ») ?`,o:[`L'événement contraire de $A$`,'Le même événement $A$','Un événement impossible',`L'univers`],c:R`${AB} désigne l'événement contraire de $A$ : il se réalise lorsque $A$ ne se réalise pas.`}];
+
+const gBilles=neuf(()=>{ const n=[rint(2,6),rint(2,6),rint(2,5)],t=n[0]+n[1]+n[2],i=rint(0,2),k=n[i],C=['rouge','bleue','verte'][i];
+ return proba(`Un sac contient ${n[0]} billes rouges, ${n[1]} billes bleues et ${n[2]} billes vertes, indiscernables au toucher. On tire une bille au hasard. Quelle est la probabilité d'obtenir une bille ${C} ? ${AR}`,k,t,'Combien y a-t-il de billes au total ?',
+  R`<p>Il y a $${n.join('+')}=${t}$ billes, qui ont toutes la même probabilité d'être tirées, et $${k}$ sont ${C}s. La probabilité est :</p>$$\boxed{${pb(k,t)}}$$`,
+  {err:[[k/(t-k),`Le dénominateur est le nombre <b>total</b> de billes, billes ${C}s comprises : ${t}.`],[1/3,'Les trois couleurs ne sont pas équiprobables : il n’y a pas le même nombre de billes de chaque couleur.'],[k,'Une probabilité est comprise entre 0 et 1. Il faut diviser par le nombre total de billes.']].filter(e=>Math.abs(e[0]-k/t)>.00501)})});
+
+const DE=[['un nombre pair',3,'Les issues qui conviennent sont 2, 4 et 6.'],['un nombre impair',3,'Les issues qui conviennent sont 1, 3 et 5.'],['un nombre supérieur ou égal à 5',2,'Les issues qui conviennent sont 5 et 6.'],['un nombre strictement supérieur à 4',2,'Les issues qui conviennent sont 5 et 6 : 4 ne convient pas.'],['un multiple de 3',2,'Les issues qui conviennent sont 3 et 6.'],['le nombre 7',0,'7 n’est pas une face du dé : c’est un événement impossible.'],['un nombre compris entre 1 et 6',6,'Toutes les issues conviennent : c’est un événement certain.'],['le nombre 4',1,'Une seule issue convient.']];
+const gDe=neuf(()=>{ const [t,k,c]=pick(DE);
+ return proba(`On lance un dé cubique équilibré, dont les faces sont numérotées de 1 à 6. Quelle est la probabilité d'obtenir ${t} ? ${AR}`,k,6,'Quelles sont les issues qui conviennent, parmi les 6 faces ?',
+  R`<p>${c}</p><p>Le dé est équilibré, donc la probabilité est :</p>$$\boxed{${pb(k,6)}}$$`,k>1?{err:[[k,'C’est le nombre d’issues qui conviennent. Il faut le diviser par 6.']]}:{})});
+
+const HC=`La somme des probabilités d'un événement et de son contraire est égale à $1$.`;
+const CONTR=[
+ neuf(()=>{const n=pick([1,2,3,4,6,7,8,9]),a=n/10;return ecrire(R`On sait que $P(A)=${de(a)}$. Quelle est la probabilité de l'événement contraire ${AB} ?`,1-a,R`$${de(1-a)}$`,HC,R`$$P(\overline{A})=1-P(A)=1-${de(a)}=\boxed{${de(1-a)}}$$`,{err:[[a,'C’est la probabilité de $A$, pas celle de son contraire.']]})}),
+ neuf(()=>{const n=pick([1,2,3,5,6,7]);return proba(R`On sait que $P(A)=${fr(n,8)}$. Quelle est la probabilité de l'événement contraire ${AB} ? Donner une fraction ou un nombre décimal.`,8-n,8,HC,R`$$P(\overline{A})=1-P(A)=1-${fr(n,8)}=\boxed{${fr(8-n,8)}}$$`,{err:[[n/8,'C’est la probabilité de $A$, pas celle de son contraire.']]})}),
+ neuf(()=>{const p=pick([.45,.48,.52,.55,.6]);return ecrire(R`Dans une classe, la probabilité qu'un élève tiré au sort soit une fille est $${de(p)}$. Quelle est la probabilité que ce soit un garçon ?`,1-p,R`$${de(1-p)}$`,'« Être un garçon » est l’événement contraire de « être une fille ».',R`<p>« Être un garçon » est l'événement contraire de « être une fille » :</p>$$1-${de(p)}=\boxed{${de(1-p)}}$$`,{err:[[p,'C’est la probabilité que ce soit une fille.']]})}),
+ neuf(()=>proba(R`On tire une carte au hasard dans un jeu de 32 cartes. La probabilité de tirer un cœur est $\dfrac14$. Quelle est la probabilité de <b>ne pas</b> tirer un cœur ?`,3,4,'« Ne pas tirer un cœur » est l’événement contraire de « tirer un cœur ».',R`<p>On utilise l'événement contraire :</p>$$1-\dfrac14=\boxed{\dfrac34}$$`,{err:[[.25,'C’est la probabilité de tirer un cœur.']]}))];
+
+const vf=(s,v,c)=>({ti:'Vrai ou faux',s,o:v?['Vrai','Faux']:['Faux','Vrai'],c:`<b>${v?'Vrai':'Faux'}.</b> ${c}`});
+const VF=[
+ vf('Une probabilité peut être égale à $1{,}2$.',0,'Une probabilité est toujours comprise entre $0$ et $1$.'),
+ vf('Si $P(A)=0$, alors $A$ ne se réalise jamais.',1,'Un événement de probabilité $0$ est un événement impossible.'),
+ vf('Si $P(A)=1$, alors $A$ se réalise toujours.',1,'Un événement de probabilité $1$ est un événement certain.'),
+ vf(`La somme des probabilités de tous les événements élémentaires d'une expérience est toujours égale à $1$.`,1,'C’est une propriété du cours.'),
+ vf('Une probabilité peut être négative.',0,'Une probabilité est toujours comprise entre $0$ et $1$.'),
+ vf(`Je lance 10 fois une pièce équilibrée et j'obtiens 7 fois pile. La probabilité d'obtenir pile est donc $0{,}7$.`,0,'C’est la <b>fréquence</b> observée qui est égale à $0{,}7$. La probabilité est toujours $0{,}5$. Avec un très grand nombre de lancers, la fréquence se rapprocherait de $0{,}5$.'),
+ vf(R`Pour tout événement $A$, on a $P(A)+P(\overline{A})=1$.`,1,'Un événement et son contraire regroupent toutes les issues, sans issue commune.'),
+ vf(`Toutes les expériences aléatoires sont des situations d'équiprobabilité.`,0,'Il faut que toutes les issues aient la même probabilité : c’est le cas d’un dé équilibré, mais pas d’un dé pipé.')];
+
+QCM({chap:'(chapitre 13)',serie(){ vues=new Set(); return [
+['Vocabulaire',4,VOC],
+['Calculer une probabilité',8,[...Array(4).fill(['Billes dans un sac',gBilles]),...Array(4).fill(['Lancer de dé',gDe])]],
+['Événement contraire',4,CONTR.map(f=>['Événement contraire',f])],
+['Vrai ou faux',4,VF]
+]}});
+</script>
+</body>
+</html>

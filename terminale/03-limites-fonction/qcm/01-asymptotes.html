@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="qcm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Asymptotes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/qcm.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Asymptotes</h1>
+<span class="sub">Terminale spécialité · limites de fonctions</span>
+</header>
+<div class="serie"><span id="serie"></span><button class="btn" data-new>Nouvelle série</button><span>Les questions changent à chaque série.</span></div>
+<nav class="nav" id="nav" aria-label="Questions"></nav>
+<main id="main"><p>Chargement des questions…</p></main>
+</div>
+<script src="../../../style/qcm.js"></script>
+<script>
+QCM({chap:'(chapitre 3)',serie(){
+return [
+['Définitions',2,[['Définition d’une limite',nDef],['Asymptote horizontale',nCoupe],
+ {ti:'Nombre d’asymptotes',
+ s:R`La courbe représentative d'une fonction peut admettre :`,
+ o:[R`au plus deux asymptotes horizontales, et autant d'asymptotes verticales que l'on veut`,R`au plus une asymptote horizontale et une asymptote verticale`,R`autant d'asymptotes horizontales que l'on veut, et au plus deux asymptotes verticales`,R`au plus deux asymptotes horizontales et deux asymptotes verticales`],
+ c:R`<p>Une asymptote <b>horizontale</b> vient d'une limite finie en $-\infty$ ou en $+\infty$ : il y en a donc au plus deux.</p>
+<p>Une asymptote <b>verticale</b> vient d'une limite infinie en un réel $a$ : il peut y en avoir autant que l'on veut. Par exemple, la courbe de $x\mapsto\dfrac{1}{x(x-1)(x-2)}$ en a trois.</p>`}]],
+['Lire et interpréter',3,[['Interpréter des limites',nLire],['Tableau de variations',nTabAs],['Calculer et interpréter',gAsymH]]]
+];
+}});
+</script>
+</body>
+</html>

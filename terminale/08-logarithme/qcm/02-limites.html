@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="qcm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Logarithme : limites</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/qcm.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Logarithme : limites</h1>
+<span class="sub">Terminale spécialité · fonction logarithme népérien</span>
+</header>
+<div class="serie"><span id="serie"></span><button class="btn" data-new>Nouvelle série</button><span>Les questions changent à chaque série.</span></div>
+<nav class="nav" id="nav" aria-label="Questions"></nav>
+<main id="main"><p>Chargement des questions…</p></main>
+</div>
+<script src="../../../style/qcm.js"></script>
+<script>
+(()=>{
+const L0=R`\lim_{\substack{x\to 0\\ \phantom{x}>\phantom{0}}}`, Lp=R`\lim_{x\to+\infty}`, Lm=R`\lim_{x\to-\infty}`, DS=R`\displaystyle`;
+const pw=(n,v='x')=>n===1?v:`${v}^${n}`, k1=k=>k===1?'':`${k}`;
+const LQ=(L,f,ok,ds,hint,expl)=>({q:R`<p>Que vaut $${DS}${L}${f}$ ?</p>`,opts:[{t:m(ok),ok:true},...ds.map(([t,why])=>({t:t===FIN?t:m(t),why}))],hint,expl});
+const acc=(a,b,mot,r)=>R`$$\left.\begin{aligned}&${a}\\ &${b}\end{aligned}\right\}\ \text{${mot} :}\ ${r}$$`;
+const cc=s=>R`\underset{\text{Par croissance comparée}}{${s}}`;
+/* ----- cours ----- */
+const gRef=()=>grille(R`<p>Pour chaque ligne, choisis la limite du cours, puis valide.</p>`,[
+ {lab:R`$${DS}${Lp}\ln(x)=$`,ok:PINF,d:['0','1',MINF]},
+ {lab:R`$${DS}\lim_{\substack{x\to 0\\ \phantom{x}\gt\phantom{0}}}\ln(x)=$`,ok:MINF,d:['0',PINF,'1']},
+ {lab:R`$${DS}${Lp}\dfrac{\ln(x)}{x}=$`,ok:'0',d:[PINF,'1']},
+ {lab:R`$${DS}\lim_{\substack{x\to 0\\ \phantom{x}\gt\phantom{0}}}x\ln(x)=$`,ok:'0',d:[MINF,'1']}],R`Pense à l'allure de la courbe de la fonction $\ln$. Pour les deux dernières, la puissance de $x$ l'emporte sur le logarithme.`);
+/* ----- opérations et croissances comparées ----- */
+const oQuot0=()=>{const n=pick([1,2]),f=R`\dfrac{\ln(x)}{${pw(n)}}`;return LQ(L0,f,MINF,[
+ ['0',R`La croissance comparée $\displaystyle${Lp}${f}=0$ est vraie en $+\infty$, pas en $0$.`],
+ [PINF,R`$\ln(x)$ tend vers $-\infty$ et $${pw(n)}$ tend vers $0$ en restant positif : le quotient est négatif.`],
+ [FIN,R`« $\frac{-\infty}{0^+}$ » n'est pas une forme indéterminée.`]],
+ R`Cherche la limite du numérateur, puis celle du dénominateur avec son signe.`,
+ acc(`${L0}\\ln(x)=-\\infty`,`${L0}${pw(n)}=0^+`,'Par quotient',R`\boxed{${L0}${f}=-\infty}`)+R`<p><span class="att">Attention :</span> il n'y a pas de forme indéterminée ici, donc pas besoin de croissance comparée.</p>`)};
+const oDiff=()=>{const n=pick([1,2]),a=rint(1,4),b=rint(2,6),inv=Math.random()<.4,X=pw(n),f0=inv?`${b}\\ln(x)-${cx(a,X)}`:`${cx(a,X)}-${b}\\ln(x)`,f=R`\left(${f0}\right)`,q=R`\dfrac{\ln(x)}{${X}}`,g=inv?R`${b}\,${q}-${a}`:R`${a}-${b}\,${q}`,l=inv?-a:a,res=inv?MINF:PINF;return LQ(Lp,f,res,[
+ [inv?PINF:MINF,R`C'est $${X}$ qui l'emporte sur $\ln(x)$ en $+\infty$.`],
+ ['0',R`« $\infty-\infty$ » ne vaut pas $0$ : c'est une forme indéterminée.`],
+ [FIN,R`Une forme indéterminée se lève : factorise par $${X}$.`]],
+ R`Factorise par $${X}$ pour faire apparaître $${q}$.`,
+ R`<p>On a une forme « $\infty-\infty$ ». Pour tout réel $x>0$ :</p>$$${f0}=${X}\left(${g}\right)$$<p>Par croissance comparée, $\lim\limits_{x\to+\infty}${q}=0$.</p>`+acc(`${Lp}${X}=+\\infty`,R`${Lp}\left(${g}\right)=${l}`,'Par produit',R`\boxed{${Lp}${f}=${res}}`))};
+const oInv0=()=>{const a=rint(1,5),b=rint(2,6),f0=R`\dfrac{${a}}{x}+${b}\ln(x)`,f=R`\left(${f0}\right)`;return LQ(L0,f,PINF,[
+ [MINF,R`C'est $\dfrac{${a}}{x}$ qui l'emporte sur $\ln(x)$ en $0$.`],
+ ['0',R`« $\infty-\infty$ » ne vaut pas $0$ : c'est une forme indéterminée.`],
+ [FIN,R`Une forme indéterminée se lève : factorise par $\dfrac1x$.`]],
+ R`Factorise par $\dfrac1x$ pour faire apparaître $x\ln(x)$.`,
+ R`<p>On a une forme « $\infty-\infty$ ». Pour tout réel $x>0$ :</p>$$${f0}=\dfrac1x\left(${a}+${b}x\ln(x)\right)$$<p>Par croissance comparée, $${DS}${L0}x\ln(x)=0$.</p>`+acc(R`${L0}\dfrac1x=+\infty`,R`${L0}\left(${a}+${b}x\ln(x)\right)=${a}`,'Par produit',R`\boxed{${L0}${f}=+\infty}`))};
+const oProd0=()=>{const n=pick([1,2,3]),b=nz(-5,5),X=pw(n),f=R`${X}\left(\ln(x)${sg(b)}\right)`;return LQ(L0,f,'0',[
+ [MINF,R`$\ln(x)$ tend bien vers $-\infty$, mais $${X}$ tend vers $0$ et l'emporte.`],
+ [`${b}`,R`$${X}$ tend vers $0$, donc $${cx(b,X)}$ aussi.`],
+ [FIN,R`Une forme indéterminée se lève : développe, puis utilise une croissance comparée.`]],
+ R`Développe pour faire apparaître $${X}\ln(x)$.`,
+ R`<p>On a une forme « $0\times\infty$ ». Pour tout réel $x>0$, je développe :</p>$$${f}=${X}\ln(x)${st(b,X)}$$`+acc(cc(R`${L0}${X}\ln(x)=0`),R`${L0}${cx(b,X)}=0`,'Par somme',R`\boxed{${L0}${f}=0}`))};
+const oQuotL=()=>{const n=pick([1,2,3]),a=rint(2,6),b=nz(-6,6),X=pw(n),f=R`\dfrac{${a}\ln(x)${sg(b)}}{${X}}`;return LQ(Lp,f,'0',[
+ [PINF,R`Le dénominateur tend aussi vers $+\infty$, et c'est $${X}$ qui l'emporte sur $\ln(x)$.`],
+ [`${a}`,R`$\dfrac{\ln(x)}{${X}}$ tend vers $0$, pas vers $1$.`],
+ [FIN,R`Une forme indéterminée se lève : sépare le quotient en deux.`]],
+ R`Sépare le quotient en deux pour faire apparaître $\dfrac{\ln(x)}{${X}}$.`,
+ R`<p>On a une forme « $\frac{\infty}{\infty}$ ». Pour tout réel $x>0$ :</p>$$${f}=${a}\times\dfrac{\ln(x)}{${X}}${b>0?'+':'-'}\dfrac{${Math.abs(b)}}{${X}}$$`+acc(cc(R`${Lp}\dfrac{\ln(x)}{${X}}=0`),R`${Lp}\dfrac{${Math.abs(b)}}{${X}}=0`,'Par produit et somme',R`\boxed{${Lp}${f}=0}`))};
+const oCarre=()=>{const k=rint(1,6),f0=R`\left(\ln(x)\right)^2-${k1(k)}\ln(x)`,f=R`\left(${f0}\right)`;return LQ(Lp,f,PINF,[
+ [MINF,R`Le carré l'emporte : factorise par $\ln(x)$ pour le voir.`],
+ ['0',R`« $\infty-\infty$ » ne vaut pas $0$ : c'est une forme indéterminée.`],
+ [FIN,R`Une forme indéterminée se lève : factorise par $\ln(x)$.`]],
+ R`Factorise par $\ln(x)$.`,
+ R`<p>On a une forme « $\infty-\infty$ ». Pour tout réel $x>0$ :</p>$$${f0}=\ln(x)\left(\ln(x)-${k}\right)$$`+acc(R`${Lp}\ln(x)=+\infty`,R`${Lp}\left(\ln(x)-${k}\right)=+\infty`,'Par produit',R`\boxed{${Lp}${f}=+\infty}`))};
+/* ----- composées ----- */
+const comp=(L,u,lu,X,V,lv,f)=>acc(`${L}${u}=${lu}`,`\\lim_{\\substack{X\\to ${X}}}${V}=${lv}`,'Par composition',R`\boxed{${L}${f}=${lv}}`);
+const X0=R`\lim_{\substack{X\to 0\\ \phantom{X}>\phantom{0}}}`;
+const kPoly=()=>{const a=rint(1,5),c=rint(1,9),u=`${cx(a,'x^2')}+${c}`,f=R`\ln\left(${u}\right)`;return LQ(Lm,f,PINF,[
+ [MINF,R`Quand $x$ tend vers $-\infty$, $x^2$ tend vers $+\infty$.`],
+ [`\\ln ${c}`,R`C'est la valeur en $0$, pas la limite en $-\infty$.`],
+ [R`\text{cette limite n'existe pas, car }x\text{ est négatif}`,R`C'est $${u}$ qui doit être strictement positif, et il l'est toujours.`]],
+ R`Commence par la limite de $${u}$ en $-\infty$.`,
+ acc(R`${Lm}\left(${u}\right)=+\infty`,R`\lim_{X\to+\infty}\ln(X)=+\infty`,'Par composition',R`\boxed{${Lm}${f}=+\infty}`))};
+const kPoint=()=>{const a=rint(2,7),L=R`\lim_{\substack{x\to ${a}\\ \phantom{x}>\phantom{${a}}}}`,f=R`\ln(x-${a})`;return LQ(L,f,MINF,[
+ ['0',R`$\ln(X)$ tend vers $0$ quand $X$ tend vers $1$. Ici, $x-${a}$ tend vers $0$.`],
+ [`\\ln ${a}`,R`On cherche la limite de $x-${a}$, qui est $0$, pas $${a}$.`],
+ [R`\text{cette limite n'existe pas, car }\ln(0)\text{ n'existe pas}`,R`$\ln(0)$ n'existe pas, mais la fonction $\ln$ a bien une <b>limite</b> en $0$.`]],
+ R`Vers quoi tend $x-${a}$, et avec quel signe ?`,
+ acc(R`${L}(x-${a})=0^+`,R`${X0}\ln(X)=-\infty`,'Par composition',R`\boxed{${L}${f}=-\infty}`)+R`<p>La droite d'équation $x=${a}$ est asymptote verticale à la courbe.</p>`)};
+const kRat=()=>{let a,c;do{a=rint(1,7);c=rint(1,6)}while(a===c);const b=nz(1,9),d=rint(1,9),u=R`\dfrac{${lin(a,b)}}{${lin(c,d)}}`,f=R`\ln\left(${u}\right)`,l=fr(a,c),L=R`\ln\left(${l}\right)`;return LQ(Lp,f,L,[
+ [l,R`C'est la limite de $${u}$ : il reste à composer avec la fonction $\ln$.`],
+ [PINF,R`« $\frac{\infty}{\infty}$ » est une forme indéterminée : le quotient a ici une limite finie.`],
+ ['0',R`Il faudrait que le quotient tende vers $1$. Ici, il tend vers $${l}$.`]],
+ R`Commence par la limite du quotient, en factorisant par $x$.`,
+ R`<p>Pour tout réel $x>0$, je transforme d'abord le quotient :</p>$$${u}=\dfrac{x\left(${a}+\frac{${b}}{x}\right)}{x\left(${c}+\frac{${d}}{x}\right)}=\dfrac{${a}+\frac{${b}}{x}}{${c}+\frac{${d}}{x}}$$`+acc(R`${Lp}${u}=${l}`,R`\lim_{X\to${l.replace('dfrac','frac')}}\ln(X)=${L}`,'Par composition',R`${Lp}${f}=${L}`)+R`<p>La fonction $\ln$ est continue en $${l}$ : c'est ce qui donne la deuxième limite.</p>`)};
+const kZero=()=>{const k=rint(1,7),c=rint(1,9),n=pick([1,2]),u=R`\dfrac{${k}}{${pw(n)}+${c}}`,f=R`\ln\left(${u}\right)`;return LQ(Lp,f,MINF,[
+ ['0',R`C'est la limite de $${u}$ : il reste à composer avec la fonction $\ln$.`],
+ [PINF,R`Quand $X$ tend vers $0$ en restant positif, $\ln(X)$ tend vers $-\infty$.`],
+ [R`\text{cette limite n'existe pas, car }\ln(0)\text{ n'existe pas}`,R`$\ln(0)$ n'existe pas, mais la fonction $\ln$ a bien une <b>limite</b> en $0$.`]],
+ R`Vers quoi tend le quotient, et avec quel signe ?`,
+ acc(R`${Lp}${u}=0^+`,R`${X0}\ln(X)=-\infty`,'Par composition',R`\boxed{${Lp}${f}=-\infty}`))};
+const kExp=()=>{const c=rint(1,5),k=rint(1,4),u=R`${c}+\mathrm{e}^{-${cx(k)}}`,f=R`\ln\left(${u}\right)`,l=c===1?'0':`\\ln ${c}`;return LQ(Lp,f,l,[
+ [`${c}`,R`C'est la limite de $${u}$ : il reste à composer avec la fonction $\ln$.`],
+ [PINF,R`$\mathrm{e}^{-${cx(k)}}$ tend vers $0$ en $+\infty$, pas vers $+\infty$.`],
+ [MINF,R`On ne peut pas remplacer $\ln\left(${u}\right)$ par $\ln\left(\mathrm{e}^{-${cx(k)}}\right)$ : il y a le terme $${c}$.`]],
+ R`Commence par la limite de $${u}$.`,
+ R`<p>$\lim\limits_{x\to+\infty}\mathrm{e}^{-${cx(k)}}=0$, donc par somme :</p>`+acc(R`${Lp}\left(${u}\right)=${c}`,R`\lim_{X\to ${c}}\ln(X)=\ln ${c}`,'Par composition',R`\boxed{${Lp}${f}=${c===1?R`\ln 1=0`:l}}`))};
+const kKx=()=>{const k=rint(2,6),f=R`\dfrac{\ln(${k}x)}{x}`,g=R`\dfrac{\ln(${k}x)}{${k}x}`;return LQ(Lp,f,'0',[
+ [`${k}`,R`$${g}$ tend vers $0$, pas vers $1$.`],
+ [PINF,R`Le dénominateur tend aussi vers $+\infty$, et c'est lui qui l'emporte.`],
+ [FIN,R`Une forme indéterminée se lève : fais apparaître $\dfrac{\ln(X)}{X}$.`]],
+ R`Fais apparaître $\dfrac{\ln(X)}{X}$ avec $X=${k}x$.`,
+ R`<p>Je transforme l'expression avant de calculer la limite. Pour tout réel $x>0$, $${f}=${k}\times${g}$.</p>`+acc(R`${Lp}${k}x=+\infty`,cc(R`\lim_{X\to+\infty}\dfrac{\ln(X)}{X}=0`),'Par composition',R`${Lp}${g}=0`)+R`<p>Par produit par $${k}$, $\boxed{\lim\limits_{x\to+\infty}${f}=0}$.</p>`)};
+const kRac=()=>{const f=R`\dfrac{\ln(x)}{\sqrt{x}}`,g=R`\dfrac{\ln\left(\sqrt{x}\right)}{\sqrt{x}}`;return LQ(Lp,f,'0',[
+ [PINF,R`Même une racine carrée l'emporte sur le logarithme en $+\infty$.`],
+ [`2`,R`On a bien un facteur $2$, mais $\dfrac{\ln(X)}{X}$ tend vers $0$.`],
+ [FIN,R`Une forme indéterminée se lève : fais apparaître $\dfrac{\ln(X)}{X}$.`]],
+ R`$x=\left(\sqrt{x}\right)^2$, donc $\ln(x)=2\ln\left(\sqrt{x}\right)$.`,
+ R`<p>Je transforme l'expression avant de calculer la limite. Pour tout réel $x>0$ :</p>$$${f}=\dfrac{\ln\left(\left(\sqrt{x}\right)^2\right)}{\sqrt{x}}=2\times${g}$$`+acc(R`${Lp}\sqrt{x}=+\infty`,cc(R`\lim_{X\to+\infty}\dfrac{\ln(X)}{X}=0`),'Par composition',R`${Lp}${g}=0`)+R`<p>Par produit par $2$, $\boxed{\lim\limits_{x\to+\infty}${f}=0}$.</p>`)};
+const kRac0=()=>{const f=R`\sqrt{x}\,\ln(x)`,g=R`\sqrt{x}\,\ln\left(\sqrt{x}\right)`;return LQ(L0,f,'0',[
+ [MINF,R`$\ln(x)$ tend bien vers $-\infty$, mais $\sqrt{x}$ tend vers $0$ et l'emporte.`],
+ [`2`,R`On a bien un facteur $2$, mais $X\ln(X)$ tend vers $0$ quand $X$ tend vers $0$.`],
+ [FIN,R`Une forme indéterminée se lève : fais apparaître $X\ln(X)$.`]],
+ R`$x=\left(\sqrt{x}\right)^2$, donc $\ln(x)=2\ln\left(\sqrt{x}\right)$.`,
+ R`<p>Je transforme l'expression avant de calculer la limite. Pour tout réel $x>0$ :</p>$$${f}=\sqrt{x}\,\ln\left(\left(\sqrt{x}\right)^2\right)=2\times${g}$$`+acc(R`${L0}\sqrt{x}=0^+`,cc(R`${X0}X\ln(X)=0`),'Par composition',R`${L0}${g}=0`)+R`<p>Par produit par $2$, $\boxed{${DS}${L0}${f}=0}$.</p>`)};
+const kCarre=()=>{const c=rint(1,9),D=pick([Lp,Lm]),u=`x^2+${c}`,f=R`\dfrac{\ln\left(${u}\right)}{${u}}`;return LQ(D,f,'0',[
+ [PINF,R`Le dénominateur tend aussi vers $+\infty$, et c'est lui qui l'emporte.`],
+ ['1',R`« $\frac{\infty}{\infty}$ » ne vaut pas $1$ : c'est une forme indéterminée.`],
+ [FIN,R`Une forme indéterminée se lève : pose $X=${u}$.`]],
+ R`Pose $X=${u}$.`,
+ acc(R`${D}\left(${u}\right)=+\infty`,cc(R`\lim_{X\to+\infty}\dfrac{\ln(X)}{X}=0`),'Par composition',R`\boxed{${D}${f}=0}`))};
+const kUn=()=>{const k=rint(2,6),f=R`x\ln\left(1+\dfrac{${k}}{x}\right)`,g=R`\dfrac{\ln\left(1+\frac{${k}}{x}\right)}{\frac{${k}}{x}}`,q=LQ(Lp,f,`${k}`,[
+ ['0',R`Le logarithme tend bien vers $\ln 1=0$, mais $x$ tend vers $+\infty$ : « $\infty\times0$ » est une forme indéterminée.`],
+ [PINF,R`Le logarithme tend vers $0$ : « $\infty\times0$ » est une forme indéterminée.`],
+ ['1',R`Il faut diviser par $\dfrac{${k}}{x}$ pour utiliser la limite rappelée : il apparaît un facteur $${k}$.`]],
+ R`Fais apparaître $\dfrac{\ln(1+X)}{X}$ avec $X=\dfrac{${k}}{x}$.`,
+ R`<p>On a une forme « $\infty\times0$ ». Je transforme l'expression avant de calculer la limite. Pour tout réel $x>0$ :</p>$$${f}=${k}\times${g}$$`+acc(R`${Lp}\dfrac{${k}}{x}=0`,R`\lim_{X\to0}\dfrac{\ln(1+X)}{X}=1`,'Par composition',R`${Lp}${g}=1`)+R`<p>Par produit par $${k}$, $\boxed{\lim\limits_{x\to+\infty}${f}=${k}}$.</p>`);
+ q.q=R`<p>On rappelle que $${DS}\lim_{X\to0}\dfrac{\ln(1+X)}{X}=1$.</p>`+q.q;return q};
+const kExpLn=()=>{const k=rint(2,5),u=R`\dfrac{${k}\ln(x)}{x}`,f=R`\exp\left(${u}\right)`;return LQ(Lp,f,'1',[
+ ['0',R`C'est la limite de $${u}$. Il reste à composer : $\mathrm{e}^0=1$.`],
+ [PINF,R`L'intérieur de l'exponentielle tend vers $0$ par croissance comparée, pas vers $+\infty$.`],
+ [ev(k),R`$\dfrac{\ln(x)}{x}$ tend vers $0$, pas vers $1$.`]],
+ R`Commence par la limite de $${u}$.`,
+ R`<p>Par croissance comparée, $\lim\limits_{x\to+\infty}\dfrac{\ln(x)}{x}=0$, donc par produit par $${k}$ :</p>`+acc(R`${Lp}${u}=0`,R`\lim_{X\to0}\mathrm{e}^{X}=1`,'Par composition',R`\boxed{${Lp}${f}=1}`))};
+QCM({chap:'(chapitre 8)',serie(){return [
+['Cours',1,[['Les limites à connaître',gRef]]],
+['Opérations et croissances comparées',2,[['Quotient en 0',oQuot0],['Différence en +∞',oDiff],['Somme en 0',oInv0],['Produit en 0',oProd0],['Quotient en +∞',oQuotL],['Avec un carré',oCarre]]],
+['Fonctions composées',3,[{une:[['Limite d’une composée en −∞',kPoly],['Limite d’une composée en un réel',kPoint]]},['Logarithme d’un quotient',kRat],{une:[['Limite d’une composée en +∞',kZero],['Limite d’une composée en +∞',kExp]]},{une:[['Croissance comparée et composée',kKx],['Croissance comparée et composée',kCarre]]},{une:[['Avec une racine carrée',kRac],['Avec une racine carrée',kRac0]]},{une:[['Changement de variable',kUn],['Exponentielle et logarithme',kExpLn]]}]]
+]}});
+})();
+</script>
+</body>
+</html>

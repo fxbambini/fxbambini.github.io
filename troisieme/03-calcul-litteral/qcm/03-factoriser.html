@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="qcm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Factoriser</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/qcm.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Factoriser</h1>
+<span class="sub">Troisième · calcul littéral</span>
+</header>
+<div class="serie"><span id="serie"></span><button class="btn" data-new>Nouvelle série</button><span>Les nombres changent à chaque série.</span></div>
+<nav class="nav" id="nav" aria-label="Questions"></nav>
+<main id="main"><p>Chargement des questions…</p></main>
+</div>
+<script src="../../../style/qcm.js"></script>
+<script src="../../../style/qcm-3e.js"></script>
+<script>
+const T=QCM3;
+QCM({chap:'(chapitre 3)',serie:()=>[
+['Facteur commun simple',2,[['Un nombre en facteur',T.gFacNum],['Le facteur contient x',T.gFacX]]],
+['Parenthèse en facteur',3,[['Somme de deux produits',T.gFacPar(1)],['Différence de deux produits',T.gFacPar(-1)],['Un carré ou un facteur seul',T.gFacCarre]]],
+['Identité remarquable',2,[['Différence de deux carrés',T.gDiffFac],['Avec une parenthèse au carré',T.gFacId]]]
+]});
+</script>
+</body>
+</html>

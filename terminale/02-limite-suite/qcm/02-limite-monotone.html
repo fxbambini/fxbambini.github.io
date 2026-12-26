@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="qcm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Théorème de la limite monotone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/qcm.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Théorème de la limite monotone</h1>
+<span class="sub">Terminale spécialité · limite d’une suite</span>
+</header>
+<div class="serie"><span id="serie"></span><button class="btn" data-new>Nouvelle série</button><span>Les questions changent à chaque série.</span></div>
+<nav class="nav" id="nav" aria-label="Questions"></nav>
+<main id="main"><p>Chargement des questions…</p></main>
+</div>
+<script src="../../../style/qcm.js"></script>
+<script>
+QCM({chap:'(chapitre 2)',serie(){
+return [['Limite monotone',3,[{ti:'Croissante et majorée',
+ s:R`On a démontré par récurrence que, pour tout entier naturel $n$, $1\leqslant u_n\leqslant u_{n+1}\leqslant6$. On en déduit que :`,
+ o:[R`la suite $(u_n)$ converge vers un réel $\ell\in\left[1\,;6\right]$`,R`la suite $(u_n)$ converge vers $6$`,R`la suite $(u_n)$ converge vers $1$`,R`la suite $(u_n)$ est bornée, mais on ne sait pas si elle converge`],
+ c:R`<p>Pour tout entier naturel $n$, $u_n\leqslant u_{n+1}$ : la suite $(u_n)$ est <b>croissante</b>.</p>
+<p>Pour tout entier naturel $n$, $u_n\leqslant6$ : la suite $(u_n)$ est <b>majorée</b> par $6$.</p>
+<p>D'après le théorème de la limite monotone, $(u_n)$ converge vers un réel $\ell$. De plus, $1\leqslant u_n\leqslant6$ pour tout $n$, donc $\ell\in\left[1\,;6\right]$.</p>
+<p><span class="att">Attention :</span> le théorème donne l'existence de la limite, pas sa valeur. Un majorant n'est pas forcément la limite.</p>`},{ti:'Vérifier les hypothèses',
+ s:R`Une suite $(u_n)$ est décroissante et, pour tout entier naturel $n$, $u_n\leqslant5$. On en déduit que :`,
+ o:[R`on ne peut pas savoir si elle converge`,R`elle converge, d'après le théorème de la limite monotone`,R`elle converge vers $5$`,R`elle a pour limite $-\infty$`],
+ c:R`<p>Pour une suite <b>décroissante</b>, il faut un <b>minorant</b> pour conclure. Ici, on connaît seulement un majorant, ce qui n'apporte rien : une suite décroissante est toujours majorée par son premier terme.</p>
+<p>Les deux cas sont possibles :</p>
+<p>• $u_n=5-n$ est décroissante, inférieure à $5$, et a pour limite $-\infty$ ;<br>• $u_n=\dfrac{1}{n+1}$ est décroissante, inférieure à $5$, et converge vers $0$.</p>
+<p>À retenir : <b>croissante et majorée</b>, ou bien <b>décroissante et minorée</b>.</p>`},{ti:'Décroissante et positive',
+ s:R`Une suite $(u_n)$ est décroissante et tous ses termes sont strictement positifs. On en déduit que :`,
+ o:[R`elle converge vers un réel $\ell\geqslant0$`,R`elle converge vers $0$`,R`elle converge vers un réel $\ell>0$`,R`elle a pour limite $-\infty$`],
+ c:R`<p>La suite est décroissante et minorée par $0$. D'après le théorème de la limite monotone, elle converge vers un réel $\ell\geqslant0$.</p>
+<p>On ne peut pas en dire plus :</p>
+<p>• $u_n=1+\dfrac{1}{n+1}$ est décroissante, à termes strictement positifs, et converge vers $1$ ;<br>• $u_n=\dfrac{1}{n+1}$ est décroissante, à termes strictement positifs, et converge vers $0$.</p>
+<p>Pour trouver $\ell$, il faut un autre argument : une expression de $u_n$ en fonction de $n$, un encadrement, ou une équation vérifiée par $\ell$.</p>`},{ti:'Croissante, mais pas majorée',
+ s:R`Une suite $(u_n)$ est croissante et n'est pas majorée. On en déduit que :`,
+ o:[R`$\limn u_n=+\infty$`,R`la suite $(u_n)$ n'a pas de limite`,R`la suite $(u_n)$ converge, mais on ne connaît pas sa limite`,R`on ne peut rien dire de sa limite`],
+ c:R`<p>D'après le théorème de la limite monotone, une suite croissante et non majorée a pour limite $+\infty$.</p>
+<p>Une suite croissante a donc <b>toujours</b> une limite : un réel si elle est majorée, $+\infty$ sinon.</p>
+<p><span class="att">Attention :</span> dans ce cas, la suite est divergente. « Diverger » ne veut pas dire « ne pas avoir de limite ».</p>`}]]];
+}});
+</script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="anim">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Continuité : la définition</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--neg:light-dark(#c62828,#ff8a80);--pos:light-dark(#1f7a45,#7fd3a1);--f:light-dark(#4a74d8,#7fa2ff);--or:light-dark(#d4500a,#ff9d52);--im:light-dark(#5b86e5,#6f95f5);--by:light-dark(rgba(36,53,127,.07),rgba(185,198,255,.1));--vi:light-dark(#7a3fb5,#c79bff)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5;overflow-x:clip}
+[hidden]{display:none!important}
+.mt{font-family:var(--c-maths);font-size:1.1em;white-space:nowrap}
+.top{padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
+.top h1{margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{font-weight:600;font-size:16px;padding:8px 15px;min-height:42px;cursor:pointer}
+.stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);max-width:1500px;margin:0 auto}
+.fig{position:sticky;top:0;height:clamp(420px,calc(100svh - 78px - var(--bandeau,0px)),800px)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.panel{padding:20px max(2.4vw,16px);border-left:1px solid var(--line);background:var(--panel)}
+.pg{display:grid;gap:15px;align-content:start}
+.panel p{margin:0;max-width:60ch}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{font-weight:600;font-size:17px;min-height:44px;padding:8px 15px;cursor:pointer;border:1px solid var(--navy);color:var(--navy);background:var(--bg)}
+.btn[aria-pressed=true],.btn.p{background:var(--navy);color:var(--bg)}
+.btn:hover:not([aria-pressed=true],.p){background:var(--c-accent-fond)}
+.sl{display:flex;align-items:center;gap:14px;font-weight:600}
+.sl input{flex:1;height:32px;accent-color:var(--or);cursor:pointer}
+.sl .mt{color:var(--or);font-size:1.25em}
+.def{border:1.5px solid var(--navy);border-radius:10px;padding:11px 15px;background:var(--bg)}
+.res{border:1.5px solid currentColor;border-radius:10px;padding:11px 16px;background:var(--bg);text-align:center}
+.res .g{display:block;font-size:1.4rem;font-weight:700;line-height:1.35}
+.res .d{display:block;color:var(--ink)}
+.cle{border-left:4px solid var(--navy);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 15px;display:grid;gap:6px}
+.n{color:var(--neg)}.po{color:var(--pos)}.o{color:var(--or)}.z{color:var(--navy)}.v{color:var(--vi)}.b{color:var(--f)}.dx{color:var(--mut)}
+.lm{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin-right:.25em}.lm small{font-size:.62em;line-height:1.15}.lm u{text-decoration:none;font-family:var(--c-police);font-size:.9em}
+.hy{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hy div{border:1.5px solid currentColor;border-radius:10px;padding:9px 12px;background:var(--bg);text-align:center;line-height:1.35}
+.hy b{display:block}.hy span{color:var(--ink)}.hy s{color:var(--mut)}
+svg text{font-family:var(--c-maths);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.ax{stroke:var(--ink);stroke-width:1.5}
+#pa{display:block;width:100%;height:auto;max-width:450px;margin:0 auto}
+#pa text{stroke:var(--panel)}
+a{color:var(--navy)}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.fig{position:relative;height:min(100vw,500px)}.panel{border-left:0;border-top:1px solid var(--line)}body{font-size:17px}}
+</style>
+</head>
+<body>
+<header class="top"><h1>Continuité : la définition</h1>
+  <nav class="tabs" role="tablist"><button role="tab" aria-selected="true">En un réel</button><button role="tab" aria-selected="false">Sur un intervalle</button></nav>
+</header>
+<main class="stage">
+  <div class="fig"><svg id="g" role="img" aria-label="Courbe d’une fonction"></svg></div>
+  <aside class="panel"><section class="pg">
+    <div class="def" id="def"></div>
+    <div class="row" id="cas"></div>
+    <div class="row"><button class="btn p" id="go"></button></div>
+    <div class="sl" id="sl"><span>loin</span><input type="range" id="d" min="0" max="1" step="0.002" value="0" aria-label="Se rapprocher de a"><span>près</span></div>
+    <div id="fin" aria-live="polite"></div>
+  </section></aside>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),svg=$('#g');
+const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const I=s=>`<i>${s}</i>`,M=s=>`<span class="mt">${s}</span>`;
+const li=(x1,y1,x2,y2,st,k='')=>`<line ${k?`class="${k}"`:''} x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="${st||''}"/>`;
+const tx=(x,y,s,st='',an='middle',fs=20)=>`<text x="${x}" y="${y}" text-anchor="${an}" font-size="${fs}" style="${st}">${s}</text>`;
+const pt=(x,y,c,r=7)=>`<circle cx="${x}" cy="${y}" r="${r}" style="fill:${c};stroke:var(--bg);stroke-width:2"/>`;
+const creux=(x,y,c,r=6.5)=>`<circle cx="${x}" cy="${y}" r="${r}" style="fill:var(--bg);stroke:${c};stroke-width:3"/>`;
+const ital='font-style:italic;font-weight:600;';
+const tir=(c,w=1.6)=>`stroke:${c};stroke-width:${w};stroke-dasharray:7 5`;
+let raf=0;const stop=()=>cancelAnimationFrame(raf);
+const anim=(d,f,fin)=>{stop();if(calme){f(1);fin&&fin();return}const t0=performance.now(),g=t=>{const p=Math.min(1,Math.max(0,(t-t0)/d));f(p);p<1?raf=requestAnimationFrame(g):fin&&fin()};raf=requestAnimationFrame(g)};
+const ez=p=>p*p*(3-2*p);
+/* courbe lisse passant par les points [x, y, pente] */
+const lisse=P=>x=>{let i=0;while(i<P.length-2&&x>P[i+1][0])i++;const [x0,y0,p0]=P[i],[x1,y1,p1]=P[i+1],h=x1-x0,t=(x-x0)/h,u=1-t;return y0*(1+2*t)*u*u+p0*h*t*u*u+y1*t*t*(3-2*t)-p1*h*t*t*u};
+/* repère : la figure s'adapte à la taille de l'écran */
+let W,H,X,Y,pet;
+function repere(x,y){W=svg.clientWidth;H=svg.clientHeight;pet=W<560;const g=pet?6:14,b=pet?10:18;X=v=>g+(v-x[0])/(x[1]-x[0])*(W-2*g);Y=v=>b+(y[1]-v)/(y[1]-y[0])*(H-2*b);return W&&H}
+const axes=(x,y)=>{const fl=(a,b,r)=>`<path d="M${a} ${b}l-11 -5v10z" transform="rotate(${r} ${a} ${b})" style="fill:var(--ink)"/>`;return li(X(x[0]),Y(0),X(x[1])-6,Y(0),'','ax')+li(X(0),Y(y[0]),X(0),Y(y[1])+6,'','ax')+fl(X(x[1]),Y(0),0)+fl(X(0),Y(y[1]),-90)+tx(X(0)-9,Y(0)+20,'0','','end',16)};
+const trace=(f,u,v,c,w=3.6)=>{if(v<=u)return'';let s='';const n=Math.max(8,Math.ceil((v-u)*60));for(let k=0;k<=n;k++){const x=u+(v-u)*k/n;s+=(k?'L':'M')+X(x).toFixed(1)+' '+Y(f(x)).toFixed(1)}return`<path d="${s}" style="fill:none;stroke:${c};stroke-width:${w};stroke-linecap:round;stroke-linejoin:round"/>`};
+/* crochets sur les axes ; s = 1 : l'intervalle est du côté des valeurs plus grandes ; o : crochet ouvert */
+const crX=(v,s,o,c='var(--im)')=>{const x=X(v),y=Y(0),d=(o?-s:s)*8;return`<path d="M${x+d} ${y-11}H${x}V${y+11}H${x+d}" style="fill:none;stroke:${c};stroke-width:3.4"/>`};
+const crY=(v,s,o,c='var(--im)')=>{const x=X(0),y=Y(v),d=(o?s:-s)*8;return`<path d="M${x-11} ${y+d}V${y}H${x+11}V${y+d}" style="fill:none;stroke:${c};stroke-width:3.4"/>`};
+const onglets=f=>{const b=[...$$('.tabs button')];b.forEach((e,k)=>e.onclick=()=>{b.forEach((z,j)=>z.setAttribute('aria-selected',j===k));f(k)})};
+const lim=(v,z='')=>`<span class="lm">lim<small>${I('x')} <u>→</u> ${I('a')}</small>${z?`<small>${z}</small>`:''}</span>${I('f')}(${I('x')})${v?` = ${v}`:''}`;
+const fa=`${I('f')}(${I('a')})`,fx=`${I('f')}(${I('x')})`,F=M(I('f')),A=M(I('a'));
+let ong=0,cas=0,t=0;
+/* 1. en un réel */
+const a=3,s=(m,h)=>x=>m+h*Math.sin(.75*(x-a));
+const C=[
+ {n:'Sans saut',g:s(2.6,1.5),d:s(2.6,1.5),l:2.6,r:2.6,v:2.6},
+ {n:'Avec un saut',g:s(1.6,1),d:s(3.3,1),l:1.6,r:3.3,v:3.3},
+ {n:M(fa)+' à l’écart',g:s(2.4,1.2),d:s(2.4,1.2),l:2.4,r:2.4,v:4.3}];
+const XR=[-1,6],YR=[-.6,5.2];
+const ecart=()=>1.75*Math.pow(.006/1.75,t);
+function reel(){
+  const c=C[cas],d=ecart(),fin=t>=.995,x0=X(0),xa=X(a),bas=Y(0);let o='';
+  const xs=[a-d,a+d],ys=[c.g(a-d),c.d(a+d)],bout=[c.l,c.r];
+  o+=axes(XR,YR)+trace(c.g,.7,a,'var(--f)')+trace(c.d,a,5.4,'var(--f)');
+  o+=li(xa,Y(c.v),xa,bas,tir('var(--navy)'))+li(x0,Y(c.v),xa,Y(c.v),tir('var(--navy)'));
+  /* ce qui sépare f(x) de f(a), sur l'axe des ordonnées */
+  ys.forEach((y,k)=>{const e=Math.abs(Y(y)-Y(c.v)),mal=fin&&Math.abs(bout[k]-c.v)>.1,co=mal?'var(--neg)':'var(--or)';
+    if(e>3)o+=li(x0,Y(y),x0,Y(c.v),`stroke:${co};stroke-width:7;opacity:${mal?1:.45}`);
+    o+=li(X(xs[k]),bas,X(xs[k]),Y(y),tir('var(--or)',1.5))+li(X(xs[k]),Y(y),x0,Y(y),tir('var(--or)',1.5))});
+  if(Math.abs(c.l-c.v)>.1)o+=creux(xa,Y(c.l),'var(--f)');
+  o+=pt(xa,Y(c.v),'var(--navy)',8);
+  ys.forEach((y,k)=>{const px=X(xs[k]),n=k?1:-1,loin=Math.abs(px-xa),e=Math.abs(Y(y)-Y(c.v));
+    const seul=Math.abs(bout[k]-c.v)>.1;
+    if(loin>9||seul&&!fin)o+=pt(px,Y(y),'var(--or)');
+    o+=pt(x0,Y(y),fin&&seul?'var(--neg)':'var(--or)',6);
+    if(loin>9)o+=`<path d="M${px-n*8} ${bas}l${n*9} -6v12z" style="fill:var(--or)"/>`;
+    if(loin>24)o+=tx(px,bas+24,'x','fill:var(--or);'+ital);
+    if(e>24&&!(k&&Math.abs(Y(ys[0])-Y(y))<24))o+=tx(x0-14,Y(y)+6,fin&&cas===2?'ℓ':'f(x)',`fill:var(${fin?'--neg':'--or'});`+ital,'end',pet?16:20)});
+  o+=pt(x0,Y(c.v),'var(--navy)',6)+tx(x0-14,Y(c.v)+6,'f(a)','fill:var(--navy);'+ital,'end',pet?17:22)+tx(xa,bas+24,'a','fill:var(--navy);'+ital,'middle',22);
+  svg.innerHTML=o;
+  $('#d').value=t;
+  $('#fin').innerHTML=!fin?`<div class="cle"><p>Quand ${M(I('x'))} se rapproche de ${A}, est-ce que ${M(fx)} se rapproche de ${M(fa)} ?</p></div>`:
+   [`<div class="res po"><span class="g">${M(lim(fa))}</span><span class="d">Des deux côtés, ${M(fx)} se rapproche de ${M(fa)}.</span><b>${F} est continue en ${A}.</b></div>`,
+    `<div class="res n"><span class="g">${M(lim(''))} n’existe pas</span><span class="d">À droite, ${M(fx)} se rapproche de ${M(fa)}. À gauche, non.</span><b>${F} n’est pas continue en ${A}.</b></div>`,
+    `<div class="res n"><span class="g">${M(lim(''))} n’existe pas</span><span class="d">Des deux côtés, ${M(fx)} se rapproche de ${M('ℓ')}, mais en ${A}, il vaut ${M(fa)}.</span><b>${F} n’est pas continue en ${A}.</b></div>`][cas];
+}
+/* 2. sur un intervalle */
+const J=[.8,5.7],m=3.1;
+const D=[
+ {n:'Sans saut',g:x=>1.2+2.6*((x-.8)/2.3)**2,d:x=>1.5+2.3*((4.9-x)/1.8)**2},
+ {n:'Avec un saut',g:x=>1+1.2*((x-.8)/2.3)**2,d:x=>1.5+2.3*((4.9-x)/1.8)**2}];
+function crayon(x,y,r){const k=pet?.8:1.1;return`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})"><path d="M0 0L-7 -20H7Z" style="fill:light-dark(#f1d3a6,#e8c592)"/><path d="M0 0L-2.6 -7.5H2.6Z" style="fill:var(--f)"/><rect x="-7" y="-92" width="14" height="72" style="fill:var(--or)"/><rect x="-2.3" y="-92" width="4.6" height="72" style="fill:light-dark(#ea6a22,#ffb67d)"/><rect x="-7" y="-101" width="14" height="10" rx="3" style="fill:var(--c-trait)"/></g>`}
+function intervalle(){
+  const c=D[cas],bas=Y(0),saut=cas===1,h1=c.g(m),h2=c.d(m),L=saut?.16:0,q=(m-J[0])/(J[1]-J[0])*(1-L);
+  let x,y,leve=0;
+  if(t<=q){x=J[0]+(m-J[0])*t/q;y=c.g(x)}else if(t<q+L){leve=(t-q)/L;x=m;y=h1+(h2-h1)*ez(leve)}else{x=m+(J[1]-m)*(t-q-L)/(1-q-L);y=c.d(x)}
+  const apres=t>=q+L,fin=t>=.999;let o=axes(XR,YR);
+  o+=li(X(J[0]),bas,X(J[1]),bas,'stroke:var(--im);stroke-width:5')+crX(J[0],1)+crX(J[1],-1)+tx((X(J[0])+X(J[1]))/2+(saut||!fin?60:0),bas+(pet?26:32),'I','fill:var(--im);'+ital,'middle',22);
+  o+=trace(c.g,J[0],Math.min(x,m),'var(--f)',4.4);if(apres)o+=trace(c.d,m,x,'var(--f)',4.4);
+  if(saut&&t>q)o+=li(X(m),Y(h1),X(m),Y(apres?h2:y),`stroke:var(--neg);stroke-width:3;stroke-dasharray:3 6`)+li(X(m),Y(h1),X(m),bas,tir('var(--neg)'))+creux(X(m),Y(h1),'var(--f)');
+  if(saut&&apres)o+=pt(X(m),Y(h2),'var(--f)',7.5);
+  const mal=saut&&t>q&&!apres,co=mal?'var(--neg)':'var(--navy)';
+  if(!fin&&t>0)o+=li(X(x),Y(y),X(x),bas,tir(co));
+  if(saut&&apres)o+=tx(X(m),bas+(pet?26:32),'a','fill:var(--neg);'+ital,'middle',22);
+  if(!(saut&&apres)&&!fin&&t>0)o+=pt(X(x),bas,co,6)+tx(X(x),bas+(pet?26:32),'a',`fill:${co};`+ital,'middle',22);
+  if(!fin)o+=crayon(X(x)+(leve>0&&leve<1?Math.sin(leve*Math.PI)*26:0),Y(y),32);
+  svg.innerHTML=o;
+  $('#fin').innerHTML=!fin?`<div class="cle"><p>${mal?`<b class="n">Il faut lever le crayon : ${F} n’est pas continue en ${A}.</b>`:t>0&&!(saut&&apres)?`${F} est continue en ${A}.`:saut&&apres?`${F} n’est pas continue en ${A}.`:'Peut-on tracer la courbe sans lever le crayon ?'}</p></div>`:
+   [`<div class="res po"><span class="g">${F} est continue sur ${M(I('I'))}</span><span class="d">On trace la courbe sans lever le crayon. La pointe ne gêne pas.</span></div>`,
+    `<div class="res n"><span class="g">${F} n’est pas continue sur ${M(I('I'))}</span><span class="d">Il suffit d’un seul réel ${A} où ${F} n’est pas continue.</span></div>`][cas];
+}
+const draw=()=>{if(repere(XR,YR))ong?intervalle():reel()};
+function menu(){
+  $('#def').innerHTML=ong?`${F} est continue sur ${M(I('I'))} si ${F} est continue en <b>tout</b> réel de ${M(I('I'))}.`:`${F} est continue en ${A} si ${M(lim(fa))}.`;
+  $('#cas').innerHTML=(ong?D:C).map((c,k)=>`<button class="btn" data-k="${k}" aria-pressed="${k===cas}">${c.n}</button>`).join('');
+  $('#go').innerHTML=ong?'Tracer la courbe':`Se rapprocher de ${A}`;$('#sl').hidden=!!ong;
+}
+const choix=k=>{stop();cas=k;t=0;menu();draw()};
+$('#cas').onclick=e=>{const b=e.target.closest('button');if(b)choix(+b.dataset.k)};
+$('#d').oninput=e=>{stop();t=+e.target.value;draw()};
+$('#go').onclick=()=>anim(ong?6500:5000,p=>{t=p;draw()});
+onglets(k=>{ong=k;choix(0)});
+new ResizeObserver(draw).observe(svg);choix(0);
+}
+</script>
+</body>
+</html>

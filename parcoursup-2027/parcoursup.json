@@ -1,0 +1,827 @@
+{
+ "calendrier": {
+  "pdf": "calendrier-parcoursup-2027.pdf",
+  "dates": [
+   { "date": "2027-01-18", "phase": "Je formule mes vœux", "titre": "Ouverture des vœux", "texte": "Inscription et début de la saisie" },
+   { "date": "2027-03-11", "phase": "Je formule mes vœux", "titre": "Fin des vœux", "texte": "Dernier jour pour les formuler" },
+   { "date": "2027-04-01", "phase": "Je formule mes vœux", "titre": "Dossier complet", "texte": "Dernier jour pour le compléter et confirmer ses vœux" },
+   { "date": "2027-06-01", "phase": "Je reçois les réponses", "titre": "Premières réponses", "texte": "Début de la phase d’admission principale" },
+   { "date": "2027-06-10", "phase": "Je reçois les réponses", "titre": "Phase complémentaire", "texte": "Jusqu’à 10 nouveaux vœux" }
+  ],
+  "autres": [
+   [ "17 décembre", "ouverture de la carte des formations 2027" ],
+   [ "Du 4 au 7 juin", "classement des vœux en attente" ],
+   [ "10 juillet", "fin de la phase d’admission principale" ],
+   [ "9 septembre", "fin de la phase complémentaire" ]
+  ]
+ },
+ "activites": {
+  "titre": "Activités et centres d’intérêt",
+  "intro": "Soignez cette rubrique : les formations sélectives la lisent. Elle montre qui vous êtes au-delà des notes. Elle comporte quatre parties, de 1 500 caractères maximum chacune (une quinzaine de lignes).",
+  "parties": [
+   {
+    "titre": "Encadrement et animation",
+    "points": [ "BAFA, centre de loisirs", "Aide aux devoirs, soutien à d’autres élèves", "Animation dans un club sportif" ]
+   },
+   {
+    "titre": "Engagement citoyen",
+    "points": [ "Délégué, éco-délégué, conseil de la vie lycéenne", "Bénévolat dans une association", "Formation aux premiers secours (niveau et date)" ]
+   },
+   {
+    "titre": "Expérience professionnelle",
+    "points": [ "Stages depuis la 3e, jobs d’été", "Forums des métiers, conférences, portes ouvertes", "Rencontres avec des professionnels" ]
+   },
+   {
+    "titre": "Ouverture au monde",
+    "points": [ "Sport, musique, théâtre… en club, au conservatoire ou au lycée", "Séjours à l’étranger, langue non étudiée au lycée", "Concours, projets culturels, cordées de la réussite" ]
+   }
+  ],
+  "conseils": [ "Soyez précis : depuis combien d’années, à quelle fréquence, avec quels résultats ou quelles compétitions.", "Expliquez vos motivations et les qualités que l’activité vous a apportées.", "Une activité sans lien avec la formation visée compte aussi.", "Ne citez un diplôme, une certification ou une médaille sportive que si vous pouvez le justifier.", "Faites relire votre texte par un proche ou par votre professeur principal." ],
+  "fin": "À compléter avant le 1er avril 2027, comme le reste du dossier.",
+  "lien": [ "Fiche officielle de Parcoursup (décembre 2025)", "https://www.parcoursup.gouv.fr/sites/default/files/database/documents/2025-12/fiche-l-ve---activit-s-et-centres-d-int-r-t-856.pdf" ]
+ },
+ "presentations": [
+  { "lycee": "Buffon", "filieres": "MPSI, PCSI", "annee": 2021, "fichier": "lycees/buffon-mpsi-pcsi.pdf" },
+  { "lycee": "Cachan", "filieres": "PTSI", "fichier": "lycees/cachan-ptsi.mp4" },
+  { "lycee": "Chaptal", "filieres": "MPSI, PCSI, PTSI", "annee": 2020, "fichier": "lycees/chaptal-mpsi-pcsi-ptsi.pdf" },
+  { "lycee": "Charlemagne", "filieres": "MPSI", "annee": 2022, "fichier": "lycees/charlemagne-mpsi.pdf" },
+  { "lycee": "Claude Bernard", "filieres": "ECG, maths appliquées HGG", "annee": 2022, "fichier": "lycees/claude-bernard-ecg.pdf" },
+  { "lycee": "Condorcet", "filieres": "MPSI, PCSI", "annee": 2021, "fichier": "lycees/condorcet-mpsi-pcsi.pdf" },
+  { "lycee": "Dorian", "filieres": "PTSI", "annee": 2021, "fichier": "lycees/dorian-ptsi.pdf" },
+  { "lycee": "Jean-Baptiste Say", "filieres": "PCSI", "annee": 2022, "fichier": "lycees/jean-baptiste-say-pcsi.pdf" },
+  { "lycee": "Lavoisier", "filieres": "ECG, maths approfondies HGG", "type": "Emploi du temps", "fichier": "lycees/lavoisier-ecg-emploi-du-temps.png" },
+  { "lycee": "Saint-Louis", "filieres": "MPSI, PCSI", "fichier": "lycees/saint-louis-mpsi-pcsi.mp4" }
+ ],
+ "temoignage": {
+  "titre": "Comment les dossiers sont-ils lus ?",
+  "source": "Résumé des propos de Roger Mansuy, professeur de mathématiques en PSI* au lycée Saint-Louis, publiés sur Twitter le 17 mai 2019. Il décrit la pratique de son lycée cette année-là : ce n’est pas une règle officielle.",
+  "points": [
+   [ "Qui lit les dossiers ?", "Les professeurs de la filière. Chaque dossier est lu par deux d’entre eux, puis les classements sont discutés et fusionnés ; aucune formule ne fait le travail à leur place." ],
+   [ "Les notes", "Une note seule ne dit rien : il la compare à la moyenne de la classe et regarde le rang. Un 15 dans une classe à 7 de moyenne lui en apprend plus qu’un 18,1 dans une classe à 18." ],
+   [ "Le niveau de la classe", "Il est connu, et il nuance le rang : être deuxième dans une classe forte n’est pas un handicap." ],
+   [ "Les appréciations", "Elles comptent beaucoup. « Sérieux et ponctuel » convainc peu ; une appréciation qui décrit le talent de l’élève est bien plus utile." ],
+   [ "Les autres matières", "Les notes du bac de français sont regardées. Ni les lettres ni l’EPS ne sont à négliger." ],
+   [ "La lettre de motivation", "Elle est lue. Les lettres copiées sur internet lassent, les lettres sincères servent. C’est aussi l’endroit où expliquer un redoublement ou un accident de parcours." ],
+   [ "Les activités", "Un club scientifique ou le concours Kangourou valorisent un dossier ; d’autres activités sont intéressantes sans être décisives." ],
+   [ "L’origine", "Il ne tient compte ni du lieu d’habitation, ni du caractère public ou privé du lycée." ],
+   [ "La liste d’attente", "Il y a bien plus d’excellents dossiers que de places : la plupart des admis sont d’abord passés par la liste d’attente." ]
+  ]
+ },
+ "ingenieurs": {
+  "resume": "On y entre directement après le bac, pour 5 ans. Les deux premières années tiennent lieu de prépa, sans concours à la fin.",
+  "groupes": [
+   {
+    "titre": "Sur dossier et entretien",
+    "voies": [
+     {
+      "nom": "INSA",
+      "niveau": "Très sélectif",
+      "texte": "7 écoles publiques et 6 écoles partenaires, une seule candidature. Excellente formation, mais souvent plus difficile à obtenir que de nombreuses prépas : 12 % de taux d’accès à Lyon et 13 % à Toulouse.",
+      "exemples": [
+       [ "INSA Toulouse", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=59&typeBac=0&originePc=0" ]
+      ],
+      "sites": [
+       [ "groupe-insa.fr", "https://www.groupe-insa.fr/" ]
+      ]
+     },
+     {
+      "nom": "Universités de technologie (UT)",
+      "niveau": "Sélectif",
+      "texte": "3 écoles publiques, une seule candidature : Compiègne (UTC, 22 % de taux d’accès), Troyes (UTT, 43 %) et Belfort-Montbéliard (UTBM, 67 %). Chacun choisit ses cours et construit son parcours, ce qui demande de l’autonomie.",
+      "exemples": [
+       [ "UTC", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=55&typeBac=0&originePc=0" ]
+      ],
+      "sites": [
+       [ "UTC", "https://www.utc.fr/formations/diplome-dingenieur/" ],
+       [ "UTT", "https://www.utt.fr/formations" ],
+       [ "UTBM", "https://www.utbm.fr/formation/cursus-ingenieur/" ]
+      ]
+     }
+    ]
+   },
+   {
+    "titre": "Sur concours",
+    "resume": "Un concours ouvre plusieurs écoles d’un coup : étude du dossier, puis épreuves au printemps.",
+    "voies": [
+     {
+      "nom": "Geipi Polytech",
+      "niveau": "Sélectif",
+      "texte": "35 écoles publiques, dont le réseau Polytech, au sein des universités. Formation sérieuse, cadre universitaire. Écrit le 28 avril 2027.",
+      "exemples": [
+       [ "Polytech Sorbonne", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=31&typeBac=0&originePc=0" ]
+      ],
+      "sites": [
+       [ "geipi-polytech.org", "https://www.geipi-polytech.org/" ]
+      ]
+     },
+     {
+      "nom": "Avenir",
+      "niveau": "Sélectif",
+      "texte": "8 écoles privées : Builders, EBI, ECE, EIGSI, EPF, ESIGELEC, ESILV, ESTACA. Souvent le plus sélectif des concours privés, surtout pour l’ESTACA et l’ESILV.",
+      "exemples": [
+       [ "ESTACA", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=105&typeBac=0&originePc=0" ]
+      ],
+      "sites": [
+       [ "concoursavenir.fr", "https://www.concoursavenir.fr/" ]
+      ]
+     },
+     {
+      "nom": "Puissance Alpha",
+      "niveau": "Variable",
+      "texte": "17 écoles privées non lucratives, dont EFREI, ESIEA et Isep. Écrit le 24 avril 2027.",
+      "exemples": [],
+      "sites": [
+       [ "puissance-alpha.fr", "https://www.puissance-alpha.fr/" ]
+      ]
+     },
+     {
+      "nom": "Advance",
+      "niveau": "Variable",
+      "texte": "4 écoles privées : EPITA, ESME, IPSA, SupBiotech.",
+      "exemples": [],
+      "sites": [
+       [ "concours-advance.fr", "https://www.concours-advance.fr/" ]
+      ]
+     }
+    ]
+   }
+  ],
+  "note": "Un concours ou une candidature commune compte pour un seul vœu, à formuler avant le 11 mars. Taux d’accès : part des candidats qui pouvaient recevoir une proposition d’admission (Parcoursup 2025).",
+  "titre_ingenieur": {
+   "titre": "Le titre d’ingénieur",
+   "points": [ "En France, le titre d’« ingénieur diplômé » est protégé par la loi. Seules les écoles accréditées après évaluation de la CTI (Commission des titres d’ingénieur) peuvent le délivrer.", "Il confère le grade de master. À l’étranger, on parle le plus souvent de master en ingénierie.", "Un bachelor, même dans une école d’ingénieurs, ne donne pas ce titre. Si une formation n’est pas accréditée par la CTI, examinez-la avec prudence." ]
+  }
+ },
+ "commerce": {
+  "programmes": [
+   {
+    "titre": "Programme Grande École (PGE)",
+    "resume": "5 ans après le bac, diplôme de niveau bac + 5 (grade de master). On y entre directement après le bac, ou après une prépa ECG (2 ans de prépa, puis 3 ans d’école). C’est le parcours le plus complet.",
+    "ecoles": [
+     { "nom": "NEOMA : TEMA", "info": "Management et numérique, 5 ans dès le bac. Concours SESAME", "url": "https://neoma-bs.fr/formations/tema" },
+     { "nom": "ESSCA", "info": "5 ans dès le bac. Concours ACCÈS", "url": "https://www.essca.fr/programmes/programme-grande-ecole" },
+     { "nom": "EM Normandie", "info": "5 ans dès le bac. Concours SESAME", "url": "https://www.em-normandie.com/programmes/programme-grande-ecole/programme-grande-ecole-en-5-ans" },
+     { "nom": "IÉSEG", "info": "Lille, Paris. 5 ans dès le bac. Concours ACCÈS", "url": "https://www.ieseg.fr/programmes/programme-grande-ecole/admissions/" }
+    ]
+   },
+   {
+    "titre": "Bachelor",
+    "resume": "3 ou 4 ans après le bac (4 ans pour un BBA), diplôme de niveau bac + 3 ou bac + 4. Plus court, souvent très international, il permet de travailler ensuite ou de poursuivre en master. Vérifiez qu’il confère le grade de licence.",
+    "ecoles": [
+     { "nom": "ESCP : Bachelor in Management", "info": "3 ans dans 3 pays. Dossier et entretien", "url": "https://escp.eu/fr/programmes/bachelor-in-management-BSc" },
+     { "nom": "emlyon : Global BBA", "info": "Lyon, 4 ans. Concours SESAME", "url": "https://em-lyon.com/fr/etudiant/bachelor/global-bba" },
+     { "nom": "EDHEC : International BBA", "info": "Lille, Nice, 4 ans. Dossier sur Parcoursup", "url": "https://www.edhec.edu/fr/programmes/bba" }
+    ]
+   }
+  ],
+  "concours": [
+   { "nom": "Concours SESAME", "info": "13 écoles, 15 programmes en 4 ou 5 ans. Écrits le 7 avril 2027", "url": "https://www.concours-sesame.net/" },
+   { "nom": "Concours ACCÈS", "info": "ESDES, ESSCA et IÉSEG, en 5 ans", "url": "https://www.concours-acces.com/" }
+  ],
+  "note": "Un concours correspond à un seul vœu sur Parcoursup, à formuler avant le 11 mars. Les frais d’inscription et de scolarité sont à vérifier sur le site de chaque école."
+ },
+ "familles": [
+  [
+   "Scientifiques",
+   [ "MPSI", "MP2I", "PCSI", "PTSI", "BCPST" ]
+  ],
+  [
+   "Commerciales",
+   [ "ECG" ]
+  ],
+  [
+   "Littéraires",
+   [ "B/L" ]
+  ]
+ ],
+ "lycees": [
+  {
+   "nom": "Turgot", "lieu": "Paris 3e", "filieres": [ "PCSI" ], "jpo": [
+    { "date": "2027-01-23" }
+   ], "selectivite": {
+    "PCSI": [ "Moins sélectif", 30, 9 ]
+   }
+  },
+  {
+   "nom": "Charlemagne", "lieu": "Paris 4e", "filieres": [ "MPSI", "PCSI" ], "jpo": [
+    { "date": "2027-01-23", "heure": "matin" }
+   ], "selectivite": {
+    "MPSI": [ "Très sélectif", 18, 86 ],
+    "PCSI": [ "Très sélectif", 27, 79 ]
+   }
+  },
+  {
+   "nom": "Henri-IV", "lieu": "Paris 5e", "filieres": [
+    "MPSI",
+    "PCSI",
+    "BCPST",
+    [ "ECG", "approfondies et appliquées; ESH/HGG" ],
+    "B/L"
+   ], "jpo": [
+    { "date": "2027-01-30" }
+   ], "selectivite": {
+    "MPSI": [ "Ultra sélectif", 6, 98 ],
+    "PCSI": [ "Ultra sélectif", 8, 98 ],
+    "BCPST": [ "Ultra sélectif", 15, 96 ],
+    "ECG": [ "Ultra sélectif", 5, 94 ],
+    "B/L": [ "Ultra sélectif", 4, 100 ]
+   }
+  },
+  {
+   "nom": "Louis-le-Grand", "lieu": "Paris 5e", "filieres": [
+    "MPSI",
+    "MP2I",
+    "PCSI",
+    [ "ECG", "approfondies; HGG" ]
+   ], "selectivite": {
+    "MPSI": [ "Ultra sélectif", 4, 90 ],
+    "MP2I": [ "Ultra sélectif", 5, 96 ],
+    "PCSI": [ "Ultra sélectif", 7, 95 ],
+    "ECG": [ "Ultra sélectif", 11, 98 ]
+   }
+  },
+  {
+   "nom": "Lavoisier", "lieu": "Paris 5e", "filieres": [
+    "PCSI",
+    [ "ECG", "approfondies; HGG" ]
+   ], "jpo": [
+    { "date": "2027-01-30" }
+   ], "selectivite": {
+    "PCSI": [ "Sélectif", 27, 43 ],
+    "ECG": [ "Moins sélectif", 54, 12 ]
+   }
+  },
+  {
+   "nom": "Fénelon", "lieu": "Paris 6e", "filieres": [ "MPSI", "PCSI", "BCPST" ], "jpo": [
+    { "date": "2027-01-30" }
+   ], "selectivite": {
+    "MPSI": [ "Sélectif", 22, 62 ],
+    "PCSI": [ "Très sélectif", 24, 84 ],
+    "BCPST": [ "Moins sélectif", 40, 36 ]
+   }
+  },
+  {
+   "nom": "Saint-Louis", "lieu": "Paris 6e", "filieres": [
+    "MPSI",
+    "MP2I",
+    "PCSI",
+    "BCPST",
+    [ "ECG", "approfondies; HGG" ]
+   ], "jpo": [
+    { "date": "2027-01-30", "heure": "12h – 17h" }
+   ], "selectivite": {
+    "MPSI": [ "Ultra sélectif", 13, 99 ],
+    "MP2I": [ "Ultra sélectif", 9, 96 ],
+    "PCSI": [ "Ultra sélectif", 21, 96 ],
+    "BCPST": [ "Très sélectif", 26, 81 ],
+    "ECG": [ "Ultra sélectif", 23, 85 ]
+   }
+  },
+  {
+   "nom": "Stanislas (privé)", "lieu": "Paris 6e", "filieres": [
+    "MPSI",
+    "PCSI",
+    [ "ECG", "approfondies; ESH/HGG" ],
+    "B/L"
+   ], "jpo": [
+    { "date": "2027-01-23" }
+   ], "selectivite": {
+    "MPSI": [ "Ultra sélectif", 14, 95 ],
+    "PCSI": [ "Ultra sélectif", 18, 93 ],
+    "ECG": [ "Ultra sélectif", 18, 88 ],
+    "B/L": [ "Sélectif", 24, 69 ]
+   }
+  },
+  {
+   "nom": "Montaigne", "lieu": "Paris 6e", "filieres": [
+    [ "ECG", "approfondies et appliquées; ESH/HGG" ]
+   ], "selectivite": {
+    "ECG": [ "Moins sélectif", 31, 31 ]
+   }
+  },
+  {
+   "nom": "Chaptal", "lieu": "Paris 8e", "filieres": [
+    "MPSI",
+    "PCSI",
+    "BCPST",
+    "PTSI",
+    [ "ECG", "approfondies; HGG" ]
+   ], "jpo": [
+    { "date": "2027-01-23", "heure": "9h – 15h" }
+   ], "selectivite": {
+    "MPSI": [ "Très sélectif", 23, 78 ],
+    "PCSI": [ "Sélectif", 23, 66 ],
+    "BCPST": [ "Moins sélectif", 38, 23 ],
+    "PTSI": [ "Sélectif", 22, 57 ],
+    "ECG": [ "Moins sélectif", 44, 22 ]
+   }
+  },
+  {
+   "nom": "Fénelon Sainte-Marie (privé)", "lieu": "Paris 8e", "filieres": [ "MPSI", "MP2I", "PCSI" ], "selectivite": {
+    "MPSI": [ "Sélectif", 27, 57 ],
+    "MP2I": [ "Sélectif", 26, 54 ],
+    "PCSI": [ "Très sélectif", 24, 77 ]
+   }
+  },
+  {
+   "nom": "Jacques Decour", "lieu": "Paris 9e", "filieres": [
+    "MPSI",
+    "PCSI",
+    [ "ECG", "appliquées; HGG" ]
+   ], "jpo": [
+    { "date": "2027-01-30" }
+   ], "selectivite": {
+    "MPSI": [ "Moins sélectif", 23, 35 ],
+    "PCSI": [ "Moins sélectif", 32, 35 ],
+    "ECG": [ "Moins sélectif", 57, 0 ]
+   }
+  },
+  {
+   "nom": "Condorcet", "lieu": "Paris 9e", "filieres": [ "MPSI", "PCSI" ], "jpo": [
+    { "date": "2027-02-27" }
+   ], "selectivite": {
+    "MPSI": [ "Très sélectif", 18, 80 ],
+    "PCSI": [ "Très sélectif", 22, 70 ]
+   }
+  },
+  {
+   "nom": "Dorian", "lieu": "Paris 11e", "filieres": [ "PTSI" ], "jpo": [
+    { "date": "2027-02-27" }
+   ], "selectivite": {
+    "PTSI": [ "Moins sélectif", 39, 12 ]
+   }
+  },
+  {
+   "nom": "Voltaire", "lieu": "Paris 11e", "filieres": [ "PTSI", "B/L" ], "jpo": [
+    { "date": "2027-01-30" }
+   ], "selectivite": {
+    "PTSI": [ "Moins sélectif", 41, 2 ],
+    "B/L": [ "Sélectif", 35, 65 ]
+   }
+  },
+  {
+   "nom": "Paul Valéry", "lieu": "Paris 12e", "filieres": [ "MPSI", "MP2I", "PCSI" ], "jpo": [
+    { "date": "2027-01-23", "heure": "9h – 15h" }
+   ], "selectivite": {
+    "MPSI": [ "Moins sélectif", 27, 33 ],
+    "MP2I": [ "Moins sélectif", 25, 37 ],
+    "PCSI": [ "Moins sélectif", 41, 20 ]
+   }
+  },
+  {
+   "nom": "Saint-Michel-de-Picpus (privé)", "lieu": "Paris 12e", "filieres": [
+    [ "ECG", "approfondies et appliquées; ESH/HGG" ]
+   ], "selectivite": {
+    "ECG": [ "Sélectif", 26, 45 ]
+   }
+  },
+  {
+   "nom": "Claude Monet", "lieu": "Paris 13e", "filieres": [
+    [ "ECG", "appliquées; ESH" ]
+   ], "selectivite": {
+    "ECG": [ "Moins sélectif", 33, 16 ]
+   }
+  },
+  {
+   "nom": "Pierre-Gilles de Gennes – ENCPB", "lieu": "Paris 13e", "filieres": [ "MPSI", "PCSI", "BCPST" ], "jpo": [
+    { "date": "2027-01-23" }
+   ], "selectivite": {
+    "MPSI": [ "Moins sélectif", 28, 16 ],
+    "PCSI": [ "Moins sélectif", 37, 15 ],
+    "BCPST": [ "Moins sélectif", 46, 11 ]
+   }
+  },
+  {
+   "nom": "Raspail", "lieu": "Paris 14e", "filieres": [ "PCSI", "PTSI" ], "jpo": [
+    { "date": "2027-01-30" },
+    { "date": "2027-03-20" }
+   ], "selectivite": {
+    "PCSI": [ "Moins sélectif", 27, 21 ],
+    "PTSI": [ "Moins sélectif", 25, 17 ]
+   }
+  },
+  {
+   "nom": "Buffon", "lieu": "Paris 15e", "filieres": [ "MPSI", "PCSI" ], "jpo": [
+    { "date": "2027-01-30" }
+   ], "selectivite": {
+    "MPSI": [ "Très sélectif", 18, 72 ],
+    "PCSI": [ "Très sélectif", 24, 69 ]
+   }
+  },
+  {
+   "nom": "Claude Bernard", "lieu": "Paris 16e", "filieres": [
+    "MP2I",
+    "PCSI",
+    [ "ECG", "appliquées; HGG" ]
+   ], "jpo": [
+    { "date": "2027-01-30", "heure": "matin" }
+   ], "selectivite": {
+    "MP2I": [ "Moins sélectif", 32, 28 ],
+    "PCSI": [ "Moins sélectif", 26, 30 ],
+    "ECG": [ "Moins sélectif", 46, 10 ]
+   }
+  },
+  {
+   "nom": "Janson de Sailly", "lieu": "Paris 16e", "filieres": [
+    "MPSI",
+    "MP2I",
+    "PCSI",
+    "BCPST",
+    [ "ECG", "approfondies et appliquées; ESH/HGG" ],
+    "B/L"
+   ], "jpo": [
+    { "date": "2027-01-30", "heure": "9h – 16h" }
+   ], "selectivite": {
+    "MPSI": [ "Très sélectif", 22, 78 ],
+    "MP2I": [ "Sélectif", 12, 66 ],
+    "PCSI": [ "Très sélectif", 26, 87 ],
+    "BCPST": [ "Sélectif", 32, 65 ],
+    "ECG": [ "Très sélectif", 23, 68 ],
+    "B/L": [ "Ultra sélectif", 13, 96 ]
+   }
+  },
+  {
+   "nom": "Jean-Baptiste Say", "lieu": "Paris 16e", "filieres": [ "PCSI", "BCPST", "PTSI" ], "jpo": [
+    { "date": "2027-01-23" }
+   ], "selectivite": {
+    "PCSI": [ "Sélectif", 29, 68 ],
+    "BCPST": [ "Moins sélectif", 41, 29 ],
+    "PTSI": [ "Ultra sélectif", 13, 91 ]
+   }
+  },
+  {
+   "nom": "Saint-Jean-de-Passy (privé)", "lieu": "Paris 16e", "filieres": [
+    [ "ECG", "approfondies et appliquées; HGG" ]
+   ], "selectivite": {
+    "ECG": [ "Sélectif", 29, 47 ]
+   }
+  },
+  {
+   "nom": "Saint-Louis-de-Gonzague (privé)", "lieu": "Paris 16e", "filieres": [
+    [ "ECG", "approfondies et appliquées; ESH" ]
+   ], "selectivite": {
+    "ECG": [ "Ultra sélectif", 12, 84 ]
+   }
+  },
+  {
+   "nom": "Carnot", "lieu": "Paris 17e", "filieres": [
+    "PCSI",
+    [ "ECG", "approfondies et appliquées; ESH/HGG" ]
+   ], "jpo": [
+    { "date": "2027-01-16" }
+   ], "selectivite": {
+    "PCSI": [ "Sélectif", 25, 56 ],
+    "ECG": [ "Moins sélectif", 41, 26 ]
+   }
+  },
+  {
+   "nom": "Honoré de Balzac", "lieu": "Paris 17e", "filieres": [ "PCSI" ], "selectivite": {
+    "PCSI": [ "Moins sélectif", 38, 12 ]
+   }
+  },
+  {
+   "nom": "École nationale de commerce", "lieu": "Paris 17e", "filieres": [
+    [ "ECG", "appliquées; ESH" ]
+   ], "selectivite": {
+    "ECG": [ "Moins sélectif", 45, 7 ]
+   }
+  },
+  {
+   "nom": "Hélène Boucher", "lieu": "Paris 20e", "filieres": [
+    [ "ECG", "approfondies; HGG" ]
+   ], "selectivite": {
+    "ECG": [ "Moins sélectif", 52, 0 ]
+   }
+  },
+  {
+   "nom": "Sainte-Geneviève (privé)", "lieu": "Versailles (78)", "filieres": [
+    "MPSI",
+    "PCSI",
+    "BCPST",
+    "PTSI",
+    [ "ECG", "approfondies; HGG" ]
+   ], "selectivite": {
+    "MPSI": [ "Ultra sélectif", 9, 98 ],
+    "PCSI": [ "Ultra sélectif", 8, 99 ],
+    "BCPST": [ "Ultra sélectif", 13, 95 ],
+    "PTSI": [ "Ultra sélectif", 8, 94 ],
+    "ECG": [ "Ultra sélectif", 14, 99 ]
+   }
+  },
+  {
+   "nom": "Hoche", "lieu": "Versailles (78)", "filieres": [
+    "MPSI",
+    "MP2I",
+    "PCSI",
+    "BCPST",
+    [ "ECG", "approfondies et appliquées; ESH/HGG" ]
+   ], "jpo": [
+    { "date": "2027-01-23" }
+   ], "selectivite": {
+    "MPSI": [ "Ultra sélectif", 10, 92 ],
+    "MP2I": [ "Ultra sélectif", 11, 92 ],
+    "PCSI": [ "Ultra sélectif", 16, 90 ],
+    "BCPST": [ "Sélectif", 41, 53 ],
+    "ECG": [ "Très sélectif", 19, 75 ]
+   }
+  },
+  {
+   "nom": "Sainte-Marie (privé)", "lieu": "Antony (92)", "filieres": [ "MPSI", "PCSI" ], "jpo": [
+    { "date": "2027-02-03" },
+    { "date": "2027-02-27" }
+   ], "selectivite": {
+    "MPSI": [ "Très sélectif", 24, 74 ],
+    "PCSI": [ "Très sélectif", 25, 81 ]
+   }
+  },
+  {
+   "nom": "Newton-ENREA", "lieu": "Clichy (92)", "filieres": [ "PTSI" ], "jpo": [
+    { "date": "2027-01-30" }
+   ], "selectivite": {
+    "PTSI": [ "Moins sélectif", 24, 28 ]
+   }
+  },
+  {
+   "nom": "Pasteur", "lieu": "Neuilly-sur-Seine (92)", "filieres": [ "MPSI", "PCSI" ], "jpo": [
+    { "date": "2027-01-23" }
+   ], "selectivite": {
+    "MPSI": [ "Très sélectif", 15, 90 ],
+    "PCSI": [ "Très sélectif", 12, 88 ]
+   }
+  },
+  {
+   "nom": "Daniélou (privé)", "lieu": "Rueil-Malmaison (92)", "filieres": [
+    [ "ECG", "appliquées; ESH" ]
+   ], "selectivite": {
+    "ECG": [ "Ultra sélectif", 11, 88 ]
+   }
+  },
+  {
+   "nom": "Passy-Buzenval (privé)", "lieu": "Rueil-Malmaison (92)", "filieres": [ "PTSI" ], "jpo": [
+    { "date": "2027-01-23" }
+   ], "selectivite": {
+    "PTSI": [ "Très sélectif", 14, 85 ]
+   }
+  },
+  {
+   "nom": "Lakanal", "lieu": "Sceaux (92)", "filieres": [
+    "MPSI",
+    "PCSI",
+    "BCPST",
+    [ "ECG", "approfondies; HGG" ],
+    "B/L"
+   ], "jpo": [
+    { "date": "2027-01-23" }
+   ], "selectivite": {
+    "MPSI": [ "Très sélectif", 16, 98 ],
+    "PCSI": [ "Très sélectif", 18, 93 ],
+    "BCPST": [ "Moins sélectif", 47, 30 ],
+    "ECG": [ "Très sélectif", 26, 70 ],
+    "B/L": [ "Très sélectif", 13, 94 ]
+   }
+  },
+  {
+   "nom": "Michelet", "lieu": "Vanves (92)", "filieres": [
+    "MPSI",
+    "PCSI",
+    [ "ECG", "appliquées; HGG" ]
+   ], "jpo": [
+    { "date": "2027-01-23" }
+   ], "selectivite": {
+    "MPSI": [ "Très sélectif", 24, 89 ],
+    "PCSI": [ "Très sélectif", 23, 92 ],
+    "ECG": [ "Sélectif", 28, 53 ]
+   }
+  },
+  {
+   "nom": "Cachan (lycée polyvalent)", "lieu": "Cachan (94)", "filieres": [ "PTSI" ], "jpo": [
+    { "date": "2027-01-23" },
+    { "date": "2027-01-27" }
+   ], "selectivite": {
+    "PTSI": [ "Très sélectif", 21, 71 ]
+   }
+  },
+  {
+   "nom": "Marcelin Berthelot", "lieu": "Saint-Maur-des-Fossés (94)", "filieres": [
+    "MPSI",
+    "PCSI",
+    "BCPST",
+    [ "ECG", "approfondies et appliquées; ESH/HGG" ]
+   ], "jpo": [
+    { "date": "2027-01-23" }
+   ], "selectivite": {
+    "MPSI": [ "Très sélectif", 11, 87 ],
+    "PCSI": [ "Sélectif", 26, 63 ],
+    "BCPST": [ "Moins sélectif", 51, 13 ],
+    "ECG": [ "Moins sélectif", 40, 22 ]
+   }
+  },
+  {
+   "nom": "Aux Lazaristes (privé)", "lieu": "Lyon 5e", "filieres": [ "MPSI", "MP2I", "PCSI", "PTSI" ], "selectivite": {
+    "MPSI": [ "Ultra sélectif", 17, 99 ],
+    "MP2I": [ "Ultra sélectif", 13, 100 ],
+    "PCSI": [ "Ultra sélectif", 18, 98 ],
+    "PTSI": [ "Moins sélectif", 62, 31 ]
+   }
+  }
+ ],
+ "niveaux": [ "Ultra sélectif", "Très sélectif", "Sélectif", "Moins sélectif" ],
+ "filieres_prepa": [
+  [ "MPSI, PCSI et MP2I", "Très proches, et très théoriques. Un peu plus de mathématiques en MPSI, un peu plus de chimie en PCSI, et nettement plus d’informatique en MP2I. La MP2I est plutôt destinée aux élèves qui ont suivi la spécialité NSI en première, même si ce n’est pas obligatoire. Si vous demandez MPSI, ajoutez aussi des vœux en PCSI." ],
+  [ "PTSI", "Plus concrète, avec un peu moins de théorie, au même rythme exigeant. Un seul jeu d’épreuves, la Banque PT, ouvre aux élèves de PT des places dans tous les grands concours, dont celui des Arts et Métiers." ],
+  [ "BCPST", "Très polyvalente et très exigeante, avec beaucoup de biologie. Les mathématiques y sont importantes sans être au centre. Elle mène aux écoles d’agronomie et vétérinaires, de géologie, et aux ENS." ],
+  [ "Les concours", "Après MP, MPI, PC ou PSI, on en présente plusieurs, et le rang obtenu décide de l’école : X-ENS (le plus sélectif), Mines-Ponts, Centrale-Supélec, CCINP (plus accessible, beaucoup d’écoles) et e3a-Polytech." ]
+ ],
+ "but": {
+  "titre": "BUT scientifiques",
+  "resume": "Le BUT se prépare en 3 ans dans un IUT : beaucoup de TP, des projets, des stages, un encadrement proche du lycée. Avec un dossier un peu juste pour une prépa, c’est souvent là qu’on réussit le mieux.",
+  "suite": {
+   "titre": "Du BUT à l’école d’ingénieurs",
+   "points": [ "Après les 3 ans, on candidate en école d’ingénieurs par admission sur titre : dossier et souvent entretien. Il reste alors 3 ans d’études.", "Quelques écoles recrutent dès la fin de la 2e année.", "Rien n’est automatique : il faut être parmi les meilleurs de sa promotion, surtout en mathématiques et en physique.", "On peut aussi s’arrêter au BUT et travailler, ou continuer en master. On n’est alors pas ingénieur diplômé.", "Une partie des places est réservée aux bacs technologiques." ]
+  },
+  "titre_liste": "Les BUT qui mènent le mieux en école d’ingénieurs",
+  "voies": [
+   {
+    "nom": "Mesures physiques",
+    "niveau": "Le plus recommandé",
+    "texte": "Le plus proche de la spécialité physique-chimie : physique, mathématiques, chimie, électronique, matériaux. Le plus polyvalent, donc celui qui ouvre le plus d’écoles.",
+    "exemples": [
+     [ "Paris (Pajol)", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9544&typeBac=0&originePc=0" ],
+     [ "Créteil", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=11509&typeBac=0&originePc=0" ],
+     [ "Saint-Denis", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=11224&typeBac=0&originePc=0" ],
+     [ "Orsay", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10903&typeBac=0&originePc=0" ]
+    ]
+   },
+   {
+    "nom": "Génie électrique et informatique industrielle (GEII)",
+    "niveau": "",
+    "texte": "Électronique, automatisme, robotique, énergie. Vers les écoles d’électronique, d’énergie et de systèmes embarqués.",
+    "exemples": [
+     [ "Cachan", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=11440&typeBac=0&originePc=0" ],
+     [ "Créteil", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=11508&typeBac=0&originePc=0" ],
+     [ "Villetaneuse", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=11235&typeBac=0&originePc=0" ]
+    ]
+   },
+   {
+    "nom": "Génie mécanique et productique (GMP)",
+    "niveau": "",
+    "texte": "Conception, fabrication, mécanique. Vers les Arts et Métiers et les écoles de mécanique, d’aéronautique ou d’automobile.",
+    "exemples": [
+     [ "Cachan", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=11441&typeBac=0&originePc=0" ],
+     [ "Saint-Denis", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=11222&typeBac=0&originePc=0" ]
+    ]
+   },
+   {
+    "nom": "Informatique",
+    "niveau": "",
+    "texte": "Programmation, bases de données, réseaux, IA. Très demandé. Vers les écoles d’informatique et du numérique.",
+    "exemples": [
+     [ "Paris (Rives de Seine)", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9515&typeBac=0&originePc=0" ],
+     [ "Montreuil", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=11349&typeBac=0&originePc=0" ],
+     [ "Vitry", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=36066&typeBac=0&originePc=0" ],
+     [ "Villetaneuse", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=11236&typeBac=0&originePc=0" ],
+     [ "Orsay", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=10902&typeBac=0&originePc=0" ]
+    ]
+   }
+  ],
+  "note": "Fiches Parcoursup 2027, en Île-de-France. Aucun BUT ne donne accès à toutes les écoles : avant de choisir, regardez les conditions d’admission de celles qui vous plaisent."
+ },
+ "licence": {
+  "titre": "Licences scientifiques",
+  "resume": "La licence se prépare en 3 ans à l’université. Après une L2 ou une L3, on peut entrer en école d’ingénieurs par admission sur titre : l’école recrute sur dossier, et le plus souvent avec un entretien.",
+  "points": [ "Il faut de très bons résultats, dans les matières de l’école visée.", "Après une L3, quinze grandes écoles, dont Polytechnique et Télécom Paris, recrutent par une procédure commune : GEI-UNIV.", "D’autres écoles passent par le concours Pass’Ingénieur, ou recrutent directement, comme le réseau Polytech.", "L’université demande beaucoup d’autonomie : le travail y est moins encadré qu’en prépa ou en BUT.", "Une licence n’est pas sélective, mais les places peuvent manquer quand elle est très demandée." ],
+  "liens": [
+   [ "GEI-UNIV", "https://www.geiuniv.com/" ],
+   [ "Pass’Ingénieur, mode d’emploi", "https://www.letudiant.fr/etudes/ecole-ingenieur/ecoles-d-ingenieurs-le-concours-pass-ingenieur-mode-d-emploi.html" ]
+  ],
+  "titre_suite": "De la licence à l’école d’ingénieurs",
+  "titre_liste": "Les mentions à Paris, autour des maths",
+  "voies": [
+   {
+    "nom": "Mathématiques",
+    "niveau": "",
+    "texte": "Des mathématiques théoriques et appliquées, avec un peu d’informatique ou de physique.",
+    "exemples": [
+     [ "Sorbonne, avec informatique", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47331&typeBac=0&originePc=0" ],
+     [ "Sorbonne, avec physique et mécanique", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47334&typeBac=0&originePc=0" ],
+     [ "Paris Cité", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47262&typeBac=0&originePc=0" ]
+    ]
+   },
+   {
+    "nom": "Informatique",
+    "niveau": "",
+    "texte": "Programmation, algorithmique, et beaucoup de mathématiques.",
+    "exemples": [
+     [ "Sorbonne, avec mathématiques", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47331&typeBac=0&originePc=0" ],
+     [ "Sorbonne, avec électronique", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47328&typeBac=0&originePc=0" ],
+     [ "Paris Cité", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47254&typeBac=0&originePc=0" ]
+    ]
+   },
+   {
+    "nom": "MIASHS",
+    "niveau": "",
+    "texte": "Mathématiques et informatique appliquées à l’économie et aux sciences sociales.",
+    "exemples": [
+     [ "Panthéon-Sorbonne", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9217&typeBac=0&originePc=0" ],
+     [ "Paris Cité", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9347&typeBac=0&originePc=0" ]
+    ]
+   },
+   {
+    "nom": "Physique",
+    "niveau": "",
+    "texte": "Mécanique, électromagnétisme, optique, avec de solides mathématiques.",
+    "exemples": [
+     [ "Sorbonne, avec mathématiques et mécanique", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47334&typeBac=0&originePc=0" ],
+     [ "Sorbonne, avec chimie", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47347&typeBac=0&originePc=0" ]
+    ]
+   },
+   {
+    "nom": "Sciences de l’ingénieur",
+    "niveau": "",
+    "texte": "Électronique et mécanique.",
+    "exemples": [
+     [ "Sorbonne", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47355&typeBac=0&originePc=0" ]
+    ]
+   },
+   {
+    "nom": "Doubles licences",
+    "niveau": "Très sélectif",
+    "texte": "Deux disciplines à la fois, avec un rythme proche de la prépa.",
+    "exemples": [
+     [ "Maths et physique, Paris Cité", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35853&typeBac=0&originePc=0" ],
+     [ "Informatique et maths, Paris Cité", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47242&typeBac=0&originePc=0" ]
+    ]
+   },
+   {
+    "nom": "Maths-informatique à Dauphine",
+    "niveau": "Très sélectif",
+    "texte": "Un diplôme de niveau licence, tourné vers les mathématiques appliquées, l’informatique et la finance.",
+    "exemples": [
+     [ "Paris-Dauphine", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=25821&typeBac=0&originePc=0" ]
+    ]
+   }
+  ],
+  "note": "Fiches Parcoursup 2027. À la Sorbonne, on s’inscrit d’abord dans un portail de plusieurs disciplines, puis on choisit sa mention."
+ },
+ "licence_eco": {
+  "titre": "Licences d’économie et de gestion",
+  "resume": "Trois ans à l’université pour étudier l’économie et l’entreprise. C’est public, donc bien moins cher qu’une école de commerce, et cela laisse ouvertes plusieurs suites.",
+  "titre_suite": "Et après ?",
+  "points": [ "En master à l’université, notamment dans les IAE, les écoles de gestion des universités.", "En école de commerce, par admission parallèle après une L2 ou une L3 : dossier, tests et entretien. Il existe des concours communs, comme Passerelle et Ecricome Tremplin.", "Il faut être à l’aise en maths : statistiques, fonctions et modèles reviennent souvent, surtout en économie.", "L’université demande beaucoup d’autonomie : le travail y est moins encadré qu’en prépa ou en école." ],
+  "liens": [
+   [ "Entrer en école de commerce après une licence", "https://www.letudiant.fr/etudes/ecole-de-commerce/quelles-sont-les-meilleures-formations-pour-integrer-une-ecole-de-commerce-en-admissions-paralleles.html" ]
+  ],
+  "titre_liste": "Les mentions à Paris",
+  "voies": [
+   {
+    "nom": "Économie et gestion",
+    "niveau": "",
+    "texte": "La plus générale : les deux disciplines, puis on se spécialise.",
+    "exemples": [
+     [ "Panthéon-Assas", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9219&typeBac=0&originePc=0" ],
+     [ "Paris Cité", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9323&typeBac=0&originePc=0" ]
+    ]
+   },
+   {
+    "nom": "Économie",
+    "niveau": "",
+    "texte": "Comprendre les marchés, le chômage, les politiques publiques. La plus mathématique des trois.",
+    "exemples": [
+     [ "Panthéon-Sorbonne", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9216&typeBac=0&originePc=0" ],
+     [ "Panthéon-Sorbonne, International Track", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47418&typeBac=0&originePc=0" ],
+     [ "Paris Cité", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9352&typeBac=0&originePc=0" ]
+    ]
+   },
+   {
+    "nom": "Gestion",
+    "niveau": "",
+    "texte": "La vie de l’entreprise : comptabilité, finance, marketing, management.",
+    "exemples": [
+     [ "Panthéon-Sorbonne", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9214&typeBac=0&originePc=0" ],
+     [ "Panthéon-Sorbonne, International Track", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=48000&typeBac=0&originePc=0" ]
+    ]
+   },
+   {
+    "nom": "Sciences des organisations",
+    "niveau": "Très sélectif",
+    "texte": "À Dauphine : économie, gestion, droit et mathématiques. Un diplôme de niveau licence.",
+    "exemples": [
+     [ "Paris-Dauphine", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=25813&typeBac=0&originePc=0" ]
+    ]
+   },
+   {
+    "nom": "Doubles licences et parcours renforcés",
+    "niveau": "Très sélectif",
+    "texte": "Une charge de travail plus lourde, pour les dossiers solides.",
+    "exemples": [
+     [ "Droit et économie, Panthéon-Sorbonne", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9205&typeBac=0&originePc=0" ],
+     [ "Droit et gestion, Panthéon-Sorbonne", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9215&typeBac=0&originePc=0" ],
+     [ "Droit et éco-gestion, Panthéon-Assas", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23907&typeBac=0&originePc=0" ],
+     [ "Collège d’économie, Panthéon-Assas", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=39331&typeBac=0&originePc=0" ],
+     [ "Collège de management, Panthéon-Sorbonne", "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=48160&typeBac=0&originePc=0" ]
+    ]
+   }
+  ],
+  "note": "Fiches Parcoursup 2027. Si vous aimez les maths, regardez aussi la licence MIASHS, dans l’onglet « Scientifiques »."
+ }
+}

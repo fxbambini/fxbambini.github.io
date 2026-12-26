@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="qcm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Python : les boucles while</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/qcm.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Python : les boucles while</h1>
+<span class="sub">Terminale spécialité · boucles « tant que » et algorithmes de seuil</span>
+</header>
+<div class="serie"><span id="serie"></span><button class="btn" data-new>Nouvelle série</button><span>Les questions changent à chaque série.</span></div>
+<nav class="nav" id="nav" aria-label="Questions"></nav>
+<main id="main"><p>Chargement des questions…</p></main>
+</div>
+<script src="../../../style/qcm.js"></script>
+<script>
+QCM({chap:'et le mémento Python',lien:'<a href="../memento.pdf">le mémento Python</a>.',serie(){
+const n=rint(4,7), S=n*(n-1)/2, L0=[...Array(n).keys()], pas=rint(2,4), k=rint(5,8), but=2+pas*k, nb=rint(8,15), a=rint(2,4);
+const termes='def liste_termes(n):\n    L = []\n    u = 1\n    for i in range(n):\n';
+const g=rint(2,3), G=pick([20,30,50,60,100]), ng=(()=>{let u=1,i=0;while(u<G){u*=g;i++}return i})(), Lg=Array.from({length:ng+1},(_,i)=>g**i), c=pick([2,3,5,6,7,10,11,12,13,14,15]), rc=Math.floor(Math.sqrt(c)), et=(()=>{let a=0,b=4,t=[];while(b-a>1){const m=(a+b)/2,o=m*m>c;if(o)b=m;else a=m;t.push([m,o,a,b])}return t})(), an=2026+rint(4,9);
+return [
+['Comprendre while',2,[
+{ti:'Quelle boucle choisir ?',s:R`On considère la suite définie par $u_0=2$ et, pour tout entier naturel $n$, $u_{n+1}=1{,}5\,u_n$. On cherche le plus petit entier $n$ tel que $u_n\geqslant1000$. Quelle structure convient ?`,
+ o:['Une boucle <code>while u &lt; 1000</code> avec un compteur','Une boucle <code>while u &gt;= 1000</code> avec un compteur','Une boucle <code>for i in range(1000)</code> sans test','Un test <code>if u &gt;= 1000</code> sans boucle'],
+ c:`<p>On ne sait pas à l'avance combien de tours sont nécessaires : il faut une boucle <code>while</code>.</p><p>Elle continue <b>tant que</b> le seuil n'est pas atteint, donc tant que <code>u &lt; 1000</code>. On augmente le compteur <code>n</code> de 1 à chaque tour.</p>`},
+{ti:'Quand la boucle s’arrête-t-elle ?',s:`On considère la boucle <code>while u &lt; 100:</code>. Dans quel cas la boucle s'arrête-t-elle ?`,
+ o:[`dès que <code>u &gt;= 100</code>`,`dès que <code>u &lt; 100</code>`,`dès que <code>u &gt; 100</code>`,`après 100 tours`],
+ c:`<p><code>while</code> signifie « tant que » : la boucle continue tant que <code>u &lt; 100</code> est vrai. Elle s'arrête dès que c'est faux, c'est-à-dire dès que <code>u &gt;= 100</code>.</p><p>Si <code>u</code> vaut exactement 100, la boucle s'arrête aussi.</p>`},
+{ti:'Une ligne oubliée',s:R`Un élève veut obtenir le plus petit entier $n$ tel que $u_n\geqslant50$, avec $u_0=1$ et $u_{n+1}=2u_n+1$. Que renvoie sa fonction ?`+py('def seuil():\n    u = 1\n    n = 0\n    while u < 50:\n        u = 2 * u + 1\n    return n'),
+ o:[`0`,`5`,`63`,`Rien : la boucle ne s’arrête pas`],
+ c:R`<p>L'élève a oublié la ligne <code>n = n + 1</code> dans la boucle. La valeur de <code>n</code> ne change jamais : la fonction renvoie 0.</p><p>La boucle s'arrête quand même, car <code>u</code> prend les valeurs 1, 3, 7, 15, 31 puis 63. Avec le compteur, la fonction renverrait 5.</p>`},
+{ti:'Le décalage des lignes',s:`Dans cette fonction, la ligne <code>return n</code> est décalée au niveau de la boucle. Que renvoie <code>seuil()</code> ?`+py('def seuil():\n    u = 1\n    n = 0\n    while u < 50:\n        u = 2 * u + 1\n        n = n + 1\n        return n'),
+ o:[`1`,`5`,`6`,`0`],
+ c:`<p><code>return</code> met fin à la fonction. Placé <b>dans</b> la boucle, il est exécuté dès le premier tour : la fonction renvoie 1.</p><p>Il faut aligner <code>return n</code> avec <code>while</code> pour qu'il soit exécuté après la boucle.</p>`}]],
+['Compléter la condition',3,[
+{ti:'Algorithme de seuil',
+ s:R`On considère la suite définie par $u_0=1$ et, pour tout entier naturel $n$, $u_{n+1}=\dfrac12u_n+3$. Elle est croissante et converge vers $6$. La fonction Python ci-dessous doit renvoyer le plus petit entier $n$ tel que $6-u_n\lt E$, où $E$ est un réel strictement positif. Par quoi faut-il compléter la ligne 4 ?`+py('1  def seuil(E):\n2      u = 1\n3      n = 0\n4      while ............ :\n5          u = 0.5 * u + 3\n6          n = n + 1\n7      return n'),
+ o:['<code>6 - u &gt;= E</code>','<code>6 - u &lt; E</code>','<code>u - 6 &gt;= E</code>','<code>n &lt; E</code>'],
+ c:R`<p>Une boucle <code>while</code> continue <b>tant que</b> la condition est vraie. On veut s'arrêter dès que $6-u_n\lt E$ : il faut donc continuer tant que c'est le contraire, c'est-à-dire $6-u_n\geqslant E$.</p>
+<p>La ligne 4 est donc <code>while 6 - u &gt;= E:</code>.</p>
+<p>Avec <code>6 - u &lt; E</code>, la boucle s'arrêterait trop tôt : pour $E=0{,}1$, on a $6-u_0=5\geqslant0{,}1$ et la fonction renverrait $0$.</p>
+<p>Comme $\limn u_n=6$, la condition $6-u_n\lt E$ finit toujours par être vérifiée : la boucle s'arrête, quel que soit $E>0$.</p>`},
+{ti:'Dépasser un seuil',s:R`On considère la suite croissante définie par $u_0=1$ et, pour tout entier naturel $n$, $u_{n+1}=1{,}2\,u_n+4$. La fonction doit renvoyer le plus petit entier $n$ tel que $u_n\geqslant100$. Par quoi faut-il compléter la ligne 4 ?`+py('1  def seuil():\n2      u = 1\n3      n = 0\n4      while ............ :\n5          u = 1.2 * u + 4\n6          n = n + 1\n7      return n'),
+ o:[`<code>u &lt; 100</code>`,`<code>u &gt;= 100</code>`,`<code>u &lt;= 100</code>`,`<code>n &lt; 100</code>`],
+ c:R`<p>On s'arrête dès que $u_n\geqslant100$ : on continue donc <b>tant que</b> $u_n\lt100$.</p><p>Avec <code>u &lt;= 100</code>, on ferait un tour de trop si un terme était égal à 100. Avec <code>u &gt;= 100</code>, la boucle ne démarrerait pas, car $u_0=1$ : la fonction renverrait 0.</p>`+src('Amérique du Sud, 12 novembre 2026')},
+{ti:'Passer sous un seuil',s:R`On considère la suite décroissante définie par $u_0=10$ et, pour tout entier naturel $n$, $u_{n+1}=0{,}8\,u_n+1$. Elle converge vers $5$. Soit $s$ un réel de l'intervalle $\left]5\,;10\right[$. La fonction doit renvoyer le plus petit entier $n$ tel que $u_n\lt s$. Par quoi faut-il compléter la ligne 4 ?`+py('1  def population(s):\n2      u = 10\n3      n = 0\n4      while ............ :\n5          u = 0.8 * u + 1\n6          n = n + 1\n7      return n'),
+ o:[`<code>u &gt;= s</code>`,`<code>u &lt; s</code>`,`<code>u &lt;= s</code>`,`<code>n &gt;= s</code>`],
+ c:R`<p>On s'arrête dès que $u_n\lt s$. On continue donc tant que c'est le contraire : $u_n\geqslant s$.</p><p>Le contraire de « strictement inférieur » est « supérieur <b>ou égal</b> ».</p>`+src('Amérique du Nord, 20 mai 2026')},
+{ti:'S’approcher de la limite',s:R`Une suite $(u_n)$ croissante converge vers $\ell$. La fonction doit renvoyer le premier entier $n$ tel que $u_n\geqslant\ell-d$, où $d$ est un réel strictement positif. La variable <code>L</code> contient la valeur de $\ell$. Quelle ligne faut-il choisir ?`,
+ o:[`<code>while U &lt; L - d:</code>`,`<code>while U &gt;= L - d:</code>`,`<code>while U &lt;= L + d:</code>`,`<code>while U &gt; L + d:</code>`],
+ c:R`<p>On s'arrête dès que $u_n\geqslant\ell-d$ : on continue tant que $u_n\lt\ell-d$, c'est-à-dire <code>while U &lt; L - d:</code>.</p><p>La suite est croissante et converge vers $\ell$, donc ses termes restent inférieurs à $\ell$ : ils sont toujours inférieurs à $\ell+d$. La boucle <code>while U &lt;= L + d:</code> ne s'arrêterait donc pas.</p>`+src('Amérique du Sud, 13 novembre 2026')},
+{ti:'Une précision donnée',s:R`Une suite $(u_n)$ converge vers $\ell$, sans être monotone. On veut s'arrêter dès que la distance entre $u_n$ et $\ell$ est strictement inférieure à $10^{-p}$. La commande <code>abs</code> donne la valeur absolue et <code>L</code> contient la valeur de $\ell$. Quelle ligne faut-il choisir ?`,
+ o:[`<code>while abs(u - L) &gt;= 10**(-p):</code>`,`<code>while abs(u - L) &lt; 10**(-p):</code>`,`<code>while u - L &gt;= 10**(-p):</code>`,`<code>while abs(u - L) &gt;= 10**p:</code>`],
+ c:R`<p>La distance entre $u_n$ et $\ell$ est $\left|u_n-\ell\right|$. On continue tant qu'elle est supérieure ou égale à $10^{-p}$.</p><p>Sans valeur absolue, la boucle s'arrêterait dès qu'un terme est inférieur à $\ell$, même s'il en est très éloigné.</p>`+src('Centres étrangers, 6 juin 2024')}]],
+['Compléter la boucle',1,[
+{ti:'Mettre à jour les variables',s:R`Une pièce est à 20 °C quand le chauffage s'arrête. La température après $n$ heures est donnée par $T_0=20$ et $T_{n+1}=0{,}9\,T_n+1$. La fonction doit renvoyer le nombre d'heures au bout duquel la température est inférieure ou égale à 15 °C. Quelles lignes faut-il écrire dans la boucle ?`+py('def marche():\n    n = 0\n    T = 20\n    while T > 15:\n        ............\n        ............\n    return n'),
+ o:[`<code>T = 0.9 * T + 1</code> et <code>n = n + 1</code>`,`<code>T = 0.9 * n + 1</code> et <code>n = n + 1</code>`,`<code>T = 0.9 * T + 1</code> et <code>n = T + 1</code>`,`<code>T = 0.9 * 20 + 1</code> et <code>n = n + 1</code>`],
+ c:R`<p>À chaque tour, on fait deux choses : on calcule le terme suivant, <code>T = 0.9 * T + 1</code>, et on augmente le compteur de 1, <code>n = n + 1</code>.</p><p>Avec <code>T = 0.9 * 20 + 1</code>, la température vaudrait toujours 19 et la boucle ne s'arrêterait pas.</p>`+src('Métropole, 16 juin 2026')},
+{ti:'Comparer deux populations',s:R`En 2026, un milieu A compte 6 milliers d'individus et un milieu B en compte 4. On note <code>u</code> et <code>v</code> ces deux populations. Le programme doit afficher l'année à partir de laquelle la population du milieu B est <b>strictement supérieure</b> à celle du milieu A. Quelle condition faut-il écrire ?`+py('n = 0\nu = 6\nv = 4\nwhile ............ :\n    u = 0.9 * u + 0.5\n    v = 1.1 * v\n    n = n + 1\nprint(2026 + n)'),
+ o:[`<code>v &lt;= u</code>`,`<code>v &gt; u</code>`,`<code>v &lt; u</code>`,`<code>n &lt;= 2026</code>`],
+ c:R`<p>On s'arrête dès que $v\gt u$. On continue donc tant que c'est le contraire : $v\leqslant u$.</p><p>Avec <code>v &lt; u</code>, la boucle s'arrêterait aussi en cas d'égalité, alors que l'on veut une inégalité stricte.</p>`+src('Centres étrangers, 13 juin 2025')},
+{ti:'Au moins un succès',s:R`Un joueur réussit chaque lancer avec une probabilité de 0,6, et les lancers sont indépendants. La fonction doit renvoyer le nombre de lancers à partir duquel la probabilité d'en réussir au moins un dépasse 0,99. Par quoi faut-il compléter la ligne 6 ?`+py('1  def basket():\n2      p = 0.6\n3      n = 1\n4      while p <= 0.99:\n5          n = n + 1\n6          p = ............\n7      return n'),
+ o:[`<code>1 - 0.4**n</code>`,`<code>0.6**n</code>`,`<code>1 - 0.6**n</code>`,`<code>0.6 * n</code>`],
+ c:R`<p>L'événement contraire de « réussir au moins un lancer » est « rater les $n$ lancers », de probabilité $0{,}4^n$.</p><p>La probabilité cherchée est donc $1-0{,}4^n$ : <code>p = 1 - 0.4**n</code>. Pour $n=1$, on retrouve bien $0{,}6$.</p>`+src('Métropole, 9 septembre 2026')}]],
+['Exécuter une boucle',2,[
+{ti:'Exécuter un algorithme de seuil',s:`Que renvoie <code>seuil()</code> ?`+py(`def seuil():\n    u = 2\n    n = 0\n    while u < ${but}:\n        u = u + ${pas}\n        n = n + 1\n    return n`),rep:[`${k}`],
+ c:`<p>Les valeurs successives de <code>u</code> sont ${Array.from({length:k+1},(_,i)=>2+pas*i).join(', ')}.</p><p>Après ${k} tours, <code>u</code> vaut ${but} : la condition <code>u &lt; ${but}</code> devient fausse et la boucle s'arrête. La fonction renvoie <code>${k}</code>.</p>`},
+{ti:'Avec une suite géométrique',s:`Que renvoie <code>seuil(${G})</code> ?`+py(`def seuil(S):\n    u = 1\n    n = 0\n    while u < S:\n        u = ${g} * u\n        n = n + 1\n    return n`),
+ rep:[`${ng}`],
+ c:`<p>Les valeurs successives de <code>u</code> sont ${Lg.join(', ')}.</p><p>On s'arrête à ${g**ng}, première valeur supérieure ou égale à ${G}. La boucle a fait ${ng} tours : la fonction renvoie ${ng}.</p>`},
+{ti:'Couper un intervalle en deux',s:`Que renvoie <code>racine()</code> ?`+py(`def racine():\n    a = 0\n    b = 4\n    while b - a > 1:\n        m = (a + b) / 2\n        if m**2 > ${c}:\n            b = m\n        else:\n            a = m\n    return a`),
+ rep:[`${rc}.0`,`${rc}`],
+ c:`<p>Au départ, $a=0$ et $b=4$.</p>${et.map(([m,o,a,b],i)=>`<p>• Tour ${i+1} : $m=${m}$ et $m^2=${m*m}$, ${o?`qui est strictement supérieur à ${c}, donc <code>b</code> devient ${m}`:`qui n'est pas strictement supérieur à ${c}, donc <code>a</code> devient ${m}`}. On a $a=${a}$ et $b=${b}$.</p>`).join('')}<p>Alors $b-a=1$ : la boucle s'arrête et la fonction renvoie ${rc}. C'est la dichotomie : on encadre $\\sqrt{${c}}$ entre ${rc} et ${rc+1}.</p>`+src('Amérique du Sud, 21 novembre 2024')}]],
+['Interpréter le résultat',2,[
+{ti:'Donner du sens au résultat',s:R`On considère la suite croissante définie par $u_0=0$ et, pour tout entier naturel $n$, $u_{n+1}=\dfrac{u_n+1}2$. Elle converge vers $1$. L'instruction <code>seuil(0.01)</code> renvoie 7. Que peut-on en déduire ?`+py('def seuil(h):\n    n = 0\n    u = 0\n    while u < 1 - h:\n        u = (u + 1) / 2\n        n = n + 1\n    return n'),
+ o:[`7 est le plus petit entier $n$ tel que $u_n\\geqslant0{,}99$`,`$u_7=0{,}01$`,`7 est le plus grand entier $n$ tel que $u_n\\lt0{,}99$`,`$u_{0{,}01}=7$`],
+ c:R`<p>La boucle s'arrête dès que $u_n\geqslant1-h$, avec $h=0{,}01$. La fonction renvoie le rang $n$ : 7 est le plus petit entier tel que $u_n\geqslant0{,}99$.</p><p>Autrement dit, à partir du rang 7, l'écart entre $u_n$ et la limite $1$ est inférieur ou égal à $0{,}01$.</p>`+src('Asie, 10 juin 2026')},
+{ti:'Interpréter une année',s:R`Le nombre d'abonnés d'une salle de sport en $2026+n$ est modélisé par $u_n$, avec $u_0=200$. La suite $(u_n)$ est croissante. L'exécution de ce programme affiche ${an}. Que peut-on en déduire ?`+py('n = 0\nu = 200\nwhile u <= 500:\n    u = f(u)\n    n = n + 1\nprint(2026 + n)'),
+ o:[`${an} est la première année où il y a plus de 500 abonnés`,`${an} est la dernière année où il y a au plus 500 abonnés`,`Il y a ${an} abonnés au bout de 500 ans`,`Il y a exactement 500 abonnés en ${an}`],
+ c:R`<p>La boucle continue tant que <code>u &lt;= 500</code>. Elle s'arrête donc au premier rang $n$ tel que $u_n\gt500$, et le programme affiche l'année $2026+n$.</p><p>${an} est la première année où le nombre d'abonnés dépasse 500, mais on ne sait pas s'il vaut exactement 501, 520…</p>`+src('Centres étrangers, 13 juin 2025')},
+{ti:'Deux valeurs renvoyées',s:R`Une suite $(u_n)$ décroissante converge vers $1$, avec $u_0=2$ et $u_{n+1}=f(u_n)$. Que représentent les deux nombres renvoyés par <code>algo(0.001)</code> ?`+py('def algo(p):\n    u = 2\n    n = 0\n    while u - 1 > p:\n        u = f(u)\n        n = n + 1\n    return (n, u)'),
+ o:[`le premier rang $n$ tel que $u_n-1\\leqslant0{,}001$, et la valeur de $u_n$`,`le premier rang $n$ tel que $u_n\\leqslant0{,}001$, et la valeur de $u_n$`,`le dernier rang $n$ tel que $u_n-1\\gt0{,}001$, et la valeur de $u_n$`,`le nombre de termes supérieurs à 1, et la limite de la suite`],
+ c:R`<p>On s'arrête dès que $u_n-1\leqslant0{,}001$. La fonction renvoie alors le rang atteint et le terme de ce rang.</p><p>Comme la suite est décroissante et converge vers $1$, on a $1\leqslant u_n\leqslant1{,}001$ : $u_n$ est une valeur approchée de la limite à $0{,}001$ près.</p>`+src('Amérique du Nord, 21 mai 2025')},
+{ti:'Balayage',s:R`La fonction $f$ est continue et strictement décroissante sur $\left[1\,;2\right]$, et l'équation $f(x)=0$ admet une unique solution $\alpha$ dans cet intervalle, avec $f(1)\gt0$. Que représentent les deux nombres renvoyés par <code>bornes()</code> ?`+py('def bornes():\n    x = 1\n    while f(x) > 0:\n        x = x + 0.01\n    return (x - 0.01, x)'),
+ o:[`un encadrement de $\\alpha$ d’amplitude $0{,}01$`,`un encadrement de $f(\\alpha)$ d’amplitude $0{,}01$`,`la valeur exacte de $\\alpha$ et celle de $f(\\alpha)$`,`les deux solutions de l’équation $f(x)=0$`],
+ c:R`<p>On avance de $0{,}01$ en $0{,}01$ tant que $f(x)\gt0$. On s'arrête à la première valeur de $x$ telle que $f(x)\leqslant0$.</p><p>La valeur précédente, $x-0{,}01$, vérifiait $f(x-0{,}01)\gt0$. Donc $x-0{,}01\lt\alpha\leqslant x$ : c'est un encadrement de $\alpha$ d'amplitude $0{,}01$.</p>`+src('Centres étrangers, 12 juin 2025')}]]
+];
+}});
+</script>
+</body>
+</html>

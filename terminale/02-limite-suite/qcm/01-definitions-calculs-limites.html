@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="qcm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Définitions et calculs de limites</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/qcm.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Définitions et calculs de limites</h1>
+<span class="sub">Terminale spécialité · limite d’une suite</span>
+</header>
+<div class="serie"><span id="serie"></span><button class="btn" data-new>Nouvelle série</button><span>Les questions changent à chaque série.</span></div>
+<nav class="nav" id="nav" aria-label="Questions"></nav>
+<main id="main"><p>Chargement des questions…</p></main>
+</div>
+<script src="../../../style/qcm.js"></script>
+<script>
+QCM({chap:'(chapitre 2)',serie(){
+return [
+['Définitions',2,[{ti:'Limite égale à +∞',
+ s:R`Dire qu'une suite $(u_n)$ a pour limite $+\infty$ signifie que :`,
+ o:[R`quel que soit le réel $A>0$, il existe un rang $N$ à partir duquel $u_n>A$`,R`il existe un réel $A>0$ et un rang $N$ à partir duquel $u_n>A$`,R`quel que soit le réel $A>0$, il existe un entier $n$ tel que $u_n>A$`,R`la suite $(u_n)$ est croissante à partir d'un certain rang`],
+ c:R`<p>C'est la définition du cours : quel que soit le réel $A>0$, il existe un rang $N$ <b>à partir duquel</b> $u_n>A$. Plus $A$ est grand, plus le rang $N$ est grand.</p>
+<p>« Il existe un entier $n$ tel que $u_n>A$ » ne suffit pas : tous les termes suivants doivent aussi dépasser $A$. La suite qui vaut $n$ si $n$ est pair et $0$ si $n$ est impair dépasse tout réel $A$, mais elle revient sans cesse à $0$.</p>
+<p><span class="att">Attention :</span> une suite croissante n'a pas forcément pour limite $+\infty$. Par exemple, la suite de terme général $1-\dfrac{1}{n+1}$ est croissante et converge vers $1$.</p>`},{ti:'Limite finie',
+ s:R`On sait que $\limn u_n=2$. Laquelle de ces affirmations est certaine ?`,
+ o:[R`À partir d'un certain rang, $1{,}99\lt u_n\lt 2{,}01$`,R`À partir d'un certain rang, $u_n=2$`,R`Pour tout entier naturel $n$, $u_n\lt 2$`,R`La suite $(u_n)$ est monotone`],
+ c:R`<p>D'après la définition, quel que soit le réel $\varepsilon>0$, il existe un rang à partir duquel tous les termes sont à une distance de $2$ inférieure à $\varepsilon$.</p>
+<p>En prenant $\varepsilon=0{,}005$, on obtient, à partir d'un certain rang, $1{,}995\leqslant u_n\leqslant2{,}005$, donc $1{,}99\lt u_n\lt 2{,}01$.</p>
+<p>La suite de terme général $2+\dfrac{(-1)^n}{n+1}$ est un contre-exemple pour les trois autres réponses : elle converge vers $2$, mais elle n'est jamais égale à $2$, elle passe au-dessus et au-dessous de $2$, et elle n'est pas monotone.</p>`},{ti:'Convergente ou divergente',
+ s:R`Parmi ces suites, définies pour tout entier naturel $n$, laquelle est convergente ?`,
+ o:[R`$u_n=(-0{,}9)^n$`,R`$u_n=(-1)^n$`,R`$u_n=\cos(n)$`,R`$u_n=n^2$`],
+ c:R`<p>Une suite est convergente si elle possède une limite <b>finie</b>. Sinon, elle est divergente.</p>
+<p>Comme $-1\lt -0{,}9\lt 1$, on a $\limn(-0{,}9)^n=0$ : cette suite converge vers $0$.</p>
+<p>Les trois autres sont divergentes : $(-1)^n$ et $\cos(n)$ n'ont pas de limite, et $\limn n^2=+\infty$.</p>
+<p><span class="att">Attention :</span> « diverger » ne veut pas dire « tendre vers l'infini ». Une suite sans limite est aussi divergente.</p>`}]],
+['Opérations sur les limites',4,[{ti:'Limite d’un quotient',
+ s:R`On sait que $\limn u_n=-2$ et $\limn v_n=0^-$. Alors $\limn\dfrac{u_n}{v_n}$ est égale à :`,
+ o:[R`$+\infty$`,R`$-\infty$`,R`$0$`,R`on ne sait pas : c'est une forme indéterminée`],
+ c:R`<p>Le numérateur tend vers un réel non nul et le dénominateur vers $0$ : la limite est infinie. Ce n'est <b>pas</b> une forme indéterminée.</p>
+<p>J'applique la règle des signes : $u_n$ est négatif à partir d'un certain rang et $v_n$ est négatif (c'est le sens de $0^-$), donc le quotient est positif.</p>
+<p>Conclusion : $\boxed{\limn\frac{u_n}{v_n}=+\infty}$.</p>`},{ti:'Reconnaître une forme indéterminée',
+ s:R`On sait que $\limn u_n=0$ et $\limn v_n=+\infty$. Laquelle de ces limites est une forme indéterminée ?`,
+ o:[R`$\limn\left(u_n\times v_n\right)$`,R`$\limn\dfrac{u_n}{v_n}$`,R`$\limn\left(u_n+v_n\right)$`,R`$\limn\left(u_n-v_n\right)$`],
+ c:R`<p>Les quatre formes indéterminées à connaître par cœur sont « $\infty-\infty$ », « $0\times\infty$ », « $\dfrac{\infty}{\infty}$ » et « $\dfrac00$ ».</p>
+<p>Ici, le produit est de la forme « $0\times\infty$ » : c'est une forme indéterminée.</p>
+<p>Les autres limites se calculent directement :</p>
+\[\begin{aligned}\limn\frac{u_n}{v_n}&=0\\ \limn\left(u_n+v_n\right)&=+\infty\\ \limn\left(u_n-v_n\right)&=-\infty\end{aligned}\]`},{ti:'Quotient de polynômes',
+ s:R`La limite de la suite de terme général $u_n=\dfrac{2n^2-3n}{5n+1}$ est :`,
+ o:[R`$+\infty$`,R`$\dfrac25$`,R`$0$`,R`$-\infty$`],
+ c:R`<p>Le numérateur contient une forme « $\infty-\infty$ ». Je factorise par le terme de plus haut degré au numérateur et au dénominateur. Pour tout entier naturel $n$ non nul :</p>
+\[u_n=\frac{n^2\left(2-\frac3n\right)}{n\left(5+\frac1n\right)}=n\times\frac{2-\frac3n}{5+\frac1n}\]
+<p>Par somme, $\limn\left(2-\frac3n\right)=2$ et $\limn\left(5+\frac1n\right)=5$, donc par quotient $\limn\dfrac{2-\frac3n}{5+\frac1n}=\dfrac25$.</p>
+<p>Comme $\limn n=+\infty$ et $\frac25>0$, par produit $\boxed{\limn u_n=+\infty}$.</p>
+<p>Si tu as répondu $\frac25$, tu as oublié le facteur $n$ qui reste après simplification.</p>`},{ti:'Quotient avec des puissances',
+ s:R`La limite de la suite de terme général $u_n=\dfrac{2\times5^n-3^n}{5^n+4}$ est :`,
+ o:[R`$2$`,R`$+\infty$`,R`$-\infty$`,R`$\dfrac12$`],
+ c:R`<p>Je factorise par la puissance qui l'emporte, $5^n$. Pour tout entier naturel $n$ :</p>
+\[\begin{aligned}u_n&=\frac{5^n\left(2-\left(\frac35\right)^n\right)}{5^n\left(1+4\times\left(\frac15\right)^n\right)}\\[2mm] &=\frac{2-\left(\frac35\right)^n}{1+4\times\left(\frac15\right)^n}\end{aligned}\]
+<p>$\limn\left(\frac35\right)^n=0$ car $-1\lt \frac35\lt 1$, et $\limn\left(\frac15\right)^n=0$ car $-1\lt \frac15\lt 1$.</p>
+<p>Par produit et somme, le numérateur tend vers $2$ et le dénominateur vers $1$. Par quotient, $\boxed{\limn u_n=2}$.</p>`},{ti:'Limite de qⁿ',
+ s:R`La suite de terme général $u_n=(-1{,}5)^n$ :`,
+ o:[R`n'a pas de limite`,R`a pour limite $+\infty$`,R`a pour limite $-\infty$`,R`converge vers $0$`],
+ c:R`<p>Ici $q=-1{,}5$, donc $q\leqslant-1$ : d'après le cours, la suite $\left(q^n\right)$ n'a pas de limite.</p>
+<p>Les premiers termes le montrent : $1$ ; $-1{,}5$ ; $2{,}25$ ; $-3{,}375$… Les termes changent de signe à chaque rang en s'éloignant de $0$.</p>
+<p>À retenir : $\limn q^n=+\infty$ si $q>1$, $\limn q^n=0$ si $-1\lt q\lt 1$, et il n'y a pas de limite si $q\leqslant-1$.</p>`},{ti:'Somme de termes d’une suite géométrique',
+ s:R`Pour tout entier naturel $n$, on pose $S_n=1+\dfrac13+\left(\dfrac13\right)^2+\cdots+\left(\dfrac13\right)^n$. La suite $(S_n)$ :`,
+ o:[R`converge vers $\dfrac32$`,R`a pour limite $+\infty$`,R`converge vers $\dfrac23$`,R`converge vers $0$`],
+ c:R`<p>$S_n$ est la somme des $n+1$ premiers termes d'une suite géométrique de raison $\frac13\neq1$ et de premier terme $1$ :</p>
+\[\begin{aligned}S_n&=\frac{1-\left(\frac13\right)^{n+1}}{1-\frac13}\\[2mm] &=\frac32\left(1-\left(\frac13\right)^{n+1}\right)\end{aligned}\]
+<p>Comme $-1\lt \frac13\lt 1$, on a $\limn\left(\frac13\right)^{n+1}=0$, donc par somme et produit $\boxed{\limn S_n=\frac32}$.</p>
+<p><span class="att">Attention :</span> on ajoute de plus en plus de termes positifs, mais la somme n'a pas pour autant une limite infinie.</p>`}]],
+['Comparaison et encadrement',3,[{ti:'Théorème des gendarmes',
+ s:R`On considère la suite de terme général $u_n=\dfrac{3n+\cos(n)}{n+2}$. Cette suite :`,
+ o:[R`converge vers $3$`,R`n'a pas de limite, car $\cos(n)$ n'en a pas`,R`a pour limite $+\infty$`,R`converge vers $\dfrac32$`],
+ c:R`<p>Pour tout entier naturel $n$, $-1\leqslant\cos(n)\leqslant1$ et $n+2>0$, donc :</p>
+\[\frac{3n-1}{n+2}\leqslant u_n\leqslant\frac{3n+1}{n+2}\]
+<p>Pour tout entier naturel $n$ non nul, $\dfrac{3n-1}{n+2}=\dfrac{3-\frac1n}{1+\frac2n}$ et $\dfrac{3n+1}{n+2}=\dfrac{3+\frac1n}{1+\frac2n}$. Par somme et quotient, ces deux suites convergent vers $3$.</p>
+<p>D'après le théorème des gendarmes, $\boxed{\limn u_n=3}$.</p>
+<p>$\cos(n)$ n'a pas de limite, mais on peut l'encadrer : c'est l'idée à avoir dès qu'on voit $\cos(n)$, $\sin(n)$ ou $(-1)^n$.</p>`},{ti:'Théorème de comparaison',
+ s:R`On considère la suite de terme général $u_n=n^2+(-1)^n\,n$. Cette suite :`,
+ o:[R`a pour limite $+\infty$, par comparaison`,R`n'a pas de limite, car $(-1)^n$ n'en a pas`,R`converge, d'après le théorème des gendarmes`,R`a pour limite $-\infty$, par comparaison`],
+ c:R`<p>Pour tout entier naturel $n$, $(-1)^n\geqslant-1$ et $n\geqslant0$, donc $(-1)^n\,n\geqslant-n$, puis :</p>
+\[u_n\geqslant n^2-n=n(n-1)\]
+<p>Par produit, $\limn n(n-1)=+\infty$. Par comparaison, $\boxed{\limn u_n=+\infty}$.</p>
+<p>Pour montrer qu'une limite vaut $+\infty$, une seule inégalité suffit : il faut <b>minorer</b> $u_n$.</p>`},{ti:'Une inégalité dans le bon sens',
+ s:R`Pour tout entier naturel $n$, on a $u_n\leqslant n^2$. Que peut-on en déduire ?`,
+ o:[R`On ne peut pas conclure sur la limite de $(u_n)$`,R`$\limn u_n=+\infty$, par comparaison`,R`La suite $(u_n)$ est croissante`,R`La suite $(u_n)$ est convergente, car elle est majorée`],
+ c:R`<p>Être plus petit qu'une suite qui tend vers $+\infty$ n'apprend rien. Par exemple, $u_n=n$, $u_n=0$ et $u_n=-n$ vérifient toutes $u_n\leqslant n^2$, mais leurs limites sont $+\infty$, $0$ et $-\infty$.</p>
+<p>Pour conclure par comparaison, il faut $u_n\geqslant m_n$ avec $\limn m_n=+\infty$, ou bien $u_n\leqslant M_n$ avec $\limn M_n=-\infty$.</p>
+<p><span class="att">Attention :</span> une suite est majorée si elle est inférieure à un <b>réel fixe</b>. Ici, $n^2$ dépend de $n$.</p>`},{ti:'Encadrement avec une suite géométrique',
+ s:R`Pour tout entier naturel $n$, on a $0\lt u_n\leqslant3\times0{,}8^n$. Laquelle de ces affirmations est certaine ?`,
+ o:[R`La suite $(u_n)$ converge vers $0$`,R`La suite $(u_n)$ est décroissante`,R`La suite $(u_n)$ est géométrique de raison $0{,}8$`,R`La suite $(u_n)$ converge vers un réel strictement positif`],
+ c:R`<p>Comme $-1\lt 0{,}8\lt 1$, on a $\limn0{,}8^n=0$, donc par produit $\limn3\times0{,}8^n=0$.</p>
+<p>La suite $(u_n)$ est encadrée par deux suites qui convergent vers $0$. D'après le théorème des gendarmes, $\boxed{\limn u_n=0}$.</p>
+<p>L'encadrement ne dit rien du sens de variation de $(u_n)$, ni de sa nature.</p>
+<p><span class="att">Attention :</span> tous les termes sont strictement positifs, mais la limite est nulle. À la limite, les inégalités strictes deviennent larges.</p>`},{ti:'Encadrer puis diviser',
+ s:R`Pour tout entier naturel $n$ non nul, on a $n^2\leqslant a_n\leqslant n^2+n$. Alors $\limn\dfrac{a_n}{n^2}$ est égale à :`,
+ o:[R`$1$`,R`$+\infty$`,R`$0$`,R`on ne sait pas : c'est une forme indéterminée`],
+ c:R`<p>Pour tout entier naturel $n$ non nul, je divise par $n^2>0$ :</p>
+\[1\leqslant\frac{a_n}{n^2}\leqslant\frac{n^2+n}{n^2}\]
+<p>soit :</p>
+\[1\leqslant\frac{a_n}{n^2}\leqslant1+\frac1n\]
+<p>Par somme, $\limn\left(1+\frac1n\right)=1$. D'après le théorème des gendarmes, $\boxed{\limn\frac{a_n}{n^2}=1}$.</p>
+<p>« $\dfrac{\infty}{\infty}$ » est bien une forme indéterminée, mais cela veut dire qu'il faut travailler davantage, pas qu'il n'y a pas de réponse.</p>`}]]
+];
+}});
+</script>
+</body>
+</html>

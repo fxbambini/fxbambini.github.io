@@ -1,0 +1,31 @@
+/* Page d'accueil : les deux cahiers à spirale (dessins et textes : scripts/cahiers.html). */
+.accueil { display:grid; grid-template-columns:1fr 440px; gap:2.5rem; align-items:center; margin-top:1.6rem; }
+.accueil > section.bienvenue { margin-top:0 !important; }
+.pile { position:relative; height:350px; }
+.cahier { --w:215px; position:absolute; display:block; width:var(--w); aspect-ratio:17/21; font-size:calc(var(--w)/17); color:#fff; text-decoration:none; perspective:1400px; }
+.cahier.te { --co:light-dark(#24357f, #33458f); left:14px; top:22px; transform:rotate(-4deg); }
+.cahier.tr { --co:light-dark(#5f79b8, #53699f); right:8px; top:44px; transform:rotate(3deg); }
+.page, .couv { position:absolute; inset:0; border-radius:6px 10px 10px 6px; }
+/* page à grands carreaux, visible quand la couverture s'entrouvre */
+.page { inset:2px -4px -4px 3px; border:1px solid var(--c-trait); box-shadow:0 8px 18px -8px rgb(20 28 70/.35);
+  background:repeating-linear-gradient(90deg, transparent 0 21px, var(--c-ligne) 21px 22px), linear-gradient(var(--c-interligne) 1px, transparent 1px) 0 0/100% 5.5px,
+    repeating-linear-gradient(0deg, transparent 0 21px, var(--c-ligne) 21px 22px), light-dark(#fff, #20274a); }
+.couv { display:flex; flex-direction:column; align-items:center; padding-left:7%; background:var(--co); transform-origin:0 50%; outline:1px solid transparent; backface-visibility:hidden; transition:transform .35s cubic-bezier(.3,.8,.3,1); }
+/* ouverture : à la souris, au clavier, ou au doigt (classe « ouvert », posée par le script de scripts/cahiers.html) */
+.cahier { --o:-34deg; -webkit-tap-highlight-color:transparent; }
+@media (hover:hover) { .cahier:hover .couv { transform:rotateY(var(--o)); } .cahier:hover .page::after { opacity:1; } }
+.cahier:is(:focus-visible, .ouvert) .couv { transform:rotateY(var(--o)); }
+.page::after { content:""; position:absolute; inset:0; border-radius:inherit; background:linear-gradient(90deg, rgb(20 28 70/.3) 55%, transparent 96%); opacity:0; transition:opacity .35s; }
+.cahier:is(:focus-visible, .ouvert) .page::after { opacity:1; }
+.cahier:focus-visible { outline:3px solid var(--c-accent); outline-offset:8px; border-radius:8px; }
+@media (prefers-reduced-motion:reduce) { .couv { transition:none; } .cahier.cahier .couv { transform:none; } }
+.etiq { display:flex; flex-direction:column; align-items:center; width:80%; margin-top:17%; padding:.65em .5em; border-radius:5px; background:#fdfdfb; color:#24357f; text-align:center;
+  box-shadow:inset 0 0 0 3px #fdfdfb, inset 0 0 0 4px rgb(36 53 127/.35); }
+.etiq small { font-size:.74em; color:#5f6784; } .etiq em { font-style:normal; font-size:.7em; color:#5f6784; }
+.ti2 { display:block; width:auto; max-width:92%; height:3.1em; margin:.25em 0 .2em; }
+.fo { margin-top:auto; fill:#fff; opacity:.72; } .te .fo { width:53%; margin-bottom:8%; } .tr .fo { width:82%; margin-bottom:12%; }
+/* anneaux métalliques, dans les trous de la couverture */
+.anneaux { position:absolute; top:2.5%; bottom:2.5%; left:-5%; width:15%; pointer-events:none; background:var(--an) 0 0/100% calc(100%/15) repeat-y;
+  --an:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 17' preserveAspectRatio='none'%3E%3Crect x='20' y='3.6' width='7.5' height='9' rx='2.6' fill='%230c1234' fill-opacity='.62'/%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cg stroke='%23697089' stroke-width='2.1'%3E%3Cpath d='M23.6 6.3C15 2.2 3.2 2.6 2.6 6.4c-.3 2.2 3.400 3 8.400 2.700'/%3E%3Cpath d='M23.600 10.300C15 6.200 3.200 6.600 2.600 10.400c-.3 2.200 3.400 3 8.400 2.700'/%3E%3C/g%3E%3Cg stroke='%23dfe3ee' stroke-width='.9'%3E%3Cpath d='M22.600 5.700C15 2.300 4 2.600 3 5.800'/%3E%3Cpath d='M22.600 9.700C15 6.300 4 6.600 3 9.800'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+@media (max-width:920px) { .accueil { grid-template-columns:1fr; gap:.6rem; } .pile { width:100%; max-width:440px; margin:auto; } }
+@media (max-width:640px) { .pile { height:235px; max-width:345px; } .cahier { --w:150px; } .cahier.te, .cahier.tr { top:14px; } .ti2 { height:2.9em; } }

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="anim">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Théorème des valeurs intermédiaires</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--neg:light-dark(#c62828,#ff8a80);--pos:light-dark(#1f7a45,#7fd3a1);--f:light-dark(#4a74d8,#7fa2ff);--or:light-dark(#d4500a,#ff9d52);--im:light-dark(#5b86e5,#6f95f5);--by:light-dark(rgba(36,53,127,.07),rgba(185,198,255,.1));--vi:light-dark(#7a3fb5,#c79bff)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5;overflow-x:clip}
+[hidden]{display:none!important}
+.mt{font-family:var(--c-maths);font-size:1.1em;white-space:nowrap}
+.top{padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
+.top h1{margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{font-weight:600;font-size:16px;padding:8px 15px;min-height:42px;cursor:pointer}
+.stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);max-width:1500px;margin:0 auto}
+.fig{position:sticky;top:0;height:clamp(420px,calc(100svh - 78px - var(--bandeau,0px)),800px)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.panel{padding:20px max(2.4vw,16px);border-left:1px solid var(--line);background:var(--panel)}
+.pg{display:grid;gap:15px;align-content:start}
+.panel p{margin:0;max-width:60ch}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{font-weight:600;font-size:17px;min-height:44px;padding:8px 15px;cursor:pointer;border:1px solid var(--navy);color:var(--navy);background:var(--bg)}
+.btn[aria-pressed=true],.btn.p{background:var(--navy);color:var(--bg)}
+.btn:hover:not([aria-pressed=true],.p){background:var(--c-accent-fond)}
+.sl{display:flex;align-items:center;gap:14px;font-weight:600}
+.sl input{flex:1;height:32px;accent-color:var(--or);cursor:pointer}
+.sl .mt{color:var(--or);font-size:1.25em}
+.def{border:1.5px solid var(--navy);border-radius:10px;padding:11px 15px;background:var(--bg)}
+.res{border:1.5px solid currentColor;border-radius:10px;padding:11px 16px;background:var(--bg);text-align:center}
+.res .g{display:block;font-size:1.4rem;font-weight:700;line-height:1.35}
+.res .d{display:block;color:var(--ink)}
+.cle{border-left:4px solid var(--navy);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 15px;display:grid;gap:6px}
+.n{color:var(--neg)}.po{color:var(--pos)}.o{color:var(--or)}.z{color:var(--navy)}.v{color:var(--vi)}.b{color:var(--f)}.dx{color:var(--mut)}
+.lm{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin-right:.25em}.lm small{font-size:.62em;line-height:1.15}.lm u{text-decoration:none;font-family:var(--c-police);font-size:.9em}
+.hy{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hy div{border:1.5px solid currentColor;border-radius:10px;padding:9px 12px;background:var(--bg);text-align:center;line-height:1.35}
+.hy b{display:block}.hy span{color:var(--ink)}.hy s{color:var(--mut)}
+svg text{font-family:var(--c-maths);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.ax{stroke:var(--ink);stroke-width:1.5}
+#pa{display:block;width:100%;height:auto;max-width:450px;margin:0 auto}
+#pa text{stroke:var(--panel)}
+a{color:var(--navy)}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.fig{position:relative;height:min(100vw,500px)}.panel{border-left:0;border-top:1px solid var(--line)}body{font-size:17px}}
+#cas .btn{font-size:16px;padding:8px 12px}
+</style>
+</head>
+<body>
+<header class="top"><h1>Théorème des valeurs intermédiaires</h1>
+  <nav class="tabs" role="tablist"><button role="tab" aria-selected="true">Continuité</button><button role="tab" aria-selected="false">Stricte monotonie</button><button role="tab" aria-selected="false">Bijection</button></nav>
+</header>
+<main class="stage">
+  <div class="fig"><svg id="g" role="img" aria-label="Courbe d’une fonction sur l’intervalle [a ; b], avec son image sur l’axe des ordonnées"></svg></div>
+  <aside class="panel"><section class="pg">
+    <div class="def" id="def"></div>
+    <div class="row" id="cas"></div>
+    <div class="sl" id="sl"><span class="mt"><i>k</i></span><input type="range" id="k" min="0.4" max="5" step="0.05" aria-label="Valeur de k"></div>
+    <svg id="pa" viewBox="0 0 484 200" role="img" aria-label="Diagramme : chaque réel k et ses antécédents"></svg>
+    <div class="hy" id="hy"></div>
+    <div id="fin" aria-live="polite" class="pg"></div>
+  </section></aside>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),svg=$('#g');
+const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const I=s=>`<i>${s}</i>`,M=s=>`<span class="mt">${s}</span>`;
+const li=(x1,y1,x2,y2,st,k='')=>`<line ${k?`class="${k}"`:''} x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="${st||''}"/>`;
+const tx=(x,y,s,st='',an='middle',fs=20)=>`<text x="${x}" y="${y}" text-anchor="${an}" font-size="${fs}" style="${st}">${s}</text>`;
+const pt=(x,y,c,r=7)=>`<circle cx="${x}" cy="${y}" r="${r}" style="fill:${c};stroke:var(--bg);stroke-width:2"/>`;
+const creux=(x,y,c,r=6.5)=>`<circle cx="${x}" cy="${y}" r="${r}" style="fill:var(--bg);stroke:${c};stroke-width:3"/>`;
+const ital='font-style:italic;font-weight:600;';
+const tir=(c,w=1.6)=>`stroke:${c};stroke-width:${w};stroke-dasharray:7 5`;
+let raf=0;const stop=()=>cancelAnimationFrame(raf);
+const anim=(d,f,fin)=>{stop();if(calme){f(1);fin&&fin();return}const t0=performance.now(),g=t=>{const p=Math.min(1,Math.max(0,(t-t0)/d));f(p);p<1?raf=requestAnimationFrame(g):fin&&fin()};raf=requestAnimationFrame(g)};
+const ez=p=>p*p*(3-2*p);
+/* courbe lisse passant par les points [x, y, pente] */
+const lisse=P=>x=>{let i=0;while(i<P.length-2&&x>P[i+1][0])i++;const [x0,y0,p0]=P[i],[x1,y1,p1]=P[i+1],h=x1-x0,t=(x-x0)/h,u=1-t;return y0*(1+2*t)*u*u+p0*h*t*u*u+y1*t*t*(3-2*t)-p1*h*t*t*u};
+/* repère : la figure s'adapte à la taille de l'écran */
+let W,H,X,Y,pet;
+function repere(x,y){W=svg.clientWidth;H=svg.clientHeight;pet=W<560;const g=pet?6:14,b=pet?10:18;X=v=>g+(v-x[0])/(x[1]-x[0])*(W-2*g);Y=v=>b+(y[1]-v)/(y[1]-y[0])*(H-2*b);return W&&H}
+const axes=(x,y)=>{const fl=(a,b,r)=>`<path d="M${a} ${b}l-11 -5v10z" transform="rotate(${r} ${a} ${b})" style="fill:var(--ink)"/>`;return li(X(x[0]),Y(0),X(x[1])-6,Y(0),'','ax')+li(X(0),Y(y[0]),X(0),Y(y[1])+6,'','ax')+fl(X(x[1]),Y(0),0)+fl(X(0),Y(y[1]),-90)+tx(X(0)-9,Y(0)+20,'0','','end',16)};
+const trace=(f,u,v,c,w=3.6)=>{if(v<=u)return'';let s='';const n=Math.max(8,Math.ceil((v-u)*60));for(let k=0;k<=n;k++){const x=u+(v-u)*k/n;s+=(k?'L':'M')+X(x).toFixed(1)+' '+Y(f(x)).toFixed(1)}return`<path d="${s}" style="fill:none;stroke:${c};stroke-width:${w};stroke-linecap:round;stroke-linejoin:round"/>`};
+/* crochets sur les axes ; s = 1 : l'intervalle est du côté des valeurs plus grandes ; o : crochet ouvert */
+const crX=(v,s,o,c='var(--im)')=>{const x=X(v),y=Y(0),d=(o?-s:s)*8;return`<path d="M${x+d} ${y-11}H${x}V${y+11}H${x+d}" style="fill:none;stroke:${c};stroke-width:3.4"/>`};
+const crY=(v,s,o,c='var(--im)')=>{const x=X(0),y=Y(v),d=(o?s:-s)*8;return`<path d="M${x-11} ${y+d}V${y}H${x+11}V${y+d}" style="fill:none;stroke:${c};stroke-width:3.4"/>`};
+const onglets=f=>{const b=[...$$('.tabs button')];b.forEach((e,k)=>e.onclick=()=>{b.forEach((z,j)=>z.setAttribute('aria-selected',j===k));f(k)})};
+const f=I('f'),F=M(f),fa=`${f}(${I('a')})`,fb=`${f}(${I('b')})`,K=M(I('k')),AB=`[${I('a')} ; ${I('b')}]`,eq=`${f}(${I('x')}) = ${I('k')}`,imF=`${f}(${AB})`;
+const a=1,b=6.3,XR=[-1.05,7.1],YR=[-.6,5.35];
+const une=(P,x)=>({pc:[{u:a,v:b,f:lisse(P)}],nd:P.map(p=>p.slice(0,2)),fa:P[0][1],fb:P[P.length-1][1],...x});
+const cont=une([[1,4.6,-4],[2.6,.9,0],[4.9,3.7,0],[6.3,1.9,-2.2]],{lo:.9,hi:4.6,m:.9}),
+ trou={pc:[{u:a,v:3.6,f:x=>.9+.5*(x-1),ouv:1},{u:3.6,v:b,f:lisse([[3.6,3.3,.15],[6.3,4.6,.95]])}],nd:[[1,.9],[3.6,3.3],[6.3,4.6]],fa:.9,fb:4.6,lo:.9,hi:4.6,t:[2.2,3.3]},
+ croi=une([[1,.9,.35],[6.3,4.6,1.4]],{lo:.9,hi:4.6,s:1}),
+ decr=une([[1,4.6,-.35],[6.3,.9,-1.4]],{lo:.9,hi:4.6,s:-1}),
+ pali=une([[1,.9,1.3],[2.9,2.7,0],[4.5,2.7,0],[6.3,4.6,1.5]],{lo:.9,hi:4.6,pal:[2.7,2.9,4.5]}),
+ nonm=une([[1,.9,2],[2.9,3.5,0],[4.5,2.3,0],[6.3,4.6,2.6]],{lo:.9,hi:4.6});
+const T=[
+ [{n:`${F} continue`,F:cont,k:3},{n:`${F} non continue`,F:trou,k:2.75}],
+ [{n:'Strictement croissante',F:croi,k:2.5},{n:'Strictement décroissante',F:decr,k:2.5},{n:'Avec un palier',F:pali,k:2.7}],
+ [{n:'Les deux hypothèses',F:croi},{n:'Sans continuité',F:trou},{n:'Sans stricte monotonie',F:nonm}]];
+const KS=[1.35,2,2.8,4.1];
+let ong=0,cas=0,p=0,k=3;
+const cur=()=>T[ong][cas].F;
+/* solutions de f(x) = k ; sur le palier, tout un intervalle */
+function sol(g,k){const r=[],aj=x=>{if(!r.some(z=>Math.abs(z-x)<.03))r.push(x)};
+  if(g.pal&&Math.abs(k-g.pal[0])<1e-6)return g.pal.slice(1);
+  g.nd.forEach(([x,y])=>Math.abs(y-k)<1e-6&&aj(x));
+  g.pc.forEach(q=>{const n=400;for(let i=0;i<n;i++){let u=q.u+(q.v-q.u)*i/n,v=q.u+(q.v-q.u)*(i+1)/n,s=q.f(u)-k;if(s*(q.f(v)-k)<0){for(let j=0;j<40;j++){const m=(u+v)/2;s*(q.f(m)-k)>0?u=m:v=m}aj((u+v)/2)}}});
+  return r.sort((x,y)=>x-y)}
+const base=(g,xf)=>{let o='';
+  g.pc.forEach(q=>{o+=trace(q.f,q.u,q.v,xf<b?'color-mix(in srgb,var(--f) 30%,transparent)':'var(--f)');if(xf<b)o+=trace(q.f,q.u,Math.min(q.v,xf),'var(--f)')});
+  if(g.t)o+=creux(X(3.6),Y(g.t[0]),'var(--f)')+pt(X(3.6),Y(g.t[1]),'var(--f)');
+  return o+pt(X(a),Y(g.fa),'var(--navy)')+pt(X(b),Y(g.fb),'var(--navy)')};
+const bornes=g=>{const c='var(--navy)',y=Y(0),d=pet?28:34,st=`fill:${c};`+ital;
+  return li(X(a),Y(g.fa),X(a),y,tir(c,1.4))+li(X(b),Y(g.fb),X(b),y,tir(c,1.4))+li(X(0),Y(g.fa),X(a),Y(g.fa),tir(c,1.4))+li(X(0),Y(g.fb),X(b),Y(g.fb),tir(c,1.4))
+   +li(X(a),y,X(b),y,'stroke:var(--im);stroke-width:5')+crX(a,1)+crX(b,-1)+tx(X(a),y+d,'a',st,'middle',22)+tx(X(b),y+d,'b',st,'middle',22)
+   +tx(X(0)-17,Y(g.fa)+6,'f(a)',st,'end',pet?16:21)+tx(X(0)-17,Y(g.fb)+6,'f(b)',st,'end',pet?16:21)};
+/* image de la partie déjà parcourue, sur l'axe des ordonnées */
+const image=(g,xf)=>{let o='';g.pc.forEach(q=>{const v=Math.min(q.v,xf);if(v<q.u)return;let lo=1e9,hi=-1e9;for(let i=0;i<=160;i++){const y=q.f(q.u+(v-q.u)*i/160);lo=Math.min(lo,y);hi=Math.max(hi,y)}
+    o+=li(X(0),Y(lo),X(0),Y(hi),'stroke:var(--im);stroke-width:6')+(v>=q.v-1e-9||xf>=b?crY(lo,1)+crY(hi,-1,q.ouv):'')});return o};
+function courbe(){
+  const g=cur(),xf=a+(b-a)*p,fin=p>=1;let o='';
+  const e1=Math.min(g.fa,g.fb),e2=Math.max(g.fa,g.fb);
+  if(fin)o+=`<rect x="${X(0)}" y="${Y(e2)}" width="${X(XR[1])-X(0)-8}" height="${Y(e1)-Y(e2)}" style="fill:var(--by)"/>`;
+  o+=axes(XR,YR)+bornes(g)+base(g,xf);
+  if(g.m&&fin)o+=li(X(0),Y(g.m),X(2.6),Y(g.m),tir('var(--im)',1.4))+tx(X(0)-17,Y(g.m)+6,'m','fill:var(--im);'+ital,'end',pet?16:21);
+  o+=image(g,xf);
+  if(!fin){const q=g.pc.find(q=>xf<=q.v)||g.pc[g.pc.length-1],y=q.f(xf);o+=li(X(0),Y(y),X(xf),Y(y),tir('var(--or)',2))+pt(X(xf),Y(y),'var(--or)',8)+pt(X(0),Y(y),'var(--or)',7)}
+  else{
+    const r=sol(g,k),pl=g.pal&&Math.abs(k-g.pal[0])<1e-6,dans=k>=e1-1e-9&&k<=e2+1e-9,co=r.length?'var(--or)':'var(--neg)';
+    if(g.s&&r.length){const q=g.pc[0];o+=trace(q.f,a,r[0],g.s>0?'var(--f)':'var(--vi)',4.6)+trace(q.f,r[0],b,g.s>0?'var(--vi)':'var(--f)',4.6);
+      const lab=(x,inf)=>{const y=q.f(x);return tx(X(x)-g.s*14,Y(y)-12,inf?'f(x) &lt; k':'f(x) &gt; k',`fill:var(${inf?'--f':'--vi'});`+ital,g.s>0?'end':'start',pet?15:21)};
+      const inf=g.s>0?[a,r[0]]:[r[0],b],sup=g.s>0?[r[0],b]:[a,r[0]];
+      if(inf[1]-inf[0]>1.3)o+=lab((inf[0]+inf[1])/2,true);if(sup[1]-sup[0]>1.3)o+=lab((sup[0]+sup[1])/2,false)}
+    o+=li(X(0),Y(k),X(XR[1])-(pet?26:34),Y(k),`stroke:${co};stroke-width:2.6`);
+    o+=pt(X(a),Y(g.fa),'var(--navy)')+pt(X(b),Y(g.fb),'var(--navy)');
+    if(pl)o+=li(X(r[0]),Y(k),X(r[1]),Y(k),'stroke:var(--or);stroke-width:8;stroke-linecap:round')+li(X(r[0]),Y(0),X(r[1]),Y(0),'stroke:var(--or);stroke-width:8;stroke-linecap:round');
+    r.forEach(x=>{o+=li(X(x),Y(k),X(x),Y(0),tir('var(--or)',1.8))+pt(X(x),Y(k),'var(--or)',8)+pt(X(x),Y(0),'var(--or)',7)});
+    if(g.s&&r.length&&r[0]-a>.35&&b-r[0]>.35)o+=tx(X(r[0]),Y(0)+(pet?28:34),'α','fill:var(--or);'+ital,'middle',22);
+    o+=`<g id="po" style="cursor:ns-resize;touch-action:none"><circle cx="${X(XR[1])-(pet?18:22)}" cy="${Y(k)}" r="${pet?17:20}" style="fill:${co}"/><text x="${X(XR[1])-(pet?18:22)}" y="${Y(k)+7}" text-anchor="middle" font-size="22" style="fill:var(--bg);stroke:none;${ital}">k</text></g>`;
+  }
+  svg.innerHTML=o;texte();
+}
+const nbs=n=>n===0?'aucune solution':n===1?'une solution':n+' solutions';
+function texte(){
+  const g=cur(),fin=p>=1,r=fin?sol(g,k):[],pl=g.pal&&Math.abs(k-g.pal[0])<1e-6,e1=Math.min(g.fa,g.fb),e2=Math.max(g.fa,g.fb),dans=k>=e1-1e-9&&k<=e2+1e-9;
+  if(!fin){$('#fin').innerHTML=`<div class="cle"><p>On parcourt la courbe de ${M(I('a'))} à ${M(I('b'))}. Les valeurs prises par ${F} s’inscrivent sur l’axe des ordonnées.</p></div>`;return}
+  const im=ong===0?(cas===0?`<p>${M(`${imF} = [${I('m')} ; ${fa}]`)}, où ${M(I('m'))} est le minimum de ${F}.</p><p>C’est un intervalle, mais ce n’est pas ${M(`[${fb} ; ${fa}]`)}.</p>`:`<p>${M(imF)} a un trou : ce n’est pas un intervalle.</p>`)
+    :`<p>${M(`${imF} = ${cas===1?`[${fb} ; ${fa}]`:`[${fa} ; ${fb}]`}`)}${cas===1?' &nbsp;(attention au sens des bornes)':''}</p>`;
+  let co,ti,de;
+  if(!dans){co='dx';ti=nbs(r.length);de=`${K} n’est pas compris entre ${M(fa)} et ${M(fb)} : le théorème ne dit rien.`}
+  else if(!r.length){co='n';ti='aucune solution';de=`Pourtant, ${K} est compris entre ${M(fa)} et ${M(fb)}.`}
+  else if(pl){co='n';ti='une infinité de solutions';de=`${F} est croissante, mais pas <b>strictement</b>.`}
+  else if(ong===1&&g.s){co='po';ti=`une unique solution&nbsp;${M(I('α'))}`;de=`Avant ${M(I('α'))}, ${M(`${f}(${I('x')}) ${g.s>0?'&lt;':'&gt;'} ${I('k')}`)}. Après ${M(I('α'))}, ${M(`${f}(${I('x')}) ${g.s>0?'&gt;':'&lt;'} ${I('k')}`)}.`}
+  else{co=ong===0&&cas===1?'z':'po';ti=nbs(r.length);de=ong===0&&cas===0?`${K} est compris entre ${M(fb)} et ${M(fa)} : il y en a au moins une.`:`${K} est compris entre ${M(fa)} et ${M(fb)}.`}
+  $('#fin').innerHTML=`<div class="res ${co}"><span class="g">${M(eq)} : ${ti}</span><span class="d">${de}</span></div><div class="cle">${im}</div>`;
+}
+/* bijection : la courbe et le diagramme avancent ensemble */
+function bijection(){
+  const g=cur(),R=KS.map(k=>sol(g,k)),n=KS.length,fin=p>=1;let o=axes(XR,YR)+bornes(g)+li(X(0),Y(g.fa),X(0),Y(g.fb),'stroke:var(--im);stroke-width:6')+crY(g.lo,1)+crY(g.hi,-1)+base(g,b);
+  const tous=R.flat().sort((x,y)=>x-y),xi=x=>30+140*(1-tous.indexOf(x)/(tous.length-1)),yk=i=>30+140*(n-1-i)/(n-1);
+  let d=`<ellipse cx="90" cy="100" rx="62" ry="97" style="fill:var(--bg);stroke:var(--im);stroke-width:2.5"/><ellipse cx="296" cy="100" rx="62" ry="97" style="fill:var(--bg);stroke:var(--im);stroke-width:2.5"/>`;
+  let fl='',po='';
+  KS.forEach((k,i)=>{const u=Math.min(1,Math.max(0,p*n-i)),r=R[i],nom=`k<tspan dy="5" font-size="14">${i+1}</tspan>`;if(u<=0){o+=pt(X(0),Y(k),'var(--mut)',5.5);po+=pt(288,yk(i),'var(--mut)',6)+tx(304,yk(i)+6,nom,'stroke:var(--bg);'+ital,'start',19);return}
+    const co=r.length===1?'var(--pos)':'var(--neg)',u1=Math.min(1,u*2),u2=Math.max(0,u*2-1),xm=r.length?Math.max(...r):b;
+    o+=li(X(0),Y(k),X(0)+(X(xm)-X(0))*u1,Y(k),`stroke:${co};stroke-width:2.4`+(r.length?'':';stroke-dasharray:8 6'));
+    r.forEach(x=>{if((X(xm)-X(0))*u1>=X(x)-X(0)-1)o+=li(X(x),Y(k),X(x),Y(k)+(Y(0)-Y(k))*u2,`stroke:${co};stroke-width:2.4`)+pt(X(x),Y(k),co,7);
+      if(u2>=1)o+=pt(X(x),Y(0),co,6.5);
+      if(u2>0){const x1=108,y1=xi(x),x2=276,y2=yk(i),l=Math.hypot(x2-x1,y2-y1),ex=x1+(x2-x1)*u2,ey=y1+(y2-y1)*u2,c=(x2-x1)/l,s=(y2-y1)/l;po+=pt(96,y1,co,6);fl+=li(x1,y1,ex-9*c,ey-9*s,`stroke:${co};stroke-width:2.4`)+`<path d="M${ex} ${ey}L${ex-12*c+5.5*s} ${ey-12*s-5.5*c}L${ex-12*c-5.5*s} ${ey-12*s+5.5*c}Z" style="fill:${co}"/>`}});
+    o+=pt(X(0),Y(k),co,6.5);po+=pt(288,yk(i),u>=1?co:'var(--or)',6)+tx(304,yk(i)+6,nom,(u>=1?`fill:${co};`:'')+'stroke:var(--bg);'+ital,'start',19);
+    if(u>=1)po+=tx(372,yk(i)+6,r.length===0?'aucun':r.length===1?'1 antécédent':r.length+' antécédents',`fill:${co};font-family:var(--c-police);font-weight:600`,'start',15)});
+  KS.forEach((k,i)=>{o+=tx(X(0)-17,Y(k)+6,`k<tspan dy="5" font-size="13">${i+1}</tspan>`,ital,'end',pet?15:19)});
+  svg.innerHTML=o;
+  $('#pa').innerHTML=d+fl+po;
+  $('#fin').innerHTML=!fin?'':[`<div class="res po"><span class="g">${F} est une bijection de ${M(AB)} sur ${M(`[${fa} ; ${fb}]`)}</span><span class="d">D’où le nom du corollaire : <b>théorème de la bijection</b>.</span></div>`,
+    `<div class="res n"><span class="g">${F} n’est pas une bijection</span><span class="d">Un réel de ${M(`[${fa} ; ${fb}]`)} peut n’avoir <b>aucun</b> antécédent.</span></div>`,
+    `<div class="res n"><span class="g">${F} n’est pas une bijection</span><span class="d">Un réel de ${M(`[${fa} ; ${fb}]`)} peut avoir <b>plusieurs</b> antécédents.</span></div>`][cas];
+}
+const draw=()=>{if(repere(XR,YR))ong===2?bijection():courbe()};
+function menu(){
+  const so=`Pour tout réel ${K} compris entre ${M(fa)} et ${M(fb)}, l’équation ${M(eq)} admet`;
+  $('#def').innerHTML=[`Si ${F} est <b>continue</b> sur ${M(AB)} :<br>${so} <b>au moins une</b> solution dans ${M(AB)}.`,`Si ${F} est <b>continue</b> et <b>strictement monotone</b> sur ${M(AB)} :<br>${so} <b>une unique</b> solution dans ${M(AB)}.`,`${F} est une <b>bijection</b> de ${M(AB)} sur ${M(`[${fa} ; ${fb}]`)} si chaque réel de ${M(`[${fa} ; ${fb}]`)} a <b>exactement un</b> antécédent dans ${M(AB)}.`][ong];
+  $('#cas').innerHTML=T[ong].map((c,i)=>`<button class="btn" data-k="${i}" aria-pressed="${i===cas}">${c.n}</button>`).join('');
+  $('#sl').hidden=ong===2;$('#pa').style.display=ong===2?'':'none';$('#hy').hidden=!ong;
+  const c1=!(ong===2&&cas===1),c2=!(cas===2);
+  const br=(ok,n,t)=>`<div class="${ok?'po':'n'}"><b>${ok?'✓':'✗'} ${n}</b>${ok?`<span>${t}</span>`:`<s>${t}</s>`}</div>`,q=ong===2?'un antécédent':'une solution';
+  $('#hy').innerHTML=br(c1,'Continue','au moins '+q)+br(c2,'Strictement monotone','au plus '+q);
+}
+function choix(i){stop();cas=i;k=T[ong][i].k||3;$('#k').value=k;$('#k').disabled=true;menu();p=0;draw();anim(ong===2?6400:ong?2600:4200,u=>{p=u;draw()},()=>{$('#k').disabled=false})}
+$('#cas').onclick=e=>{const b=e.target.closest('button');if(b)choix(+b.dataset.k)};
+$('#k').oninput=e=>{k=Math.round(e.target.value*20)/20;draw()};
+let tire=false;
+svg.onpointerdown=e=>{if(ong===2||p<1||!e.target.closest('#po'))return;tire=true;svg.setPointerCapture(e.pointerId);e.preventDefault()};
+svg.onpointermove=e=>{if(!tire)return;const y=e.clientY-svg.getBoundingClientRect().top;k=Math.min(5,Math.max(.4,Math.round((YR[0]+(Y(YR[0])-y)/(Y(YR[0])-Y(YR[1]))*(YR[1]-YR[0]))*20)/20));$('#k').value=k;draw()};
+svg.onpointerup=svg.onpointercancel=()=>{tire=false};
+onglets(i=>{ong=i;choix(0)});
+new ResizeObserver(draw).observe(svg);choix(0);
+}
+</script>
+</body>
+</html>

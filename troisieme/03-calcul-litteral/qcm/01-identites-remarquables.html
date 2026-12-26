@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="qcm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Identités remarquables</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/qcm.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Identités remarquables</h1>
+<span class="sub">Troisième · calcul littéral</span>
+</header>
+<div class="serie"><span id="serie"></span><button class="btn" data-new>Nouvelle série</button><span>Les nombres changent à chaque série.</span></div>
+<nav class="nav" id="nav" aria-label="Questions"></nav>
+<main id="main"><p>Chargement des questions…</p></main>
+</div>
+<script src="../../../style/qcm.js"></script>
+<script src="../../../style/qcm-3e.js"></script>
+<script>
+const T=QCM3;
+QCM({chap:'(chapitre 3)',serie:()=>[
+['Cours',2,[{une:T.IDENT},{une:[['Compléter une identité',T.gTrou]]}]],
+['Développer',3,[['Carré d’une somme',T.gCarre(1)],['Carré d’une différence',T.gCarre(-1)],['Somme par différence',T.gDiffDev]]],
+['Factoriser',2,[['Reconnaître un carré',T.gCarreFac],['Différence de deux carrés',T.gDiffFac]]],
+['Calcul malin',1,[['Sans calculatrice',T.gMalin]]]
+]});
+</script>
+</body>
+</html>

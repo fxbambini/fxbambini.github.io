@@ -1,0 +1,186 @@
+{
+  "groupes": {
+    "MATHS2": "groupe du lundi matin",
+    "MATHS4": "groupe du lundi après-midi"
+  },
+  "tableaux": [
+    {
+      "titre": "1er trimestre",
+      "fin": "jusqu’au 27 novembre",
+      "lignes": [
+        {
+          "titre": "Interrogation 1",
+          "themes": "Récurrence, suites",
+          "groupes": {
+            "MATHS2": {
+              "date": "15 septembre",
+              "fichier": "maths2/interrogation-1"
+            },
+            "MATHS4": {
+              "date": "16 septembre",
+              "fichier": "maths4/interrogation-1"
+            }
+          }
+        },
+        {
+          "titre": "Interrogation 2",
+          "themes": "Limites de suites",
+          "groupes": {
+            "MATHS2": {
+              "date": "2 octobre",
+              "fichier": "maths2/interrogation-2"
+            },
+            "MATHS4": {
+              "date": "30 septembre",
+              "fichier": "maths4/interrogation-2"
+            }
+          }
+        },
+        {
+          "titre": "Interrogation 3",
+          "themes": "Limites de suites, Python",
+          "groupes": {
+            "MATHS2": {
+              "date": "13 octobre",
+              "fichier": "maths2/interrogation-3"
+            },
+            "MATHS4": {
+              "date": "14 octobre",
+              "fichier": "maths4/interrogation-3"
+            }
+          }
+        },
+        {
+          "titre": "DST 1",
+          "themes": "Suites, Python",
+          "commun": {
+            "date": "6 novembre",
+            "fichier": "communs/dst-1"
+          }
+        },
+        {
+          "titre": "Interrogation 4",
+          "themes": "Limites de fonctions, dérivation",
+          "groupes": {
+            "MATHS2": {
+              "date": "20 novembre",
+              "fichier": "maths2/interrogation-4"
+            },
+            "MATHS4": {
+              "date": "18 novembre",
+              "fichier": "maths4/interrogation-4"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "titre": "2e trimestre",
+      "fin": "jusqu’au 5 mars",
+      "lignes": [
+        {
+          "titre": "Interrogation 5",
+          "themes": "Fonctions, géométrie dans l’espace",
+          "groupes": {
+            "MATHS2": {
+              "date": "11 décembre",
+              "fichier": "maths2/interrogation-5"
+            },
+            "MATHS4": {
+              "date": "9 décembre",
+              "fichier": "maths4/interrogation-5"
+            }
+          }
+        },
+        {
+          "titre": "Bac blanc 1",
+          "groupes": {
+            "MATHS2": {
+              "date": "15 janvier",
+              "fichier": "maths2/bac-blanc-1"
+            },
+            "MATHS4": {
+              "date": "14 janvier",
+              "fichier": "maths4/bac-blanc-1"
+            }
+          }
+        },
+        {
+          "titre": "Interrogation 6",
+          "themes": "Programme à venir",
+          "groupes": {
+            "MATHS2": {
+              "date": "29 janvier",
+              "fichier": "maths2/interrogation-6"
+            },
+            "MATHS4": {
+              "date": "27 janvier",
+              "fichier": "maths4/interrogation-6"
+            }
+          }
+        },
+        {
+          "titre": "Interrogation 7",
+          "themes": "Programme à venir",
+          "groupes": {
+            "MATHS2": {
+              "date": "2 mars",
+              "fichier": "maths2/interrogation-7"
+            },
+            "MATHS4": {
+              "date": "3 mars",
+              "fichier": "maths4/interrogation-7"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "titre": "3e trimestre",
+      "fin": "jusqu’au 20 mai",
+      "lignes": [
+        {
+          "titre": "Bac blanc 2",
+          "groupes": {
+            "MATHS2": {
+              "date": "26 mars",
+              "fichier": "maths2/bac-blanc-2"
+            },
+            "MATHS4": {
+              "date": "25 mars",
+              "fichier": "maths4/bac-blanc-2"
+            }
+          }
+        },
+        {
+          "titre": "Interrogation 8",
+          "themes": "Programme à venir",
+          "groupes": {
+            "MATHS2": {
+              "date": "30 avril",
+              "fichier": "maths2/interrogation-8"
+            },
+            "MATHS4": {
+              "date": "28 avril",
+              "fichier": "maths4/interrogation-8"
+            }
+          }
+        },
+        {
+          "titre": "Interrogation 9",
+          "themes": "Programme à venir",
+          "groupes": {
+            "MATHS2": {
+              "date": "14 mai",
+              "fichier": "maths2/interrogation-9"
+            },
+            "MATHS4": {
+              "date": "12 mai",
+              "fichier": "maths4/interrogation-9"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

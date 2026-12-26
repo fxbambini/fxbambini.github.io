@@ -1,0 +1,139 @@
+/* Style commun à tout le site. Changer une couleur ou une police ici la change partout.
+   Chaque page déclare sa famille : <html data-s="qcm">, "anim", "entrainement", "pas", "test". */
+:root {
+  --c-fond: light-dark(#f4f5fa, #12162a);
+  --c-carte: light-dark(#ffffff, #1a2038);
+  --c-texte: light-dark(#1b2342, #e6e9f5);
+  --c-doux: light-dark(#5f6784, #9aa3c2);
+  --c-accent: light-dark(#24357f, #b9c6ff);
+  /* bandeau d'accueil : page de cahier, écrite à l'encre ; la nuit, le même cahier sur papier bleu foncé */
+  --c-papier: light-dark(#ffffff, #171c33);
+  --c-encre: light-dark(#24357f, #cfd8ff);
+  --c-plein: light-dark(#24357f, #b9c6ff);      /* classe et rubrique ouvertes, trait du bas */
+  --c-sur-plein: light-dark(#ffffff, #141a33);
+  --c-ligne: light-dark(rgb(124 112 200 / .26), rgb(150 150 235 / .17));
+  --c-interligne: light-dark(rgb(110 150 215 / .14), rgb(140 165 230 / .08));
+  --c-marge: light-dark(#e58a97, rgb(224 110 126 / .75));
+  --c-accent-fond: light-dark(#e9ecfa, #242c4d);
+  --c-encart: light-dark(#e1e5f6, #262f54);  /* rubriques hors chapitres de l'accueil */
+  --c-bord: light-dark(#dfe2ee, #2a3254);
+  --c-trait: light-dark(#cbd0e4, #3a446e);
+  --c-juste: light-dark(#1f7a45, #7fd3a1);
+  --c-juste-fond: light-dark(#e8f5ed, #17311f);
+  --c-faux: light-dark(#b3261e, #ff8a80);
+  --c-faux-fond: light-dark(#fcecea, #3a1f1e);
+  --c-police: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --c-maths: "STIX Two Text", "Cambria Math", Cambria, Georgia, serif;
+}
+:root[data-s] { color-scheme: light dark; }
+:root[data-s][data-theme=light] { color-scheme: light; }
+:root[data-s][data-theme=dark] { color-scheme: dark; }
+
+/* titres et boutons : communs à toutes les familles */
+:root[data-s][data-s] h1 { font-family: var(--c-police); font-style: normal; font-variant: normal; font-weight: 700; letter-spacing: 0; line-height: 1.2;
+  font-size: clamp(1.4rem, 3vw, 2rem); color: var(--c-texte); }
+:root[data-s][data-s] :is(h2, h3) { font-family: var(--c-police); font-weight: 700; letter-spacing: 0; }
+/* les règles plus précises ci-dessous rendent aux boutons de maths leur police */
+:root[data-s] button { font-family: var(--c-police); }
+:root[data-s][data-s] :is(button, input, a):focus-visible { outline: 3px solid var(--c-accent); outline-offset: 2px; }
+
+/* QCM de Terminale */
+:root[data-s=qcm][data-s][data-s] { --bg: var(--c-fond); --ink: var(--c-texte); --mut: var(--c-doux); --box: var(--c-carte); --card: var(--c-fond);
+  --line: var(--c-trait); --bul: var(--c-accent); --blue: var(--c-accent); --blueb: var(--c-accent-fond);
+  --red: var(--c-faux); --redb: var(--c-faux-fond); --ok: var(--c-juste); --okb: var(--c-juste-fond); }
+:root[data-s=qcm] body { font-family: var(--c-police); }
+:root[data-s=qcm] header { border-bottom: 2px solid var(--c-accent); }
+:root[data-s=qcm] .box { border-color: var(--c-bord); border-radius: 12px; }
+:root[data-s=qcm] :is(.opt, .btn, .pch, .cor, .aide, pre) { border-radius: 8px; }
+:root[data-s=qcm] .dot { background: var(--c-carte); font-family: var(--c-police); }
+:root[data-s=qcm] .dot.ok { background: var(--ok); } :root[data-s=qcm] .dot.ko { background: var(--red); }
+:root[data-s=qcm] .btn { background: var(--c-carte); font-family: var(--c-police); }
+:root[data-s=qcm] .btn.p { background: var(--c-accent); color: var(--c-carte); }
+:root[data-s=qcm] :is(.dot.ok, .dot.ko, .opt.good .l, .opt.bad .l) { color: var(--c-carte); }
+:root[data-s=qcm] .bt .sq { border-radius: 3px; }
+
+/* animations avec bandeau (le cadre des animations de géométrie est dans geometrie.css) */
+:root[data-s=anim][data-s][data-s] { --bg: var(--c-carte); --ink: var(--c-texte); --mut: var(--c-doux); --navy: var(--c-accent); --panel: var(--c-fond); --line: var(--c-trait); }
+:root[data-s=anim] body { font-family: var(--c-police); }
+:root[data-s=anim] .top { background: var(--c-fond); color: var(--c-texte); border-bottom: 2px solid var(--c-accent); }
+:root[data-s=anim][data-s][data-s] .top h1 { font-size: clamp(1.2rem, 2.2vw, 1.7rem); }
+:root[data-s=anim] .top button { color: var(--c-accent); border: 1px solid var(--c-accent); background: var(--c-carte); font-family: var(--c-police); }
+:root[data-s=anim] .tabs button { border-radius: 8px; }
+:root[data-s=anim] .top button:hover { background: var(--c-accent-fond); }
+:root[data-s=anim] .top button:is([aria-current=step], [aria-selected=true]) { background: var(--c-accent); color: var(--c-carte); border-color: var(--c-accent); }
+:root[data-s=anim] :is(.btn, .chip, .nav .btn, .flip, .lien) { border-radius: 8px; font-family: var(--c-police); }
+
+/* Animations avec des onglets ou des numéros d'étapes : le titre en haut, les boutons dessous, au centre.
+   --bandeau : hauteur ajoutée par cette deuxième ligne, à retirer de la hauteur des figures (100svh - …). */
+@media (min-width: 861px) {
+  :root[data-s]:has(.top > :is(.tabs, .steps):not(:empty, [hidden])) { --bandeau: 40px; }
+  :root[data-s][data-s][data-s][data-s] .top:has(> :is(.tabs, .steps):not(:empty, [hidden])) { position: static; padding-top: 9px !important; padding-bottom: 10px; gap: 6px 22px; }
+  :root[data-s][data-s][data-s][data-s] .top:has(> :is(.tabs, .steps):not(:empty, [hidden])) > h1 { flex: 1; margin: 0 !important; }
+  .top:has(> :is(.tabs, .steps):not(:empty, [hidden])) > .retour { position: static !important; min-height: 34px !important; padding-right: 16px !important; border-right: 1px solid var(--c-trait) !important; font-size: 16px !important; }
+  :root[data-s][data-s][data-s][data-s] .top > :is(.tabs, .steps) { order: 2; flex: none; width: 100%; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; }
+  :root[data-s][data-s][data-s][data-s] .top > :is(.tabs, .steps) button { width: auto; max-width: none; height: auto; min-height: 44px; padding: 4px 22px; border-radius: 9px; font-size: 18px; }
+  :root[data-s=pas][data-s] .wrap > header:has(> .tabs) > .tabs { width: 100%; justify-content: center; gap: 6px 10px; }
+  :root[data-s=pas][data-s] .wrap > header > .tabs button { min-width: 46px; min-height: 44px; border-radius: 9px; font-size: 18px; }
+  :root[data-s][data-s][data-s][data-s] .top > :is(.steps, #dots) button { min-width: 46px; padding: 4px 14px; }
+}
+@media (max-width: 860px) {
+  :root[data-s][data-s][data-s][data-s] .top > :is(.tabs, .steps) { justify-content: center; }
+  :root[data-s][data-s][data-s][data-s] .top > :is(.tabs, .steps) button { border-radius: 9px; }
+}
+
+/* « Suivant » et « Recommencer » : même largeur, pour que les boutons ne bougent pas */
+:root[data-s] .nav > :is(#next, #ap) { min-width: 152px; }
+
+/* Troisième : le même bandeau que les animations, en haut de chaque page */
+:root[data-s]:is([data-s=pas], [data-s=entrainement], [data-s=questions]) body { margin: 0; overflow-x: clip; }
+:root[data-s]:is([data-s=pas], [data-s=entrainement]) .wrap { padding-top: 0; }
+:root[data-s]:is([data-s=pas], [data-s=entrainement]) .wrap > header, :root[data-s=questions] .haut {
+  margin: 0 calc(50% - 50vw) 8px; padding: 12px max(3vw, 16px); min-height: 66px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 26px;
+  background: var(--c-fond); border-bottom: 2px solid var(--c-accent); }
+:root[data-s][data-s]:is([data-s=pas], [data-s=entrainement], [data-s=questions]) :is(header, .haut) h1 { margin: 0; font-size: clamp(1.2rem, 2.2vw, 1.7rem); }
+
+/* entraînements de calcul littéral */
+:root[data-s=entrainement][data-s][data-s] { --paper: var(--c-fond); --surface: var(--c-carte); --ink: var(--c-texte); --muted: var(--c-doux); --line: var(--c-trait);
+  --rest: var(--c-accent); --rest-soft: var(--c-accent-fond); --cf: var(--c-faux); --cf-soft: var(--c-faux-fond); --ok: var(--c-juste); --ok-soft: var(--c-juste-fond);
+  --warn: var(--c-accent); --warn-soft: var(--c-accent-fond); --display: var(--c-police); --body: var(--c-police); }
+:root[data-s=entrainement] :is(.btn, .opt, .key, .lv, input) { border-radius: 8px; }
+:root[data-s=entrainement] :is(.card, .step, .qbox, .panel, .brouillon) { border-radius: 12px; border-style: solid; }
+:root[data-s=entrainement] .fb { border-radius: 8px; border-left-width: 0; }
+:root[data-s=entrainement] .card { background-image: none; } :root[data-s=entrainement] .card::before { display: none; } :root[data-s=entrainement] .card-in { padding-left: 22px; }
+:root[data-s=entrainement] :is(.lab, .panel h3, .tag) { text-transform: none; letter-spacing: 0; font-size: .95rem; }
+:root[data-s=entrainement] .step h2 .n, :root[data-s=entrainement] .prompt .n, :root[data-s=entrainement] .score .hot strong { color: var(--c-accent); }
+:root[data-s=entrainement] .opt, :root[data-s=entrainement] .key, :root[data-s=entrainement] .exbtn { font-family: var(--math); }
+:root[data-s=entrainement] :is(.btn.primary, .btn.go, .lv[aria-pressed="true"]) { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-carte); }
+
+/* animations pas à pas (trigonométrie, a² − b²) */
+:root[data-s=pas][data-s][data-s] { --bg: var(--c-carte); --panel: var(--c-carte); --ink: var(--c-texte); --muted: var(--c-doux); --line: var(--c-trait);
+  --accent: var(--c-accent); --accent-soft: var(--c-accent-fond); --good: var(--c-juste); --good-soft: var(--c-juste-fond); --bad: var(--c-faux); --bad-soft: var(--c-faux-fond); --ui: var(--c-police); }
+:root[data-s=pas] .card { border-radius: 12px; }
+:root[data-s=pas] .right .card { background: var(--c-fond); }
+:root[data-s=pas] .card h2 { text-transform: none; letter-spacing: 0; font-size: 1rem; color: var(--c-accent); }
+:root[data-s=pas] :is(.tab, .opt, .primary) { border-radius: 8px; }
+:root[data-s=pas] .tab { min-height: 42px; padding: 0 14px; color: var(--c-accent); border: 1px solid var(--c-accent); }
+:root[data-s=pas] .tab:hover:not([aria-current=true]) { background: var(--c-accent-fond); }
+:root[data-s=pas] .tab.rond { border-radius: 22px; min-width: 42px; padding: 0 10px; } :root[data-s=pas] .tab.done:not([aria-current=true]) { border-color: var(--good); color: var(--good); background: var(--good-soft); }
+:root[data-s=pas] .tab[aria-current=true] { color: var(--c-carte); }
+:root[data-s=pas] :is(.opt.math, .opt.expr), :root[data-s=pas][data-maths] .opt.opt { font-family: var(--math); }
+@media (max-width: 860px) { :root[data-s=pas] .tab { min-height: 38px; padding: 0 11px; }  }
+
+/* tests de 3e (pourcentages, probabilités) */
+:root[data-s=test] body { background: var(--c-fond); }
+
+/* lien « ‹ Accueil » ajouté en haut de chaque QCM et animation par scripts/generer_index.py */
+.retour { flex: none; align-self: center; display: inline-flex; align-items: center; gap: .4em; min-height: 42px; padding-right: 16px;
+  border-right: 1px solid var(--c-trait); color: var(--c-accent); font: 600 16px/1 var(--c-police); text-decoration: none; }
+.retour::before { content: ""; width: .5em; height: .5em; margin-left: .15em; border: solid currentColor; border-width: 0 0 2px 2px; transform: rotate(45deg); }
+.retour:hover { text-decoration: underline; text-underline-offset: .2em; }
+.retour + h1 { margin-right: auto !important; }
+[data-geo] .retour + h1 { margin-right: 0 !important; }
+.retour.seul { position: absolute; z-index: 5; left: max(3vw, 16px); top: 4px; border-right: 0; }
+/* écrans moyens (tablette) : le lien passe au-dessus du titre, pour laisser la place aux étapes */
+@media (min-width: 561px) and (max-width: 1240px) {
+  body > .top:has(> .retour) { position: relative; padding-top: 30px !important; }
+  .top > .retour { position: absolute; left: max(3vw, 16px); top: 5px; min-height: 26px; padding: 0; border: 0; font-size: 14px; }
+}
+@media (max-width: 560px) { .retour:not(.seul) { flex-basis: 100%; min-height: 32px; border-right: 0; } }
+@media print { .retour { display: none; } }

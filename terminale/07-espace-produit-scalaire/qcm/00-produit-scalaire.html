@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="qcm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Produit scalaire dans l’espace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/qcm.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Produit scalaire dans l’espace</h1>
+<span class="sub">Terminale spécialité · calculs et orthogonalité</span>
+</header>
+<div class="serie"><span id="serie"></span><button class="btn" data-new>Nouvelle série</button><span>Les questions changent à chaque série.</span></div>
+<nav class="nav" id="nav" aria-label="Questions"></nav>
+<main id="main"><p>Chargement des questions…</p></main>
+</div>
+<script src="../../../style/qcm.js"></script>
+<script>
+QCM({chap:'(chapitre 7)',serie(){
+return [
+['Calculer',3,[['Expression analytique',gDot],{une:[['Dans un cube',gCubeDot],{ti:'Produit scalaire et projeté',f:'abhc',
+ s:R`On considère le cube $ABCDEFGH$ d'arête $1$ ci-contre. Le produit scalaire $\vect{AB}\cdot\vect{HC}$ vaut :`,
+ o:[R`$1$`,R`$0$, car les droites $(AB)$ et $(HC)$ ne sont pas coplanaires`,R`$\sqrt2$`,R`$-1$`],
+ c:R`<p><b>Avec les projetés :</b> le projeté orthogonal de $H$ sur $(AB)$ est $A$, celui de $C$ est $B$. D'après la remarque du cours :</p>
+\[\vect{AB}\cdot\vect{HC}=\vect{AB}\cdot\vect{AB}=AB^2=1\]
+<p><b>Avec les coordonnées</b> dans $\left(A\,;\vect{AB},\vect{AD},\vect{AE}\right)$ : $\vect{AB}\,(1\,;0\,;0)$ et $\vect{HC}\,(1\,;0\,;-1)$, donc $\vect{AB}\cdot\vect{HC}=1+0+0=1$.</p>
+<p>Conclusion : $\boxed{\vect{AB}\cdot\vect{HC}=1}$. Deux droites non coplanaires ne sont pas forcément orthogonales.</p>`}]},['Norme d’une somme',gNormS]]],
+['Orthogonalité',2,[['Vecteurs orthogonaux',gOrthM],{ti:'Triangle rectangle',
+ s:R`L'espace est muni d'un repère orthonormé. On considère les points $A(1\,;0\,;0)$, $B(0\,;1\,;1)$ et $C(1\,;2\,;1)$. Le triangle $ABC$ est :`,
+ o:[R`rectangle en $B$`,R`rectangle en $A$`,R`rectangle en $C$`,R`non rectangle`],
+ c:R`<p>Pour savoir si $ABC$ est rectangle en $B$, je calcule $\vect{BA}\cdot\vect{BC}$.</p>
+<p>$\vect{BA}`+col('1','-1','-1')+R`$ et $\vect{BC}`+col('1','1','0')+R`$, donc $\vect{BA}\cdot\vect{BC}=1\times1+(-1)\times1+(-1)\times0=0$.</p>
+<p>Les vecteurs $\vect{BA}$ et $\vect{BC}$ sont orthogonaux : $\boxed{ABC\text{ est rectangle en }B}$.</p>
+<p>En $A$ : $\vect{AB}\cdot\vect{AC}=3\neq0$ ; en $C$ : $\vect{CA}\cdot\vect{CB}=2\neq0$. Il faut bien choisir les deux vecteurs qui partent du sommet testé.</p>`}]]
+];
+}});
+</script>
+</body>
+</html>

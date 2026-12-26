@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="qcm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Pourcentages</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/qcm.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Pourcentages</h1>
+<span class="sub">Troisième · pourcentages</span>
+</header>
+<div class="serie"><span id="serie"></span><button class="btn" data-new>Nouvelle série</button><span>Les questions changent à chaque série.</span></div>
+<nav class="nav" id="nav" aria-label="Questions"></nav>
+<main id="main"><p>Chargement des questions…</p></main>
+</div>
+<script src="../../../style/qcm.js"></script>
+<script>
+/* une réponse à écrire : énoncé, valeur, écriture de la réponse, indice, correction, options (unite, tol, clavier, err) */
+const ecrire=(q,num,rep,hint,expl,o={})=>({q:`<p>${q}</p>`,opts:[{t:'juste',ok:true},{t:'faux'}],num,rep:[rep],hint,expl,...o});
+/* nombre décimal écrit avec une virgule */
+const de=x=>String(+x.toFixed(4)).replace('.','{,}');
+/* jamais deux fois la même question dans une série */
+let vues=new Set();
+const neuf=f=>()=>{let q;for(let t=0;t<60;t++){q=f();if(!vues.has(q.q))break}vues.add(q.q);return q};
+
+const DEC={clavier:'decimal'}, PC={clavier:'decimal',unite:'%'};
+/* [effectif total, partie, pourcentage] */
+const CAS=[[20,5,25],[20,4,20],[20,3,15],[20,7,35],[20,12,60],[25,5,20],[25,10,40],[25,15,60],[25,20,80],[40,10,25],[40,6,15],[40,18,45],[40,26,65],[50,5,10],[50,15,30],[50,20,40],[50,35,70],[80,20,25],[80,12,15],[80,60,75],[100,28,28],[100,47,47],[100,73,73],[200,50,25],[200,30,15],[200,160,80],[28,7,25]];
+
+const gProp=neuf(()=>{ const [n,k,p]=pick(CAS);
+ const s=pick([`Dans un collège, ${k} élèves sur un groupe de ${n} ont les yeux bleus. Quelle est la proportion d'élèves aux yeux bleus dans ce groupe ?`,`Sur ${n} produits fabriqués, ${k} sont défectueux. Quelle est la proportion de produits défectueux ?`,`Une équipe a remporté ${k} matchs sur ${n} disputés. Quelle est la proportion de matchs gagnés ?`,`Sur ${n} fruits récoltés, ${k} ont été jetés. Quelle est la proportion de fruits jetés ?`]);
+ return ecrire(s+' Donner la réponse sous forme décimale.',k/n,R`$${de(k/n)}$`,'On divise la partie par le total.',
+  R`<p>La proportion est le quotient de la partie par le total :</p>$$\dfrac{${k}}{${n}}=\boxed{${de(k/n)}}$$`,
+  {...DEC,err:[[p,R`C'est le pourcentage. La proportion est $\dfrac{${p}}{100}=${de(k/n)}$.`],[n/k,'Tu as divisé le total par la partie : c’est l’inverse.']]})});
+
+const gPct=neuf(()=>{ const [n,k,p]=pick(CAS);
+ const s=pick([`Dans un groupe de ${n} élèves, ${k} portent des lunettes. Quel pourcentage cela représente-t-il ?`,`Sur ${n} habitants d'un village, ${k} sont des enfants. Quel pourcentage cela représente-t-il ?`,`Dans ${n} g de fromage, il y a ${k} g de matières grasses. Quel est le pourcentage de matières grasses ?`,`Sur ${n} candidats, ${k} ont réussi l'examen. Quel est le pourcentage de réussite ?`,`Une clé USB de ${n} Go contient ${k} Go de fichiers. Quel pourcentage de la clé est utilisé ?`]);
+ return ecrire(s,p,R`$${p}\,\%$`,'On calcule la proportion, puis on l’écrit sous la forme d’une fraction de dénominateur 100.',
+  R`$$\dfrac{${k}}{${n}}=${de(k/n)}=\dfrac{${p}}{100}$$<p>Cela représente donc $\boxed{${p}\,\%}$.</p>`,
+  {...PC,err:[[k/n,R`C'est la proportion. Il reste à l'écrire en pourcentage : $${de(k/n)}=\dfrac{\ldots}{100}$.`],...(k===p?[]:[[k,`${k} est l'effectif, pas le pourcentage : le total est ${n}, pas 100.`]])]})});
+
+const gPrendre=neuf(()=>{ const t=pick([5,8,10,12,15,20,25,30,40,50,60,75,80]);
+ return ecrire(R`Prendre $${t}\,\%$ d'une quantité, c'est multiplier cette quantité par :`,t/100,R`$${de(t/100)}$`,R`$${t}\,\%$ est une autre écriture d'une fraction de dénominateur $100$.`,
+  R`<p>Prendre $${t}\,\%$ d'une quantité, c'est la multiplier par :</p>$$\dfrac{${t}}{100}=\boxed{${de(t/100)}}$$`,
+  {...DEC,err:[[t,R`Il manque la division par $100$.`],[1+t/100,R`C'est le coefficient pour <b>augmenter</b> de $${t}\,\%$.`],...(t===50?[]:[[1-t/100,R`C'est le coefficient pour <b>diminuer</b> de $${t}\,\%$.`]]),...(t<10?[[t/10,R`$\dfrac{${t}}{100}=${de(t/100)}$ : attention à la place de la virgule.`]]:[])]})});
+
+const gVar=s=>neuf(()=>{ const t=pick([3,5,6,8,10,12,15,20,25,30,50]),c=1+s*t/100,v=s>0?'Augmenter':'Diminuer',S=s>0?'+':'-';
+ return ecrire(R`${v} une quantité de $${t}\,\%$, c'est multiplier cette quantité par :`,c,R`$${de(c)}$`,R`On part de $100\,\%$ de la quantité, puis on ${s>0?'ajoute':'enlève'} $${t}\,\%$.`,
+  R`<p>${v} une quantité de $${t}\,\%$, c'est la multiplier par :</p>$$1${S}\dfrac{${t}}{100}=1${S}${de(t/100)}=\boxed{${de(c)}}$$`,
+  {...DEC,err:[...(c===t/100?[]:[[t/100,R`Multiplier par $${de(t/100)}$, c'est <b>prendre</b> $${t}\,\%$ de la quantité.`]]),[1-s*t/100,`C’est le coefficient pour <b>${s>0?'diminuer':'augmenter'}</b>.`],...(t<10?[[1+s*t/10,R`$\dfrac{${t}}{100}=${de(t/100)}$ : attention à la place de la virgule.`]]:[])]})});
+
+const gLire=(s,T)=>neuf(()=>{ const t=pick(T),c=s?1+s*t/100:t/100;
+ if(!s)return ecrire(R`Compléter : multiplier une quantité par $${de(c)}$ revient à prendre … % de cette quantité.`,t,R`$${t}\,\%$`,R`Écris $${de(c)}$ sous la forme d'une fraction de dénominateur $100$.`,R`<p>$${de(c)}=\dfrac{${t}}{100}$, donc on prend $\boxed{${t}\,\%}$ de la quantité.</p>`,{...PC,err:[[c,'C’est le coefficient. On demande le pourcentage.']]});
+ const S=s>0?'+':'-';
+ return ecrire(R`Compléter : multiplier une quantité par $${de(c)}$ revient à la ${s>0?'faire augmenter':'faire diminuer'} de … %.`,t,R`$${t}\,\%$`,R`Compare $${de(c)}$ à $1$.`,
+  R`<p>$${de(c)}=1${S}${de(t/100)}=1${S}\dfrac{${t}}{100}$, donc c'est une ${s>0?'augmentation':'diminution'} de $\boxed{${t}\,\%}$.</p>`,
+  {...PC,err:[[100*c,R`La quantité <b>devient</b> $${de(100*c)}\,\%$ de ce qu'elle était. On demande de combien elle a ${s>0?'augmenté':'diminué'}.`],[c,'C’est le coefficient. On demande le pourcentage.'],[t/100,R`$${de(t/100)}=\dfrac{${t}}{100}$ : il reste à l'écrire en pourcentage.`]]})});
+
+const gPrix=s=>neuf(()=>{ const x=pick([40,50,60,80,100,120,150,200,240]),t=pick(s>0?[5,10,15,20,25]:[5,10,15,20,25,30,50]),c=1+s*t/100,y=x*c,S=s>0?'+':'-',eu=v=>Number.isInteger(+v.toFixed(4))?de(v):v.toFixed(2).replace('.','{,}');
+ return ecrire(R`Un article coûte $${x}$ €. Son prix ${s>0?'augmente':'diminue'} de $${t}\,\%$. Quel est le nouveau prix ?`,y,R`$${eu(y)}$ €`,`Par quel nombre faut-il multiplier le prix pour le faire ${s>0?'augmenter':'diminuer'} de $${t}\\,\\%$ ?`,
+  R`<p>${s>0?'Augmenter':'Diminuer'} de $${t}\,\%$, c'est multiplier par $1${S}\dfrac{${t}}{100}=${de(c)}$.</p>$$${x}\times ${de(c)}=${eu(y)}$$<p>Le nouveau prix est $\boxed{${eu(y)}\text{ €}}$.</p>`,
+  {...DEC,unite:'€',err:[...(x*t/100===y?[]:[[x*t/100,`C’est le montant de la ${s>0?'hausse':'baisse'}, pas le nouveau prix.`]]),...(x===100||x+s*t===y?[]:[[x+s*t,R`Tu as ${s>0?'ajouté':'enlevé'} $${t}$ €, et non $${t}\,\%$ du prix.`]]),[x*(1-s*t/100),`Le prix ${s>0?'augmente':'diminue'}.`]]})});
+
+const gPart=neuf(()=>{ let n,t;do{n=pick([20,40,60,80,100,120,200]);t=pick([10,20,25,40,50,75])}while(n*t%100);const k=n*t/100;
+ return ecrire(R`Dans un groupe de $${n}$ élèves, $${t}\,\%$ portent des lunettes. Combien d'élèves portent des lunettes ?`,k,`${k} élèves`,R`Prendre $${t}\,\%$ d'une quantité, c'est la multiplier par $\dfrac{${t}}{100}$.`,
+  R`$$${n}\times\dfrac{${t}}{100}=${n}\times ${de(t/100)}=${k}$$<p>Donc $\boxed{${k}\text{ élèves}}$ portent des lunettes.</p>`,
+  {...DEC,unite:'élèves',err:[...(k===n-k||t===k?[]:[[n-k,'C’est le nombre d’élèves qui n’en portent <b>pas</b>.']]),...(t===k?[]:[[t,R`$${t}$ est le pourcentage, pas le nombre d'élèves.`]])]})});
+
+QCM({chap:'(chapitre 14)',serie(){ vues=new Set(); return [
+['Proportions',5,[['Calculer une proportion',gProp],['Calculer une proportion',gProp],['Calculer un pourcentage',gPct],['Calculer un pourcentage',gPct],['Calculer un pourcentage',gPct]]],
+['Coefficients',6,[['Prendre un pourcentage',gPrendre],['Prendre un pourcentage',gPrendre],['Augmenter',gVar(1)],['Augmenter',gVar(1)],['Diminuer',gVar(-1)],['Diminuer',gVar(-1)]]],
+['Retrouver le pourcentage',4,[['Prendre un pourcentage',gLire(0,[10,20,25,30,40,50,75,80])],['Augmentation',gLire(1,[4,5,6,8,10,12,15,20,25])],['Diminution',gLire(-1,[5,8,10,12,15,20,25,30])],['Diminution',gLire(-1,[5,8,10,12,15,20,25,30])]]],
+['Problèmes',5,[['Augmentation d’un prix',gPrix(1)],['Augmentation d’un prix',gPrix(1)],['Diminution d’un prix',gPrix(-1)],['Diminution d’un prix',gPrix(-1)],['Prendre un pourcentage',gPart]]]
+]}});
+</script>
+</body>
+</html>
