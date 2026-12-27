@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="anim">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Équations différentielles : trouver les solutions</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--f:light-dark(#4a74d8,#7fa2ff);--or:light-dark(#d4500a,#ff9d52);--ok:light-dark(#1b7a45,#6fd79c);--grid:light-dark(#e3e9f6,#232c4c)}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5;overflow-x:clip}
+.mt{font-family:var(--c-maths);font-size:1.08em;white-space:nowrap}.mt sup{font-size:.72em;line-height:0}
+.top{padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}.top h1{margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}.tabs button{font-weight:600;font-size:17px;padding:8px 17px;min-height:42px;cursor:pointer}
+.stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);max-width:1400px;margin:0 auto;gap:0 34px;padding:22px max(4vw,16px);align-items:start}
+.cote{border:1px solid var(--line);border-radius:12px;padding:10px 12px 8px;background:var(--bg)}.cote p{margin:0 0 4px;color:var(--mut);font-size:16px}
+.fig{position:relative;height:clamp(300px,46svh,420px)}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.panel{display:flex;flex-direction:column;gap:16px}
+.panel p{margin:0}.panel h2{margin:0;font-size:clamp(1.5rem,2.5vw,2.1rem);line-height:1.25}
+[hidden]{display:none!important}
+form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+form label{font-size:1.4em}
+input[type=text]{flex:1 1 150px;max-width:290px;font:500 21px var(--c-maths);padding:7px 12px;min-height:46px;border:1.5px solid var(--navy);border-radius:8px;background:var(--bg);color:var(--ink)}
+.btn{font-weight:600;font-size:17px;min-height:46px;padding:8px 16px;border-radius:8px;cursor:pointer;border:1px solid var(--navy);color:var(--navy);background:var(--bg)}
+.btn.p{background:var(--navy);color:var(--bg)}.btn.k{font:500 19px var(--c-maths);padding:6px 13px;min-height:40px}.btn:hover:not(.p){background:var(--c-accent-fond)}
+.aide{color:var(--mut);font-size:16px}
+#res{background:var(--panel);border-left:6px solid var(--or);border-radius:0 12px 12px 0;padding:18px 24px;display:grid;grid-template-columns:auto auto 1fr;gap:10px .35em;align-items:baseline;font-size:clamp(1.3rem,2.7vw,2.15rem);line-height:1.35}#res.ok{border-color:var(--ok)}#res:empty{display:none}
+#res .g{text-align:right}#res .mt{font-size:1em}#res b,#res .m{grid-column:1/-1}#res .m{font-size:1.1rem}#res b{color:var(--or);font-size:.8em;margin-top:4px}#res.ok b{color:var(--ok)}#res.ok .v{color:var(--ok)}
+.c1{color:var(--or)}.c2{color:var(--f)}
+#tr{display:flex;flex-wrap:wrap;gap:7px;align-items:center}#tr button{border:1.5px solid var(--ok);color:var(--ok);background:var(--bg);border-radius:999px;padding:4px 14px;min-height:38px;cursor:pointer;font-size:17px}
+.box{border:1.5px solid var(--navy);border-radius:10px;padding:12px 16px;background:var(--bg);display:grid;gap:8px;font-size:1.1em}
+.sl{display:flex;align-items:center;gap:14px}.sl label{min-width:5em;font-weight:600;color:var(--navy)}.sl input{flex:1;height:30px;accent-color:var(--navy);cursor:pointer}
+#autre{margin-top:10px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{font-size:16px;min-height:40px;padding:5px 13px;border-radius:8px;cursor:pointer;border:1px solid var(--navy);color:var(--navy);background:var(--bg)}.chip[aria-pressed=true]{background:var(--navy);color:var(--bg)}
+svg text{font-family:var(--c-maths);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:16px}.fig{height:min(80vw,360px)}.tabs{margin-left:0}body{font-size:17px}#res{padding:14px 16px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Équations différentielles</h1>
+  <nav class="tabs" role="tablist" aria-label="Équations">
+    <button role="tab" data-t="0"><span class="mt"><i>y</i>′ = <i>y</i></span></button>
+    <button role="tab" data-t="1"><span class="mt"><i>y</i>′ = <i>ay</i></span></button>
+    <button role="tab" data-t="2"><span class="mt"><i>y</i>′ = <i>ay</i> + <i>b</i></span></button>
+  </nav>
+</header>
+<main class="stage">
+  <div class="panel">
+    <h2 id="q"></h2>
+    <div id="ch" style="display:grid;gap:11px">
+      <form id="fo"><label for="in" class="mt"><i>y</i>(<i>x</i>) =</label><input type="text" id="in" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn p">Tester</button></form>
+      <div style="display:flex;gap:7px;flex-wrap:wrap" id="ks"><button type="button" class="btn k" data-k="x"><i>x</i></button><button type="button" class="btn k" data-k="x^2"><i>x</i>²</button><button type="button" class="btn k" data-k="e^x">e<sup><i>x</i></sup></button><button type="button" class="btn k" data-k="e^(" data-f=")">e<sup>( )</sup></button></div>
+      <div id="res" aria-live="polite"></div>
+      <div id="tr" hidden></div>
+      <div><button class="btn" id="tt">Toutes les solutions ?</button></div>
+    </div>
+    <div id="fin" style="display:grid;gap:13px">
+      <div class="box" id="fo2"></div>
+      <div class="sl"><label for="C" id="lC" class="mt"></label><input type="range" id="C" min="-3" max="3" step="0.5" value="1"></div>
+      <div><button class="btn p" id="re">Chercher encore</button></div>
+    </div>
+    <div id="autre"></div>
+  </div>
+  <aside class="cote"><p id="cap"></p>
+  <div class="fig"><svg id="g" role="img" aria-label="Courbes des deux membres de l’équation"></svg></div>
+  </aside>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s),svg=$('#g'),X='<i>x</i>',Y='<i>y</i>',M=s=>`<span class="mt">${s}</span>`;
+const EQ=[[{a:1,b:0}],[{a:2,b:0},{a:-1,b:0}],[{a:2,b:-6},{a:-1,b:2}]];
+const st={t:0,e:[0,0,0],f:null,fin:0,C:1,tr:{}};
+const eq=()=>EQ[st.t][st.e[st.t]];
+
+// une fonction = somme de termes c·xⁿ·e^(kx) : { "n,k" : c }
+const Z=1e-9,add=(p,q,s=1)=>{const r={...p};for(const i in q){r[i]=(r[i]||0)+s*q[i];if(Math.abs(r[i])<Z)delete r[i]}return r};
+const mul=(p,q)=>{let r={};for(const i in p)for(const j in q){const [n,k]=i.split(',').map(Number),[m,l]=j.split(',').map(Number);r=add(r,{[n+m+','+(+(k+l).toFixed(6))]:p[i]*q[j]})}return r};
+const nbr=c=>Math.abs(c)<Z?{}:{'0,0':c},der=p=>{let r={};for(const i in p){const [n,k]=i.split(',').map(Number);if(n)r=add(r,{[n-1+','+k]:n*p[i]});if(k)r=add(r,{[i]:k*p[i]})}return r};
+const cste=p=>{const c=Object.keys(p);return c.length===0?0:c.length===1&&c[0]==='0,0'?p['0,0']:null};
+const val=(p,x)=>{let s=0;for(const i in p){const [n,k]=i.split(',').map(Number);s+=p[i]*x**n*Math.exp(k*x)}return s};
+const egal=(p,q)=>Object.keys(add(p,q,-1)).length===0;
+function lire(t){
+  t=t.toLowerCase().replace(/\s/g,'').replace(/,/g,'.').replace(/[−–]/g,'-').replace(/[×·]/g,'*').replace(/²/g,'^2').replace(/³/g,'^3').replace(/exp/g,'e^').replace(/^y(\(x\))?=/,'');
+  let i=0;const err=()=>{throw 0};
+  const som=()=>{let r=pro();while(t[i]==='+'||t[i]==='-'){const s=t[i++]==='+'?1:-1;r=add(r,pro(),s)}return r};
+  const pro=()=>{let s=1;while(t[i]==='-'||t[i]==='+')if(t[i++]==='-')s=-s;let r=pui();
+    for(;;){if(t[i]==='*'){i++;r=mul(r,pui())}else if(t[i]==='/'){i++;const c=cste(pui());if(!c)err();r=mul(r,nbr(1/c))}else if(i<t.length&&/[\dxe(]/.test(t[i]))r=mul(r,pui());else break}
+    return mul(nbr(s),r)};
+  const ato=()=>{const m=/^\d+(\.\d+)?/.exec(t.slice(i));if(m){i+=m[0].length;return nbr(+m[0])}
+    if(t[i]==='x'){i++;return{'1,0':1}}
+    if(t[i]==='('){i++;const r=som();if(t[i]===')')i++;else if(i<t.length)err();return r}
+    err()};
+  const pui=()=>{
+    if(t[i]==='e'){i++;if(t[i]!=='^')return nbr(Math.E);i++;
+      let s=1,r;while(t[i]==='-'){i++;s=-s}
+      r=ato();while(i<t.length&&/[\dx]/.test(t[i]))r=mul(r,ato());
+      let k=0,c=0;for(const j in r){if(j==='1,0')k=r[j]*s;else if(j==='0,0')c=r[j]*s;else err()}
+      return{['0,'+(+k.toFixed(6))]:Math.exp(c)}}
+    let r=ato();if(t[i]==='^'){i++;const n=cste(ato());if(n===null||n<0||n>6||n%1)err();let q=nbr(1);for(let j=0;j<n;j++)q=mul(q,r);r=q}
+    return r};
+  if(!t)err();const r=som();if(i<t.length)err();return r}
+const nb=v=>String(Math.round(Math.abs(v)*100)/100).replace('.',',');
+function ecr(p){
+  const l=Object.keys(p).sort((a,b)=>{const [n,k]=a.split(',').map(Number),[m,j]=b.split(',').map(Number);return(j!==0)-(k!==0)||j-k||m-n});if(!l.length)return'0';
+  return l.map((i,q)=>{const [n,k]=i.split(',').map(Number),c=p[i];let s=n?X+(n>1?`<sup>${n}</sup>`:''):'';
+    if(k)s+=`e<sup>${k===1?'':k===-1?'−':(k<0?'−':'')+nb(k)}${X}</sup>`;
+    const a=nb(c);return(c<0?(q?' − ':'−'):q?' + ':'')+(s&&a==='1'?s:a+(s?'\u2009':'')+s)}).join('')}
+const membre=(e,u=Y)=>(e.a===1?'':e.a===-1?'−':(e.a<0?'−':'')+nb(e.a))+u+(e.b?(e.b<0?' − ':' + ')+nb(e.b):'');
+
+function dessin(){
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const e=eq(),a=-2.6,b=2.6,m=12,yb=e.b?[-6,10]:[-7,7],sx=x=>m+(x-a)/(b-a)*(W-2*m),sy=y=>m+(yb[1]-y)/(yb[1]-yb[0])*(H-2*m);
+  const li=(x1,y1,x2,y2,s)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="${s}"/>`,tx=(x,y,t,s)=>`<text x="${x}" y="${y}" ${s}>${t}</text>`;
+  let o=`<defs><clipPath id="k"><rect x="${m}" y="${m}" width="${W-2*m}" height="${H-2*m}"/></clipPath></defs>`;
+  for(let i=-2;i<=2;i++)o+=li(sx(i),m,sx(i),H-m,'stroke:var(--grid)');for(let j=yb[0];j<=yb[1];j+=2)o+=li(m,sy(j),W-m,sy(j),'stroke:var(--grid)');
+  o+=li(m,sy(0),W-m,sy(0),'stroke:var(--ink);stroke-width:1.4')+li(sx(0),m,sx(0),H-m,'stroke:var(--ink);stroke-width:1.4');
+  for(const i of[-2,-1,1,2])o+=tx(sx(i),sy(0)+19,i<0?'−'+-i:i,'font-size="15" text-anchor="middle"');
+  for(let j=Math.ceil(yb[0]/2)*2;j<=yb[1]-1;j+=2)if(j)o+=tx(sx(0)-8,sy(j)+5,j<0?'−'+-j:j,'font-size="15" text-anchor="end"');
+  const cb=(p,s)=>{let d='',on=0;for(let i=0;i<=300;i++){const x=a+(b-a)*i/300,y=val(p,x);if(Math.abs(y)>60){on=0;continue}d+=(on?'L':'M')+sx(x).toFixed(1)+' '+sy(y).toFixed(1);on=1}return`<path clip-path="url(#k)" d="${d}" style="fill:none;stroke-linecap:round;${s}"/>`};
+  const leg=(l)=>l.map(([t,c,dash],i)=>{const y=m+20+i*26;return li(m+12,y-6,m+48,y-6,`stroke:${c};stroke-width:4;${dash?'stroke-dasharray:9 7':''}`)+tx(m+58,y,t,`font-size="18" font-weight="600" font-style="italic" style="fill:${c}"`)}).join('');
+  const d0=e.b?-e.b/e.a:0,fam=C=>add({['0,'+e.a]:C},nbr(d0));
+  if(st.fin){for(let c=-6;c<=6;c++)if(c!==st.C*2)o+=cb(c?fam(c/2):nbr(d0),'stroke:var(--navy);stroke-width:1.5;opacity:.28');o+=cb(st.C?fam(st.C):nbr(d0),'stroke:var(--navy);stroke-width:4')}
+  else if(st.f){const p=der(st.f),q=add(mul(nbr(e.a),st.f),nbr(e.b)),mm=membre(e,'y');
+    if(egal(p,q)){for(const z of st.tr[st.t+'-'+st.e[st.t]]||[])o+=cb(z,'stroke:var(--ok);stroke-width:2;opacity:.45');o+=cb(st.f,'stroke:var(--ok);stroke-width:4.5')}
+    else o+=cb(q,'stroke:var(--f);stroke-width:3.6;stroke-dasharray:10 8')+cb(p,'stroke:var(--or);stroke-width:3.6')+leg([['y′','var(--or)'],[mm,'var(--f)',1]])}
+  svg.innerHTML=o}
+function maj(){
+  const e=eq(),cle=st.t+'-'+st.e[st.t],T=st.tr[cle]||(st.tr[cle]=[]);
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.t===st.t));
+  $('#q').innerHTML=(st.fin?'Les solutions de ':'Trouve des solutions de ')+M(`${Y}′ = ${membre(e)}`);
+  $('#ch').hidden=!!st.fin;$('#fin').hidden=!st.fin;$('#ch').style.display=st.fin?'none':'grid';
+  const r=$('#res');r.className='';r.innerHTML='';
+  if(st.err)r.innerHTML='<span class="m">Je ne comprends pas cette écriture. Exemples : '+M('3x^2 + 1')+', '+M('2e^x')+', '+M('e^(-3x)')+'</span>';
+  else if(st.f){const p=der(st.f),q=add(mul(nbr(e.a),st.f),nbr(e.b)),ok=egal(p,q);r.className=ok?'ok':'';
+const L=(g,d,c='')=>`<span class="mt g ${c}">${g}</span><span class="${c}">=</span><span class="mt ${c}">${d}</span>`;
+    r.innerHTML=L(`${Y}(${X})`,ecr(st.f))+L(`${Y}′(${X})`,ecr(p),ok?'v':'c1')+(e.a===1&&!e.b?'':L(membre(e,`${Y}(${X})`),ecr(q),ok?'v':'c2'))+`<b>${ok?'C’est une solution !':'Ce n’est pas une solution.'}</b>`}
+  $('#cap').textContent=st.fin?'Les courbes des solutions':$('#res').className==='ok'?'En image : les solutions trouvées':'En image : les deux membres de l’équation';
+  $('#tr').hidden=!T.length;$('#tr').innerHTML='<span>Solutions trouvées :</span>'+T.map((f,i)=>`<button type="button" class="mt" data-i="${i}">${ecr(f)}</button>`).join('');
+  if(st.fin){const g=[`${Y}′ = ${Y}`,`${Y}′ = <i>a</i>${Y}`,`${Y}′ = <i>a</i>${Y} + <i>b</i>`][st.t],s=['','<i>a</i>','<i>a</i>'][st.t],d=st.t===2?` − <span style="display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;font-size:.9em"><span><i>b</i></span><span style="border-top:1.3px solid"><i>a</i></span></span>`:'';
+    const part=add({['0,'+e.a]:1},nbr(e.b?-e.b/e.a:0));
+    $('#fo2').innerHTML=`<p>On conjecture que toutes les solutions sont de la forme\u00a0:</p><p style="text-align:center;font-size:1.6em">${M(`${Y}(${X}) = <b><i>C</i></b>\u2009${ecr(part)}`)}</p>`+(st.t?`<p>En général, pour ${M(g)}${' '}(avec ${M('<i>a</i> ≠ 0')})\u00a0:</p><p style="text-align:center;font-size:1.6em">${M(`${Y}(${X}) = <b><i>C</i></b>\u2009e<sup>${s}${X}</sup>${d}`)}</p>`:'');
+    $('#lC').textContent='C = '+(st.C<0?'−':'')+nb(st.C)}
+  $('#autre').hidden=EQ[st.t].length<2;$('#autre').style.display=EQ[st.t].length<2?'none':'';
+  $('#autre').innerHTML='<span class="aide">Changer d’équation :</span>'+EQ[st.t].map((q,i)=>`<button class="chip mt" data-e="${i}" aria-pressed="${i===st.e[st.t]}">${Y}′ = ${membre(q)}</button>`).join('');
+  dessin()}
+const vide=()=>{st.f=null;st.err=0;st.fin=0;st.C=1;$('#C').value=1;$('#in').value='';maj()};
+$('.tabs').onclick=e=>{const b=e.target.closest('button');if(b){st.t=+b.dataset.t;vide()}};
+$('#autre').onclick=e=>{const b=e.target.closest('.chip');if(b){st.e[st.t]=+b.dataset.e;vide()}};
+$('#fo').onsubmit=ev=>{ev.preventDefault();st.err=0;try{st.f=lire($('#in').value)}catch(_){st.f=null;st.err=1}
+  if(st.f){const e=eq(),T=st.tr[st.t+'-'+st.e[st.t]];if(egal(der(st.f),add(mul(nbr(e.a),st.f),nbr(e.b)))&&!T.some(q=>egal(q,st.f)))T.push(st.f)}maj()};
+$('#ks').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const i=$('#in'),s=i.selectionStart,f=b.dataset.f||'';i.setRangeText(b.dataset.k+f,s,i.selectionEnd,'end');i.focus();if(f)i.setSelectionRange(i.selectionEnd-1,i.selectionEnd-1)};
+$('#tr').onclick=ev=>{const b=ev.target.closest('button');if(b){st.f=st.tr[st.t+'-'+st.e[st.t]][+b.dataset.i];st.err=0;maj()}};
+$('#tt').onclick=()=>{st.fin=1;maj()};$('#re').onclick=()=>{st.fin=0;maj()};
+$('#C').oninput=e=>{st.C=+e.target.value;maj()};
+new ResizeObserver(dessin).observe(svg);maj();if(document.fonts)document.fonts.ready.then(dessin);
+
+}
+</script>
+</body>
+</html>
