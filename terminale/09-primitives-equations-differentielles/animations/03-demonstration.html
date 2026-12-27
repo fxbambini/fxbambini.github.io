@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="anim">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Équations différentielles : la démonstration</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--v:light-dark(#2f5fd0,#8fb0ff);--u:light-dark(#a3007d,#ff8adb);--b:light-dark(#c74a08,#ffa862);--bf:light-dark(#fdebdc,#43280f);--d:light-dark(#0b6b66,#6fdcd4);--df:light-dark(#dcf3f0,#123b3a);--ok:light-dark(#1b7a45,#6fd79c)}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5;overflow-x:clip;min-height:calc(100svh - var(--bandeau, 0px));display:flex;flex-direction:column}main{width:100%;flex:1}.pg{font-size:1.5em;font-weight:300;vertical-align:-.12em;line-height:0}
+.mt{font-family:var(--c-maths);white-space:nowrap}.mt sup{font-size:.72em;line-height:0}
+.top{padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}.top h1{margin:0}
+main{max-width:1320px;margin:0 auto;padding:20px max(3.4vw,16px) 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.35fr);gap:18px 34px;align-items:start}
+main p{margin:0}[hidden]{display:none!important}
+h2{margin:0;font-size:1.3rem;line-height:1.3;color:var(--navy)}
+.un{background:var(--panel);border-radius:12px;padding:16px 20px;display:grid;gap:12px}.un .mt{font-size:1.15em}
+.deux{display:grid;gap:14px;padding-top:16px}
+.v{color:var(--v)}.u{color:var(--u)}
+.kn{display:inline-block;background:var(--bf);border-radius:8px;padding:.05em .4em;color:var(--ink)}
+.ro{background:var(--bf);border-radius:7px;padding:.05em .22em}
+.br{position:relative;display:inline-block}.br::after{content:"";position:absolute;left:-.05em;right:-.05em;top:52%;height:2.5px;background:var(--c-faux);transform:rotate(-24deg);animation:tr .5s ease-out both}@keyframes tr{from{transform:rotate(-24deg) scaleX(0)}}
+.dif{position:relative;display:inline-block;background:var(--df);border:1.5px solid var(--d);border-radius:8px;padding:0 .32em;line-height:1.35}
+.dif.g{color:var(--d);font-weight:600}
+.dif.y{margin-bottom:.8em}.dif.y::after{content:"y";position:absolute;left:0;right:0;top:100%;text-align:center;font-style:italic;font-weight:600;color:var(--d);line-height:1.2;animation:ap .6s ease-out both}
+.ch{display:grid;grid-template-columns:auto auto auto minmax(170px,1fr);gap:9px 14px;align-items:center;font-size:clamp(1.12rem,1.75vw,1.42rem)}
+.li{display:contents}.neuf>*{animation:ap .7s ease-out both}
+.lb{font-size:.84em;white-space:nowrap}.eqv{color:var(--navy);align-self:center;line-height:0}.eqv svg{width:2.3em;height:1.02em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ju{font-size:1rem;line-height:1.35;color:var(--mut);text-wrap:balance}.ju .mt{font-size:1.08em}.neuf .ju{color:var(--ink)}
+@keyframes ap{from{opacity:0}}
+.vol{position:fixed;z-index:9;pointer-events:none;font-family:var(--c-maths);white-space:nowrap}
+.fin{border:1.5px solid var(--navy);border-radius:12px;padding:12px 20px;display:grid;gap:2px;text-align:center;animation:ap .7s ease-out both}.fin .gd{font-size:1.15em}.fin .gd .mt:first-child{font-size:1.35em}
+.pied{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px max(4vw,16px);display:flex;justify-content:center;gap:12px}
+.btn{font-weight:600;font-size:18px;min-height:48px;padding:8px 26px;border-radius:8px;cursor:pointer;border:1px solid var(--navy);color:var(--navy);background:var(--bg)}.btn.p{background:var(--navy);color:var(--bg);min-width:170px}.btn:disabled{opacity:.35;cursor:default}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;font-size:.82em;margin:0 .1em}.fr span+span{border-top:1.3px solid}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important}}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);padding-top:14px}.deux{padding-top:0}body{font-size:17px}.ch{grid-template-columns:auto 1fr;gap:6px 10px;font-size:1.16rem}.lb{grid-column:1/-1}.lb:empty,.ju:empty{display:none}.ju{grid-column:2;margin:-3px 0 7px}.un{padding:13px 15px}.btn{padding:8px 18px}.btn.p{min-width:140px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Démonstration : solutions de <span class="mt"><i>y</i>′ = <i>ay</i> + <i>b</i></span></h1>
+</header>
+<main>
+  <section class="un" id="un"></section>
+  <section class="deux" id="deux" aria-live="polite"></section>
+</main>
+<footer class="pied" style="margin:0"><button class="btn" id="pre">Précédent</button><button class="btn p" id="sui">Suivant</button></footer>
+<script>
+{
+const $=s=>document.querySelector(s),calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const M=s=>`<span class="mt">${s}</span>`,I=s=>`<i>${s}</i>`,V='<i class="v">v</i>',U='<i class="u">u</i>',X='<i>x</i>',Y='<i>y</i>';
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`,e=k=>`<i>C</i>\u2009e<sup>${k}${X}</sup>`;
+const CAS={a:I('a'),b:`+ ${I('b')}`,p:`−${fr(I('b'),I('a'))}`,s:`− ${fr(I('b'),I('a'))}`,cal:`${I('a')} × <span class="pg">(</span>−${fr(I('b'),I('a'))}<span class="pg">)</span> + ${I('b')} = −${I('b')} + ${I('b')} = 0`};
+const st={k:0},DER=8,c=CAS;
+const D=y=>`<span class="dif${y?' y':''}">${V} − ${U}</span>`;
+function maj(sens){
+  const k=st.k,E=`${Y}′ = ${c.a}${Y} ${c.b}`,B=k>=4?`<span class="br">${c.b}</span>`:c.b;
+  const n=q=>sens&&q===k?' neuf':'';
+  $('#un').innerHTML=`<h2>1. Une solution particulière</h2><p>${M(`(<i>E</i>) :&ensp;${E}`)}</p><p>Soit ${M(U)} la fonction constante définie sur ℝ par ${M(`${U}(${X}) = ${c.p}`)}.</p>`
+    +(k>0?`<div class="${n(1)}" style="display:grid;gap:10px"><p>D’une part, ${M(`${U}′(${X}) = 0`)}.</p><p>D’autre part, ${M(`${c.a}${U}(${X}) ${c.b}`)}<br>${M(`= ${c.cal}`)}.</p></div>`:'')
+    +(k>0?`<div class="${n(1)}"><p>Donc ${M(U)} est solution de ${M('(<i>E</i>)')}&nbsp;: ${M(`<span class="kn"><span id="s1">${U}′</span> = <span id="s2">${c.a}${U} ${c.b}</span></span>`)}</p></div>`:'');
+  const L=[];
+  if(k>1)L.push([2,`${M(V)} est solution de ${M('(<i>E</i>)')}`,M(`${V}′ = ${c.a}${V} ${c.b}`),'']);
+  if(k>2)L.push([3,'',M(`${V}′ − <span class="ro" id="d1">${U}′</span> = ${c.a}${V} ${B} − <span class="ro" id="d2">(${c.a}${U} ${B})</span>`),`je soustrais la même quantité des deux côtés, car ${M(`${U}′ = ${c.a}${U} ${c.b}`)}`]);
+  if(k>3)L.push([4,'',M(`${V}′ − ${U}′ = ${c.a}${V} − ${c.a}${U}`),`les ${M(I('b'))} s’éliminent`]);
+  if(k>4)L.push([5,'',M(`(${D(k>5)})′ = ${c.a}\u2009${D(k>5)}`),`${M(`${V}′ − ${U}′ = (${V} − ${U})′`)}, et je factorise par ${M(c.a)}`]);
+  if(k>5)L.push([6,'',`${M(D())} est solution de ${M(`<span class="dif g">${Y}</span>′ = ${c.a}\u2009<span class="dif g">${Y}</span>`)}`,`je reconnais l’équation homogène, avec ${M(`${Y} = ${V} − ${U}`)}`]);
+  if(k>6)L.push([7,'',M(`${V}(${X}) − ${U}(${X}) = ${e(c.a)}`),`pour tout réel ${M(X)}, où ${M('<i>C</i> ∈ ℝ')}`]);
+  if(k>7)L.push([8,'',M(`${V}(${X}) = ${e(c.a)} + ${U}(${X})`),`pour tout réel ${M(X)}, où ${M('<i>C</i> ∈ ℝ')}`]);
+  $('#deux').innerHTML=k>1?`<h2>2. Toutes les solutions</h2><p>Soit ${M(V)} une fonction dérivable sur ℝ.</p><div class="ch">${L.map(([q,a,x,j])=>`<div class="li${n(q)}"><span class="lb">${a}</span><span class="eqv" role="img" aria-label="équivaut à"><svg viewBox="0 0 46 20"><path d="M5.5 7H40.5M5.5 13H40.5M10.5 2 2 10l8.5 8M35.500 2 44 10l-8.500 8"/></svg></span><span>${x}</span><span class="ju">${j}</span></div>`).join('')}</div>`
+    +(k===DER?`<div class="fin"><p>Les solutions de ${M(E)} sont les fonctions définies sur ℝ par</p><p class="gd">${M(`${Y}(${X}) = ${e(c.a)} ${c.s}`)}&ensp;où ${M('<i>C</i> ∈ ℝ')}.</p></div>`:''):'';
+  $('#pre').disabled=!k;$('#sui').textContent=k===DER?'Recommencer':'Suivant'}
+// u′ et au + b quittent l'encadré de gauche pour rejoindre la ligne
+function vole(){if(calme)return;for(const [a,b] of[['#s1','#d1'],['#s2','#d2']]){const s=$(a),n=$(b);if(!s||!n)return;const p=s.getBoundingClientRect(),r=n.getBoundingClientRect(),d=document.createElement('span');
+  d.className='vol ro';d.innerHTML=n.innerHTML;d.style.fontSize=getComputedStyle(n).fontSize;document.body.append(d);n.style.visibility='hidden';
+  d.animate([{left:p.left+'px',top:p.top+'px'},{left:r.left+'px',top:r.top+'px'}],{duration:1400,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>{d.remove();n.style.visibility=''}}}
+function va(k,sens){document.querySelectorAll('.vol').forEach(d=>d.remove());st.k=k;maj(sens);
+  if(sens){const q=document.querySelectorAll('.neuf .ju, .fin, .un .neuf'),z=q[q.length-1];if(z){const b=z.getBoundingClientRect().bottom+90-innerHeight;if(b>0)scrollBy({top:b,behavior:calme?'auto':'smooth'})}if(k===3)setTimeout(vole,30)}
+  else if(!k)scrollTo({top:0})}
+$('#sui').onclick=()=>va(st.k===DER?0:st.k+1,st.k!==DER);$('#pre').onclick=()=>va(Math.max(0,st.k-1),0);
+addEventListener('keydown',ev=>{if(ev.key==='ArrowRight'&&st.k<DER)va(st.k+1,1);if(ev.key==='ArrowLeft'&&st.k)va(st.k-1,0)});
+maj(0);
+}
+</script>
+</body>
+</html>
