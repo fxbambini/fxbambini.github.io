@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="anim">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Échantillon et moyenne</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--A:light-dark(#fdebdc,#4a2d10);--a:light-dark(#b94406,#ffb27a);--V:light-dark(#dcf3f0,#123b3a);--v:light-dark(#0b6b66,#6fdcd4);--b1:light-dark(#5b78d6,#8ea6ff);--b2:light-dark(#e07a2f,#ff9d54);--or:light-dark(#f2cf63,#d9b23f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:calc(100svh - var(--bandeau, 0px));display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.4;overflow-x:clip}
+.m{font-family:"STIX Two Text","Palatino Linotype",Palatino,serif;white-space:nowrap;font-size:1.12em}
+sub{font-size:.68em;line-height:0;vertical-align:-.28em}
+.top{padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}.top h1{margin:0}
+main{flex:1;width:100%;max-width:1080px;margin:0 auto;padding:18px 16px 14px;display:grid;gap:14px;align-content:start}
+h2{margin:0;text-align:center;font-size:clamp(1.3rem,2.6vw,1.8rem);line-height:1.2;color:var(--navy);text-wrap:balance}
+p{margin:0;text-align:center;text-wrap:balance}.grand{font-size:1.25em}
+.ok{justify-self:center;border:1.5px solid var(--navy);border-radius:12px;padding:9px 22px;text-align:center;text-wrap:balance}
+.h{visibility:hidden}.o{color:var(--a)}.v{color:var(--v)}.z{color:var(--navy)}
+.neuf{animation:ap .6s ease-out both}@keyframes ap{from{opacity:0;transform:translateY(-6px)}}
+.vol{position:absolute;left:0;top:0;transform-origin:0 0;z-index:9;pointer-events:none;background:var(--A);color:var(--a);font-weight:700;border-radius:8px;padding:.05em .4em;box-shadow:0 6px 18px #0004;line-height:1.3}
+.nav{position:sticky;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px;display:flex;justify-content:center;gap:12px}
+.nav button{font-weight:600;font-size:18px;min-height:48px;padding:8px 26px;border-radius:8px;cursor:pointer;border:1px solid var(--navy);color:var(--navy);background:var(--bg)}.nav #next{background:var(--navy);color:var(--bg);min-width:170px}.nav button:disabled{opacity:.35;cursor:default}
+.fr{display:inline-grid;vertical-align:middle;font-size:.86em;line-height:1.15;text-align:center}.fr>i,.fr>span{font-style:normal;padding:0 .25em}.fr>*+*{border-top:1.5px solid currentColor}
+.ref{justify-self:center;font:600 16px var(--c-police);min-height:40px;padding:6px 18px;border-radius:20px;cursor:pointer;border:1px solid var(--line);color:var(--navy);background:var(--panel)}
+.de{display:block;width:var(--t,54px);height:var(--t,54px)}.de rect{fill:light-dark(#fff,#e9ecf8);stroke:light-dark(#8b93b5,#aab2d6);stroke-width:2}.de circle{fill:#1d2445}
+@media(max-width:760px){main{padding:9px 12px 8px;gap:8px}body{font-size:15.5px}.nav{padding:8px 16px}.nav button{padding:8px 18px}.nav #next{min-width:140px}.ok{padding:6px 14px}.ref{font-size:14.5px;min-height:36px}.grand{font-size:1.15em}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.des{display:flex;justify-content:center;align-items:center;gap:12px}.des>span{display:grid;justify-items:center;gap:1px;font-size:.95em;line-height:1.1}.des .res{font-size:1.35em;margin-left:14px;display:block;min-width:6.4em;text-align:left;line-height:1.35}
+.sc{display:block;width:100%;margin:0 auto;font:600 17px "STIX Two Text",Palatino,serif;fill:currentColor;overflow:visible}.sc .ax{stroke:var(--mut);stroke-width:2;fill:none}.sc .th{stroke:var(--v);stroke-width:2.5;stroke-dasharray:7 5}.sc .tv{fill:var(--v)}.sc .no{fill:var(--a)}.sc .bl{fill:var(--navy)}
+.b{fill:var(--b1)}.b.loin{fill:var(--b2)}.b,.zo{transition:fill .5s,opacity .5s}.zo{fill:var(--A);opacity:0}.zo.vu{opacity:.75}.los{fill:var(--a);stroke:var(--bg);stroke-width:2}.bd{fill:var(--panel)}.et{font:600 15px var(--c-police)}.gd{font-size:22px}.va{font-size:17px}
+.b.ici{fill:var(--b2)}.res small{display:block;font:600 .62em var(--c-police);color:var(--mut)}.lim{display:inline-grid;justify-items:center;line-height:1;vertical-align:top;margin-right:.2em}.lim small{font-size:.62em;margin-top:1px}
+.fle{stroke:var(--a);stroke-width:2.2;fill:none;marker-start:url(#fg);marker-end:url(#fd)}
+.car{fill:var(--b1);fill-opacity:.03;stroke:var(--b1);stroke-opacity:.16}.car.un{fill-opacity:.2;stroke-opacity:1;stroke-width:2}.moyc{fill:var(--v);fill-opacity:.22;stroke:var(--v);stroke-width:4}
+.cent{display:grid;grid-template-columns:repeat(20,22px);gap:3px;justify-content:center;--t:22px}
+@media(max-width:760px){.des{gap:5px;--t:37px}.des .res{font-size:1.1em;margin-left:4px;min-width:6.4em}.sc{font-size:14px}.et{font-size:13px}.gd{font-size:16px}.va{font-size:13.5px}.cent{grid-template-columns:repeat(20,15px);gap:2px;--t:15px}}
+</style>
+</head>
+<body>
+<header class="top"><h1>Échantillon et moyenne</h1></header>
+<main id="main"></main>
+<footer class="nav"><button id="prev">Précédent</button><button id="next">Suivant</button></footer>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),M=s=>`<span class="m">${s}</span>`;
+const calme=matchMedia('(prefers-reduced-motion:reduce)'),nb=x=>String(x).replace('-','−').replace('.',',');
+const PT={1:[[2,2]],2:[[1,1],[3,3]],3:[[1,1],[2,2],[3,3]],4:[[1,1],[1,3],[3,1],[3,3]],5:[[1,1],[1,3],[2,2],[3,1],[3,3]],6:[[1,1],[1,2],[1,3],[3,1],[3,2],[3,3]]};
+const de=v=>`<svg class="de" viewBox="0 0 60 60" role="img" aria-label="dé : ${v}"><rect x="2" y="2" width="56" height="56" rx="12"/>${PT[v].map(([x,y])=>`<circle cx="${x*15}" cy="${y*15}" r="5.6"/>`).join('')}</svg>`;
+const alea=()=>1+Math.floor(Math.random()*6);
+let k=0,tour=0,occupe=false;
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+async function vole(a,b,ms=900){const p=$(a),q=$(b),v=document.createElement('span'),r=p.getBoundingClientRect(),t=q.getBoundingClientRect(),cs=getComputedStyle(p);
+  v.className='vol m';v.textContent=p.textContent;v.style.fontSize=cs.fontSize;document.body.append(v);const w=v.getBoundingClientRect(),z=q.closest('svg')?.6:parseFloat(getComputedStyle(q).fontSize)/parseFloat(cs.fontSize);
+  const o=(x,e)=>`translate(${x.left+x.width/2+scrollX-w.width*e/2}px,${x.top+x.height/2+scrollY-w.height*e/2}px) scale(${e})`;
+  try{await v.animate([{transform:o(r,1)},{transform:o(t,z)}],{duration:ms,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'}).finished}catch{}v.remove()}
+async function joue(anim){const id=++tour,E=S[k],vite=!anim||calme.matches,vu=()=>{if(id!==tour)throw 0};$$('.vol').forEach(e=>e.remove());
+  $('#main').innerHTML=`<h2${E.q?' class="quest"':''}>${E.t}</h2>`+E.c();$('#prev').disabled=!k;$('#next').textContent=k===S.length-1?'Recommencer':'Suivant';occupe=!vite;
+  const o={vite,w:async ms=>{vu();if(!vite){await pause(ms);vu()}},v:s=>{vu();$$(s).forEach(e=>{e.classList.remove('h');if(!vite)e.classList.add('neuf')})},
+    fly:async(a,b,ms)=>{vu();if(!vite){await vole(a,b,ms);vu()}},
+    roule:async(sel,ms,f)=>{vu();if(vite)return;for(let t=0;t<ms;t+=70){$$(sel).forEach(e=>e.innerHTML=f());await pause(70);vu()}}};
+  try{await E.j(o);occupe=false}catch(e){if(e!==0)throw e}}
+const suite=()=>{if(occupe)return joue(false);k=(k+1)%S.length;scrollTo(0,0);joue(true)};
+const avant=()=>{if(k){k--;scrollTo(0,0);joue(false)}};
+$('#next').onclick=suite;$('#prev').onclick=avant;
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&(k<S.length-1||occupe))suite();if(e.key==='ArrowLeft')avant()});
+const N=200,Mn=n=>`<i>M</i><sub>${n}</sub>`,f=(x,d=1)=>nb(x.toFixed(d)),tel=()=>innerWidth<=760,fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`,VX=35/12;
+/* 200 vrais échantillons de chaque taille, tirés au hasard */
+let E,rapide=false;
+const tirer=prem=>{E={};for(const n of [5,20,50,100])E[n]=[...Array(N)].map(()=>{const d=[...Array(n)].map(alea),s=d.reduce((a,b)=>a+b,0);return{d:n===5?d:0,s,v:s/n,c:(s/n-3.5)**2,j:Math.random(),loin:Math.abs(20*s-70*n)>=18*n}});if(prem)E[5][0]={d:[5,3,6,2,6],s:22,v:4.4,c:.81,j:.5,loin:true}};tirer(true);
+const loin=n=>E[n].filter(e=>e.loin).length,moy=n=>E[n].reduce((a,e)=>a+e.v,0)/N,vari=n=>E[n].reduce((a,e)=>a+e.c,0)/N;
+const G=(w=960)=>{const t=tel(),W=t?366:w,g=t?14:60;return{t,W,g,X:v=>g+(v-1)*(W-2*g)/5}};
+const it=(l,n)=>`<tspan font-style="italic">${l}</tspan><tspan font-size=".7em" dy="4">${n}</tspan><tspan dy="-4">&#8203;</tspan>`;
+const losange=(x,y,r=10)=>`<path class="los" d="M${x} ${y-r}l${r} ${r}l${-r} ${r}l${-r} ${-r}z"/>`;
+const pointes=`<defs><marker id="fd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--a)"/></marker><marker id="fg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--a)"/></marker></defs>`;
+/* colonnes de largeur 0,2 : même découpage pour toutes les tailles d'échantillon */
+const colonne=e=>{const u=e.v/.2,b=Math.floor(u+1e-9);return Math.abs(u-b-.5)<1e-6?b+(e.j<.5):Math.round(u)};
+const empile=n=>{const c={};return E[n].map(e=>{const k=colonne(e);c[k]=(c[k]??-1)+1;return{e,k,r:c[k]}})},plus=n=>1+Math.max(...empile(n).map(b=>b.r));
+/* la scène : l'axe de 1 à 6, l'espérance 3,5, et une bille par échantillon */
+function scene({H,n=5,billes=0,nous=1,cl='',ecart=0}){const {t,W,X}=G(),y=H-34-(ecart?30:0),bw=.176*(X(2)-X(1)),mx=plus(n),ye=y+44;let p=0,q=1;for(let i=1;i<7;i++){const z=Math.min(bw/i,(y-26)/Math.ceil(mx/i),t?8.6:14);if(z>p+.01){p=z;q=i}}
+  const bi=billes?empile(n).map(({e,k,r},i)=>`<circle class="b h" id="b${i}" cx="${(X(k*.2)+(r%q-(q-1)/2)*p).toFixed(1)}" cy="${(y-p/2-1-Math.floor(r/q)*p).toFixed(1)}" r="${(p/2-.35).toFixed(2)}"/>`).join(''):'';
+  return `<svg class="sc" viewBox="0 0 ${W} ${H}" style="max-width:${W}px" role="img" aria-label="axe des moyennes de 1 à 6">${pointes}<rect class="zo" x="${X(1)-8}" y="0" width="${X(2.7)-X(1)+8}" height="${y}"/><rect class="zo" x="${X(4.3)}" y="0" width="${X(6)-X(4.3)+8}" height="${y}"/><path class="th" d="M${X(3.5)} 22V${y}"/><text class="tv" x="${X(3.5)}" y="15" text-anchor="middle">3,5</text>${bi}<path class="ax" d="M${X(1)-10} ${y}H${X(6)+10}${[1,2,3,4,5,6].map(v=>`M${X(v)} ${y}v7`).join('')}"/>${[1,2,3,4,5,6].map(v=>`<text x="${X(v)}" y="${y+26}" text-anchor="middle">${v}</text>`).join('')}${ecart?`<g class="h" id="ec"><path class="fle" d="M${X(2.6)} ${ye}H${X(3.5)}"/><path class="fle" d="M${X(3.5)} ${ye}H${X(4.4)}"/><text class="no" x="${X(3.05)}" y="${ye+19}" text-anchor="middle">0,9</text><text class="no" x="${X(3.95)}" y="${ye+19}" text-anchor="middle">0,9</text><text class="no" x="${X(2.6)}" y="${y+26}" text-anchor="middle">2,6</text></g>`:''}${nous?`<g id="nous" class="${cl}">${nous===3?`<circle class="b" cx="${X(4.4)}" cy="${y-(t?5:8)}" r="${t?4:6.6}"/>`:losange(X(4.4),y,t?8:10)}<text class="${nous===3?'bl':'no'}" x="${X(4.4)}" y="${y+26}" text-anchor="middle">4,4</text>${nous===2?`<text class="no" x="${X(4.4)}" y="${y-18}" text-anchor="middle">ce dé</text>`:''}</g>`:''}</svg>`}
+/* un diagramme par taille d'échantillon : même axe, mêmes billes, 200 par diagramme */
+function piles(L){const {t,W}=G(),g=t?14:150,d=t?14:190,X=v=>g+(v-1)*(W-g-d)/5,p=t?2.8:4.3,q=t?4:5,e=t?21:4;let y=0;
+  const c=L.map(n=>{const h=Math.ceil(plus(n)/q)*p+(t?7:10),y0=y+e,yb=y0+h;y=yb+(t?5:9);return `<g><rect class="bd" x="${X(1)-(t?10:14)}" y="${y0}" width="${X(6)-X(1)+(t?20:28)}" height="${h}" rx="6"/><path class="th" d="M${X(3.5)} ${y0}V${yb}"/>${empile(n).map(({k,r})=>`<circle class="b h pt${n}" cx="${(X(k*.2)+(r%q-(q-1)/2)*p).toFixed(1)}" cy="${(yb-p/2-1-Math.floor(r/q)*p).toFixed(1)}" r="${p/2-.3}"/>`).join('')}${t?`<text class="gd" x="${X(1)-8}" y="${y0-6}"><tspan font-style="italic">n</tspan> = ${n}</text><text class="et tv h c${n}" x="${X(6)+8}" y="${y0-6}" text-anchor="end">variance : ${f(vari(n),3)}</text>`:`<text class="gd" x="${X(1)-34}" y="${y0+h/2+7}" text-anchor="end"><tspan font-style="italic">n</tspan> = ${n}</text><text class="gd tv h c${n}" style="font-size:20px" x="${X(6)+30}" y="${y0+h/2+7}">variance : ${f(vari(n),3)}</text>`}</g>`}).join('');
+  return `<svg class="sc" viewBox="0 0 ${W} ${(y+20).toFixed(0)}" style="max-width:${W}px" role="img" aria-label="moyennes de 200 échantillons pour chaque taille">${c}${[1,2,3,4,5,6].map(v=>`<text x="${X(v)}" y="${y+14}" text-anchor="middle">${v}</text>`).join('')}<text class="tv" x="${X(3.5)}" y="${y+14}" text-anchor="middle">3,5</text></svg>`}
+const rang=d=>`<div class="des">${d.map((v,i)=>`<span><span class="dd" id="d${i}">${de(v)}</span>${M(`<i>X</i><sub>${i+1}</sub>`)}</span>`).join('')}<b class="res m" id="res"></b></div>`;
+const tombe=e=>{e.classList.remove('h');e.animate([{transform:`translateY(${-e.getAttribute('cy')}px)`},{transform:'none'}],{duration:450,easing:'cubic-bezier(.5,0,.9,.6)'})};
+const pluie=async(o,n)=>{const L=[...$$('.pt'+n)];for(let i=0;i<L.length;i++){L[i].classList.remove('h');if(!o.vite){L[i].animate([{opacity:0,transform:'translateY(-14px)'},{opacity:1,transform:'none'}],{duration:260});if(i%4===3)await o.w(20)}}};
+const refaire=()=>{$('#ref').onclick=()=>{tirer();rapide=true;joue(true)}},bouton='<button class="ref h" id="ref">Refaire 200 échantillons</button>',toutes=()=>$$('.b').forEach(e=>e.classList.remove('h'));
+let large=tel();addEventListener('resize',()=>{if(tel()!==large){large=tel();joue(false)}});
+/* les carrés des écarts, à l'échelle de l'axe */
+function carres(){const {t,W,X}=G(720),H=t?205:300,y=H-32,u=X(2)-X(1),c=(v,cl,id)=>{const a=Math.abs(v-3.5)*u;return `<rect class="car ${cl}" id="${id}" x="${(v<3.5?X(v):X(3.5)).toFixed(1)}" y="${(y-a).toFixed(1)}" width="${a.toFixed(1)}" height="${a.toFixed(1)}"/>`},s=Math.sqrt(vari(5))*u;
+  return `<svg class="sc" viewBox="0 0 ${W} ${H}" style="max-width:${W}px" role="img" aria-label="carrés des écarts à 3,5"><path class="th" d="M${X(3.5)} 8V${y}"/>${E[5].map((e,i)=>c(e.v,'h','k'+i)).join('')}${MOD.map((v,i)=>c(v,'un h','u'+i)).join('')}<rect class="moyc h" id="mo" x="${X(3.5)}" y="${y-s}" width="${s}" height="${s}"/><path class="ax" d="M${X(1)-10} ${y}H${X(6)+10}${[1,2,3,4,5,6].map(v=>`M${X(v)} ${y}v7`).join('')}"/>${[1,2,3,4,5,6].map(v=>`<text x="${X(v)}" y="${y+25}" text-anchor="middle">${v}</text>`).join('')}<text class="tv" x="${X(3.5)}" y="${y+25}" text-anchor="middle">3,5</text>${MOD.map((v,i)=>`<g class="h" id="w${i}">${losange(X(v),y,t?6:8)}</g>`).join('')}</svg>`}
+const MOD=[4.4,2.2,4];
+const S=[
+{t:'Un échantillon : 5 lancers d’un dé',c:()=>`<p>On lance 5 fois un dé. On note ${M(Mn(5))} la moyenne des 5 résultats.</p>${rang([5,3,6,2,6])}${scene({H:150,cl:'h',nous:3})}<p class="h" id="t1">En théorie, ${M(`<i>E</i>(${Mn(5)}) = <i>E</i>(<i>X</i>) = 3,5`)}. Ici, on a obtenu un peu plus.</p><div class="ok h" id="ok">Et si on recommence, obtient-on encore 4,4 ?</div>`,
+ j:async o=>{await o.w(600);await o.roule('.dd',1100,()=>de(alea()));[5,3,6,2,6].forEach((v,i)=>$('#d'+i).innerHTML=de(v));await o.w(500);$('#res').innerHTML=`${Mn(5)} = ${fr(22,5)} = <span id="mm">4,4</span>`;await o.w(700);await o.fly('#mm','#nous text',1100);o.v('#nous');await o.w(700);o.v('#t1');await o.w(1500);o.v('#ok')}},
+{t:'On recommence',c:()=>`<p><span id="num"></span> de 5 lancers. Chaque bille est la moyenne d’un échantillon.</p>${rang([1,2,3,4,5])}${scene({H:tel()?230:256,billes:1,nous:0})}<div class="ok h" id="ok">${M(Mn(5))} change à chaque échantillon : c’est une variable aléatoire.<br>Moyenne des billes : <b>${f(moy(5),2)}</b>. En théorie : ${M(`<i>E</i>(${Mn(5)}) = 3,5`)}.</div>${bouton}`,
+ j:async o=>{refaire();const vite=rapide;rapide=false;const met=i=>{const e=E[5][i];e.d.forEach((v,q)=>$('#d'+q).innerHTML=de(v));$('#res').innerHTML=`<small>échantillon n° ${i+1}</small>${Mn(5)} = <span id="mm">${f(e.v)}</span>`;$$('.ici').forEach(x=>x.classList.remove('ici'));$('#b'+i).classList.add('ici');$('#num').innerHTML=`<b>${i+1}</b> échantillon${i?'s':''}`};
+  if(o.vite){toutes();met(N-1)}else for(let i=0;i<N;i++){const lent=!vite&&i>0&&i<4;if(!vite&&!i){met(0);$('#b0').classList.remove('h');await o.w(1100);continue}if(lent){$('#res').innerHTML='';await o.roule('.dd',600,()=>de(alea()))}
+   if(lent||i%3===0||i===N-1)met(i);const e=$('#b'+i);if(lent){await o.w(450);await o.fly('#mm','#b'+i,900);e.classList.remove('h');await o.w(500)}else{tombe(e);await o.w(!vite&&i<11?420:!vite&&i<25?130:26)}}
+  await o.w(700);o.v('#ok');o.v('#ref')}},
+{t:'La variance mesure la dispersion',c:()=>`<p>Pour chaque échantillon, on construit un carré dont le côté est l’écart à 3,5.</p>${carres()}<p class="grand" id="cal">&nbsp;</p><div class="ok h" id="ok">La variance est l’aire moyenne de ces carrés.<br>En théorie : ${M(`<i>V</i>(${Mn(5)}) = ${fr('<i>V</i>(<i>X</i>)',5)} ≈ ${fr('2,917',5)} ≈ 0,583`)}</div>${bouton}`,
+ j:async o=>{refaire();const vite=rapide;rapide=false;await o.w(900);if(!vite)for(let i=0;i<MOD.length;i++){const v=MOD[i],a=Math.abs(v-3.5);o.v('#w'+i);await o.w(500);o.v('#u'+i);$('#cal').innerHTML=`Moyenne ${f(v)} : écart ${f(a)}, aire ${M(`${f(a)}² = <b>${f(a*a,2)}</b>`)}`;await o.w(i?1300:2000)}
+  $$('.un,[id^=w]').forEach(e=>e.classList.add('h'));$('#cal').innerHTML='200 échantillons, 200 carrés';for(let i=0;i<N;i++){$('#k'+i).classList.remove('h');if(i%3===2)await o.w(25)}await o.w(700);o.v('#mo');$('#cal').innerHTML=`<span class="v">Aire moyenne des 200 carrés : <b>${f(vari(5),3)}</b></span>`;await o.w(1400);o.v('#ok');o.v('#ref')}},
+{t:'Et avec plus de lancers ?',c:()=>`<p>Toujours 200 échantillons, mais de taille 5, 20, 50 puis 100.</p>${piles([5,20,50,100])}<div class="ok h" id="ok">${M('<i>E</i>(<i>M<sub>n</sub></i>) = <i>E</i>(<i>X</i>)')} : le centre reste 3,5.<br>${M(`<i>V</i>(<i>M<sub>n</sub></i>) = ${fr('<i>V</i>(<i>X</i>)','<i>n</i>')}`)}, donc ${M('<span class="lim">lim<small><i>n</i> → +∞</small></span> <i>V</i>(<i>M<sub>n</sub></i>) = 0')} : la dispersion tend vers 0.</div>${bouton}`,
+ j:async o=>{refaire();rapide=false;for(const n of [5,20,50,100]){await o.w(450);await pluie(o,n);await o.w(300);o.v('.c'+n);await o.w(600)}o.v('#ok');o.v('#ref')}}];
+joue(true);
+}
+</script>
+</body>
+</html>

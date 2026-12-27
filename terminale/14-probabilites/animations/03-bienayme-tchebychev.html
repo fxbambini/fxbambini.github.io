@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="anim">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inégalité de Bienaymé-Tchebychev</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--A:light-dark(#fdebdc,#4a2d10);--a:light-dark(#b94406,#ffb27a);--V:light-dark(#dcf3f0,#123b3a);--v:light-dark(#0b6b66,#6fdcd4);--b1:light-dark(#5b78d6,#8ea6ff);--b2:light-dark(#e07a2f,#ff9d54);--or:light-dark(#f2cf63,#d9b23f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:calc(100svh - var(--bandeau, 0px));display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.4;overflow-x:clip}
+.m{font-family:"STIX Two Text","Palatino Linotype",Palatino,serif;white-space:nowrap;font-size:1.12em}
+sub{font-size:.68em;line-height:0;vertical-align:-.28em}
+.top{padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}.top h1{margin:0}
+main{flex:1;width:100%;max-width:1080px;margin:0 auto;padding:18px 16px 14px;display:grid;gap:14px;align-content:start}
+h2{margin:0;text-align:center;font-size:clamp(1.3rem,2.6vw,1.8rem);line-height:1.2;color:var(--navy);text-wrap:balance}
+p{margin:0;text-align:center;text-wrap:balance}.grand{font-size:1.25em}
+.ok{justify-self:center;border:1.5px solid var(--navy);border-radius:12px;padding:9px 22px;text-align:center;text-wrap:balance}
+.h{visibility:hidden}.o{color:var(--a)}.v{color:var(--v)}.z{color:var(--navy)}
+.neuf{animation:ap .6s ease-out both}@keyframes ap{from{opacity:0;transform:translateY(-6px)}}
+.vol{position:absolute;left:0;top:0;transform-origin:0 0;z-index:9;pointer-events:none;background:var(--A);color:var(--a);font-weight:700;border-radius:8px;padding:.05em .4em;box-shadow:0 6px 18px #0004;line-height:1.3}
+.nav{position:sticky;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px;display:flex;justify-content:center;gap:12px}
+.nav button{font-weight:600;font-size:18px;min-height:48px;padding:8px 26px;border-radius:8px;cursor:pointer;border:1px solid var(--navy);color:var(--navy);background:var(--bg)}.nav #next{background:var(--navy);color:var(--bg);min-width:170px}.nav button:disabled{opacity:.35;cursor:default}
+.fr{display:inline-grid;vertical-align:middle;font-size:.86em;line-height:1.15;text-align:center}.fr>i,.fr>span{font-style:normal;padding:0 .25em}.fr>*+*{border-top:1.5px solid currentColor}
+.ref{justify-self:center;font:600 16px var(--c-police);min-height:40px;padding:6px 18px;border-radius:20px;cursor:pointer;border:1px solid var(--line);color:var(--navy);background:var(--panel)}
+.de{display:block;width:var(--t,54px);height:var(--t,54px)}.de rect{fill:light-dark(#fff,#e9ecf8);stroke:light-dark(#8b93b5,#aab2d6);stroke-width:2}.de circle{fill:#1d2445}
+@media(max-width:760px){main{padding:9px 12px 8px;gap:8px}body{font-size:15.5px}.nav{padding:8px 16px}.nav button{padding:8px 18px}.nav #next{min-width:140px}.ok{padding:6px 14px}.ref{font-size:14.5px;min-height:36px}.grand{font-size:1.15em}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.des{display:flex;justify-content:center;align-items:center;gap:12px}.des>span{display:grid;justify-items:center;gap:1px;font-size:.95em;line-height:1.1}.des .res{font-size:1.35em;margin-left:14px;display:block;min-width:6.4em;text-align:left;line-height:1.35}
+.sc{display:block;width:100%;margin:0 auto;font:600 17px "STIX Two Text",Palatino,serif;fill:currentColor;overflow:visible}.sc .ax{stroke:var(--mut);stroke-width:2;fill:none}.sc .th{stroke:var(--v);stroke-width:2.5;stroke-dasharray:7 5}.sc .tv{fill:var(--v)}.sc .no{fill:var(--a)}.sc .bl{fill:var(--navy)}
+.b{fill:var(--b1)}.b.loin{fill:var(--b2)}.b,.zo{transition:fill .5s,opacity .5s}.zo{fill:var(--A);opacity:0}.zo.vu{opacity:.75}.los{fill:var(--a);stroke:var(--bg);stroke-width:2}.bd{fill:var(--panel)}.et{font:600 15px var(--c-police)}.gd{font-size:22px}.va{font-size:17px}
+.b.ici{fill:var(--b2)}.res small{display:block;font:600 .62em var(--c-police);color:var(--mut)}.lim{display:inline-grid;justify-items:center;line-height:1;vertical-align:top;margin-right:.2em}.lim small{font-size:.62em;margin-top:1px}
+.fle{stroke:var(--a);stroke-width:2.2;fill:none;marker-start:url(#fg);marker-end:url(#fd)}
+.car{fill:var(--b1);fill-opacity:.03;stroke:var(--b1);stroke-opacity:.16}.car.un{fill-opacity:.2;stroke-opacity:1;stroke-width:2}.moyc{fill:var(--v);fill-opacity:.22;stroke:var(--v);stroke-width:4}
+.cent{display:grid;grid-template-columns:repeat(20,22px);gap:3px;justify-content:center;--t:22px}
+@media(max-width:760px){.des{gap:5px;--t:37px}.des .res{font-size:1.1em;margin-left:4px;min-width:6.4em}.sc{font-size:14px}.et{font-size:13px}.gd{font-size:16px}.va{font-size:13.5px}.cent{grid-template-columns:repeat(20,15px);gap:2px;--t:15px}}
+.tche{font-size:1.45em}h2.quest,.quest{text-align:center;font-weight:700;line-height:1.25;text-wrap:balance;justify-self:center;background:var(--navy);color:var(--bg);font-size:clamp(1.5rem,3vw,2.15rem);border-radius:14px;padding:.45em .9em}sup{font-size:.7em;line-height:0}
+.jauge{display:grid;grid-template-columns:auto minmax(0,460px);gap:8px 14px;justify-content:center;align-items:center;font-size:.95em}.jauge>span{text-align:right;color:var(--mut)}.jauge div{position:relative;height:30px;background:var(--panel);border-radius:6px;overflow:hidden}.jauge i{position:absolute;inset:0 auto 0 0;background:var(--b2)}.jauge .mj i{background:var(--b1)}.jauge b{position:absolute;left:10px;top:3px;color:light-dark(#fff,#10142b)}
+.dq{font-size:.72em}
+.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.cmp>div{background:var(--panel);border-radius:12px;padding:12px 14px;display:grid;gap:9px}.cmp .jauge{grid-template-columns:auto minmax(0,1fr);font-size:.8em;gap:5px 9px}.cmp .jauge div{height:20px;background:var(--bg)}.jauge .ho{color:var(--ink);left:auto;right:7px;top:0}
+.rel{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.rel span{background:var(--panel);border-radius:9px;padding:6px 14px;font-weight:600}.rel .bi{background:var(--A);color:var(--a)}.cmp.une{grid-template-columns:minmax(0,520px);justify-content:center}
+@media(max-width:760px){.rel{gap:4px}.rel span{padding:4px 6px;font-size:.84em;white-space:nowrap}.cmp{grid-template-columns:minmax(0,1fr);gap:7px}.cmp>div{padding:6px 12px;gap:4px}.cmp .jauge div{height:15px}.cmp .jauge .ho{line-height:15px}h2.quest,.quest{font-size:1.22rem}.dq{display:block;margin-bottom:3px}.tche{font-size:1.2em}.jauge div{height:25px}.jauge b{top:1px}}
+</style>
+</head>
+<body>
+<header class="top"><h1>Inégalité de Bienaymé-Tchebychev</h1></header>
+<main id="main"></main>
+<footer class="nav"><button id="prev">Précédent</button><button id="next">Suivant</button></footer>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),M=s=>`<span class="m">${s}</span>`;
+const calme=matchMedia('(prefers-reduced-motion:reduce)'),nb=x=>String(x).replace('-','−').replace('.',',');
+const PT={1:[[2,2]],2:[[1,1],[3,3]],3:[[1,1],[2,2],[3,3]],4:[[1,1],[1,3],[3,1],[3,3]],5:[[1,1],[1,3],[2,2],[3,1],[3,3]],6:[[1,1],[1,2],[1,3],[3,1],[3,2],[3,3]]};
+const de=v=>`<svg class="de" viewBox="0 0 60 60" role="img" aria-label="dé : ${v}"><rect x="2" y="2" width="56" height="56" rx="12"/>${PT[v].map(([x,y])=>`<circle cx="${x*15}" cy="${y*15}" r="5.6"/>`).join('')}</svg>`;
+const alea=()=>1+Math.floor(Math.random()*6);
+let k=0,tour=0,occupe=false;
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+async function vole(a,b,ms=900){const p=$(a),q=$(b),v=document.createElement('span'),r=p.getBoundingClientRect(),t=q.getBoundingClientRect(),cs=getComputedStyle(p);
+  v.className='vol m';v.textContent=p.textContent;v.style.fontSize=cs.fontSize;document.body.append(v);const w=v.getBoundingClientRect(),z=q.closest('svg')?.6:parseFloat(getComputedStyle(q).fontSize)/parseFloat(cs.fontSize);
+  const o=(x,e)=>`translate(${x.left+x.width/2+scrollX-w.width*e/2}px,${x.top+x.height/2+scrollY-w.height*e/2}px) scale(${e})`;
+  try{await v.animate([{transform:o(r,1)},{transform:o(t,z)}],{duration:ms,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'}).finished}catch{}v.remove()}
+async function joue(anim){const id=++tour,E=S[k],vite=!anim||calme.matches,vu=()=>{if(id!==tour)throw 0};$$('.vol').forEach(e=>e.remove());
+  $('#main').innerHTML=`<h2${E.q?' class="quest"':''}>${E.t}</h2>`+E.c();$('#prev').disabled=!k;$('#next').textContent=k===S.length-1?'Recommencer':'Suivant';occupe=!vite;
+  const o={vite,w:async ms=>{vu();if(!vite){await pause(ms);vu()}},v:s=>{vu();$$(s).forEach(e=>{e.classList.remove('h');if(!vite)e.classList.add('neuf')})},
+    fly:async(a,b,ms)=>{vu();if(!vite){await vole(a,b,ms);vu()}},
+    roule:async(sel,ms,f)=>{vu();if(vite)return;for(let t=0;t<ms;t+=70){$$(sel).forEach(e=>e.innerHTML=f());await pause(70);vu()}}};
+  try{await E.j(o);occupe=false}catch(e){if(e!==0)throw e}}
+const suite=()=>{if(occupe)return joue(false);k=(k+1)%S.length;scrollTo(0,0);joue(true)};
+const avant=()=>{if(k){k--;scrollTo(0,0);joue(false)}};
+$('#next').onclick=suite;$('#prev').onclick=avant;
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&(k<S.length-1||occupe))suite();if(e.key==='ArrowLeft')avant()});
+const N=200,Mn=n=>`<i>M</i><sub>${n}</sub>`,f=(x,d=1)=>nb(x.toFixed(d)),tel=()=>innerWidth<=760,fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`,VX=35/12;
+/* 200 vrais échantillons de chaque taille, tirés au hasard */
+let E,rapide=false;
+const tirer=prem=>{E={};for(const n of [5,20,50,100])E[n]=[...Array(N)].map(()=>{const d=[...Array(n)].map(alea),s=d.reduce((a,b)=>a+b,0);return{d:n===5?d:0,s,v:s/n,c:(s/n-3.5)**2,j:Math.random(),loin:Math.abs(20*s-70*n)>=18*n}});if(prem)E[5][0]={d:[5,3,6,2,6],s:22,v:4.4,c:.81,j:.5,loin:true}};tirer(true);
+const loin=n=>E[n].filter(e=>e.loin).length,moy=n=>E[n].reduce((a,e)=>a+e.v,0)/N,vari=n=>E[n].reduce((a,e)=>a+e.c,0)/N;
+const G=(w=960)=>{const t=tel(),W=t?366:w,g=t?14:60;return{t,W,g,X:v=>g+(v-1)*(W-2*g)/5}};
+const it=(l,n)=>`<tspan font-style="italic">${l}</tspan><tspan font-size=".7em" dy="4">${n}</tspan><tspan dy="-4">&#8203;</tspan>`;
+const losange=(x,y,r=10)=>`<path class="los" d="M${x} ${y-r}l${r} ${r}l${-r} ${r}l${-r} ${-r}z"/>`;
+const pointes=`<defs><marker id="fd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--a)"/></marker><marker id="fg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--a)"/></marker></defs>`;
+/* colonnes de largeur 0,2 : même découpage pour toutes les tailles d'échantillon */
+const colonne=e=>{const u=e.v/.2,b=Math.floor(u+1e-9);return Math.abs(u-b-.5)<1e-6?b+(e.j<.5):Math.round(u)};
+const empile=n=>{const c={};return E[n].map(e=>{const k=colonne(e);c[k]=(c[k]??-1)+1;return{e,k,r:c[k]}})},plus=n=>1+Math.max(...empile(n).map(b=>b.r));
+/* la scène : l'axe de 1 à 6, l'espérance 3,5, et une bille par échantillon */
+function scene({H,n=5,billes=0,nous=1,cl='',ecart=0}){const {t,W,X}=G(),y=H-34-(ecart?30:0),bw=.176*(X(2)-X(1)),mx=plus(n),ye=y+44;let p=0,q=1;for(let i=1;i<7;i++){const z=Math.min(bw/i,(y-26)/Math.ceil(mx/i),t?8.6:14);if(z>p+.01){p=z;q=i}}
+  const bi=billes?empile(n).map(({e,k,r},i)=>`<circle class="b h" id="b${i}" cx="${(X(k*.2)+(r%q-(q-1)/2)*p).toFixed(1)}" cy="${(y-p/2-1-Math.floor(r/q)*p).toFixed(1)}" r="${(p/2-.35).toFixed(2)}"/>`).join(''):'';
+  return `<svg class="sc" viewBox="0 0 ${W} ${H}" style="max-width:${W}px" role="img" aria-label="axe des moyennes de 1 à 6">${pointes}<rect class="zo" x="${X(1)-8}" y="0" width="${X(2.7)-X(1)+8}" height="${y}"/><rect class="zo" x="${X(4.3)}" y="0" width="${X(6)-X(4.3)+8}" height="${y}"/><path class="th" d="M${X(3.5)} 22V${y}"/><text class="tv" x="${X(3.5)}" y="15" text-anchor="middle">3,5</text>${bi}<path class="ax" d="M${X(1)-10} ${y}H${X(6)+10}${[1,2,3,4,5,6].map(v=>`M${X(v)} ${y}v7`).join('')}"/>${[1,2,3,4,5,6].map(v=>`<text x="${X(v)}" y="${y+26}" text-anchor="middle">${v}</text>`).join('')}${ecart?`<g class="h" id="ec"><path class="fle" d="M${X(2.6)} ${ye}H${X(3.5)}"/><path class="fle" d="M${X(3.5)} ${ye}H${X(4.4)}"/><text class="no" x="${X(3.05)}" y="${ye+19}" text-anchor="middle">0,9</text><text class="no" x="${X(3.95)}" y="${ye+19}" text-anchor="middle">0,9</text><text class="no" x="${X(2.6)}" y="${y+26}" text-anchor="middle">2,6</text></g>`:''}${nous?`<g id="nous" class="${cl}">${nous===3?`<circle class="b" cx="${X(4.4)}" cy="${y-(t?5:8)}" r="${t?4:6.6}"/>`:losange(X(4.4),y,t?8:10)}<text class="${nous===3?'bl':'no'}" x="${X(4.4)}" y="${y+26}" text-anchor="middle">4,4</text>${nous===2?`<text class="no" x="${X(4.4)}" y="${y-18}" text-anchor="middle">ce dé</text>`:''}</g>`:''}</svg>`}
+/* un diagramme par taille d'échantillon : même axe, mêmes billes, 200 par diagramme */
+function piles(L){const {t,W}=G(),g=t?14:150,d=t?14:190,X=v=>g+(v-1)*(W-g-d)/5,p=t?2.8:4.3,q=t?4:5,e=t?21:4;let y=0;
+  const c=L.map(n=>{const h=Math.ceil(plus(n)/q)*p+(t?7:10),y0=y+e,yb=y0+h;y=yb+(t?5:9);return `<g><rect class="bd" x="${X(1)-(t?10:14)}" y="${y0}" width="${X(6)-X(1)+(t?20:28)}" height="${h}" rx="6"/><path class="th" d="M${X(3.5)} ${y0}V${yb}"/>${empile(n).map(({k,r})=>`<circle class="b h pt${n}" cx="${(X(k*.2)+(r%q-(q-1)/2)*p).toFixed(1)}" cy="${(yb-p/2-1-Math.floor(r/q)*p).toFixed(1)}" r="${p/2-.3}"/>`).join('')}${t?`<text class="gd" x="${X(1)-8}" y="${y0-6}"><tspan font-style="italic">n</tspan> = ${n}</text><text class="et tv h c${n}" x="${X(6)+8}" y="${y0-6}" text-anchor="end">variance : ${f(vari(n),3)}</text>`:`<text class="gd" x="${X(1)-34}" y="${y0+h/2+7}" text-anchor="end"><tspan font-style="italic">n</tspan> = ${n}</text><text class="gd tv h c${n}" style="font-size:20px" x="${X(6)+30}" y="${y0+h/2+7}">variance : ${f(vari(n),3)}</text>`}</g>`}).join('');
+  return `<svg class="sc" viewBox="0 0 ${W} ${(y+20).toFixed(0)}" style="max-width:${W}px" role="img" aria-label="moyennes de 200 échantillons pour chaque taille">${c}${[1,2,3,4,5,6].map(v=>`<text x="${X(v)}" y="${y+14}" text-anchor="middle">${v}</text>`).join('')}<text class="tv" x="${X(3.5)}" y="${y+14}" text-anchor="middle">3,5</text></svg>`}
+const rang=d=>`<div class="des">${d.map((v,i)=>`<span><span class="dd" id="d${i}">${de(v)}</span>${M(`<i>X</i><sub>${i+1}</sub>`)}</span>`).join('')}<b class="res m" id="res"></b></div>`;
+const tombe=e=>{e.classList.remove('h');e.animate([{transform:`translateY(${-e.getAttribute('cy')}px)`},{transform:'none'}],{duration:450,easing:'cubic-bezier(.5,0,.9,.6)'})};
+const pluie=async(o,n)=>{const L=[...$$('.pt'+n)];for(let i=0;i<L.length;i++){L[i].classList.remove('h');if(!o.vite){L[i].animate([{opacity:0,transform:'translateY(-14px)'},{opacity:1,transform:'none'}],{duration:260});if(i%4===3)await o.w(20)}}};
+const refaire=()=>{$('#ref').onclick=()=>{tirer();rapide=true;joue(true)}},bouton='<button class="ref h" id="ref">Refaire 200 échantillons</button>',toutes=()=>$$('.b').forEach(e=>e.classList.remove('h'));
+let large=tel();addEventListener('resize',()=>{if(tel()!==large){large=tel();joue(false)}});
+/* un objet se déplace sur un axe : on regarde sa distance au centre c, comparée à a */
+let R;
+const RX=v=>{const t=tel(),W=t?366:860;return W/2+(v-R.c)*(W/2-(t?12:20))/R.demi};
+const IC={bus:r=>`<rect class="co" x="${-1.75*r}" y="${-.95*r}" width="${3.5*r}" height="${1.75*r}" rx="${.3*r}"/><path d="${[-1.4,-.4,.6].map(x=>`M${x*r} ${-.65*r}h${.75*r}v${.5*r}h${-.75*r}z`).join('')}" fill="var(--bg)" opacity=".85"/><circle cx="${-r}" cy="${.85*r}" r="${.36*r}" fill="var(--ink)"/><circle cx="${r}" cy="${.85*r}" r="${.36*r}" fill="var(--ink)"/>`,
+  puce:r=>`<path d="${[-.6,0,.6].map(k=>`M${k*r} ${-r-6}v${2*r+12}M${-r-6} ${k*r}h${2*r+12}`).join('')}" stroke="currentColor" stroke-width="2.5"/><rect class="co" x="${-r}" y="${-r}" width="${2*r}" height="${2*r}" rx="4"/>`,
+  bille:r=>`<circle class="co" r="${1.05*r}"/>`};
+function regle(d){R=d;const t=tel(),W=t?366:860,r=t?17:23,y=t?100:122,H=y+(d.bas?62:32),lab=(v,c='')=>`<text class="${c}" x="${RX(v)}" y="${y+28}" text-anchor="middle">${nb(v)}</text>`,g=d.c-d.a,h=+(d.c+d.a).toFixed(2),g2=+g.toFixed(2);
+  return `<svg class="sc" viewBox="0 0 ${W} ${H}" style="max-width:${W}px" role="img" aria-label="axe centré en ${nb(d.c)}">${pointes}${(d.pts||[]).map((v,i)=>`<circle class="b h" id="p${i}" cx="${RX(v)}" cy="${y}" r="${t?6:8}"/>`).join('')}<g class="h" id="zp"><rect class="zo vu" x="0" y="${y-13}" width="${RX(g2)}" height="26"/><rect class="zo vu" x="${RX(h)}" y="${y-13}" width="${W-RX(h)}" height="26"/></g><path class="ax" d="M4 ${y}H${W-4}${[g2,h,d.c,...d.grad].map(v=>`M${RX(v)} ${y-7}v14`).join('')}"/>${d.grad.map(v=>lab(v)).join('')}${lab(d.c,'tv')}<g id="bo" class="${d.bornes?'':'h'}">${lab(g2,'no')}${lab(h,'no')}</g><g class="h" id="un"><path class="fle" d="M${RX(g2)} ${y+40}H${RX(d.c)}"/><path class="fle" d="M${RX(d.c)} ${y+40}H${RX(h)}"/><text class="no" x="${(RX(g2)+RX(d.c))/2}" y="${y+58}" text-anchor="middle">${nb(d.a)}</text><text class="no" x="${(RX(h)+RX(d.c))/2}" y="${y+58}" text-anchor="middle">${nb(d.a)}</text></g><path class="fle h" id="ar" d=""/><text class="no h" id="al" text-anchor="middle"></text><g id="mob"><g transform="translate(0 ${-(t?70:88)})">${IC[d.ic](r)}<text id="lar" y="${d.ic==='bus'?.58*r:5}" text-anchor="middle" fill="var(--bg)" style="font-size:${d.ic==='bus'?(t?11:14):(t?12:15)}px"></text></g><circle class="co" r="6.5"/></g></svg>`}
+const co=v=>$$('.co').forEach(e=>e.setAttribute('fill',v));
+/* dist : on montre la flèche de distance, sinon seulement de quel côté on est */
+const pose=(v,dist=true)=>{const t=tel(),y=t?100:122,e=Math.abs(v-R.c),loin=!R.neutre&&e>=R.a-1e-6,x=RX(v);$('#mob').setAttribute('transform',`translate(${x} ${y})`);$('#lar').textContent=nb(+v.toFixed(R.dec));co(loin?'var(--a)':'var(--navy)');
+  const a=$('#ar'),b=$('#al'),px=Math.abs(x-RX(R.c)),on=dist&&px>14;a.classList.toggle('h',!on);b.classList.toggle('h',!(dist&&px>(t?34:46)));if(on){a.setAttribute('d',`M${RX(R.c)} ${y-(t?20:24)}H${x}`);b.setAttribute('x',(RX(R.c)+x)/2);b.setAttribute('y',y-(t?27:33));b.textContent=R.nom||nb(+e.toFixed(R.dec))}
+  $('#cal').innerHTML=R.dit(v,+e.toFixed(R.dec),loin,dist)};
+const glisse=async(o,a,b,dist=true)=>{if(!o.vite)for(let i=0;i<=32;i++){const u=i/32,s=u*u*(3-2*u);pose(a+(b-a)*s,dist);await o.w(22)}pose(b,dist)};
+const BT=(g,d)=>`<i>P</i>(${g}) ⩽ ${d}`,abs=(l,c)=>`|${l} − ${c}|`,T='<i>T</i>',ET='<i>E</i>(<i>T</i>)',L='<i>L</i>',nw=s=>`<span style="white-space:nowrap">${s}</span>`;
+
+/* durée d'un trajet, en minutes entières : une loi inventée pour la simulation, avec E = 30 et V = 4 */
+const LOI=[0.003193,0.015841,0.054239,0.128191,0.209123,0.235478,0.183021,0.098187,0.036359,0.015243,0.006121,0.003642,0.002715,0.002158,0.001759,0.001464,0.001242,0.001075,0.000950],trajet=()=>{let u=Math.random();for(let i=0;i<LOI.length;i++)if((u-=LOI[i])<0)return 25+i;return 30};
+let TR;const tirT=()=>{TR=[...Array(1000)].map(trajet)};tirT();
+const auDela=a=>TR.filter(v=>Math.abs(v-30)>=a).length;
+const AX=()=>{const t=tel(),W=t?366:860;return{t,W,X:v=>W/2+(v-30)*(W/2-(t?12:20))/13.5}};
+function sceneT(H){const {t,W,X}=AX(),y=H-34,u=X(31)-X(30);
+  return `<svg class="sc" viewBox="0 0 ${W} ${H}" style="max-width:${W}px" role="img" aria-label="durées de 1000 trajets simulés"><path class="th" d="M${X(30)} 22V${y}"/><text class="tv" x="${X(30)}" y="15" text-anchor="middle">30</text>${[...Array(26)].map((_,i)=>`<rect class="b" id="h${18+i}" x="${(X(18+i)-.42*u).toFixed(1)}" width="${(.84*u).toFixed(1)}" y="${y}" height="0"/>`).join('')}<path class="ax" d="M4 ${y}H${W-4}${[20,25,30,35,40].map(v=>`M${X(v)} ${y}v7`).join('')}"/>${[20,25,35,40].map(v=>`<text x="${X(v)}" y="${y+26}" text-anchor="middle">${v}</text>`).join('')}<text class="tv" x="${X(30)}" y="${y+26}" text-anchor="middle">30</text></svg>`}
+const DUR=[31,29,30,28,32,40];
+const S=[
+{t:'Un trajet en bus',c:()=>`<p>Un trajet en bus dure en moyenne 30 minutes. On relève la durée de six trajets.</p>${regle({c:30,a:10,demi:13.5,dec:0,grad:[20,25,35,40],ic:'bus',pts:DUR,dit:v=>`${M(nb(Math.round(v)))} minutes`})}<div class="rel">${DUR.map((v,i)=>`<span class="h${i>4?' bi':''}" id="r${i}">${v} min</span>`).join('')}</div><p id="cal" hidden></p><div class="quest h" id="ok">40 minutes : est-ce un résultat probable,<br>ou une erreur de relevé ?</div>`,
+ j:async o=>{let a=30;pose(30,false);await o.w(1200);for(let i=0;i<6;i++){if(i===5)await o.w(500);await glisse(o,a,DUR[i],false);a=DUR[i];$('#p'+i).classList.remove('h');if(i===5)$('#p5').classList.add('loin');o.v('#r'+i);await o.w(i<5?350:1100)}o.v('#ok')}},
+{t:'À quelle distance de la moyenne ?',c:()=>`<p>On note ${M(T)} la durée d’un trajet, en minutes : ${M(`${ET} = 30`)}.</p>${regle({c:30,a:10,demi:13.5,dec:0,grad:[25,35],ic:'bus',bas:1,bornes:1,dit:v=>{const n=Math.round(v)-30;return M(`${T} − ${ET} = ${Math.round(v)} − 30 = <b class="o">${nb(n)}</b>`)}})}<p class="grand" id="cal">&nbsp;</p><p class="h" id="t1">10 minutes de plus ou 10 minutes de moins : dans les deux cas, la distance à 30 est 10.</p><div class="ok h" id="ok"><span class="tche">${M(`|${T} − ${ET}|`)}</span><br>C’est la distance entre ${M(T)} et son espérance.</div>`,
+ j:async o=>{pose(30);$('#cal').innerHTML='&nbsp;';await o.w(900);await glisse(o,30,40);await o.w(2300);await glisse(o,40,20);await o.w(2300);o.v('#un');o.v('#t1');await o.w(2000);o.v('#ok')}},
+{q:1,t:'Quelle est la probabilité d’être aussi loin de 30 ?',c:()=>`<p>On ne connaît pas la loi de ${M(T)}, seulement ${M(`${ET} = 30`)} et ${M('<i>V</i>(<i>T</i>) = 4')}.</p>${regle({c:30,a:10,demi:13.5,dec:0,grad:[25,35],ic:'bus',bas:1,bornes:1,dit:()=>''})}<p id="cal" hidden></p><p class="tche h" id="f1"><span class="dq">Bienaymé-Tchebychev : </span>${M(BT(`|<i>X</i> − <i>E</i>(<i>X</i>)| ⩾ <span class="o"><i>a</i></span>`,fr('<i>V</i>(<i>X</i>)','<span class="o"><i>a</i></span><sup>2</sup>')))}</p><p class="tche h" id="f2"><span class="dq">Ici : </span>${M(BT(`|${T} − 30| ⩾ <span class="o">10</span>`,`${fr('4','<span class="o">10</span><sup>2</sup>')} = 0,04`))}</p><div class="ok h" id="ok">Au plus 4 chances sur 100 : 40 minutes est un résultat peu probable.<br>On a raison de vérifier le relevé !</div>`,
+ j:async o=>{pose(40);await o.w(1100);o.v('#zp');o.v('#un');await o.w(1500);o.v('#f1');await o.w(2200);o.v('#f2');await o.w(2000);o.v('#ok')}},
+{t:'Une majoration généreuse',c:()=>`<p>On simule <b id="num">1 000</b> trajets, et on compte ceux qui sont loin de 30.</p>${sceneT(tel()?200:230)}<div class="cmp une">${[5].map(a=>`<div class="h" id="c${a}"><p>${M(BT(`|${T} − 30| ⩾ <span class="o">${a}</span>`,`${fr(4,`<span class="o">${a}</span><sup>2</sup>`)} = 0,16`))}</p><div class="jauge"><span>simulation</span><div><i style="width:${Math.max(.4,auDela(a)/1000*550)}%"></i><b class="ho">${f(auDela(a)/1000,3)}</b></div><span>majorant</span><div class="mj"><i style="width:${4/a/a*550}%"></i></div></div></div>`).join('')}</div><div class="ok h" id="ok">L’inégalité est vraie, mais généreuse.<br>40 min ou plus : ${auDela(10)?auDela(10)+' fois sur 1\u202f000, c’est rare.':'jamais sur 1\u202f000, c’est très rare.'}</div><button class="ref h" id="ref">Refaire la simulation</button>`,
+ j:async o=>{$('#ref').onclick=()=>{tirT();joue(true)};const H=tel()?200:230,y=H-34,tot={},c={};TR.forEach(v=>tot[v]=(tot[v]||0)+1);const ech=(y-26)/Math.max(...Object.values(tot)),maj=()=>{for(const v in c){const e=$('#h'+v),h=Math.max(4,c[v]*ech);e.setAttribute('y',y-h);e.setAttribute('height',h)}};
+  await o.w(600);for(let i=0;i<1000;i++){c[TR[i]]=(c[TR[i]]||0)+1;if(i%10===9&&!o.vite){maj();$('#num').textContent=i+1;await o.w(28)}}maj();$('#num').textContent='1\u202f000';await o.w(800);
+  for(const a of [5]){for(let v=18;v<44;v++)$('#h'+v).classList.toggle('loin',Math.abs(v-30)>=a);await o.w(500);o.v('#c'+a);await o.w(2300)}o.v('#ok');o.v('#ref')}},
+{t:'Les puces électroniques',c:()=>`<p>${M(L)} est la largeur d’une puce, en mm. La puce n’est pas commercialisable si :</p><p class="tche" id="f1">${M(`${L} ⩽ 11 &nbsp;ou&nbsp; ${L} ⩾ 13`)}</p>${regle({c:12,a:1,demi:1.5,dec:1,grad:[],ic:'puce',bas:1,bornes:1,dit:(v,e,l,d)=>d?`${M(`${L} = ${f(v)}`)} : à <b class="${l?'o':'v'}">${nb(e)}</b> du centre`:`${M(`${L} = ${f(v)}`)} : <b class="${l?'o':'v'}">${l?'non commercialisable':'commercialisable'}</b>`})}<p class="grand" id="cal">&nbsp;</p><p class="h" id="t1">Autrement dit, la puce est trop loin du centre 12 : à une distance de 1 ou plus.</p><div class="ok h" id="ok"><span class="tche" id="f2">${M(`${abs(L,12)} ⩾ 1`)}</span><br>C’est la même condition, écrite avec la distance au centre.</div>`,
+ j:async o=>{pose(12,false);await o.w(1000);await glisse(o,12,12.6,false);await o.w(700);o.v('#zp');await glisse(o,12.6,13.2,false);await o.w(1300);await glisse(o,13.2,10.8,false);await o.w(1500);await glisse(o,10.8,12,false);o.v('#t1');o.v('#un');await o.w(900);await glisse(o,12,13.2);await o.w(1400);await glisse(o,13.2,10.8);await o.w(1400);await o.fly('#f1 .m','#f2 .m',1300);o.v('#ok')}},
+{t:'Les puces : on applique l’inégalité',c:()=>`<p>On ne connaît pas la loi de ${M(L)}, seulement ${M(`<span class="v"><i>E</i>(${L}) = 12</span>`)} et ${M(`<i>V</i>(${L}) = 0,01`)}.<br>Le centre 12 est justement l’espérance !</p>${regle({c:12,a:1,demi:1.5,dec:1,grad:[],ic:'puce',bas:1,bornes:1,nom:'|L − 12|',dit:()=>''})}<p id="cal" hidden></p><p class="tche h" id="f1">${M(`${abs(L,'<span class="v">12</span>')} ⩾ 1`)}<span class="h" id="f2"> &nbsp;s’écrit&nbsp; ${M(`|${L} − <span class="v"><i>E</i>(${L})</span>| ⩾ 1`)}</span></p><p class="tche h" id="f3">${M(BT(`|${L} − <span class="v"><i>E</i>(${L})</span>| ⩾ <span class="o">1</span>`,`${fr(`<i>V</i>(${L})`,'<span class="o">1</span><sup>2</sup>')} = 0,01`))}</p><div class="ok h" id="ok">La probabilité qu’une puce ne soit pas commercialisable est inférieure ou égale à 0,01.</div>`,
+ j:async o=>{pose(13.2);o.v('#zp');o.v('#un');await o.w(1300);o.v('#f1');await o.w(1300);o.v('#f2');await o.w(1700);o.v('#f3');await o.w(1700);o.v('#ok')}}];
+joue(true);
+}
+</script>
+</body>
+</html>
