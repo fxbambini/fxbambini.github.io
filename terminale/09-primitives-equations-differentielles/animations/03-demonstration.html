@@ -66,7 +66,7 @@ function maj(sens){
   if(k>2)L.push([3,'',M(`${V}′ − <span class="ro" id="d1">${U}′</span> = ${c.a}${V} ${B} − <span class="ro" id="d2">(${c.a}${U} ${B})</span>`),`je soustrais la même quantité des deux côtés, car ${M(`${U}′ = ${c.a}${U} ${c.b}`)}`]);
   if(k>3)L.push([4,'',M(`${V}′ − ${U}′ = ${c.a}${V} − ${c.a}${U}`),`les ${M(I('b'))} s’éliminent`]);
   if(k>4)L.push([5,'',M(`(${D(k>5)})′ = ${c.a}\u2009${D(k>5)}`),`${M(`${V}′ − ${U}′ = (${V} − ${U})′`)}, et je factorise par ${M(c.a)}`]);
-  if(k>5)L.push([6,'',`${M(D())} est solution de ${M(`<span class="dif g">${Y}</span>′ = ${c.a}\u2009<span class="dif g">${Y}</span>`)}`,`je reconnais l’équation homogène, avec ${M(`${Y} = ${V} − ${U}`)}`]);
+  if(k>5)L.push([6,'',`${M(D())} est solution de ${M(`<span class="dif g">${Y}</span>′ = ${c.a}\u2009<span class="dif g">${Y}</span>`)}`,`je reconnais l’équation homogène`]);
   if(k>6)L.push([7,'',M(`${V}(${X}) − ${U}(${X}) = ${e(c.a)}`),`pour tout réel ${M(X)}, où ${M('<i>C</i> ∈ ℝ')}`]);
   if(k>7)L.push([8,'',M(`${V}(${X}) = ${e(c.a)} + ${U}(${X})`),`pour tout réel ${M(X)}, où ${M('<i>C</i> ∈ ℝ')}`]);
   $('#deux').innerHTML=k>1?`<h2>2. Toutes les solutions</h2><p>Soit ${M(V)} une fonction dérivable sur ℝ.</p><div class="ch">${L.map(([q,a,x,j])=>`<div class="li${n(q)}"><span class="lb">${a}</span><span class="eqv" role="img" aria-label="équivaut à"><svg viewBox="0 0 46 20"><path d="M5.5 7H40.5M5.5 13H40.5M10.5 2 2 10l8.5 8M35.500 2 44 10l-8.500 8"/></svg></span><span>${x}</span><span class="ju">${j}</span></div>`).join('')}</div>`
