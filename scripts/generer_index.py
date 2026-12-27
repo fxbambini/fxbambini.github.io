@@ -203,18 +203,22 @@ def encarts(racine, conf):
     """Rubriques hors chapitres (rappels, Python), repliées, avant la liste des chapitres."""
     blocs = []
     for e in conf.get("encarts", []):
-        boutons = ""
+        boutons, listes = "", ""
         for b in e["boutons"]:
             if "dossier" in b:  # toutes les pages d'un dossier, en liste dépliante
-                boutons += bouton(html.escape(b["nom"]), fichiers(racine, b["dossier"], "*.html", b.get("noms", {})), False)
+                bt, panneau = liste(f'<i class="ic coche"></i>{html.escape(b["nom"])}', fichiers(racine, b["dossier"], "*.html", b.get("noms", {})),
+                                    "enc-" + b["dossier"].replace("/", "-"))
+                boutons += bt
+                listes += panneau
                 continue
             f = racine / b["fichier"]
             if not f.exists():
                 print(f"  ! {f} : fichier introuvable", file=sys.stderr)
-            boutons += bouton(html.escape(b["nom"]),
+            icone = "lire" if f.suffix == ".html" else "crayon" if b["nom"] == "Exercices" else "feuille"
+            boutons += bouton(f'<i class="ic {icone}"></i>{html.escape(b["nom"])}',
                               [(b["nom"], urllib.parse.quote(f.as_posix()))] if f.exists() else [])
         blocs.append(f'      <details class="encart rub"{" open" if e.get("ouvert") else ""}><summary><h3>{html.escape(e["titre"])}</h3></summary>'
-                     f'<div class="bs">{boutons or "Contenu à venir"}</div></details>')
+                     f'<div class="bs">{boutons or "Contenu à venir"}</div>{listes}</details>')
     seul = ' style="grid-template-columns:1fr"' if len(blocs) == 1 else ""  # une seule rubrique : toute la largeur
     return f'    <div class="encarts"{seul}>\n' + "\n".join(blocs) + "\n    </div>\n" if blocs else ""
 
@@ -311,12 +315,14 @@ def evaluations(niveau, racine, ident):
         for v in t["lignes"]:  # une ligne par évaluation, une colonne par groupe
             commun = v.get("commun")  # même sujet, même jour : une seule cellule sur toute la largeur
             cellules = (
-                f'<div class="cel une"><span class="quand">{e(commun["date"])}</span><span class="meme">Même sujet pour les deux groupes</span>'
-                f'<div class="bs">{boutons(commun["fichier"], v["titre"])}</div></div>' if commun else "".join(
-                f'<div class="cel">' + (f'<b class="gr">{e(g)}</b>' if g else "") + f'<span class="quand">{e(x["date"])}</span>'
-                f'<div class="bs">{boutons(x["fichier"], f'{v["titre"]} {g}'.strip())}</div></div>'
+                f'<div class="cel une"><span class="meme">Sujet commun</span>'
+                + (f'<div class="bs">{boutons(commun["fichier"], v["titre"])}</div></div>'
+                   if (racine / "evaluations" / f'{commun["fichier"]}-sujet.pdf').exists() else f'<span class="quand">{e(commun["date"])}</span></div>') if commun else "".join(
+                f'<div class="cel">' + (f'<b class="gr">{e(g)}</b>' if g else "")
+                + (f'<div class="bs">{boutons(x["fichier"], f'{v["titre"]} {g}'.strip())}</div></div>'
+                   if (racine / "evaluations" / f'{x["fichier"]}-sujet.pdf').exists() else f'<span class="quand">{e(x["date"])}</span></div>')
                 for g, x in v.get("groupes", {"": v}).items()))
-            themes = f'<p class="th">{e(v["themes"])}</p>' if v.get("themes") else ""
+            themes = f'<p class="th">{e(v["themes"])}</p>' if v.get("themes") and v["themes"] != "Programme à venir" else ""
             lignes.append(f'        <li><div class="int"><h4>{e(v["titre"])}</h4>{themes}</div>{cellules}</li>')
         fin = f'<small>{e(t["fin"])}</small>' if t.get("fin") else ""
         tableaux.append(f'    <div class="tableau{" communs" if t.get("fond") else ""}{"" if groupes else " seul"}">'
@@ -917,7 +923,8 @@ MODELE = """<!DOCTYPE html>
   /* rubriques hors chapitres : fond teinté, sans bordure ni numéro, boutons pleins */
   .encarts {{ display:grid; gap:.75rem; margin-bottom:.75rem; grid-template-columns:1fr 1fr; align-items:start; }}
   .encart {{ padding:1rem 1.1rem; border-radius:12px; background:var(--c-encart); }}
-  .encart .b:not(.vide):not(:hover):not(:focus-visible):not(details[open] > .b) {{ background:var(--carte); border-color:transparent; }}
+  .encarts .cor {{ margin:-.45rem 1.1rem .8rem; }}
+  .encarts .b {{ --fb:var(--carte); --cb:var(--texte); border-color:transparent; }}
   @media (max-width:640px) {{ .encarts {{ grid-template-columns:1fr; }} }}
   .rub {{ padding:0; }}
   .rub > summary {{ display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.8rem 1.1rem; border-radius:12px; cursor:pointer; }}
@@ -938,7 +945,7 @@ MODELE = """<!DOCTYPE html>
   .tableau.communs {{ margin-bottom:1.1rem; background:var(--c-encart); border-color:transparent; }}
   .tableau h3 {{ margin:0; font-size:1.25rem; }}
   .tableau ul {{ list-style:none; margin:.9rem 0 0; padding:0; }}
-  .entete, .tableau li {{ display:grid; grid-template-columns:1fr 18rem 18rem; column-gap:1.5rem; align-items:center; }}
+  .entete, .tableau li {{ display:grid; grid-template-columns:1fr 12rem 12rem; column-gap:1.5rem; align-items:center; }}
   .entete {{ align-items:baseline; }} .entete b small {{ display:block; margin-top:.1rem; font-size:.85rem; font-weight:400; line-height:1.3; color:var(--doux); }}
   .tableau li {{ padding:1.15rem 0; border-top:1px solid var(--c-trait); }}
   .int {{ display:grid; grid-template-columns:8.4rem 1fr; column-gap:.75rem; align-items:center; }}
@@ -960,10 +967,11 @@ MODELE = """<!DOCTYPE html>
   .tableau h3 small {{ margin-left:.7rem; font-size:.93rem; font-weight:400; color:var(--doux); }} .tableau h3 sup {{ font-size:.62em; line-height:0; }}
   .tableau li:last-child {{ margin-bottom:.6rem; }}
   /* évaluations à venir (aucun sujet publié) : toute la ligne est pâle */
-  [id$=evaluations] .tableau li:not(:has(a.b)) {{ opacity:.45; }}
+  [id$=evaluations] .tableau li:not(:has(a.b)) h4 {{ color:var(--doux); }}
   [id$=evaluations] .cel {{ column-gap:.4rem; }}
   .cel.une {{ grid-column:2 / -1; }} .meme {{ flex:1; text-align:center; font-size:.94rem; color:var(--c-doux); }}
-  .seul .entete, .seul li {{ grid-template-columns:1fr 20rem; }}
+  .seul .entete, .seul li {{ grid-template-columns:1fr 12rem; }}
+  .cel {{ justify-content:flex-start; }}
   @media (max-width:1000px) {{
     .tableau {{ padding-inline:1.1rem; }}
     .entete {{ grid-template-columns:1fr; }} .entete b {{ display:none; }} .entete b:has(small) {{ display:block; margin-top:.35rem; font-size:.95rem; }} .entete b small {{ display:inline; margin:0 0 0 .5rem; }}
@@ -974,6 +982,8 @@ MODELE = """<!DOCTYPE html>
     .seul .entete, .seul li {{ grid-template-columns:1fr; }} .seul .cel {{ grid-template-columns:1fr auto; }}
   }}
   @media (max-width:480px) {{ .int {{ display:block; }} .cel {{ grid-template-columns:1fr auto; gap:0 .6rem; line-height:1.3; }} .cel .bs {{ grid-area:1/2/3/3; }} .seul .cel .bs {{ grid-row:1; }} .cel.une {{ grid-template-columns:1fr auto; }} }}
+  @media (min-width:1001px) {{ .cel.une {{ display:grid; grid-template-columns:12rem 12rem; column-gap:1.5rem; }} .cel .meme {{ text-align:left; }} }}
+  @media (max-width:480px) {{ .cel .bs {{ grid-area:1/2; }} .cel {{ align-items:center; }} .seul .cel {{ display:flex; }} .seul li:not(:has(a.b)) {{ grid-template-columns:1fr auto; }} }}
   .chantier h3 {{ margin:0 0 .25rem; }}
   .chantier p {{ margin:0; }}
   @media (max-width:420px) {{ .rubriques {{ width:100%; }} .rubriques a {{ flex:1 1 auto; text-align:center; padding-inline:.6rem; }} }}
@@ -1109,17 +1119,16 @@ MODELE = """<!DOCTYPE html>
   .bs {{ display:flex; flex-wrap:wrap; gap:.5rem; align-items:flex-start; }}
   .b {{ display:inline-block; padding:.4rem .8rem; border:1px solid var(--bord); border-radius:8px;
        font-size:.92rem; line-height:1.3; text-decoration:none; color:var(--cb, var(--accent)); background:var(--fb, none); cursor:pointer; }}
-  .encart .bs > a.b {{ font-weight:600; }}
   /* boutons des chapitres : gris pour les PDF, vert pour les QCM, ambre pour les animations */
   .chapitres .b, .cel a.b {{ --fb:light-dark(#f1f2f7, #232a46); --cb:var(--texte); border-color:transparent; font-weight:400; }}
   .chapitres .vide.vide {{ border-color:var(--c-trait); color:var(--doux); }}
-  .b:has(> .coche) {{ --fb:light-dark(#e7f1ea, #1c3a2a); --cb:light-dark(#2c6243, #9fd9b5); }}
-  .b:has(> .lire) {{ --fb:light-dark(#faf0dc, #3d3118); --cb:light-dark(#7a5310, #efcf8f); }}
+  .b.b:has(> .coche) {{ --fb:light-dark(#e7f1ea, #1c3a2a); --cb:light-dark(#2c6243, #9fd9b5); }}
+  .b.b:has(> .lire) {{ --fb:light-dark(#faf0dc, #3d3118); --cb:light-dark(#7a5310, #efcf8f); }}
   .b > :is(.feuille, .crayon, .valide) {{ color:var(--accent); }} .b:is(:focus-visible, [aria-expanded=true]) > .ic {{ color:inherit; }}
   .b:focus-visible, details[open] > .b {{ background:var(--accent); color:var(--carte); }}
   @media (hover:hover) {{ .b:hover {{ background:var(--accent); color:var(--carte); }} .b:hover > .ic.ic {{ color:inherit; }}
     /* chapitres : au survol, un simple contour ; seul le bouton ouvert est plein */
-    .chapitres .b:not([aria-expanded=true]):hover, .cel a.b.b.b:hover {{ background:var(--fb); color:var(--cb); border-color:currentColor; }} }}  /* au doigt, le survol resterait affiché */
+    .chapitres .b:not([aria-expanded=true]):hover, .cel a.b.b.b:hover, .encarts .b:not([aria-expanded=true]):hover {{ background:var(--fb); color:var(--cb); border-color:currentColor; }} }}  /* au doigt, le survol resterait affiché */
   /* repères des pages interactives : coche des QCM, triangle des animations */
   .ic {{ display:inline-block; width:.95em; height:.95em; margin-right:.38em; vertical-align:-.12em; background:currentColor; -webkit-mask:var(--i) center/contain no-repeat; mask:var(--i) center/contain no-repeat; }}
   .feuille {{ --i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20d%3D%22M3%201.8h7l3%203v9.4H3zM5.6%207.6h4.8M5.6%2010.6h4.8%22/%3E%3C/svg%3E"); }}
@@ -1280,7 +1289,7 @@ MODELE = """<!DOCTYPE html>
     if (ids.length) sansGlisser(function () {{ montrer(choix()); }});
   }})();
   /* corrections, QCM et animations d'un chapitre : une seule liste ouverte à la fois, sous les boutons */
-  document.querySelectorAll(".chapitres > li").forEach(function (li) {{
+  document.querySelectorAll(".chapitres > li, .encarts > details").forEach(function (li) {{
     var bs = [].slice.call(li.querySelectorAll(".bs > button[aria-controls]")), rangee = li.querySelector(".bs");
     /* la liste s'ouvre sous son bouton ; tout à gauche si les boutons sont sur plusieurs lignes ou si elle est trop large */
     function aligner() {{
