@@ -196,7 +196,7 @@ def corrections(racine, dossier):
     note = '<p>Mot de passe donné en classe.</p>' if protege else ""
     return (f'<button class="b bcor" type="button" aria-expanded="false" '
             f'aria-controls="{ident}"><i class="ic valide"></i>Corrigés</button>',
-            f'<div class="cor" id="{ident}"><span>Exercice</span>{"".join(pastilles)}{note}</div>')
+            f'<div class="cor" id="{ident}">{"".join(pastilles)}{note}</div>')
 
 
 def encarts(racine, conf):
@@ -1150,7 +1150,12 @@ MODELE = """<!DOCTYPE html>
   .cor p {{ flex-basis:100%; margin:.1rem 0 0; color:var(--doux); font-size:.85rem; }}
   .cor a {{ color:var(--accent); min-width:2.4rem; padding:.3rem .6rem; text-align:center; text-decoration:none; font-size:.92rem;
            border:1px solid var(--bord); border-radius:8px; font-variant-numeric:tabular-nums; }}
-  .cor a:hover, .cor a:focus-visible {{ border-color:var(--accent); }}
+  /* corrigés : le pavé des numéros d'exercices des feuilles (même police, mêmes couleurs) */
+  @font-face {{ font-family:"Charter chiffres"; src:url(style/charter-chiffres.woff2) format("woff2"); font-weight:700; font-display:swap; }}
+  .cor:not(.liste) {{ gap:.5rem; }}
+  .cor:not(.liste) a {{ box-sizing:border-box; min-width:2.15rem; height:2.15rem; padding:0 .3rem; border:1px solid light-dark(#24357f, #8ea2ea); border-radius:6px; background:light-dark(#f8f9fe, #1b2342); color:light-dark(#24357f, #c3cefa); font:700 1.12rem/calc(2.15rem - 2px) "Charter chiffres",Charter,Georgia,serif; }}
+  .cor:not(.liste) a:focus-visible {{ background:light-dark(#24357f, #c3cefa); color:light-dark(#fff, #1b2342); }}
+  @media (hover:hover) {{ .cor:not(.liste) a:hover {{ background:light-dark(#24357f, #c3cefa); color:light-dark(#fff, #1b2342); }} }}
   /* téléphone : pas d'icône sur les PDF, pour que Cours, Exercices et Corrigés tiennent sur une ligne */
   @media (max-width:480px) {{
     ol.chapitres .bs {{ gap:.45rem; }}
