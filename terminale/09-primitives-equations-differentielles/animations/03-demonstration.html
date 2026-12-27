@@ -13,11 +13,16 @@
 body{background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5;overflow-x:clip;min-height:calc(100svh - var(--bandeau, 0px));display:flex;flex-direction:column}main{width:100%;flex:1}.pg{font-size:1.5em;font-weight:300;vertical-align:-.12em;line-height:0}
 .mt{font-family:var(--c-maths);white-space:nowrap}.mt sup{font-size:.72em;line-height:0}
 .top{padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}.top h1{margin:0}
-main{max-width:1320px;margin:0 auto;padding:20px max(3.4vw,16px) 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.35fr);gap:18px 34px;align-items:start}
+main{max-width:1120px;margin:0 auto;padding:20px max(3.4vw,16px) 20px;display:grid;gap:18px;align-content:start}
 main p{margin:0}[hidden]{display:none!important}
 h2{margin:0;font-size:1.3rem;line-height:1.3;color:var(--navy)}
-.un{background:var(--panel);border-radius:12px;padding:16px 20px;display:grid;gap:12px}.un .mt{font-size:1.15em}
-.deux{display:grid;gap:14px;padding-top:16px}
+.un{background:var(--panel);border-radius:12px;padding:14px 22px 18px;display:grid;gap:10px}.un .mt{font-size:1.18em}
+.un p,.deux>p{text-align:center;font-size:1.06em}
+.acc{display:grid;grid-template-columns:auto auto auto;justify-content:center;align-items:center;gap:0 14px}
+.acc .lg{display:grid;grid-template-columns:auto auto;gap:8px 16px;align-items:center;font-size:1.06em}.acc .lb2{color:var(--mut);font-size:.92em}.acc .lb2+span .mt{font-size:1.25em}
+.acc svg{width:18px;height:100%;min-height:84px;fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round}.acc svg path{vector-effect:non-scaling-stroke}
+.acc .cc{display:grid;gap:4px;justify-items:center;font-size:1.06em}.acc .cc .kn{font-size:1.3em}
+.deux{display:grid;gap:12px;padding:0 22px}
 .v{color:var(--v)}.u{color:var(--u)}
 .kn{display:inline-block;background:var(--bf);border-radius:8px;padding:.05em .4em;color:var(--ink)}
 .ro{background:var(--bf);border-radius:7px;padding:.05em .22em}
@@ -25,17 +30,19 @@ h2{margin:0;font-size:1.3rem;line-height:1.3;color:var(--navy)}
 .dif{position:relative;display:inline-block;background:var(--df);border:1.5px solid var(--d);border-radius:8px;padding:0 .32em;line-height:1.35}
 .dif.g{color:var(--d);font-weight:600}
 .dif.y{margin-bottom:.8em}.dif.y::after{content:"y";position:absolute;left:0;right:0;top:100%;text-align:center;font-style:italic;font-weight:600;color:var(--d);line-height:1.2;animation:ap .6s ease-out both}
-.ch{display:grid;grid-template-columns:auto auto auto minmax(170px,1fr);gap:9px 14px;align-items:center;font-size:clamp(1.12rem,1.75vw,1.42rem)}
+.ch{display:grid;grid-template-columns:auto auto auto auto;justify-content:center;gap:9px 16px;align-items:center;font-size:clamp(1.12rem,1.75vw,1.42rem)}
 .li{display:contents}.neuf>*{animation:ap .7s ease-out both}
-.lb{font-size:.84em;white-space:nowrap}.eqv{color:var(--navy);align-self:center;line-height:0}.eqv svg{width:2.3em;height:1.02em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ju{font-size:1rem;line-height:1.35;color:var(--mut);text-wrap:balance}.ju .mt{font-size:1.08em}.neuf .ju{color:var(--ink)}
+.lb{font-size:.84em;white-space:nowrap}.eqv{color:var(--navy);align-self:center;line-height:0}.eqv svg{width:2.3em;height:1.02em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ju{max-width:17em;padding-left:8px;font-size:1rem;line-height:1.35;color:var(--mut);text-wrap:balance}.ju .mt{font-size:1.08em}.neuf .ju{color:var(--ink)}
 @keyframes ap{from{opacity:0}}
+.cal b{font-weight:inherit}
 .vol{position:fixed;z-index:9;pointer-events:none;font-family:var(--c-maths);white-space:nowrap}
 .fin{border:1.5px solid var(--navy);border-radius:12px;padding:12px 20px;display:grid;gap:2px;text-align:center;animation:ap .7s ease-out both}.fin .gd{font-size:1.15em}.fin .gd .mt:first-child{font-size:1.35em}
 .pied{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px max(4vw,16px);display:flex;justify-content:center;gap:12px}
 .btn{font-weight:600;font-size:18px;min-height:48px;padding:8px 26px;border-radius:8px;cursor:pointer;border:1px solid var(--navy);color:var(--navy);background:var(--bg)}.btn.p{background:var(--navy);color:var(--bg);min-width:170px}.btn:disabled{opacity:.35;cursor:default}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;font-size:.82em;margin:0 .1em}.fr span+span{border-top:1.3px solid}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important}}
-@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);padding-top:14px}.deux{padding-top:0}body{font-size:17px}.ch{grid-template-columns:auto 1fr;gap:6px 10px;font-size:1.16rem}.lb{grid-column:1/-1}.lb:empty,.ju:empty{display:none}.ju{grid-column:2;margin:-3px 0 7px}.un{padding:13px 15px}.btn{padding:8px 18px}.btn.p{min-width:140px}}
+@media(max-width:900px){main{padding-top:14px}.deux{padding:0}body{font-size:17px}.acc{grid-template-columns:auto auto;gap:10px 10px}.acc .cc{grid-column:1/-1}.ch{grid-template-columns:auto auto auto;gap:6px 12px;font-size:1.16rem}.lb{grid-column:1}.eqv{grid-column:2}.eqv+span,.ju{grid-column:3}.ju:empty{display:none}.ju{margin:-3px 0 7px;padding:0}.un{padding:13px 12px}.btn{padding:8px 18px}.btn.p{min-width:140px}}
+@media(max-width:600px){.ch{font-size:1.04rem;gap:6px 8px}.lb{white-space:normal;width:6.4em;line-height:1.3}.eqv svg{width:1.9em}.acc .lg{grid-template-columns:auto;gap:2px}.acc .lb2:nth-of-type(3){margin-top:8px}.acc .cal b{display:block}}
 </style>
 </head>
 <body>
@@ -52,15 +59,14 @@ h2{margin:0;font-size:1.3rem;line-height:1.3;color:var(--navy)}
 const $=s=>document.querySelector(s),calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const M=s=>`<span class="mt">${s}</span>`,I=s=>`<i>${s}</i>`,V='<i class="v">v</i>',U='<i class="u">u</i>',X='<i>x</i>',Y='<i>y</i>';
 const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`,e=k=>`<i>C</i>\u2009e<sup>${k}${X}</sup>`;
-const CAS={a:I('a'),b:`+ ${I('b')}`,p:`−${fr(I('b'),I('a'))}`,s:`− ${fr(I('b'),I('a'))}`,cal:`${I('a')} × <span class="pg">(</span>−${fr(I('b'),I('a'))}<span class="pg">)</span> + ${I('b')} = −${I('b')} + ${I('b')} = 0`};
+const CAS={a:I('a'),b:`+ ${I('b')}`,p:`−${fr(I('b'),I('a'))}`,s:`− ${fr(I('b'),I('a'))}`,cal:`${I('a')} × <span class="pg">(</span>−${fr(I('b'),I('a'))}<span class="pg">)</span> + ${I('b')} <b>= −${I('b')} + ${I('b')} = 0</b>`};
 const st={k:0},DER=8,c=CAS;
 const D=y=>`<span class="dif${y?' y':''}">${V} − ${U}</span>`;
 function maj(sens){
   const k=st.k,E=`${Y}′ = ${c.a}${Y} ${c.b}`,B=k>=4?`<span class="br">${c.b}</span>`:c.b;
   const n=q=>sens&&q===k?' neuf':'';
-  $('#un').innerHTML=`<h2>1. Une solution particulière</h2><p>${M(`(<i>E</i>) :&ensp;${E}`)}</p><p>Soit ${M(U)} la fonction constante définie sur ℝ par ${M(`${U}(${X}) = ${c.p}`)}.</p>`
-    +(k>0?`<div class="${n(1)}" style="display:grid;gap:10px"><p>D’une part, ${M(`${U}′(${X}) = 0`)}.</p><p>D’autre part, ${M(`${c.a}${U}(${X}) ${c.b}`)}<br>${M(`= ${c.cal}`)}.</p></div>`:'')
-    +(k>0?`<div class="${n(1)}"><p>Donc ${M(U)} est solution de ${M('(<i>E</i>)')}&nbsp;: ${M(`<span class="kn"><span id="s1">${U}′</span> = <span id="s2">${c.a}${U} ${c.b}</span></span>`)}</p></div>`:'');
+  $('#un').innerHTML=`<h2>1. Une solution particulière</h2><p>Soit ${M('(<i>E</i>)')} l’équation différentielle ${M(E)} et ${M(U)} la fonction définie sur ℝ par ${M(`${U}(${X}) = ${c.p}`)}.</p>`
+    +(k>0?`<div class="acc${n(1)}"><div class="lg"><span class="lb2">D’une part,</span><span>${M(`${U}′(${X}) = 0`)}</span><span class="lb2">D’autre part,</span><span class="cal">${M(`${c.a}${U}(${X}) ${c.b} = ${c.cal}`)}</span></div><svg viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true"><path d="M3 2C12 2 10 9 10 20V38C10 46 12 50 18 50C12 50 10 54 10 62V80C10 91 12 98 3 98"/></svg><div class="cc">${M(`<span class="kn"><span id="s1">${U}′</span> = <span id="s2">${c.a}${U} ${c.b}</span></span>`)}<span>${M(U)} est solution de ${M('(<i>E</i>)')}</span></div></div>`:'');
   const L=[];
   if(k>1)L.push([2,`${M(V)} est solution de ${M('(<i>E</i>)')}`,M(`${V}′ = ${c.a}${V} ${c.b}`),'']);
   if(k>2)L.push([3,'',M(`${V}′ − <span class="ro" id="d1">${U}′</span> = ${c.a}${V} ${B} − <span class="ro" id="d2">(${c.a}${U} ${B})</span>`),`je soustrais la même quantité des deux côtés, car ${M(`${U}′ = ${c.a}${U} ${c.b}`)}`]);
