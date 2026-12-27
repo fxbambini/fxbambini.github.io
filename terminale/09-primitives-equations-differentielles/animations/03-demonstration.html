@@ -22,6 +22,7 @@ h2{margin:0;font-size:1.3rem;line-height:1.3;color:var(--navy)}
 .acc .lg{display:grid;grid-template-columns:auto auto;gap:8px 16px;align-items:center;font-size:1.06em}.acc .lb2{color:var(--mut);font-size:.92em}.acc .lb2+span .mt{font-size:1.25em}
 .acc svg{width:18px;height:100%;min-height:84px;fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round}.acc svg path{vector-effect:non-scaling-stroke}
 .acc .cc{display:grid;gap:4px;justify-items:center;font-size:1.06em}.acc .cc .kn{font-size:1.3em}
+.part{display:grid;gap:10px}.part .cal .mt{font-size:1.32em}.part .kn{font-size:1.12em}
 .deux{display:grid;gap:12px;padding:0 22px}
 .v{color:var(--v)}.u{color:var(--u)}
 .kn{display:inline-block;background:var(--bf);border-radius:8px;padding:.05em .4em;color:var(--ink)}
@@ -68,8 +69,8 @@ const D=y=>`<span class="dif${y?' y':''}">${V} − ${U}</span>`;
 function maj(sens){
   const k=st.k,E=`${Y}′ = ${c.a}${Y} ${c.b}`;
   const n=q=>sens&&q===k?' neuf':'';
-  $('#un').innerHTML=`<h2>1. Une solution particulière</h2><p>Soit ${M('(<i>E</i>)')} l’équation différentielle ${M(E)} et ${M(U)} la fonction définie sur ℝ par ${M(`${U}(${X}) = ${c.p}`)}.</p>`
-    +(k>0?`<div class="acc${n(1)}"><div class="lg"><span class="lb2">D’une part,</span><span>${M(`${U}′(${X}) = 0`)}</span><span class="lb2">D’autre part,</span><span class="cal">${M(`${c.a}${U}(${X}) ${c.b} = ${c.cal}`)}</span></div><svg viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true"><path d="M3 2C12 2 10 9 10 20V38C10 46 12 50 18 50C12 50 10 54 10 62V80C10 91 12 98 3 98"/></svg><div class="cc"><span>${M(U)} est solution de ${M('(<i>E</i>)')}</span>${M(`<span class="kn"><span id="s1">${U}′ − ${c.a}${U}</span> = ${I('b')}</span>`)}</div></div>`:'');
+  $('#un').innerHTML=`<h2>1. Une solution particulière</h2><p>Soit ${M('(<i>E</i>)')} l’équation différentielle ${M(`${Y}′ − ${c.a}${Y} = ${I('b')}`)} et ${M(U)} la fonction constante définie sur ℝ par ${M(`${U}(${X}) = ${c.p}`)}.</p>`
+    +(k>0?`<div class="part${n(1)}"><p>Pour tout réel ${M(X)}, <span class="cal">${M(`${U}′(${X}) − ${c.a} × ${U}(${X})`)} ${M(`= 0 − ${c.a} × <span class="pg">(</span>−${fr(I('b'),I('a'))}<span class="pg">)</span>`)} ${M(`= ${I('b')}`)}</span>.</p><p>Donc ${M(U)} est solution de ${M('(<i>E</i>)')}&nbsp;: ${M(`<span class="kn"><span id="s1">${U}′ − ${c.a}${U}</span> = ${I('b')}</span>`)}</p></div>`:'');
   const L=[],ys=k>5,YB=`<span class="dif g">${Y}</span>`,HO=`${YB}′ = ${c.a}\u2009${YB}`,z=q=>k===q&&n(q)?' a1':'',eq=(a,b,w='')=>`<span class="sg"><span>${a}</span>${ys?`<span class="bas ${w}${n(6)?' tombe':''}">${b}</span>`:''}</span>`;
   if(k>1)L.push([2,`${M(V)} est solution de ${M('(<i>E</i>)')}`,M(`${V}′ − ${c.a}${V} = ${I('b')}`),'']);
   if(k>2)L.push([3,'',M(`${V}′ − ${c.a}${V} = <span class="ro" id="d1">${U}′ − ${c.a}${U}</span>`),`car ${M(`${U}′ − ${c.a}${U} = ${I('b')}`)}`]);
