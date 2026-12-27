@@ -47,8 +47,10 @@ svg text{font-family:var(--c-maths);fill:var(--ink);paint-order:stroke;stroke:va
 .pt{fill:var(--or);stroke:var(--bg);stroke-width:2}
 .env{fill:none;stroke:var(--mut);stroke-width:1.4;stroke-dasharray:6 5}
 @media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.fig{position:relative;height:min(125vw,620px)}.panel{border-left:0;border-top:1px solid var(--line)}.tabs{margin-left:0}body{font-size:17px}}
-.qu{font-weight:600;font-size:1.12em}
-.rep{background:var(--bg);border-radius:8px;padding:10px 15px;border-left:4px solid var(--navy)}.rep:empty{display:none}
+#autre{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:8px}#autre p{color:var(--mut);font-size:16px}#autre .chip{font-weight:500;font-size:16px;min-height:40px;padding:6px 13px}
+.def{font-size:1.12em;text-wrap:pretty}
+.ap{animation:ap .5s ease-out both}@keyframes ap{from{opacity:0}}@media(prefers-reduced-motion:reduce){.ap{animation:none}}
+@media(max-width:860px){.fig.sch{height:min(58vw,460px)}}
 .imp{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 16px;font-weight:600;font-size:1.12em;background:var(--bg);border:1.5px solid var(--navy);border-radius:10px;padding:12px 14px}
 .fl{position:relative;font-size:1.5em;line-height:1;color:var(--navy)}.non{color:var(--c-faux)}
 .non::after{content:"";position:absolute;left:50%;top:-.12em;height:1.3em;width:3px;margin-left:-1px;background:var(--c-faux);transform:rotate(24deg);border-radius:2px}
@@ -70,19 +72,9 @@ details summary{cursor:pointer;color:var(--navy);font-weight:600}details p{margi
   <div class="fig"><svg id="g" role="img" aria-label="En haut la courbe de F, en bas la courbe de f"></svg></div>
   <aside class="panel">
     <section class="pg" data-p="0">
-      <h2>Dériver à l’envers</h2>
-      <p>On connaît la dérivée d’une fonction <span class="mt"><i>F</i></span> :</p>
-      <div class="row" id="ex0">
-        <button class="chip" data-e="0"><span class="mt"><i>F</i>′(<i>x</i>) = <i>x</i></span></button>
-        <button class="chip" data-e="1"><span class="mt"><i>F</i>′(<i>x</i>) = 3<i>x</i>²</span></button>
-        <button class="chip" data-e="2"><span class="mt"><i>F</i>′(<i>x</i>) = 2<i>x</i> − 2</span></button>
-      </div>
-      <p class="qu">Quelle peut être la fonction <span class="mt"><i>F</i></span> ?</p>
-      <div class="row"><button class="btn p" id="pri"></button></div>
-      <div id="rep1" class="rep"></div>
-      <div id="suite" class="pg"><p class="qu">Y en a-t-il une seule ?</p>
-      <div class="row"><button class="btn p" id="seule">Voir la réponse</button></div>
-      <div id="rep2" class="rep"></div></div>
+      <h2>Qu’est-ce qu’une primitive ?</h2>
+      <p id="qu0" class="def" aria-live="polite"></p>
+      <div class="sl" id="slk"><label for="k0" id="lk0" class="cF"></label><input type="range" id="k0" min="-2" max="2" step="0.1" value="0"></div>
     </section>
 
     <section class="pg" data-p="1" hidden>
@@ -130,6 +122,14 @@ details summary{cursor:pointer;color:var(--navy);font-weight:600}details p{margi
 
     <div class="sl" id="slx"><label for="x" id="lx" class="co"></label><input type="range" id="x" min="0" max="1" step="0.001" value="0.75" style="accent-color:var(--or)"></div>
     <div id="msg" aria-live="polite"></div>
+    <div class="row" id="rs"><button class="btn p" id="suiv"></button></div>
+    <div id="autre"><p>Changer de fonction :</p>
+      <div class="row" id="ex0">
+        <button class="chip" data-e="0"><span class="mt"><i>f</i>(<i>x</i>) = 2<i>x</i></span></button>
+        <button class="chip" data-e="1"><span class="mt"><i>f</i>(<i>x</i>) = 3<i>x</i>²</span></button>
+        <button class="chip" data-e="2"><span class="mt"><i>f</i>(<i>x</i>) = 2<i>x</i> − 2</span></button>
+      </div>
+    </div>
   </aside>
 </main>
 <script>
@@ -141,23 +141,34 @@ const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
 const nb=(v,d=2)=>{const r=Math.round(v*10**d)/10**d;return (r<0?'−':'')+String(Math.abs(r)).replace('.',',')};
 const sg=v=>Math.abs(v)<1e-9?'':(v>0?' + ':' − ')+nb(Math.abs(v));
 const FN={
+  dx:{f:x=>2*x,F:x=>x*x,x:[-2.6,2.6],Y:[-2.6,5.4],y:[-5.2,5.2],n:'x²',nf:'f(x) = 2x'},
   id:{f:x=>x,F:x=>x*x/2,x:[-2.6,2.6],Y:[-1,3.4],y:[-2.8,2.8],nF:'F(x) = {1|2}x²',nf:'f(x) = x',LF:-2.05,Lf:1.7},
-  cu:{f:x=>3*x*x,F:x=>x*x*x,x:[-1.6,1.6],Y:[-3.6,3.6],y:[-1.2,7.2],nF:'F(x) = x³',nf:'f(x) = 3x²',LF:.75,Lf:.95},
-  af:{f:x=>2*x-2,F:x=>x*x-2*x,x:[-2.2,4.2],Y:[-2.2,5],y:[-5,5],nF:'F(x) = x² − 2x',nf:'f(x) = 2x − 2'},
+  cu:{f:x=>3*x*x,F:x=>x*x*x,x:[-1.6,1.6],Y:[-3.6,3.6],y:[-1.2,7.2],n:'x³',nf:'f(x) = 3x²',LF:.75,Lf:.95},
+  af:{f:x=>2*x-2,F:x=>x*x-2*x,x:[-2.2,4.2],Y:[-2.2,5],y:[-5,5],n:'x² − 2x',nf:'f(x) = 2x − 2'},
   ab:{f:Math.abs,F:x=>x*Math.abs(x)/2,x:[-2.6,2.6],Y:[-3,3],y:[-.7,2.8],nF:'F',nf:'f(x) = |x|',LF:1.7,Lf:-1.7},
   os:{f:x=>x?2*x*Math.sin(1/x)-Math.cos(1/x):0,F:x=>x?x*x*Math.sin(1/x):0,osc:1,y:[-2.1,2.1],nF:'F',nf:'f'},
   iv:{f:x=>1/x/x,F:x=>-1/x,x:[-4,4],Y:[-6,6],y:[-.8,5],nF:'F',nf:'f(x) = {1|x²}',LF:-2.6,Lf:1.2,trou:1}
 };
-const st={p:0,e:0,m1:0,m2:0,u:.75,dir:'pri',pr:1,k:0,k1:0,k2:0,r:.5,raf:0,et:0};
-const cur=()=>st.p===0?[FN.id,FN.cu,FN.af][st.e]:st.p===1?(st.m1?FN.os:FN.ab):(st.m2?FN.iv:FN.id);
-const cst=x=>st.p!==2?0:st.m2?(x<0?st.k1:st.k2):st.k;
+const st={p:0,e:0,m1:0,m2:0,u:.75,dir:'pri',pr:1,k:0,k0:0,k1:0,k2:0,r:.5,raf:0,et:0};
+const cur=()=>st.p===0?[FN.dx,FN.cu,FN.af][st.e]:st.p===1?(st.m1?FN.os:FN.ab):(st.m2?FN.iv:FN.id);
+const cst=x=>st.p===0?st.k0:st.p!==2?0:st.m2?(x<0?st.k1:st.k2):st.k;
 const xr=c=>c.osc?[-st.r,st.r]:c.x;
-function xv(){const c=cur(),[a,b]=xr(c);let x=a+(b-a)*(.04+.92*st.u);if(c.trou&&Math.abs(x)<.45)x=x<0?-.45:.45;return x}
+function xv(){const c=cur(),[a,b]=xr(c);let x=a+(b-a)*(.04+.92*st.u);if(c.trou&&Math.abs(x)<.45)x=x<0?-.45:.45;return st.p?x:Math.round(x*10)/10}
 const pas=l=>{const e=10**Math.floor(Math.log10(l)),q=l/e;return e*(q<1.5?1:q<3.5?2:q<7.5?5:10)};
 
+// définition : une ou plusieurs fonctions, reliées à leur dérivée
+function schema(W,H){
+  const c=cur(),k=Math.min(W/900,H/420,1.15),et=st.et,L=et===2?[[150,' + 1'],[430,''],[710,' − 3']]:[[430,'']];
+  const bx=(x,y,w,t,col,fond,tirets)=>`<rect x="${x-w/2}" y="${y-38}" width="${w}" height="76" rx="12" style="fill:${fond};stroke:${col};stroke-width:2.5${tirets?';stroke-dasharray:8 7':''}"/><text x="${x}" y="${y+11}" font-size="32" font-weight="600" font-style="italic" text-anchor="middle" style="fill:${col};stroke:none">${t}</text>`;
+  let o='<defs><marker id="fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--or)"/></marker></defs>';
+  o+=`<g transform="translate(${W/2-430*k} ${Math.max(4,(H-400*k)*.4)}) scale(${k})">`;
+  for(const [x,d] of L)o+=`<g class="${et===2&&d||et===1?'ap':''}">${bx(x,72,et===2?250:330,et?(et===2?'':'F(x) = ')+c.n+d:'F(x) = ?','var(--navy)',et?'var(--panel)':'var(--bg)',!et)}<path d="M${x} 118L${430+(x-430)*.28} 284" style="stroke:var(--or);stroke-width:3.5;fill:none" marker-end="url(#fl)"/></g>`;
+  o+=`<text x="446" y="207" font-size="22" style="font-family:var(--c-police);fill:var(--or)">dériver</text>`+bx(430,332,330,c.nf,'var(--f)','var(--panel)');
+  svg.innerHTML=o+'</g>'}
 function draw(){
   const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
-  const c=cur(),[a,b]=xr(c),L=46,R=16,w=W-L-R,gap=46,h=(H-gap-34)/2,t1=18,t2=t1+h+gap;
+  const sch=st.p===0&&st.et<3;svg.parentNode.classList.toggle('sch',sch);if(sch)return schema(W,H);
+  const c=cur(),[a,b]=xr(c),L=46,R=16,w=W-L-R,gap=66,h=(H-gap-34)/2,t1=18,t2=t1+h+gap;
   const Y=c.osc?[-st.r*h/w,st.r*h/w]:c.Y;
   const sx=x=>L+(x-a)/(b-a)*w,mk=(t,r)=>y=>t+(r[1]-y)/(r[1]-r[0])*h,sF=mk(t1,Y),sf=mk(t2,c.y);
   const x=xv(),fin=st.pr<1?a+(b-a)*st.pr:b;      // tracé en cours jusqu'à l'abscisse fin
@@ -178,7 +189,7 @@ function draw(){
   const trace=(g,sy,r,x0,x1)=>{let d='',pen=0,lo=r[0]-(r[1]-r[0]),hi=r[1]+(r[1]-r[0]);const n=420;
     for(let i=0;i<=n;i++){const q=x0+(x1-x0)*i/n;const v=g(q);if(!isFinite(v)||v<lo||v>hi){pen=0;continue}d+=(pen?'L':'M')+sx(q).toFixed(1)+' '+sy(v).toFixed(1);pen=1}return d};
   const cb=(d,col,clip,k='cv',sup='')=>`<path class="${k}" clip-path="url(#${clip})" ${col?`style="stroke:${col}"`:''} ${sup} d="${d}"/>`;
-  const cache=st.p===0&&st.et===0&&st.pr>=1,vF=!cache&&!(st.pr<1&&st.dir==='pri'),vf=!(st.pr<1&&st.dir==='der');
+  const cache=false,vF=!cache&&!(st.pr<1&&st.dir==='pri'),vf=!(st.pr<1&&st.dir==='der');
   if(c.osc){
     const up=(b-a)/w,xc=Math.sqrt(3*up/(2*Math.PI));
     const osc=(g,sy)=>{let s='';for(const e of[1,-1]){let d='',q=xc;while(q<b){d+=(d?'L':'M')+sx(e*q).toFixed(2)+' '+sy(g(e*q)).toFixed(2);q+=Math.min(up*.7,2*Math.PI*q*q/26)}s+=d}return s};
@@ -191,7 +202,7 @@ function draw(){
     o+=tx(L+w-6,t2+20,'pas de limite en 0','font-size="18" text-anchor="end" style="fill:var(--f)"');
   }else{
     const parts=c.trou?[[a,-.02],[.02,b]]:[[a,b]];
-    const fam=st.p===2&&!st.m2||st.p===0&&st.et===2;
+    const fam=st.p===2&&!st.m2;
     if(fam)for(let j=-6;j<=6;j++)o+=cb(trace(q=>c.F(q)+j/2,sF,Y,a,b),'','c1','gh');
     for(const [u,v] of parts){
       const g=q=>c.F(q)+cst(q),col=c.trou?(u<0?'var(--k1)':'var(--k2)'):'var(--navy)';
@@ -207,7 +218,7 @@ function draw(){
     o+=`<g clip-path="url(#c1)"><line class="tg" x1="${sx(X0-dx)}" y1="${sF(y0-p*dx)}" x2="${sx(X0+dx)}" y2="${sF(y0+p*dx)}"/><circle class="pt" cx="${PX}" cy="${PY}" r="7"/></g><g clip-path="url(#c2)"><line class="tg" style="stroke-width:4" x1="${PX}" y1="${sf(0)}" x2="${PX}" y2="${QY}"/><circle class="pt" cx="${PX}" cy="${QY}" r="7"/></g>`;
     const ga=PX>L+w*.7,vx=nb(X0,1);
     o+=tx(PX+(ga?-14:14),Math.min(t1+h-8,Math.max(t1+20,PY+((p>=0)!==ga?30:-16))),`F′(${vx}) = f(${vx})`,`font-size="20" font-weight="600" text-anchor="${ga?'end':'start'}" style="fill:var(--or)"`);
-    }else o+=tx(L+w/2,t1+h*.36,'F(x) = ?','font-size="44" font-weight="600" font-style="italic" text-anchor="middle" style="fill:var(--navy)"');
+    }
   }
   // noms des courbes et sens de lecture
   // nom d'une courbe, avec de vraies fractions : {1|2}
@@ -217,23 +228,25 @@ function draw(){
     let X=d?L+w-8-lt:sx(0)+16,q='';const y=t+(s.includes('{')?28:22),at=(k,an)=>`font-size="${k}" font-style="italic" font-weight="600" xml:space="preserve" ${an||''} style="fill:${col};white-space:pre"`;
     for(const u of m){q+=u.f?tx(X+u.l/2,y-10,u.f[0],at(z*.8,'text-anchor="middle"'))+tx(X+u.l/2,y+11,u.f[1],at(z*.8,'text-anchor="middle"'))+`<line x1="${X+1}" x2="${X+u.l-1}" y1="${y-6}" y2="${y-6}" style="stroke:${col};stroke-width:1.6"/>`:tx(X,y,u.u,at(z));X+=u.l}
     return q};
-  const nF=st.p===2&&!st.m2?`F(x) = {1|2}x²${sg(st.k)}`:c===FN.ab?'F':c.nF;
-  o+=(st.p===0&&st.et===0?'':cap(t1,nF,'var(--navy)'))+cap(t2,c.nf,'var(--f)',c.trou);
-  const m=t1+h+gap/2+6,on=k=>st.pr<1&&st.dir===k||st.pr>=1?1:.35;
-  o+=tx(L+w*.5-14,m,'↓ dériver',`font-size="17" text-anchor="end" style="font-family:var(--c-police);fill:var(--mut);opacity:${on('der')}"`)+tx(L+w*.5+14,m,'↑ primitiver',`font-size="17" style="font-family:var(--c-police);fill:var(--mut);opacity:${on('pri')}"`);
+  const nF=st.p===0?`F(x) = ${c.n}${sg(st.k0)}`:st.p===2&&!st.m2?`F(x) = {1|2}x²${sg(st.k)}`:c===FN.ab?'F':c.nF;
+  o+=cap(t1,nF,'var(--navy)')+cap(t2,c.nf,'var(--f)',c.trou);
+  const m=t1+h+gap/2+7,on=k=>st.pr<1&&st.dir!==k?.35:1;
+  const eti=(X,t,l,col,k)=>`<g style="opacity:${on(k)}"><rect x="${X}" y="${m-19}" width="${l}" height="34" rx="17" style="fill:var(--bg);stroke:${col};stroke-width:2"/>${tx(X+l/2,m+5,t,`font-size="19" font-weight="600" text-anchor="middle" style="font-family:var(--c-police);fill:${col};stroke:none"`)}</g>`;
+  o+=eti(L+w/2-128,'↓ dériver',118,'var(--or)','der')+eti(L+w/2+10,'↑ primitiver',142,'var(--navy)','pri');
   svg.innerHTML=o;
 }
 function say(){
   const x=xv(),c=cur(),p=c.f(x);let t='';
-  $('#lx').textContent='x = '+nb(x);$('#slx').hidden=!!c.osc||st.p===0&&st.et===0;
+  $('#lx').textContent='x = '+nb(x);$('#slx').hidden=!!c.osc||st.p===0&&st.et<3;$('#slk').hidden=st.et<3;$('#rs').hidden=$('#autre').hidden=st.p!==0;
   if(st.p===0){
-    const G=[[`${fr(1,2)}${X}²`,X],[`${X}³`,`3${X}²`],[`${X}² − 2${X}`,`2${X} − 2`]][st.e];
-    $('#pri').textContent=st.et?'Refaire le tracé':'Trouver une fonction F';
-    $('#suite').hidden=st.et===0||st.pr<1;$('#seule').parentNode.hidden=st.et===2;
-    $('#rep1').innerHTML=st.et&&st.pr>=1?`Par exemple ${M(`${F_}(${X}) = ${G[0]}`)}, car sa dérivée est ${M(G[1])}.`:'';
-    $('#rep2').innerHTML=st.et===2?`<b>Non !</b> ${M(`${G[0]} + 1`)}, ${M(`${G[0]} − 2`)}… ont la même dérivée, car la dérivée d’une constante est 0. On dit que ce sont des <b>primitives</b> de ${M(`${f_} : ${X} ↦ ${G[1]}`)}.`:'';
-    t=st.pr<1?`En chaque ${M(X)}, je connais ${M(`${F_}′(${X}) = ${f_}(${X})`)} : c’est la pente de la tangente. Je suis ces pentes pour tracer ${M(F_)}.`
-      :st.et?`${M(`${F_}′(${nb(x)}) = ${f_}(${nb(x)}) = ${nb(p)}`)}`:'';
+    const G=[[`${X}²`,`2${X}`],[`${X}³`,`3${X}²`],[`${X}² − 2${X}`,`2${X} − 2`]][st.e];
+    $('#qu0').innerHTML=[`Quelle fonction a pour dérivée ${M(G[1])} ?`,
+      `La dérivée de ${M(G[0])} est ${M(G[1])}.<br>On dit que ${M(F_)} est <b>une primitive</b> de ${M(f_)} : <b>${M(`${F_}′ = ${f_}`)}</b>.`,
+      `Ce n’est pas la seule ! La dérivée d’une constante est 0 : toutes ces fonctions sont des primitives de ${M(f_)}.`,
+      `Fais varier la constante : la courbe de ${M(F_)} monte ou descend, celle de ${M(f_)} ne bouge pas.`][st.et].replace(/ ([:;?!…])/g,'\u00a0$1');
+    $('#suiv').textContent=['Trouver une fonction F','Y en a-t-il une seule ?','Voir les courbes','Recommencer'][st.et];
+    $('#lk0').textContent='k = '+nb(st.k0);
+    t=st.et===3?`La pente de la tangente reste la même : ${M(`${F_}′(${nb(x)}) = ${f_}(${nb(x)}) = ${nb(p)}`)}`:'';
   }else if(st.p===1&&!st.m1)t=`${M(`${F_}′(${nb(x)}) = ${f_}(${nb(x)}) = ${nb(p)}`)}`;
   else if(st.p===1)t=`Fenêtre : ${M(X)} entre ${M('−'+nb(st.r,3))} et ${M(nb(st.r,3))}. `+(st.r>.1?`${M(F_)} reste entre les courbes de ${M(`−${X}²`)} et ${M(`${X}²`)}.`:`En haut, ${M(F_)} se confond avec sa tangente horizontale. En bas, ${M(f_)} oscille toujours autant : elle n’a pas de limite en 0.`);
   else if(!st.m2)t=`Ajouter ${M('<i>k</i>')} déplace la courbe de ${M(F_)} vers le haut ou vers le bas. La dérivée ne change pas : ${M(`${F_}′(${nb(x)}) = ${f_}(${nb(x)}) = ${nb(p)}`)}.`;
@@ -257,15 +270,15 @@ function sync(){
   const pr=(q,k,v)=>$$(q+' .chip').forEach(b=>b.setAttribute('aria-pressed',+b.dataset[k]===v));
   pr('#ex0','e',st.e);pr('#ex1','m',st.m1);pr('#ex2','m',st.m2);
   for(const [p,m] of[[1,st.m1],[2,st.m2]])$$(`[data-p="${p}"] [data-q]`).forEach(s=>s.hidden=+s.dataset.q!==m);
-  $('#k').value=st.k;$('#k1').value=st.k1;$('#k2').value=st.k2;$('#x').value=st.u;maj()}
+  $('#k').value=st.k;$('#k0').value=st.k0;$('#k1').value=st.k1;$('#k2').value=st.k2;$('#x').value=st.u;maj()}
 $('.tabs').onclick=e=>{const b=e.target.closest('button');if(b)page(+b.dataset.t)};
-$('#ex0').onclick=e=>{const b=e.target.closest('.chip');if(b){stop();st.e=+b.dataset.e;st.et=0;sync()}};
+$('#ex0').onclick=e=>{const b=e.target.closest('.chip');if(b){stop();st.e=+b.dataset.e;if(st.et<3)st.et=0;st.k0=0;sync()}};
 $('#ex1').onclick=e=>{const b=e.target.closest('.chip');if(b){stop();st.m1=+b.dataset.m;st.r=.5;sync()}};
 $('#ex2').onclick=e=>{const b=e.target.closest('.chip');if(b){stop();st.m2=+b.dataset.m;st.k1=st.k2=0;sync()}};
-$('#pri').onclick=()=>{if(!st.et)st.et=1;lance('pri')};$('#pri1').onclick=()=>lance('pri');$('#seule').onclick=()=>{st.et=2;maj()};
+$('#suiv').onclick=()=>{st.et=(st.et+1)%4;st.k0=0;sync()};$('#pri1').onclick=()=>lance('pri');
 $('#zoom').onclick=()=>{const a=Math.log(st.r),b=Math.log(st.r<.1?.5:.02);anime(4500,q=>{st.r=Math.exp(a+(b-a)*ez(q))})};
 $('#dec').onclick=()=>{const a=st.k2,b=st.k1===st.k2?(st.k1>1?st.k1-2:st.k1+2):st.k1;anime(1400,q=>{st.k2=a+(b-a)*ez(q)},()=>{st.k2=b;$('#k2').value=b})};
-for(const [i,k] of[['x','u'],['k','k'],['k1','k1'],['k2','k2']])$('#'+i).oninput=e=>{stop();st[k]=+e.target.value;maj()};
+for(const [i,k] of[['x','u'],['k','k'],['k0','k0'],['k1','k1'],['k2','k2']])$('#'+i).oninput=e=>{stop();st[k]=+e.target.value;maj()};
 addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='ArrowRight'&&st.p<2)page(st.p+1);if(e.key==='ArrowLeft'&&st.p>0)page(st.p-1)});
 new ResizeObserver(draw).observe(svg);page(0);
 if(document.fonts)document.fonts.ready.then(draw);
