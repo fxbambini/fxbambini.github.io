@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="anim">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fabriquer une table de logarithmes</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--A:light-dark(#fdebdc,#4a2d10);--a:light-dark(#b94406,#ffb27a);--V:light-dark(#dcf3f0,#123b3a);--v:light-dark(#0b6b66,#6fdcd4)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:calc(100svh - var(--bandeau, 0px));display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.45;overflow-x:clip}
+.m{font-family:"STIX Two Text","Palatino Linotype",Palatino,serif;white-space:nowrap;font-size:1.12em}.m sup{font-size:.72em;line-height:0}
+.top{padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}.top h1{margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}.tabs button{font-weight:600;font-size:17px;padding:8px 17px;min-height:42px;cursor:pointer}
+main{flex:1;width:100%;max-width:1080px;margin:0 auto;padding:20px 16px;display:grid;gap:18px;align-content:start}
+h2{margin:0;text-align:center;font-size:clamp(1.3rem,2.6vw,1.8rem);line-height:1.2;color:var(--navy);text-wrap:balance}
+p{margin:0;text-align:center;text-wrap:balance}
+.duo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,5vw,64px);align-items:center;justify-content:center}
+.calc{display:grid;gap:12px;align-content:center;font-size:1.14em}
+table{border-collapse:separate;border-spacing:0;background:var(--panel);border-radius:12px;font:500 clamp(17px,1.7vw,21px)/1 "STIX Two Text",Palatino,serif;text-align:center;overflow:hidden}
+th,td{padding:.4em 1em;min-width:5.2em;white-space:nowrap}th{border-bottom:2px solid var(--ink);font-weight:700}td+td,th+th{border-left:1px solid var(--line)}
+tr.on td{background:var(--A);color:var(--a);font-weight:700}tr.dix td{background:var(--V);color:var(--v);font-weight:700}.pt{color:var(--mut)}
+.neuf{animation:ap .7s ease-out both}@keyframes ap{from{opacity:0;transform:translateY(-6px)}}
+.puis{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.puis span{background:var(--panel);border-radius:8px;padding:.25em .6em}
+.puis .on{background:var(--A);color:var(--a);font-weight:700}.dixs .on{background:var(--V);color:var(--v)}
+.ok{justify-self:center;border:1.5px solid var(--navy);border-radius:12px;padding:10px 22px;text-align:center}
+svg{display:block;width:100%;max-width:470px;margin:0 auto;font:600 17px "STIX Two Text",Palatino,serif}
+.grand{font-size:1.3em}
+.nav{position:sticky;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px;display:flex;justify-content:center;gap:12px}
+.nav button{font-weight:600;font-size:18px;min-height:48px;padding:8px 26px;border-radius:8px;cursor:pointer;border:1px solid var(--navy);color:var(--navy);background:var(--bg)}.nav #next{background:var(--navy);color:var(--bg);min-width:170px}.nav button:disabled{opacity:.35;cursor:default}
+@media(max-width:760px){main{padding:14px 12px;gap:12px}body{font-size:16px}.duo{grid-template-columns:minmax(0,1fr);gap:14px;justify-items:center}.calc{gap:8px;font-size:1.05em;width:100%}table{font-size:16px}th,td{padding:.34em .9em}.nav button{padding:8px 18px}.nav #next{min-width:140px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.lg{max-width:none;font-size:23px;fill:currentColor}.lg path{fill:none}.lg .ax{stroke:var(--mut);stroke-width:2}.tr{stroke:var(--a);stroke-width:4}.tr.fin{stroke-width:1.7}.mq{fill:var(--mut);opacity:.55}
+.dr{display:grid;gap:4px;width:100%}.pose{display:grid;grid-template-columns:auto auto;gap:3px 14px;justify-content:center;font-size:1.7em}.aj{color:var(--a)}.eg{border-top:1.5px solid currentColor;font-weight:700}
+.sg{max-width:400px}.h{visibility:hidden}.o{color:var(--a)}.v{color:var(--v)}
+.gr{display:grid;grid-template-columns:auto auto auto auto auto auto;justify-content:center;align-items:center;justify-items:center;gap:8px 16px;font-size:1.7em;line-height:1.2;background:var(--panel);border-radius:12px;padding:12px 24px;justify-self:center}.gr .et{font:600 15px var(--c-police);color:var(--mut);justify-self:end;margin-right:6px}
+tr{transition:none}tr td{transition:background .3s,color .3s}.tel{display:none}.pt2{font-size:.86em;color:var(--mut)}
+#rx.nul{visibility:hidden}#rx.nul.vu{visibility:visible}
+.vol{position:absolute;left:0;top:0;transform-origin:0 0;z-index:9;pointer-events:none;background:var(--A);color:var(--a);font-weight:700;border-radius:8px;padding:.05em .4em;box-shadow:0 6px 18px #0004;line-height:1.3}
+.ech{display:grid;grid-template-columns:auto auto auto auto auto auto;justify-content:center;align-items:center;justify-items:center;gap:14px 14px;font-size:1.7em;line-height:1.2;background:var(--panel);border-radius:12px;padding:14px 24px 18px;justify-self:center}.ech .et{font:600 15px var(--c-police);color:var(--mut);justify-self:end;margin-right:6px}.fl{position:relative;min-width:74px;text-align:center;padding:0 10px 5px 4px;border-bottom:2px solid var(--mut);margin-top:-12px;line-height:1.1}.fl small{font-size:.6em;color:var(--mut);white-space:nowrap}.fl::after{content:'';position:absolute;right:0;bottom:-6px;width:8px;height:8px;border:solid var(--mut);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.tb table{margin-inline:auto}th:first-child,td:first-child,.ex,th,td{transition:font-size .9s,padding .9s,opacity .5s,background .3s,color .3s,border-color .3s}.tn th:first-child,.tn td:first-child{font-size:0;padding-left:0;padding-right:0;opacity:0;border-color:transparent}.tn td:nth-child(2),.tn th:nth-child(2){border-left-color:transparent}.tn .ex{font-size:0;opacity:0}.tn .ex sup{font-size:0}
+sub{font-size:.68em;line-height:0;vertical-align:-.28em}.bs tr.on td:nth-child(n+3):not(.un){background:none;color:inherit;font-weight:500}.hi{font-size:.94em}
+.bs th,.bs td{min-width:0;padding-left:.8em;padding-right:.8em}.bs td.un,.bs tr.on td.un{background:var(--V);color:var(--v);font-weight:700}.hi{display:grid;grid-template-columns:auto auto;gap:6px 16px;justify-content:center;border-top:1px solid var(--line);padding-top:16px;margin-top:4px}.hi b{color:var(--a)}
+.ech{font-size:2em}.duo .ech{font-size:1.45em}
+@keyframes ap{from{opacity:0;transform:translateY(-6px)}}
+@media(max-width:760px){.tb{order:2}.lg text{font-size:34px}.lg .tr{stroke-width:5}.lg .fin{stroke-width:1.8}.lg{overflow:visible}.pose{font-size:1.35em}.ok{padding:7px 14px}.gr{font-size:1.25em;gap:5px 9px;padding:9px 12px}.gr .et{font-size:12.5px;margin-right:2px}.tel{display:inline}th,td{padding:.24em .8em}table{font-size:15.5px}.calc{gap:7px}.calc p{font-size:.94em}.calc .grand{font-size:1.1em}.c3 tr:nth-child(-n+3),.c1 tr:nth-child(-n+2),.c1 #rx,.c4 #r231{display:none}.c3 thead tr,.c1 thead tr{display:table-row!important}.sg{max-width:300px}.bs th,.bs td{padding-left:.6em;padding-right:.6em}.hi{font-size:.88em;gap:3px 10px;padding-top:7px;margin-top:0;line-height:1.3}.hi span{text-wrap:wrap}.bs .pt td{padding-top:.05em;padding-bottom:.05em}.ech,.duo .ech{font-size:1.12em;gap:12px 5px;padding:10px 9px 14px}.ech .et{font-size:12px;margin-right:0}.fl{min-width:36px;padding:0 6px 4px 1px;margin-top:-10px}.fl small{font-size:.66em}}
+</style>
+</head>
+<body>
+<header class="top"><h1>Fabriquer une table de logarithmes</h1></header>
+<main id="main"></main>
+<footer class="nav"><button id="prev">Précédent</button><button id="next">Suivant</button></footer>
+<script>
+{
+const $=s=>document.querySelector(s),M=s=>`<span class="m">${s}</span>`,P=(b,e)=>`${b}<sup>${e}</sup>`,N='<i>n</i>';
+const f4=x=>x.toFixed(4).replace('.',','),pu=n=>f4(1.01**n),lg=n=>f4(n/231.41);
+const calme=matchMedia('(prefers-reduced-motion:reduce)');
+/* tables : chaque ligne porte un id (r + numéro), ses cases n, a et l */
+const th=t=>`<thead><tr>${t.map(x=>`<th>${x}</th>`).join('')}</tr></thead>`;
+const ligne=(id,c,cl='')=>`<tr id="r${id}" class="${cl}"><td><span id="n${id}">${c[0]}</span></td><td><span id="a${id}">${c[1]}</span></td>${c.length>2?`<td><span id="l${id}" class="${c[3]||''}">${c[2]}</span></td>`:''}</tr>`;
+const A=`<i>a</i><span class="ex"> = ${P('1,01',N)}</span>`;
+const tab=(rows,log,cache,cl='')=>`<table class="${cl}">${th(log?[N,A,'log(<i>a</i>)']:[N,A])}<tbody id="tb">${rows.map((n,i)=>n===0?`<tr class="pt">${'<td>⋮</td>'.repeat(log?3:2)}</tr>`:n===10?ligne('x',['231,41','10'].concat(log?['1']:[]),(cache?'nul ':'')+'dix'):ligne(n,[n,pu(n)].concat(log?[lg(n),log>1?'h':'']:[]))).join('')}</tbody></table>`;
+const duo=(t,c)=>`<div class="duo"><div class="tb">${t}</div><div class="calc">${c}</div></div>`;
+/* en haut les nombres, en bas leurs numéros de ligne */
+const grille=(h,b,eq='=',nom='numéros')=>`<div class="gr m"><span class="et">nombres</span><b id="ha">${h[0]}</b><span>×</span><b id="hb">${h[1]}</b><span>${eq}</span><b id="hc" class="h v">${h[2]}</b><span class="et">${nom}</span><b id="ba" class="h o">${b[0]}</b><span class="h" id="pl">+</span><b id="bb" class="h o">${b[1]}</b><span class="h" id="eg">=</span><b id="bc" class="h v">${b[2]}</b></div>`;
+/* la table n | a devient la table a | log(a) */
+const efface=async()=>{const t=$('.tb');t.style.minWidth=innerWidth>760?t.offsetWidth+'px':'';$('.tb table').classList.add('tn')};
+/* les mêmes lignes, trois bases : le 1 change de place */
+const bases=()=>{const L=[['69,66','2','1','0,693','0,301'],['100,50','e','1,443','1','0,434'],['231,41','10','3,322','2,303','1']],k=['','','2','e',''];
+  return `<table class="bs"><thead><tr>${[N,'<i>a</i>','log<sub>2</sub>(<i>a</i>)','ln(<i>a</i>)','log(<i>a</i>)'].map((x,i)=>`<th class="${k[i]?'h x'+k[i]:''}">${x}</th>`).join('')}</tr></thead><tbody>${L.map((r,j)=>(j?`<tr class="pt">${k.map(x=>`<td class="${x?'h x'+x:''}">⋮</td>`).join('')}</tr>`:'')+`<tr id="w${'2ed'[j]}" class="${j>1?'on':''}">${r.map((v,i)=>`<td class="${k[i]?`h y${k[i]}${j}`:''}${v==='1'?' un':''}">${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`};
+const colonne=b=>[['on','#w'+b,'on'],['v','#b'+b],['w',2200],['v','.x'+b],...[0,1,2].flatMap(j=>[['w',350],['v',`.y${b}${j}`]])];
+/* 2, 20, 200 : à chaque × 10 en haut, un même ajout en bas */
+const echelle=(h,x,b,y,nom)=>{const r=(t,f,c)=>t.map((v,i)=>(i?`<span class="fl h k${2*i}"><small>${f}</small></span>`:'')+`<b class="h k${2*i+1} ${c}">${v}</b>`).join('');return `<div class="ech m"><span class="et">nombres</span>${r(h,x,'')}<span class="et">${nom}</span>${r(b,y,'o')}</div>`};
+const monter=[['w',500],['v','.k1'],['w',900],['v','.k2'],['w',500],['v','.k3'],['w',900],['v','.k4'],['w',500],['v','.k5']];
+/* la suite des gestes d'une multiplication dans la table */
+const geste=(a,b,c,k)=>[['w',500],['v','#ta'],['fly','#ha','#a'+a],['on','#r'+a,'on'],['w',350],['fly',`#${k}${a}`,'#ba'],['w',500],['v','#tb2'],['fly','#hb','#a'+b],['on','#r'+b,'on'],['w',350],['fly',`#${k}${b}`,'#bb'],['w',400],['v','#pl'],['v','#eg'],['v','#bc'],['w',700],['v','#tc'],['fly','#bc',`#${k}${c}`],['on','#r'+c,'dix'],['w',350],['fly','#a'+c,'#hc'],['w',500]];
+function droite(q,nom,cl,manque){const X=v=>20+(v-1)*95.5;let t='',nb=0;for(let v=1;v<=10.0001;v*=q){t+=`<path d="M${X(v).toFixed(1)} 12v32"/>`;nb++}
+  const g=[...Array(10)].map((_,i)=>`<text x="${X(i+1)}" y="74"${manque&&![1,2,4,8].includes(i+1)?' class="mq"':''}>${i+1}</text>`).join('');
+  return `<div class="dr ${cl}"><p>On multiplie toujours par ${M(nom)}</p><svg class="lg" viewBox="0 0 900 80" role="img" aria-label="${nb} nombres entre 1 et 10"><path class="ax" d="M20 44H880"/><g class="tr${nb>99?' fin':''}">${t}</g><g text-anchor="middle">${g}</g></svg></div>`}
+const segment=`<svg class="sg h" id="seg" viewBox="0 0 470 112" role="img" aria-label="10 est à 41 % du chemin entre la ligne 231 et la ligne 232"><g stroke="currentColor" stroke-width="2.5" fill="none"><path d="M40 55H430M40 46v18M430 46v18"/></g><path d="M40 55H200" stroke="var(--a)" stroke-width="7"/><circle cx="200" cy="55" r="7" fill="var(--v)"/><g text-anchor="middle" fill="currentColor"><text x="40" y="34">9,9595</text><text x="430" y="34">10,0591</text><text x="200" y="34" fill="var(--v)">10</text><text x="40" y="98">ligne 231</text><text x="430" y="98">ligne 232</text><text x="200" y="98" fill="var(--v)">231,41</text></g></svg>`;
+/* la table se construit ligne après ligne : lentement au début, puis de plus en plus vite */
+const corps=l=>l.map(n=>n?ligne(n,[n,pu(n)],n===l.at(-1)?'on':''):'<tr class="pt"><td>⋮</td><td>⋮</td></tr>').join('');
+const pose=n=>{const v=x=>+(1.01**x).toFixed(4);$('#p1').textContent=f4(v(n-1));$('#p2').textContent=f4(v(n)-v(n-1));$('#p3').textContent=f4(v(n));$('#num').textContent=n};
+const FIN=[1,2,3,4,5,0,230,231,232];
+const monte=async(vu,vite)=>{if(vite){$('#tb').innerHTML=corps(FIN);pose(232);return}
+  for(let n=2;n<=232&&vu();n++){pose(n);$('#tb').innerHTML=corps([...Array(9)].map((_,i)=>Math.max(9,n)-8+i).filter(x=>x<=n))+'<tr class="pt vide"><td>&nbsp;</td><td></td></tr>'.repeat(Math.max(0,9-n));
+    await pause(n<6?1500:n<10?700:n<16?260:n>228?450:26)}
+  if(vu()){await pause(500);if(vu()){$('#tb').innerHTML=corps(FIN);pose(232)}}};
+const S=[
+{t:'Une première table : les puissances de 2',c:()=>duo(`<table>${th([N,P(2,N)])}<tbody>${[1,2,3,4,5,6,7,8].map(n=>ligne(n,[n,2**n])).join('')}</tbody></table>`,
+  `<p>Comment calculer ${M('8 × 32')} avec cette table ?</p>${grille([8,32,256],[3,5,8])}<p><span class="h" id="ta">8 est à la ligne 3. </span><span class="h" id="tb2">32 est à la ligne 5. </span><br><span class="h" id="tc">À la ligne 8, on lit 256.</span></p><p class="grand h" id="fo">${M(`${P(2,3)} × ${P(2,5)} = ${P(2,'3 + 5')} = ${P(2,8)}`)}</p><div class="ok h" id="ok">On a multiplié deux nombres<br>en <b>additionnant</b> leurs numéros de ligne.</div>`),
+  s:[...geste(3,5,8,'n'),['v','#fo'],['w',600],['v','#ok']],},
+{t:'Mais il y a des trous',c:()=>droite(2,'2','',1)+`<p class="grand">Entre 1 et 10, la table ne contient que 1, 2, 4 et 8.</p><p>Impossible de calculer ${M('2 × 3')} : le nombre 3 n’y est pas.</p>`,s:[]},
+{t:'On resserre les nombres',c:()=>droite(2,'2','')+droite(1.1,'1,1','h d1')+droite(1.01,'1,01','h d2')+`<div class="ok h" id="ok">Plus le multiplicateur est proche de 1, plus les trous sont petits.</div>`,s:[['w',400],['v','.d1'],['w',1100],['v','.d2'],['w',900],['v','#ok']]},
+{t:'1,01 : il suffit de faire des additions',c:()=>duo(`<table>${th([N,A])}<tbody id="tb">${corps([1])}${'<tr class="pt vide"><td>&nbsp;</td><td></td></tr>'.repeat(8)}</tbody></table>`,
+  `<p>Multiplier par ${M('1,01')}, c’est ajouter un centième du nombre : le même nombre, décalé de deux rangs.</p><div class="pose m"><span></span><span id="p1">1,0100</span><span>+</span><span class="aj" id="p2">0,0101</span><span class="eg">=</span><span class="eg" id="p3">1,0201</span></div><p>Ligne <b id="num">2</b></p><div class="ok h" id="ok">Ligne 232 : on a dépassé 10, on s’arrête.</div>`),
+  s:[['w',900],['f',monte],['v','#ok']]},
+{t:'La table sait déjà multiplier',c:()=>duo(tab([1,2,0,70,0,110,0,180,0,231,232]),
+  `<p>${M('2 × 3')} devient possible.</p>${grille([2,3,'5,9958'],[70,110,180],'≈')}<p><span class="h" id="ta">Près de 2, il y a la ligne 70. </span><br class="tel"><span class="h" id="tb2">Près de 3, la ligne 110. </span><br><span class="h" id="tc">À la ligne 180, on lit 5,9958.</span></p><div class="ok h" id="ok">C’est presque 6, avec une seule addition !</div>`),
+  s:[...geste(70,110,180,'n'),['v','#ok']]},
+{t:'À quelle ligne serait 20 ?',c:()=>duo(tab([1,2,0,70,0,231,10,232],0,1,'c3'),
+  `<p>Pour multiplier par 20, il faut son numéro de ligne, mais la table s’arrête à 10 !</p><p class="h" id="i1">Or ${M('20 = 2 × 10')} : on additionne les numéros de 2 et de 10.</p><div class="h" id="g">${grille([2,10,20],[70,'231,41','301,41'])}</div>${segment}<p class="h" id="u0">10 est à 41 % du chemin.</p><div class="ok h" id="ok">20 serait à la ligne <b>301,41</b>.</div>`),
+  s:[['w',1600],['v','#i1'],['w',1300],['v','#g'],['v','#hc'],['w',700],['on','#r70','on'],['w',350],['fly','#n70','#ba'],['w',500],['v','#pl'],['on','#r231','on'],['on','#r232','on'],['v','#seg'],['v','#u0'],['w',1300],['on','#rx','vu'],['w',500],['fly','#nx','#bb'],['w',500],['v','#eg'],['v','#bc'],['w',800],['v','#ok']]},
+{t:'Et 200 ?',c:()=>`<p>${M('200 = 20 × 10')} : on ajoute encore le numéro de 10.</p>${echelle(['2','20','200'],'× 10',['70','301,41','532,82'],'+ 231,41','numéros')}<div class="ok h" id="ok">À chaque fois qu’on multiplie par 10, on ajoute 231,41 : pas pratique !</div><p class="grand h" id="de">On décide que le numéro de 10 sera <b>1</b>.</p>`,
+  s:[...monter,['w',900],['v','#ok'],['w',1300],['v','#de']]},
+{t:'Le logarithme décimal',c:()=>duo(tab([1,2,0,70,0,110,0,180,0,231,10],2,0,'c3 c4'),
+  `<p>Pour que 10 ait le numéro 1, on divise tous les numéros par ${M('231,41')}.</p><p class="grand h" id="u0">On obtient le <b>logarithme décimal</b><br>(ou logarithme de base 10) :<br>${M(`log(<i>a</i>) ≈ ${N} ÷ 231,41`)}</p>${echelle(['2','20','200'],'× 10',['0,3025','1,3025','2,3025'],'+ 1','log')}<div class="ok h" id="ok">Multiplier par 10, c’est ajouter 1 au log.</div><p class="h" id="ef">${N} ne sert plus : on l’efface, et la table est prête.</p>`),
+  s:[['w',900],...[1,2,70,110,180,231].flatMap(n=>[['v','#l'+n],['w',260]]),['w',300],['v','#u0'],['w',1300],['on','#r70','on'],...monter,['w',700],['v','#ok'],['w',1300],['v','#ef'],['w',900],['f',efface]]},
+{t:'Une chambre de 2,4 m sur 3,4 m',c:()=>duo(tab([1,0,88,0,123,0,211,0,10],1,0,'c1 tn'),
+  `<p>Quelle est son aire ? Il faut calculer ${M('2,4 × 3,4')}.</p>${grille(['2,4','3,4','8,1622'],['0,3803','0,5315','0,9118'],'≈','log')}<p><span class="h" id="ta">Près de 2,4, on lit 0,3803. </span><br class="tel"><span class="h" id="tb2">Près de 3,4, on lit 0,5315.</span><br><span class="h" id="tc">Le log 0,9118 est en face de 8,1622.</span></p><div class="ok h" id="ok">L’aire est d’environ <b>8,16 m²</b>.</div><p class="h" id="te">Et pour 24 m sur 34 m ? On ajoute 1 + 1 au log :<br>2,9118, soit environ <b>816 m²</b>.</p>`),
+  s:[...geste(88,123,211,'l'),['v','#ok'],['w',1500],['v','#te']]},
+{t:'Et en base 2 ? Et en base e ?',c:()=>duo(bases(),
+  `<p>On a décidé que 10 aurait le numéro 1.<br>On peut choisir un autre nombre !</p><p class="h" id="b2">2 est entre les lignes 69 et 70, au numéro ${M('69,66')}.<br><b>Logarithme de base 2 :</b> ${M(`log<sub>2</sub>(<i>a</i>) ≈ ${N} ÷ 69,66`)}</p><p class="h" id="be">${M('e')} est entre les lignes 100 et 101, au numéro ${M('100,50')}.<br><b>Logarithme népérien :</b> ${M(`ln(<i>a</i>) ≈ ${N} ÷ 100,50`)}</p><div class="ok h" id="ok">Une seule table pour toutes les bases !</div>`)+`<div class="hi h" id="hi"><b>1614</b><span>L’Écossais John Neper publie la première table et invente le mot « logarithme ». Le logarithme népérien porte son nom.</span><b>1620</b><span>L’horloger suisse Jost Bürgi publie la sienne, construite avec ${M('1,0001')} : plus de 23\u202f000 lignes !</span></div>`,
+  s:[['w',1500],...colonne(2),['w',1500],...colonne('e'),['w',900],['v','#ok'],['w',1300],['v','#hi']]}];
+let k=0,tour=0,occupe=false;
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+const voir=(s,a)=>document.querySelectorAll(s).forEach(e=>{e.classList.remove('h');if(a)e.classList.add('neuf')});
+async function vole(a,b){const p=$(a),q=$(b),v=document.createElement('span'),r=p.getBoundingClientRect(),t=q.getBoundingClientRect(),cs=getComputedStyle(p);
+  v.className='vol m';v.textContent=p.textContent;v.style.fontSize=cs.fontSize;document.body.append(v);const w=v.getBoundingClientRect(),z=parseFloat(getComputedStyle(q).fontSize)/parseFloat(cs.fontSize);
+  const o=(x,e)=>`translate(${x.left+x.width/2+scrollX-w.width*e/2}px,${x.top+x.height/2+scrollY-w.height*e/2}px) scale(${e})`;
+  try{await v.animate([{transform:o(r,1)},{transform:o(t,z)}],{duration:1000,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'}).finished}catch{}v.remove()}
+async function joue(anim,delai=0){const id=++tour,vu=()=>id===tour,E=S[k];document.querySelectorAll('.vol').forEach(e=>e.remove());
+  $('#main').innerHTML=`<h2>${E.t}</h2>`+E.c();$('#prev').disabled=!k;$('#next').textContent=k===S.length-1?'Recommencer':'Suivant';
+  const vite=!anim||calme.matches;occupe=!vite;if(delai&&!vite)await pause(delai);
+  for(const [o,a,b] of E.s){if(!vu())return;
+    if(o==='w'){if(!vite)await pause(a)}
+    else if(o==='v')voir(a,!vite);
+    else if(o==='on')$(a).classList.add(b);
+    else if(o==='fly'){if(!vite)await vole(a,b);if(!vu())return;voir(b)}
+    else if(o==='f')await a(vu,vite)}
+  if(vu())occupe=false}
+const suite=()=>{if(occupe)return joue(false);k=(k+1)%S.length;scrollTo(0,0);joue(true)};
+const avant=()=>{if(k){k--;scrollTo(0,0);joue(false)}};
+$('#next').onclick=suite;$('#prev').onclick=avant;
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&(k<S.length-1||occupe))suite();if(e.key==='ArrowLeft')avant()});
+joue(true,1200);
+}
+</script>
+</body>
+</html>
