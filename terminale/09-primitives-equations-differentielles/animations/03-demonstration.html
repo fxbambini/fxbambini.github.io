@@ -80,7 +80,7 @@ function maj(sens){
     +(k>6?`<p class="phr${z(7)}">Les solutions de ${M(HO)} sont les fonctions ${M(Y)} définies sur ℝ par</p>
 <div class="eg"><span></span><span class="gch${z(7)}">${M(`<span class="dif g">${Y}(${X})</span>`)}</span><span class="${z(7)}">${M(`= ${e(c.a)}`)}</span><span class="et${z(7)}">où ${M('<i>C</i> ∈ ℝ')}.</span>`
     +(k>7?`<span class="dc${z(8)}">Donc</span><span class="gch${z(8)}">${M(`<span class="dif">${V}(${X}) − ${U}(${X})</span>`)}</span><span class="${z(8)}">${M(`= ${e(c.a)}`)}</span><span class="et"></span><span class="dc${z(8)}">Donc</span><span class="gch${z(8)}">${M(`${V}(${X})`)}</span><span class="${z(8)}">${M(`= ${e(c.a)} + ${U}(${X})`)}</span><span class="et"></span>`:'')+'</div>':'')
-    +(k===DER?`<div class="fin"><p>Les solutions de ${M(E)} sont les fonctions définies sur ℝ par</p><p class="gd">${M(`${Y}(${X}) = ${e(c.a)} ${c.s}`)}&ensp;où ${M('<i>C</i> ∈ ℝ')}.</p></div>`:''):'';
+    +(k===DER?`<div class="fin"><p>Les solutions de ${M(E)} sont les fonctions ${M(V)} définies sur ℝ par</p><p class="gd">${M(`${V}(${X}) = ${e(c.a)} ${c.s}`)}&ensp;où ${M('<i>C</i> ∈ ℝ')}.</p></div>`:''):'';
   $('#pre').disabled=!k;$('#sui').textContent=k===DER?'Recommencer':'Suivant'}
 // u′ − au quitte l'encadré du haut pour prendre la place de b
 function vole(){if(calme)return;for(const [a,b] of[['#s1','#d1']]){const s=$(a),n=$(b);if(!s||!n)return;const p=s.getBoundingClientRect(),r=n.getBoundingClientRect(),d=document.createElement('span');
