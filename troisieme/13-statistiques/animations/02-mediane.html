@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="anim">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La médiane</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--A:light-dark(#fdebdc,#4a2d10);--a:light-dark(#b94406,#ffb27a);--V:light-dark(#dcf3f0,#123b3a);--v:light-dark(#0b6b66,#6fdcd4);--b1:light-dark(#5b78d6,#8ea6ff);--b2:light-dark(#e07a2f,#ff9d54);--or:light-dark(#f2cf63,#d9b23f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:calc(100svh - var(--bandeau, 0px));display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.4;overflow-x:clip}
+.m{font-family:"STIX Two Text","Palatino Linotype",Palatino,serif;white-space:nowrap;font-size:1.12em}
+sub{font-size:.68em;line-height:0;vertical-align:-.28em}
+.top{padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}.top h1{margin:0}
+main{flex:1;width:100%;max-width:1080px;margin:0 auto;padding:18px 16px 14px;display:grid;gap:14px;align-content:start}
+h2{margin:0;text-align:center;font-size:clamp(1.3rem,2.6vw,1.8rem);line-height:1.2;color:var(--navy);text-wrap:balance}
+p{margin:0;text-align:center;text-wrap:balance}.grand{font-size:1.25em}
+.ok{justify-self:center;border:1.5px solid var(--navy);border-radius:12px;padding:9px 22px;text-align:center;text-wrap:balance}
+.h{visibility:hidden}.o{color:var(--a)}.v{color:var(--v)}.z{color:var(--navy)}
+.neuf{animation:ap .6s ease-out both}@keyframes ap{from{opacity:0;transform:translateY(-6px)}}
+.vol{position:absolute;left:0;top:0;transform-origin:0 0;z-index:9;pointer-events:none;background:var(--bg);font-weight:700;border-radius:8px;padding:.05em .3em;box-shadow:0 3px 14px #0003;line-height:1.3}
+.nav{position:sticky;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px;display:flex;justify-content:center;gap:12px}
+.nav button{font-weight:600;font-size:18px;min-height:48px;padding:8px 26px;border-radius:8px;cursor:pointer;border:1px solid var(--navy);color:var(--navy);background:var(--bg)}.nav #next{background:var(--navy);color:var(--bg);min-width:170px}.nav button:disabled{opacity:.35;cursor:default}
+.fr{display:inline-grid;vertical-align:middle;font-size:.86em;line-height:1.15;text-align:center}.fr>i,.fr>span{font-style:normal;padding:0 .25em}.fr>*+*{border-top:1.5px solid currentColor}
+.ref{justify-self:center;font:600 16px var(--c-police);min-height:40px;padding:6px 18px;border-radius:20px;cursor:pointer;border:1px solid var(--line);color:var(--navy);background:var(--panel)}
+.de{display:block;width:var(--t,54px);height:var(--t,54px)}.de rect{fill:light-dark(#fff,#e9ecf8);stroke:light-dark(#8b93b5,#aab2d6);stroke-width:2}.de circle{fill:#1d2445}
+@media(max-width:760px){main{padding:9px 12px 8px;gap:8px}body{font-size:15.5px}.nav{padding:8px 16px}.nav button{padding:8px 18px}.nav #next{min-width:140px}.ok{padding:6px 14px}.ref{font-size:14.5px;min-height:36px}.grand{font-size:1.15em}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%}.tabs button{font:600 16px var(--c-police);padding:7px 16px;border-radius:8px;border:1px solid var(--navy);background:var(--bg);color:var(--navy);cursor:pointer}.tabs button[aria-pressed=true]{background:var(--navy);color:var(--bg)}
+sup{font-size:.7em;line-height:0}.big{font-size:1.6em;line-height:1.5}.quest{justify-self:center;background:var(--navy);color:var(--bg);font-weight:700;font-size:1.35em;border-radius:14px;padding:.45em .9em;text-align:center;text-wrap:balance}.ok{text-wrap:balance}
+@media(max-width:760px){.big{font-size:1.32em}.quest{font-size:1.15em}.tabs button{font-size:14.5px;padding:6px 10px}}
+/* tuiles et accolades */
+.sc{display:block;width:100%;margin:0 auto;font:700 21px "STIX Two Text",Palatino,serif;fill:currentColor;overflow:visible}.sc text{text-anchor:middle}.sc .neuf{animation:apo .6s ease-out both}@keyframes apo{from{opacity:0}}
+.tu{transition:transform 1s cubic-bezier(.5,0,.2,1),opacity .5s}.tu rect{fill:var(--navy)}.tu.c2 rect{fill:var(--a)}.tu .n{fill:var(--bg);font-size:25px}.mu{font-size:22px;transition:opacity .4s}.br{fill:none;stroke:currentColor;stroke-width:2}.bt{font:600 18px var(--c-police)}
+.ac{display:inline-grid;justify-items:center;vertical-align:top;gap:1px}.ac svg{width:100%;height:11px;display:block}.ac small{font:600 .5em/1.2 var(--c-police);color:var(--a)}
+.lig{display:grid;grid-template-columns:auto auto auto;justify-content:center;align-items:start;gap:14px .4em;font-size:1.5em;line-height:1.35}.lig>:nth-child(3n+1){text-align:right}.lig .m{font-size:1.05em}
+.lf{align-items:center}.e{color:var(--a);font-weight:700}
+.rg{font-size:1.75em;min-height:1.7em}.ok .rg{min-height:0;font-size:1.5em}.ok .fr{line-height:1.25}
+.tabs .m{font-size:1.05em;font-weight:700}.tabs .fr{font-size:.72em;line-height:1.05}
+.rac{display:inline-flex;align-items:stretch;line-height:1.05;vertical-align:middle}.rac>svg{width:.55em;flex:none}.rac>span{border-top:.065em solid currentColor;padding:.08em .1em 0 .06em}
+.bt2{display:flex;justify-content:center;gap:12px;align-items:center;flex-wrap:wrap}.bt2 button{font:600 18px var(--c-police);padding:8px 18px;min-width:50px;border-radius:8px;border:1px solid var(--navy);color:var(--navy);background:var(--bg);cursor:pointer}.bt2 button:disabled{opacity:.35}
+@media(max-width:760px){.lig{font-size:1.16em;gap:9px .3em}.rg{font-size:1.35em}.ok .rg{font-size:1.25em}.bt2 button{font-size:15.5px}}
+.ac{display:inline-block;position:relative;vertical-align:baseline}.ac>svg{position:absolute;left:0;top:100%}.ac>small{position:absolute;left:50%;top:calc(100% + 11px);transform:translateX(-50%);white-space:nowrap}
+.lig:has(.ac)>*{padding-bottom:1em}p.big:has(.ac){padding-bottom:1.1em}.ok .big:has(.ac){display:block;padding-bottom:1em}
+:root{--r:light-dark(#c22f2f,#ff8f88);--pa:color-mix(in srgb,var(--navy) 14%,var(--bg))}
+.mvt{transition:transform 1.2s cubic-bezier(.5,0,.2,1),opacity .5s}.pl{fill:var(--navy)}.pa{fill:var(--pa);stroke:var(--navy);stroke-width:1.4;transition:fill .5s}.or{fill:var(--a)}.pt{fill:none;stroke:var(--a);stroke-width:2;stroke-dasharray:6 5}.cl{fill:var(--bg)!important}.sc .g{text-anchor:start}.sc .f{text-anchor:end}
+.cartes{display:grid;grid-template-columns:repeat(2,minmax(0,400px));gap:22px;justify-content:center}.carte{background:var(--panel);border-radius:14px;padding:16px;display:grid;gap:8px;align-content:start}
+.cur{width:min(560px,92%);accent-color:var(--a);justify-self:center;height:30px}.gp{font-size:1.7em;vertical-align:middle;line-height:.6}
+@media(max-width:760px){.cartes{gap:8px}.carte{padding:9px 6px}.rg{font-size:1.2em}}
+/* figure à gauche, étapes à droite */
+.dg{display:grid;grid-template-columns:minmax(0,370px) minmax(0,470px);gap:16px 44px;align-items:center;justify-content:center;width:100%}.et{display:grid;gap:8px;justify-items:start;text-align:left}.et .rg{font-size:1.65em;min-height:0}.et p{margin:0}.et .sep{margin-top:10px}
+.pf{display:flex;justify-content:center;align-items:center;gap:.5em;font-size:1.75em}.pf .lb{display:grid;font:600 .56em/1.2 var(--c-police);text-align:right;gap:.95em}.pf .lb b{color:var(--a)}
+.pp{color:var(--a);font-weight:700}
+.trois{display:grid;grid-template-columns:repeat(3,minmax(0,290px));gap:20px;justify-content:center}.trois .carte{text-align:center;padding:14px}.trois .carte p{margin:0}
+@media(max-width:760px){.dg{grid-template-columns:minmax(0,1fr);gap:6px}.dg .sc{max-width:235px!important}.et{justify-items:center;text-align:center;gap:4px}.et .rg{font-size:1.25em}.et .sep{margin-top:4px}.pf{font-size:1.3em}.pf .lb{font-size:.6em;gap:.9em}
+.trois{grid-template-columns:minmax(0,1fr);gap:8px}.trois .carte{grid-template-columns:104px 1fr;align-items:center;padding:7px 12px;gap:2px 12px;text-align:left}.trois .carte .sc{grid-row:1/3}}
+/* barres claires, briques orange */
+.pl{fill:var(--bl)}:root{--bl:light-dark(#ccd9fb,#34457f);--bq:light-dark(#dd6527,#ffb27a)}.or{fill:var(--bq)}.nv{fill:var(--navy)}
+.hal{paint-order:stroke;stroke:var(--bg);stroke-width:7;stroke-linejoin:round}.regl{fill:none;stroke:var(--mut);stroke-width:1.6}.rf{stroke:var(--bq);stroke-width:5;stroke-linecap:round;fill:none}.ote{fill:url(#ha);stroke:var(--bq);stroke-width:2.4}
+.pa{fill:var(--bl);stroke:var(--bl)}.ca{rx:5px}.bal2{fill:var(--bq);stroke:var(--bq)}
+/* dés, pièces, billes, sac */
+:root{--b1:light-dark(#2f6fe0,#7aa7ff)}
+.de rect{fill:light-dark(#fff,#eef1ff);stroke:light-dark(#22357e,#b9c5ff);stroke-width:2.4;transition:fill .4s,stroke .4s}.de circle{fill:light-dark(#22357e,#26346e);transition:fill .4s}.de.on rect{fill:var(--bq);stroke:var(--bq)}.de.on circle{fill:#fff}.de.non rect{fill:var(--bl);stroke:var(--b1)}
+.om{fill:color-mix(in srgb,var(--panel) 80%,var(--bg));stroke:var(--navy);stroke-width:2.2;transition:stroke .4s,stroke-width .4s}.la{fill:none;stroke:var(--bq);stroke-width:3;transition:opacity .5s}.lb2{stroke:var(--b1)}
+.ov{border-top:.07em solid currentColor;padding-top:.02em;display:inline-block;line-height:1}
+.ev{display:grid;grid-template-columns:auto auto;gap:10px 18px;align-items:center;justify-content:start;text-align:left}.ev p{margin:0}.ev small{display:block;color:var(--a);font-weight:700;font-size:.86em}.ev .m{font-size:1.45em}
+.bt2 button[aria-pressed=true]{background:var(--navy);color:var(--bg)}.bt2{margin-top:4px}
+.sg text{font-size:20px}.gris{fill:var(--mut)}.fil{fill:none;stroke-linejoin:round}
+@media(max-width:760px){.ev{gap:5px 12px;font-size:.95em;justify-content:center}.ev .m{font-size:1.15em}.bt2{gap:7px}.bt2 button{padding:8px 11px;min-width:42px}}
+.ev p{text-align:left}.hal2{paint-order:stroke;stroke:var(--bg);stroke-width:6;stroke-linejoin:round}.cote{display:flex;justify-content:center;gap:6px 56px;flex-wrap:wrap;align-items:center}.pfp .pf{font-size:1.45em}
+.tbs{border-collapse:collapse;margin:0 auto;text-align:center}.tbs td,.tbs th{border:1px solid var(--line);padding:5px 0;width:50px;transition:background .4s,color .4s}.tbs th{width:auto;padding:5px 14px;text-align:left;font-weight:600}.tbs td{font:600 1.12em "STIX Two Text",Palatino,serif}.tbs .fort{background:var(--bq);color:var(--bg)}.tbs .tt{background:var(--panel)}
+.ds circle{fill:var(--bl);transition:fill .5s}.ds text{font-size:14px;fill:var(--navy);transition:fill .5s}.ds.on circle{fill:var(--bq)}.ds.on text{fill:var(--bg)}
+.cd rect{fill:var(--bl);transition:fill .5s}.cd text{font-size:27px;fill:var(--navy);transition:fill .5s}.cd.g rect{fill:color-mix(in srgb,var(--b1) 45%,var(--bg))}.cd.d rect{fill:color-mix(in srgb,var(--v) 40%,var(--bg))}.cd.on rect{fill:var(--bq)}.cd.on text{fill:var(--bg)}
+.bk{transition:transform .55s cubic-bezier(.4,0,.2,1),fill .4s}
+@media(max-width:760px){.tbs td{width:23px;font-size:.84em;padding:4px 0}.tbs th{padding:4px 4px;font-size:.74em}.tbs .tt{width:30px}}
+.axe{stroke:var(--mut);stroke-width:1.6;fill:none}.axt{font:600 16px var(--c-police);fill:var(--mut)}
+
+#main svg text{paint-order:stroke}
+</style>
+</head>
+<body>
+<header class="top"><h1>La médiane</h1><nav class="tabs" id="tabs"></nav></header>
+<main id="main"></main>
+<footer class="nav"><button id="prev">Précédent</button><button id="next">Suivant</button></footer>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),M=s=>`<span class="m">${s}</span>`;
+const calme=matchMedia('(prefers-reduced-motion:reduce)'),nb=x=>String(x).replace('-','−').replace('.',',');
+const PT={1:[[2,2]],2:[[1,1],[3,3]],3:[[1,1],[2,2],[3,3]],4:[[1,1],[1,3],[3,1],[3,3]],5:[[1,1],[1,3],[2,2],[3,1],[3,3]],6:[[1,1],[1,2],[1,3],[3,1],[3,2],[3,3]]};
+const de=v=>`<svg class="de" viewBox="0 0 60 60" role="img" aria-label="dé : ${v}"><rect x="2" y="2" width="56" height="56" rx="12"/>${PT[v].map(([x,y])=>`<circle cx="${x*15}" cy="${y*15}" r="5.6"/>`).join('')}</svg>`;
+const alea=()=>1+Math.floor(Math.random()*6);
+let k=0,tour=0,occupe=false;
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+const taille=e=>parseFloat(getComputedStyle(e).fontSize)*(e.closest('svg')&&e.getScreenCTM?e.getScreenCTM().a:1);
+async function vole(a,b,ms=900){const p=$(a),q=$(b),v=document.createElement('span'),r=p.getBoundingClientRect(),t=q.getBoundingClientRect(),cs=getComputedStyle(p),rond=q.tagName==='circle';
+  v.className='vol m';v.innerHTML=p.closest('svg')?p.textContent:p.innerHTML.replace(/ id="[^"]*"/g,'');v.style.fontSize=taille(p)+'px';v.style.color=rond?'var(--a)':p.closest('svg')?cs.fill:cs.color;document.body.append(v);const w=v.getBoundingClientRect(),z=rond?.6:taille(q)/taille(p);
+  const o=(x,e)=>`translate(${x.left+x.width/2+scrollX-w.width*e/2}px,${x.top+x.height/2+scrollY-w.height*e/2}px) scale(${e})`;
+  try{await v.animate([{transform:o(r,1)},{transform:o(t,z)}],{duration:ms,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'}).finished}catch{}v.remove()}
+async function joue(anim){const id=++tour,E=S[k],vite=!anim||calme.matches,vu=()=>{if(id!==tour)throw 0};$$('.vol').forEach(e=>e.remove());
+  $('#main').innerHTML=`<h2${E.q?' class="quest"':''}>${E.t}</h2>`+E.c();$('#prev').disabled=!k;$('#next').textContent=k===S.length-1?'Recommencer':'Suivant';occupe=!vite;
+  const o={vite,w:async ms=>{vu();if(!vite){await pause(ms);vu()}},v:s=>{vu();$$(s).forEach(e=>{e.classList.remove('h');if(!vite)e.classList.add('neuf')})},
+    fly:async(a,b,ms)=>{vu();if(!vite){await vole(a,b,ms);vu()}},
+    roule:async(sel,ms,f)=>{vu();if(vite)return;for(let t=0;t<ms;t+=70){$$(sel).forEach(e=>e.innerHTML=f());await pause(70);vu()}}};
+  try{await E.j(o);occupe=false}catch(e){if(e!==0)throw e}}
+const suite=()=>{if(occupe)return joue(false);k=(k+1)%S.length;scrollTo(0,0);joue(true)};
+const avant=()=>{if(k){k--;scrollTo(0,0);joue(false)}};
+$('#next').onclick=suite;$('#prev').onclick=avant;
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&(k<S.length-1||occupe))suite();if(e.key==='ArrowLeft')avant()});
+
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+/* écriture mathématique : lettres en italique, x^2, signe moins */
+const mt=s=>s.replace(/([a-z])/g,'<i>$1</i>').replace(/\^(\d)/g,'<sup>$1</sup>').replace(/-/g,'−');
+const onglets=T=>{const n=$('#tabs');n.innerHTML=T.map(t=>`<button>${t[0]}</button>`).join('');const v=i=>{S=T[i][1];k=0;[...n.children].forEach((b,j)=>i===j?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'))};[...n.children].forEach((b,i)=>b.onclick=()=>{v(i);scrollTo(0,0);joue(true)});v(0)};
+const P=(a,n)=>`${a}<sup class="e">${n}</sup>`,I=s=>`<i>${s}</i>`,op=(s,v)=>$$(s).forEach(e=>e.style.opacity=v);
+const aco='<svg viewBox="0 0 100 11" preserveAspectRatio="none"><path d="M1 1Q1 6 12 6H38Q50 6 50 10Q50 6 62 6H88Q99 6 99 1" fill="none" stroke="currentColor" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>';
+const ac=(h,t)=>`<span class="ac"><span>${h}</span>${aco}<small>${t}</small></span>`;
+const fois=(a,n)=>Array(n).fill(a).join(' × ');
+/* scène SVG : tuiles qui se déplacent */
+const sc=(w,h,s,max=w)=>`<svg class="sc" viewBox="0 0 ${w} ${h}" style="max-width:${max}px" role="img">${s}</svg>`;
+const tu=(id,x,y,t,c=1,m=0)=>`<g class="tu c${c}" id="${id}" style="transform:translate(${x}px,${y}px)"><rect x="-21" y="-21" width="42" height="42" rx="8"/><text class="n" y="8">${t}</text><text class="mu" x="-31" y="7" style="opacity:${m}">×</text></g>`;
+const mv=(id,x,y,m)=>{const e=$('#'+id);e.style.transform=`translate(${x}px,${y}px)`;if(m!==undefined)e.querySelector('.mu').style.opacity=m};
+const br=(cl,a,b,y,t,sous=1)=>{const m=(a+b)/2,s=sous?1:-1;return `<g class="${cl}"><path class="br" d="M${a} ${y}q0 ${7*s} 9 ${7*s}H${m-8}q8 0 8 ${7*s}q0 ${-7*s} 8 ${-7*s}H${b-9}q9 0 9 ${-7*s}"/><text class="bt" x="${m}" y="${sous?y+33:y-20}" fill="var(--a)">${t}</text></g>`};
+const h=(s,i)=>`<span class="h" id="${i}">${s}</span>`,va=(e,x,y)=>{$(e).style.transform=`translate(${x}px,${y}px)`},eur=x=>x.toFixed(x%1?2:0).replace('.',',')+' €',cal=t=>$('#cal').innerHTML=t,PC='&nbsp;%';
+/* une grille de 100 cases, remplie colonne par colonne */
+const G=24,gcx=(i,x0)=>x0+Math.floor(i/10)*G,gcy=(i,y0)=>y0+(i%10)*G;
+const grille=(x0,y0,n=100,cl='')=>[...Array(n).keys()].map(i=>`<rect class="mvt pa ca ${cl}" id="${cl}g${i}" width="21.5" height="21.5" rx="3" style="transform:translate(${gcx(i,x0)}px,${gcy(i,y0)}px)"/>`).join('');
+const bloc=(x0,y0,t)=>`<g class="mvt" id="bl"><rect class="pl" x="${x0}" y="${y0}" width="238" height="238" rx="10"/><text class="nv" x="${x0+119}" y="${y0+130}" font-size="34">${t}</text></g>`;
+const teinte=(i,c='var(--bq)',p='')=>{const e=$('#'+p+'g'+i);e.style.fill=c;e.style.stroke=c};
+/* fraction avec le sens de chaque nombre */
+const pf=(a,b,ta,tb,r)=>`<div class="pf"><span class="lb"><b>${ta}</b><span>${tb}</span></span>${M(fr(`<b class="o">${a}</b>`,b)+r)}</div>`;
+const tir=n=>Math.floor(Math.random()*n),dort=ms=>new Promise(r=>setTimeout(r,ms)),N1='\u00a0';
+const PIP={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]};
+const face=v=>`<rect x="-24" y="-24" width="48" height="48" rx="11"/>`+PIP[v].map(([a,b])=>`<circle cx="${a*12.5}" cy="${b*12.5}" r="4.8"/>`).join('');
+const dz=(id,x,y,v,s=1,cl='')=>`<g class="mvt de dz ${cl}" id="${id}" style="transform:translate(${x}px,${y}px)"><g class="fa" transform="scale(${s})">${face(v)}</g></g>`;
+/* fraction dans une figure */
+const fsv=(x,y,a,b,z=19,c='currentColor')=>`<g fill="${c}"><text x="${x}" y="${y-5}" font-size="${z}">${a}</text><path d="M${x-z*.62} ${y}h${z*1.24}" stroke="${c}" stroke-width="1.7"/><text x="${x}" y="${y+z*.86}" font-size="${z}">${b}</text></g>`;
+const pgcd=(a,b)=>b?pgcd(b,a%b):a,simp=(a,b)=>{const g=pgcd(a,b);return g===1||a===0?'':a===b?' = 1':' = '+fr(a/g,b/g)};
+const bille=(x,y,c,r=13,id='',cl='')=>`<g class="mvt ${cl}" ${id?`id="${id}"`:''} style="transform:translate(${x}px,${y}px)"><circle r="${r}" fill="${c}"/><ellipse cx="${-r*.34}" cy="${-r*.4}" rx="${r*.3}" ry="${r*.2}" fill="#fff" opacity=".65"/></g>`;
+const sac=(x,y,k=1,t='?')=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-34 -52C-20 -62 20 -62 34 -52C30 -42 26 -38 26 -34H-26C-26 -38 -30 -42 -34 -52Z" fill="light-dark(#d8bd92,#a48a5f)"/><path d="M-26 -30C-66 -8 -76 60 -34 68H34C76 60 66 -8 26 -30Z" fill="light-dark(#c9a874,#8f754b)"/><rect x="-29" y="-36" width="58" height="9" rx="4.5" fill="var(--bq)"/>${t?`<text y="38" font-size="46" fill="light-dark(#7a5a2a,#f1e2c4)">${t}</text>`:''}</g>`;
+const la=()=>{const e=$('#main').firstElementChild;return ()=>$('#main').firstElementChild===e};
+const mil=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u00a0'),vir=(x,d)=>x.toFixed(d).replace('.',','),fpf=(id,a,b)=>`<div class="pf" id="${id}"><span class="lb"><b>${a}</b><span>${b}</span></span><span class="m" id="${id}v"></span></div>`;
+/* avance de a à b (échelle multiplicative) en ms millisecondes */
+const monte=async(o,a,b,ms,f)=>{if(!o.vite){const d=performance.now();for(;;){const u=Math.min(1,(performance.now()-d)/ms);f(a*Math.pow(b/a,u));if(u===1)break;await o.w(28)}}f(b)};
+
+/* glisser : cb reçoit les coordonnées dans la figure */
+const glisse=(el,cb)=>{const s=el.ownerSVGElement,f=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(s.getScreenCTM().inverse());cb(p.x,p.y)};el.style.touchAction='none';el.style.cursor='grab';el.onpointerdown=e=>{e.preventDefault();el.setPointerCapture(e.pointerId);el.onpointermove=f;f(e)};el.onpointerup=el.onpointercancel=()=>{el.onpointermove=null}};
+const borne2=(x,a,b)=>Math.max(a,Math.min(b,x)),tot=t=>t.reduce((a,b)=>a+b,0),dec=(x,d=2)=>{const r=Math.round(x*10**d)/10**d;return [Math.abs(r-x)<1e-9?'=':'≈',String(r).replace('.',',')]};
+const NO=[2,4,6,7,8,9,10,11,12,14,17],EF=[1,2,1,2,2,3,4,6,2,1,1];
+const CW=64,xs=(n,i)=>320+(i-(n-1)/2)*(CW+8);
+const carte=(id,n,i,v)=>`<g class="mvt cd" id="${id}" style="transform:translate(${xs(n,i)}px,56px)"><rect x="${-CW/2}" y="-32" width="${CW}" height="64" rx="12"/><text y="9">${v}</text></g>`;
+/* L dans le désordre ; O : numéro de chaque carte une fois rangée */
+const ranger=L=>{const o=L.map((v,i)=>[v,i]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[1]);return o};
+const fig=L=>{const n=L.length,m=Math.floor(n/2),im=n%2,s=[...L].sort((a,b)=>a-b),d=CW/2;return sc(640,172,L.map((v,i)=>carte('c'+i,n,i,v)).join('')+`<g class="h" id="b1">${br('',xs(n,0)-d,xs(n,m-1)+d,98,`${m} notes`)}</g><g class="h" id="b2">${br('',xs(n,n-m)-d,xs(n,n-1)+d,98,`${m} notes`)}</g>`+(im?`<text class="bt h" id="md" x="${xs(n,m)}" y="15" fill="var(--a)" style="font-size:19px">médiane</text>`:`<g class="h" id="md"><path d="M320 14V122" stroke="var(--bq)" stroke-width="3.4" stroke-dasharray="7 5"/><text class="bt" x="320" y="146" fill="var(--a)" style="font-size:19px">médiane</text></g>`),800)};
+const concl=L=>{const n=L.length,m=Math.floor(n/2),s=[...L].sort((a,b)=>a-b);return n%2?`${M(`${n} = ${m} + <b class="o">1</b> + ${m}`)} : la médiane est la ${m+1}<sup>e</sup> note, ${M(`<b class="o">${s[m]}</b>`)}.`:`${M(`${n} = ${m} + ${m}`)} : la médiane est entre ${s[m-1]} et ${s[m]}. On prend le milieu : ${M(`${fr(`${s[m-1]} + ${s[m]}`,2)} = <b class="o">${dec((s[m-1]+s[m])/2)[1]}</b>`)}`};
+const joueMed=async(att,vo,L)=>{const n=L.length,m=Math.floor(n/2),O=ranger(L);cal('On <b>range</b> les notes dans l’ordre croissant.');await att(900);O.forEach((i,r)=>va('#c'+i,xs(n,r),56));await att(2100);cal('On part des deux bouts : la plus petite et la plus grande, puis les suivantes…');for(let q=0;q<m;q++){$('#c'+O[q]).classList.add('g');$('#c'+O[n-1-q]).classList.add('d');await att(850)}cal('On a <b>deux groupes de même effectif</b>.');vo('#b1');vo('#b2');await att(1500);if(n%2)$('#c'+O[m]).classList.add('on');vo('#md');await att(1200)};
+const ex=(t,L,fin)=>({t,c:()=>`<p id="cal">Voici ${L.length} notes, dans le désordre.</p>`+fig(L)+`<p class="rg h" id="f" style="font-size:1.45em">${concl(L)}</p><div class="ok h" id="ok">${fin}</div>`,j:async o=>{await o.w(1500);await joueMed(o.w,o.v,L);o.v('#f');await o.w(1500);o.v('#ok')}});
+let LA;const melange=()=>{const n=5+tir(5);LA=Array.from({length:n},()=>2+tir(18))};
+/* valeurs extrêmes */
+const E0=[6,8,9,10,12,14,18],XA=v=>50+27*v;let Z;
+const gens=(NOs=[])=>{let r=[];NO.forEach((n,i)=>{for(let q=0;q<EF[i];q++)r.push(n)});return r},EC=EF.map((_,i)=>tot(EF.slice(0,i+1)));
+const T=[['Effectif impair',[ex('Trouver la médiane de 7 notes',[12,5,9,17,8,14,10],'La <b>médiane</b> partage la série en deux groupes de même effectif :<br>autant de notes en dessous qu’au-dessus.')]],
+['Effectif pair',[ex('Et avec 8 notes ?',[13,6,18,9,16,4,14,11],'Il n’y a pas de note au milieu : la médiane n’est pas forcément une note de la série.')]],
+['À vous',[{t:'Quelle est la médiane ?',c:()=>{if(!LA)melange();return `<div id="jeu"></div><p class="rg" id="f" style="font-size:1.45em"></p><div class="bt2 libre"><button id="vo2">Voir la réponse</button><button id="au">Autre série</button></div>`},
+ j:async()=>{const f=()=>{$('#jeu').innerHTML=`<p id="cal">${LA.length} notes, dans le désordre.</p>`+fig(LA);$('#f').innerHTML='&nbsp;';$('#vo2').disabled=false};f();let tk=0;$('#au').onclick=()=>{tk++;melange();f()};$('#vo2').onclick=async()=>{const m=++tk,ici=la();$('#vo2').disabled=true;const g=()=>{if(m!==tk||!ici())throw 0};try{await joueMed(async t=>{await dort(calme.matches?0:t*.75);g()},s=>montre1(s),LA);$('#f').innerHTML=concl(LA)}catch(e){if(e!==0)throw e}}}}]],
+['Valeurs extrêmes',[{t:'Que se passe-t-il si on change les notes extrêmes ?',c:()=>{Z=[...E0];return `<p id="cal">&nbsp;</p>`+sc(640,236,`<path class="axe" d="M36 126H604"/>${[0,5,10,15,20].map(v=>`<path class="axe" d="M${XA(v)} 126v8"/><text class="axt" x="${XA(v)}" y="153">${v}</text>`).join('')}<path d="M${XA(10)} 40V126" stroke="var(--b1)" stroke-width="3"/><text class="bt" x="${XA(10)}" y="28" fill="var(--b1)" style="font-size:19px">médiane : 10</text><g id="gm"><path d="M0 160L-10 178H10Z" fill="var(--bq)"/><text class="bt hal2" id="tm" y="197" fill="var(--a)" style="font-size:19px"></text></g>${Z.map((v,i)=>`<g class="cd ${i===3?'':i%6?'':'on'}" id="z${i}"><circle r="30" fill="transparent"/><circle r="13.2" fill="var(--${i===3?'b1':i%6?'bl':'bq'})"/><text y="5.5" style="font-size:16px;fill:var(--${i===3||!(i%6)?'bg':'navy'})">${v}</text></g>`).join('')}<text class="bt" x="${XA(4.6)}" y="228" fill="var(--mut)" style="font-size:16px">3 notes en dessous</text><text class="bt" x="${XA(15.4)}" y="228" fill="var(--mut)" style="font-size:16px">3 notes au-dessus</text>`,820)+`<div class="ok h" id="ok">La <b>médiane</b> ne change pas : il y a toujours 3 notes en dessous et 3 au-dessus.<br>La <b>moyenne</b>, elle, change à chaque fois.</div>`},
+ j:async o=>{const f=()=>{Z.forEach((v,i)=>{$('#z'+i).setAttribute('transform',`translate(${XA(v)} 108)`);$('#z'+i+' text').textContent=Math.round(v)});const m=tot(Z)/7;$('#gm').setAttribute('transform',`translate(${XA(m)} 0)`);$('#tm').textContent='moyenne '+dec(tot(Z.map(Math.round))/7,1).join(' ').replace('= ',': ')};f();
+  const g=async(i,b,ms=36)=>{const a=Z[i];if(!o.vite)for(let q=1;q<=ms;q++){Z[i]=a+(b-a)*q/ms;f();await o.w(30)}Z[i]=b;f()};
+  await o.w(1700);cal('La meilleure note passe de 18 à 20.');await g(6,20);await o.w(1500);cal('La plus mauvaise note passe de 6 à 0.');await g(0,0,50);await o.w(1700);o.v('#ok');await o.w(1300);cal('<b>Faites glisser</b> les deux notes orange.');glisse($('#z0'),x=>{Z[0]=borne2(Math.round((x-50)/27),0,7);f()});glisse($('#z6'),x=>{Z[6]=borne2(Math.round((x-50)/27),15,20);f()})}}]]];
+const montre1=s=>$$(s).forEach(e=>e.classList.remove('h'));
+let S;onglets(T);
+joue(true);
+}
+</script>
+</body>
+</html>
