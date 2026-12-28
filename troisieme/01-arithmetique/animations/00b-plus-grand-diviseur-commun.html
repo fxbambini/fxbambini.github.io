@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="anim" data-geo data-etapes>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Trouver le plus grand diviseur commun</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<link rel="stylesheet" href="../../../style/geometrie.css">
+<link rel="stylesheet" href="../../../style/etapes.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>.outil label{font:600 17px var(--c-police);display:flex;align-items:center;gap:8px}.outil input{width:84px;font:600 18px var(--c-police);padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--c-carte);color:var(--ink);text-align:center}.outil .nbq{font:600 19px var(--c-police);min-width:130px;text-align:center}.outil .rond{min-width:46px;font-size:22px!important;line-height:1}</style>
+<style>@media(max-width:900px){.enonce .panel{order:-1;border-top:0;border-bottom:1px solid var(--line)}}@media(max-width:900px){.fleurs .vue{height:400px;max-height:none}}</style>
+</head>
+<body>
+<main class="stage">
+  <div class="fig"><div class="vue"><svg id="g" role="img" aria-label="Figure"></svg></div><div class="outil" id="outil"></div></div>
+  <aside class="panel" id="texte" aria-live="polite"></aside>
+</main>
+<script src="../../../style/etapes.js"></script>
+<script>
+{
+const AUTRES = [[24,36],[60,84],[48,72],[30,45],[54,72],[40,60],[42,70],[36,90],[28,70],[63,84]];
+let a = 84, b = 120, W, H, out;
+const pgcd = (x, y) => y ? pgcd(y, x % y) : x, L = () => pgcd(a, b);
+const facteurs = n => { const f = {}; for (let p = 2; n > 1; p++) while (n % p === 0) { f[p] = (f[p] || 0) + 1; n /= p; } return f; };
+const ecrit = f => maths(Object.entries(f).map(([p, e]) => e > 1 ? `${p}^${e}` : p).join(' * '));
+const c = k => `var(--${k})`;
+const mots = (x, y, t, o = {}) => out.push(`<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" font-size="${o.z || 20}" font-weight="${o.g || 400}" opacity="${o.op ?? 1}" style="fill:${c(o.c || 'ink')}">${t}</text>`);
+
+/* une rose ou un iris de rayon r */
+const fleur = (x, y, r, rose, op = 1) => out.push(rose
+  ? `<g transform="translate(${x} ${y}) scale(${r / 10})" opacity="${op}"><circle r="10" fill="${c('red')}"/><path d="M-6.5 1a6.5 6.5 0 0 1 13-1M4.8 3.5a5.5 5.5 0 0 1-9.6-.8M-2.8 0a2.8 2.8 0 1 1 2.8 2.8" fill="none" stroke="var(--c-carte)" stroke-width="1.5" stroke-linecap="round"/></g>`
+  : `<g transform="translate(${x} ${y}) scale(${r / 10})" opacity="${op}"><g fill="${c('blue')}"><ellipse cy="-5" rx="4.4" ry="6.6"/><ellipse cy="-5" rx="4.4" ry="6.6" transform="rotate(125)"/><ellipse cy="-5" rx="4.4" ry="6.6" transform="rotate(235)"/></g><circle r="2.2" fill="#f2c230"/></g>`);
+/* un bouquet : les tiges dans le papier, les fleurs au-dessus */
+const TETES = [[-21, -4, 1], [21, -4, 1], [0, -10, 1], [-11, -23, 0], [12, -23, 0], [-10, 5, 0], [11, 5, 0], [0, -34, 1]];
+function bouquet(x, y, k, vr, vi) {
+  const P = (d, f, s) => out.push(`<path transform="translate(${x} ${y}) scale(${k})" d="${d}" fill="${f}" stroke="${s}" stroke-width="1.8" stroke-linejoin="round"/>`);
+  P('M-31 0Q0 -17 31 0L9 50H-9Z', 'var(--c-carte)', c('mut'));
+  TETES.forEach(([dx, dy, rose], i) => { const v = rose ? vr : vi, f = borne(v * 4 - (i % 4)); if (f > 0) fleur(x + dx * k, y + dy * k, 10.5 * k, rose, f); });
+  P('M-31 0Q-14 15 0 14Q14 15 31 0L9 50H-9Z', 'var(--c-fond, var(--c-carte))', c('mut'));
+  P('M-10 41H10L15 60H-15Z', 'var(--c-carte)', c('mut'));
+  P('M-11 38H11V44H-11Z', c('green'), c('green'));
+}
+/* on distribue les fleurs, une par bouquet à chaque tour : les roses, puis les iris */
+function bouquets(n, t) {
+  const qa = Math.floor(a / n), qb = Math.floor(b / n), ra = a % n, rb = b % n, tot = n * (qa + qb), vol = .12, pe = W < 500;
+  const zs = pe ? 17 : 23, rs = pe ? 10 : 14, h0 = pe ? 44 : 64, Hu = H - h0 - 6;
+  let best = null; for (let col = 1; col <= n; col++) { const lig = Math.ceil(n / col), w = (W - 16) / col, h = Hu / lig, k = Math.min(w / 78, h / 142, 1.45); if (!best || k > best.k + .001) best = { col, w, h, k }; }
+  const { col, w, h, k } = best, ici = i => { const l = Math.floor(i / col), nl = Math.min(col, n - l * col); return [W / 2 + (i % col - (nl - 1) / 2) * w, h0 + l * h + h / 2 - 8 * k]; };
+  const S = [W * .27, W * .73], parti = q => t >= 1 ? 1 : borne((t - q / tot * (1 - vol)) / vol);
+  let na = 0, nb = 0; const pa = Array(n).fill(0), pb = Array(n).fill(0), airs = [];
+  for (let q = 0; q < tot; q++) { const f = parti(q), rose = q < n * qa, i = (rose ? q : q - n * qa) % n; if (f > 0) rose ? na++ : nb++; if (f >= 1) (rose ? pa : pb)[i]++; else if (f > 0) airs.push([f, rose, i]); }
+  const reste = [a - na, b - nb], fini = t >= 1;
+  for (let i = 0; i < n; i++) {
+    const [x, y] = ici(i), z = Math.max(13, 17 * k), yy = y + 60 * k + z * 1.05;
+    bouquet(x, y, k, pa[i] / qa, pb[i] / qb);
+    fleur(x - 31 * k, yy - z * .34, z * .42, 1); mots(x - 31 * k + z * .6, yy, pa[i], { a: 'start', z, g: 600, c: 'red' });
+    fleur(x + 7 * k, yy - z * .34, z * .42, 0); mots(x + 7 * k + z * .6, yy, pb[i], { a: 'start', z, g: 600, c: 'blue' });
+  }
+  airs.forEach(([f, rose, i]) => { const [x, y] = ici(i), e = doux(f), x0 = S[rose ? 0 : 1] - zs * 2.7; fleur(x0 + (x - x0) * e, 28 + (y - 14 * k - 28) * e, rs * .8, rose); });
+  [[reste[0], 'red', 1, 'rose'], [reste[1], 'blue', 0, 'iris']].forEach(([v, coul, rose, nom], s) => {
+    fleur(S[s] - zs * 2.7, 28, rs, rose); mots(S[s] - zs * 1.7, 28 + zs * .34, `${fini && v ? 'reste ' : ''}${v} ${nom}${rose && v > 1 ? 's' : ''}`, { a: 'start', z: zs, g: 600, c: coul });
+  });
+  const bx = $('#commun'); if (bx) bx.style.visibility = fini ? '' : 'hidden';
+}
+
+/* des blocs de facteurs premiers, une colonne par nombre premier : on prend ceux qui sont dans les deux lignes */
+function blocs(t, etat) {
+  const fa = facteurs(a), fb = facteurs(b), P = [...new Set([...Object.keys(fa), ...Object.keys(fb)])].map(Number).sort((x, y) => x - y);
+  const cols = P.map(p => [p, fa[p] || 0, fb[p] || 0]), nb = cols.reduce((s, x) => s + Math.max(x[1], x[2]), 0), com = cols.filter(x => x[1] && x[2]).length;
+  const g = W < 500 ? 80 : 100, T = Math.min(74, (W - g - 30 - (P.length - 1) * 26) / nb), larg = nb * T + (P.length - 1) * 26, x0 = (W - larg - g) / 2 + g, z = T * .5, Y = [H * .14, H * .36, H * .66];
+  const bloc = (x, y, p, k, vide, op = 1) => out.push(`<rect x="${x + 4}" y="${y}" width="${T - 8}" height="${T - 8}" rx="9" fill="${vide ? 'none' : c(k)}" stroke="${vide ? c('line') : c(k)}" stroke-width="2" ${vide ? 'stroke-dasharray="5 5"' : ''} opacity="${op}"/>` + (vide ? '' : `<text x="${x + T / 2}" y="${y + T / 2 + z * .28}" text-anchor="middle" font-size="${z}" font-weight="600" opacity="${op}" style="fill:var(--c-carte);stroke:none">${p}</text>`));
+  const nom = (n, y, k) => mots(x0 - 14, y + T / 2 + 4, `${n} =`, { a: 'end', z: Math.max(20, z * .95), c: k, g: 600 });
+  nom(a, Y[0], 'red'); nom(b, Y[1], 'blue'); if (etat && com && t > .95) nom(L(), Y[2], 'green');
+  let x = x0, j = 0;
+  cols.forEach(([p, ea, eb]) => {
+    const m = Math.max(ea, eb), n = Math.min(ea, eb), f = n ? doux(borne(t * (com + .6) - j)) : 0;
+    for (let i = 0; i < m; i++) { const xi = x + i * T; [ea, eb].forEach((e, r) => bloc(xi, Y[r], p, r ? 'blue' : 'red', i >= e, etat && i < e && i >= n ? .25 : 1)); }
+    if (etat) for (let i = 0; i < n; i++) { const xi = x + i * T; if (f > 0) [0, 1].forEach(r => bloc(xi, Y[r] + (Y[2] - Y[r]) * f, p, f > .99 ? 'green' : r ? 'blue' : 'red')); }
+    if (etat && n) j++;
+    x += m * T + 26;
+  });
+}
+
+const A = () => `<b class="c-r">${a}</b>`, B = () => `<b class="c-b">${b}</b>`;
+const eg = (n, x, y) => `<span class="mt">${x} = <b>${n}</b> × ${Math.floor(y / n)}${y % n ? ` + <b class="c-r">${y % n}</b>` : ''}</span>`;
+const res = () => { const fa = facteurs(a), fb = facteurs(b), f = {}; for (const p in fa) if (fb[p]) f[p] = Math.min(fa[p], fb[p]); return f; };
+const decomp = () => `<p style="font-size:1.25em">${A()} = ${ecrit(facteurs(a))}<br>${B()} = ${ecrit(facteurs(b))}</p>`;
+const calcul = () => `<p style="font-size:1.25em"><span class="mt">PGCD(${a} ; ${b})</span> = ${L() > 1 ? (ecrit(res()) === `${L()}` || Object.values(res()).join() === '1' ? '' : ecrit(res()) + ' = ') : ''}<b class="c-v">${L()}</b></p>`;
+const FLEURS = [84, 120]; let libre = [84, 120], essai = 5;
+const verdict = () => a % essai || b % essai ? `<p>Il reste des fleurs : ${essai} bouquets, ce n’est pas possible.</p>` : `<p>Il ne reste rien : on peut faire ${essai} bouquets. ${essai} est un diviseur de ${a} <b>et</b> de ${b}.</p><p>Peut-on en faire plus ?</p>`;
+const ETAPES = [
+  [4.5, t => bouquets(essai, t), () => `<h2>Le problème du fleuriste</h2><p>Un fleuriste a ${A()} roses et ${B()} iris. Il veut faire des bouquets <b>tous identiques</b>, en utilisant <b>toutes</b> les fleurs.</p><p><b>Combien de bouquets peut-il faire, au maximum ?</b></p><div class="box" id="commun"><p>${eg(essai, A(), a)}<br>${eg(essai, B(), b)}</p>${verdict()}</div>`],
+  [0, t => blocs(t, 0), () => `<h2>Les facteurs premiers</h2><p>On cherche le <b>plus grand diviseur commun</b> (PGCD) à ${a} et ${b}.</p><p>On décompose les deux nombres en produits de facteurs premiers.</p>` + decomp()],
+  [2.4, t => blocs(t, 1), () => `<h2>Les facteurs premiers</h2>` + decomp() + (L() > 1 ? `<p>On prend les facteurs premiers <b>communs</b> aux deux décompositions, chacun avec son <b>plus petit</b> exposant.</p>` : `<p>Il n’y a aucun facteur premier commun : le seul diviseur commun est 1.</p>`) + `<div class="box"><p>Le plus grand diviseur commun à ${a} et ${b} est :</p>${calcul()}</div>`],
+  [4.5, t => bouquets(L(), t), () => `<h2>La réponse au fleuriste</h2>` + decomp() + calcul() + `<div class="box" id="commun"><p>Le fleuriste peut faire au maximum <b class="c-v">${L()}</b> bouquets.</p><p>${eg(L(), A(), a)}<br>${eg(L(), B(), b)}</p><p>Dans chaque bouquet, il y a ${A().replace(a, a / L())} roses et ${B().replace(b, b / L())} iris.</p></div>`],
+];
+let etape = 0, tt = 1;
+function trace(t) { tt = t; const r = $('#g').getBoundingClientRect(); W = r.width; H = r.height; if (!W) return; out = []; ETAPES[etape][1](t); $('#g').innerHTML = out.join(''); }
+const E = Etapes({ n: 4, parties: [['Le problème', 1], ['Avec les facteurs premiers', 2], ['La réponse', 1]], dessine(i) { [a, b] = i % 3 ? libre : FLEURS; outils(i); etape = i; document.body.classList.toggle('enonce', i < 1);document.body.classList.toggle('fleurs', !!$('#commun')); $('#texte').innerHTML = ETAPES[i][2](); const d = ETAPES[i][0]; anime(d.call ? d() : d, trace); } });
+
+/* sous la figure : le nombre de bouquets à essayer, ou les deux nombres à décomposer */
+function outils(i) {
+  const o = $('#outil'), genre = i % 3 ? 'n' : i ? '' : 'q';
+  if (o.dataset.g === genre) { if (genre === 'q') maj(); return; }
+  o.dataset.g = genre;
+  const revoir = '<button class="btn" type="button" id="rev">↻ Revoir</button>';
+  if (genre === 'q') {
+    o.innerHTML = '<button class="btn rond" type="button" id="moins" aria-label="Un bouquet de moins">−</button><span class="nbq" id="nbq"></span><button class="btn rond" type="button" id="plus" aria-label="Un bouquet de plus">+</button>' + revoir;
+    $('#moins').onclick = () => { essai--; E.refait(); }; $('#plus').onclick = () => { essai++; E.refait(); }; maj();
+  } else if (genre === 'n') {
+    o.innerHTML = '<label><input id="na" type="number" min="2" max="200" inputmode="numeric" aria-label="Premier nombre"> et <input id="nb" type="number" min="2" max="200" inputmode="numeric" aria-label="Second nombre"></label><button class="btn" type="button" id="alea">Au hasard</button>' + revoir;
+    $('#na').value = libre[0]; $('#nb').value = libre[1];
+    $('#na').oninput = $('#nb').oninput = () => { const v = [+$('#na').value, +$('#nb').value]; if (v.every(x => Number.isInteger(x) && x >= 2 && x <= 200)) { libre = v; E.refait(); } };
+    $('#na').onchange = $('#nb').onchange = () => { $('#na').value = libre[0]; $('#nb').value = libre[1]; };
+    $('#alea').onclick = () => { let n; do n = AUTRES[hasard(0, AUTRES.length - 1)]; while (n[0] === libre[0]); libre = n; $('#na').value = n[0]; $('#nb').value = n[1]; E.refait(); };
+  } else o.innerHTML = revoir;
+  $('#rev').onclick = () => E.refait();
+}
+const maj = () => { $('#nbq').textContent = `${essai} bouquets`; $('#moins').disabled = essai <= 2; $('#plus').disabled = essai >= 20; };
+new ResizeObserver(() => trace(tt)).observe($('#g'));
+E.va(0);
+}
+</script>
+</body>
+</html>
