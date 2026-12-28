@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="anim">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loi des grands nombres</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--A:light-dark(#fdebdc,#4a2d10);--a:light-dark(#b94406,#ffb27a);--V:light-dark(#dcf3f0,#123b3a);--v:light-dark(#0b6b66,#6fdcd4);--b1:light-dark(#5b78d6,#8ea6ff);--b2:light-dark(#e07a2f,#ff9d54);--or:light-dark(#f2cf63,#d9b23f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:calc(100svh - var(--bandeau, 0px));display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.4;overflow-x:clip}
+.m{font-family:"STIX Two Text","Palatino Linotype",Palatino,serif;white-space:nowrap;font-size:1.12em}
+sub{font-size:.68em;line-height:0;vertical-align:-.28em}
+.top{padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}.top h1{margin:0}
+main{flex:1;width:100%;max-width:1080px;margin:0 auto;padding:18px 16px 14px;display:grid;gap:14px;align-content:start}
+h2{margin:0;text-align:center;font-size:clamp(1.3rem,2.6vw,1.8rem);line-height:1.2;color:var(--navy);text-wrap:balance}
+p{margin:0;text-align:center;text-wrap:balance}.grand{font-size:1.25em}
+.ok{justify-self:center;border:1.5px solid var(--navy);border-radius:12px;padding:9px 22px;text-align:center;text-wrap:balance}
+.h{visibility:hidden}.o{color:var(--a)}.v{color:var(--v)}.z{color:var(--navy)}
+.neuf{animation:ap .6s ease-out both}@keyframes ap{from{opacity:0;transform:translateY(-6px)}}
+.vol{position:absolute;left:0;top:0;transform-origin:0 0;z-index:9;pointer-events:none;background:var(--bg);font-weight:700;border-radius:8px;padding:.05em .3em;box-shadow:0 3px 14px #0003;line-height:1.3}
+.nav{position:sticky;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px;display:flex;justify-content:center;gap:12px}
+.nav button{font-weight:600;font-size:18px;min-height:48px;padding:8px 26px;border-radius:8px;cursor:pointer;border:1px solid var(--navy);color:var(--navy);background:var(--bg)}.nav #next{background:var(--navy);color:var(--bg);min-width:170px}.nav button:disabled{opacity:.35;cursor:default}
+.fr{display:inline-grid;vertical-align:middle;font-size:.86em;line-height:1.15;text-align:center}.fr>i,.fr>span{font-style:normal;padding:0 .25em}.fr>*+*{border-top:1.5px solid currentColor}
+.ref{justify-self:center;font:600 16px var(--c-police);min-height:40px;padding:6px 18px;border-radius:20px;cursor:pointer;border:1px solid var(--line);color:var(--navy);background:var(--panel)}
+.de{display:block;width:var(--t,54px);height:var(--t,54px)}.de rect{fill:light-dark(#fff,#e9ecf8);stroke:light-dark(#8b93b5,#aab2d6);stroke-width:2}.de circle{fill:#1d2445}
+@media(max-width:760px){main{padding:9px 12px 8px;gap:8px}body{font-size:15.5px}.nav{padding:8px 16px}.nav button{padding:8px 18px}.nav #next{min-width:140px}.ok{padding:6px 14px}.ref{font-size:14.5px;min-height:36px}.grand{font-size:1.15em}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%}.tabs button{font:600 16px var(--c-police);padding:7px 16px;border-radius:8px;border:1px solid var(--navy);background:var(--bg);color:var(--navy);cursor:pointer}.tabs button[aria-pressed=true]{background:var(--navy);color:var(--bg)}
+sup{font-size:.7em;line-height:0}.big{font-size:1.6em;line-height:1.5}.quest{justify-self:center;background:var(--navy);color:var(--bg);font-weight:700;font-size:1.35em;border-radius:14px;padding:.45em .9em;text-align:center;text-wrap:balance}.ok{text-wrap:balance}
+@media(max-width:760px){.big{font-size:1.32em}.quest{font-size:1.15em}.tabs button{font-size:14.5px;padding:6px 10px}}
+/* tuiles et accolades */
+.sc{display:block;width:100%;margin:0 auto;font:700 21px "STIX Two Text",Palatino,serif;fill:currentColor;overflow:visible}.sc text{text-anchor:middle}.sc .neuf{animation:apo .6s ease-out both}@keyframes apo{from{opacity:0}}
+.tu{transition:transform 1s cubic-bezier(.5,0,.2,1),opacity .5s}.tu rect{fill:var(--navy)}.tu.c2 rect{fill:var(--a)}.tu .n{fill:var(--bg);font-size:25px}.mu{font-size:22px;transition:opacity .4s}.br{fill:none;stroke:currentColor;stroke-width:2}.bt{font:600 18px var(--c-police)}
+.ac{display:inline-grid;justify-items:center;vertical-align:top;gap:1px}.ac svg{width:100%;height:11px;display:block}.ac small{font:600 .5em/1.2 var(--c-police);color:var(--a)}
+.lig{display:grid;grid-template-columns:auto auto auto;justify-content:center;align-items:start;gap:14px .4em;font-size:1.5em;line-height:1.35}.lig>:nth-child(3n+1){text-align:right}.lig .m{font-size:1.05em}
+.lf{align-items:center}.e{color:var(--a);font-weight:700}
+.rg{font-size:1.75em;min-height:1.7em}.ok .rg{min-height:0;font-size:1.5em}.ok .fr{line-height:1.25}
+.tabs .m{font-size:1.05em;font-weight:700}.tabs .fr{font-size:.72em;line-height:1.05}
+.rac{display:inline-flex;align-items:stretch;line-height:1.05;vertical-align:middle}.rac>svg{width:.55em;flex:none}.rac>span{border-top:.065em solid currentColor;padding:.08em .1em 0 .06em}
+.bt2{display:flex;justify-content:center;gap:12px;align-items:center;flex-wrap:wrap}.bt2 button{font:600 18px var(--c-police);padding:8px 18px;min-width:50px;border-radius:8px;border:1px solid var(--navy);color:var(--navy);background:var(--bg);cursor:pointer}.bt2 button:disabled{opacity:.35}
+@media(max-width:760px){.lig{font-size:1.16em;gap:9px .3em}.rg{font-size:1.35em}.ok .rg{font-size:1.25em}.bt2 button{font-size:15.5px}}
+.ac{display:inline-block;position:relative;vertical-align:baseline}.ac>svg{position:absolute;left:0;top:100%}.ac>small{position:absolute;left:50%;top:calc(100% + 11px);transform:translateX(-50%);white-space:nowrap}
+.lig:has(.ac)>*{padding-bottom:1em}p.big:has(.ac){padding-bottom:1.1em}.ok .big:has(.ac){display:block;padding-bottom:1em}
+:root{--r:light-dark(#c22f2f,#ff8f88);--pa:color-mix(in srgb,var(--navy) 14%,var(--bg))}
+.mvt{transition:transform 1.2s cubic-bezier(.5,0,.2,1),opacity .5s}.pl{fill:var(--navy)}.pa{fill:var(--pa);stroke:var(--navy);stroke-width:1.4;transition:fill .5s}.or{fill:var(--a)}.pt{fill:none;stroke:var(--a);stroke-width:2;stroke-dasharray:6 5}.cl{fill:var(--bg)!important}.sc .g{text-anchor:start}.sc .f{text-anchor:end}
+.cartes{display:grid;grid-template-columns:repeat(2,minmax(0,400px));gap:22px;justify-content:center}.carte{background:var(--panel);border-radius:14px;padding:16px;display:grid;gap:8px;align-content:start}
+.cur{width:min(560px,92%);accent-color:var(--a);justify-self:center;height:30px}.gp{font-size:1.7em;vertical-align:middle;line-height:.6}
+@media(max-width:760px){.cartes{gap:8px}.carte{padding:9px 6px}.rg{font-size:1.2em}}
+/* figure à gauche, étapes à droite */
+.dg{display:grid;grid-template-columns:minmax(0,370px) minmax(0,470px);gap:16px 44px;align-items:center;justify-content:center;width:100%}.et{display:grid;gap:8px;justify-items:start;text-align:left}.et .rg{font-size:1.65em;min-height:0}.et p{margin:0}.et .sep{margin-top:10px}
+.pf{display:flex;justify-content:center;align-items:center;gap:.5em;font-size:1.75em}.pf .lb{display:grid;font:600 .56em/1.2 var(--c-police);text-align:right;gap:.95em}.pf .lb b{color:var(--a)}
+.pp{color:var(--a);font-weight:700}
+.trois{display:grid;grid-template-columns:repeat(3,minmax(0,290px));gap:20px;justify-content:center}.trois .carte{text-align:center;padding:14px}.trois .carte p{margin:0}
+@media(max-width:760px){.dg{grid-template-columns:minmax(0,1fr);gap:6px}.dg .sc{max-width:235px!important}.et{justify-items:center;text-align:center;gap:4px}.et .rg{font-size:1.25em}.et .sep{margin-top:4px}.pf{font-size:1.3em}.pf .lb{font-size:.6em;gap:.9em}
+.trois{grid-template-columns:minmax(0,1fr);gap:8px}.trois .carte{grid-template-columns:104px 1fr;align-items:center;padding:7px 12px;gap:2px 12px;text-align:left}.trois .carte .sc{grid-row:1/3}}
+/* barres claires, briques orange */
+.pl{fill:var(--bl)}:root{--bl:light-dark(#ccd9fb,#34457f);--bq:light-dark(#dd6527,#ffb27a)}.or{fill:var(--bq)}.nv{fill:var(--navy)}
+.hal{paint-order:stroke;stroke:var(--bg);stroke-width:7;stroke-linejoin:round}.regl{fill:none;stroke:var(--mut);stroke-width:1.6}.rf{stroke:var(--bq);stroke-width:5;stroke-linecap:round;fill:none}.ote{fill:url(#ha);stroke:var(--bq);stroke-width:2.4}
+.pa{fill:var(--bl);stroke:var(--bl)}.ca{rx:5px}.bal2{fill:var(--bq);stroke:var(--bq)}
+/* dés, pièces, billes, sac */
+:root{--b1:light-dark(#2f6fe0,#7aa7ff)}
+.de rect{fill:light-dark(#fff,#eef1ff);stroke:light-dark(#22357e,#b9c5ff);stroke-width:2.4;transition:fill .4s,stroke .4s}.de circle{fill:light-dark(#22357e,#26346e);transition:fill .4s}.de.on rect{fill:var(--bq);stroke:var(--bq)}.de.on circle{fill:#fff}.de.non rect{fill:var(--bl);stroke:var(--b1)}
+.om{fill:color-mix(in srgb,var(--panel) 80%,var(--bg));stroke:var(--navy);stroke-width:2.2;transition:stroke .4s,stroke-width .4s}.la{fill:none;stroke:var(--bq);stroke-width:3;transition:opacity .5s}.lb2{stroke:var(--b1)}
+.ov{border-top:.07em solid currentColor;padding-top:.02em;display:inline-block;line-height:1}
+.ev{display:grid;grid-template-columns:auto auto;gap:10px 18px;align-items:center;justify-content:start;text-align:left}.ev p{margin:0}.ev small{display:block;color:var(--a);font-weight:700;font-size:.86em}.ev .m{font-size:1.45em}
+.bt2 button[aria-pressed=true]{background:var(--navy);color:var(--bg)}.bt2{margin-top:4px}
+.sg text{font-size:20px}.gris{fill:var(--mut)}.fil{fill:none;stroke-linejoin:round}
+@media(max-width:760px){.ev{gap:5px 12px;font-size:.95em;justify-content:center}.ev .m{font-size:1.15em}.bt2{gap:7px}.bt2 button{padding:8px 11px;min-width:42px}}
+.ev p{text-align:left}.hal2{paint-order:stroke;stroke:var(--bg);stroke-width:6;stroke-linejoin:round}.cote{display:flex;justify-content:center;gap:6px 56px;flex-wrap:wrap;align-items:center}.pfp .pf{font-size:1.45em}
+.axe{stroke:var(--mut);stroke-width:1.6;fill:none}.axt{font:600 16px var(--c-police);fill:var(--mut)}.bh{transition:transform .55s cubic-bezier(.3,0,.2,1)}
+.bleu .lb b{color:var(--b1)}
+.bt2 .plein{background:var(--a);border-color:var(--a);color:var(--bg)}
+</style>
+</head>
+<body>
+<header class="top"><h1>Loi des grands nombres</h1><nav class="tabs" id="tabs"></nav></header>
+<main id="main"></main>
+<footer class="nav"><button id="prev">Précédent</button><button id="next">Suivant</button></footer>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),M=s=>`<span class="m">${s}</span>`;
+const calme=matchMedia('(prefers-reduced-motion:reduce)'),nb=x=>String(x).replace('-','−').replace('.',',');
+const PT={1:[[2,2]],2:[[1,1],[3,3]],3:[[1,1],[2,2],[3,3]],4:[[1,1],[1,3],[3,1],[3,3]],5:[[1,1],[1,3],[2,2],[3,1],[3,3]],6:[[1,1],[1,2],[1,3],[3,1],[3,2],[3,3]]};
+const de=v=>`<svg class="de" viewBox="0 0 60 60" role="img" aria-label="dé : ${v}"><rect x="2" y="2" width="56" height="56" rx="12"/>${PT[v].map(([x,y])=>`<circle cx="${x*15}" cy="${y*15}" r="5.6"/>`).join('')}</svg>`;
+const alea=()=>1+Math.floor(Math.random()*6);
+let k=0,tour=0,occupe=false;
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+const taille=e=>parseFloat(getComputedStyle(e).fontSize)*(e.closest('svg')&&e.getScreenCTM?e.getScreenCTM().a:1);
+async function vole(a,b,ms=900){const p=$(a),q=$(b),v=document.createElement('span'),r=p.getBoundingClientRect(),t=q.getBoundingClientRect(),cs=getComputedStyle(p),rond=q.tagName==='circle';
+  v.className='vol m';v.innerHTML=p.closest('svg')?p.textContent:p.innerHTML.replace(/ id="[^"]*"/g,'');v.style.fontSize=taille(p)+'px';v.style.color=rond?'var(--a)':p.closest('svg')?cs.fill:cs.color;document.body.append(v);const w=v.getBoundingClientRect(),z=rond?.6:taille(q)/taille(p);
+  const o=(x,e)=>`translate(${x.left+x.width/2+scrollX-w.width*e/2}px,${x.top+x.height/2+scrollY-w.height*e/2}px) scale(${e})`;
+  try{await v.animate([{transform:o(r,1)},{transform:o(t,z)}],{duration:ms,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'}).finished}catch{}v.remove()}
+async function joue(anim){const id=++tour,E=S[k],vite=!anim||calme.matches,vu=()=>{if(id!==tour)throw 0};$$('.vol').forEach(e=>e.remove());
+  $('#main').innerHTML=`<h2${E.q?' class="quest"':''}>${E.t}</h2>`+E.c();$('#prev').disabled=!k;$('#next').textContent=k===S.length-1?'Recommencer':'Suivant';occupe=!vite;
+  const o={vite,w:async ms=>{vu();if(!vite){await pause(ms);vu()}},v:s=>{vu();$$(s).forEach(e=>{e.classList.remove('h');if(!vite)e.classList.add('neuf')})},
+    fly:async(a,b,ms)=>{vu();if(!vite){await vole(a,b,ms);vu()}},
+    roule:async(sel,ms,f)=>{vu();if(vite)return;for(let t=0;t<ms;t+=70){$$(sel).forEach(e=>e.innerHTML=f());await pause(70);vu()}}};
+  try{await E.j(o);occupe=false}catch(e){if(e!==0)throw e}}
+const suite=()=>{if(occupe)return joue(false);k=(k+1)%S.length;scrollTo(0,0);joue(true)};
+const avant=()=>{if(k){k--;scrollTo(0,0);joue(false)}};
+$('#next').onclick=suite;$('#prev').onclick=avant;
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&(k<S.length-1||occupe))suite();if(e.key==='ArrowLeft')avant()});
+
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+/* écriture mathématique : lettres en italique, x^2, signe moins */
+const mt=s=>s.replace(/([a-z])/g,'<i>$1</i>').replace(/\^(\d)/g,'<sup>$1</sup>').replace(/-/g,'−');
+const onglets=T=>{const n=$('#tabs');n.innerHTML=T.map(t=>`<button>${t[0]}</button>`).join('');const v=i=>{S=T[i][1];k=0;[...n.children].forEach((b,j)=>i===j?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'))};[...n.children].forEach((b,i)=>b.onclick=()=>{v(i);scrollTo(0,0);joue(true)});v(0)};
+const P=(a,n)=>`${a}<sup class="e">${n}</sup>`,I=s=>`<i>${s}</i>`,op=(s,v)=>$$(s).forEach(e=>e.style.opacity=v);
+const aco='<svg viewBox="0 0 100 11" preserveAspectRatio="none"><path d="M1 1Q1 6 12 6H38Q50 6 50 10Q50 6 62 6H88Q99 6 99 1" fill="none" stroke="currentColor" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>';
+const ac=(h,t)=>`<span class="ac"><span>${h}</span>${aco}<small>${t}</small></span>`;
+const fois=(a,n)=>Array(n).fill(a).join(' × ');
+/* scène SVG : tuiles qui se déplacent */
+const sc=(w,h,s,max=w)=>`<svg class="sc" viewBox="0 0 ${w} ${h}" style="max-width:${max}px" role="img">${s}</svg>`;
+const tu=(id,x,y,t,c=1,m=0)=>`<g class="tu c${c}" id="${id}" style="transform:translate(${x}px,${y}px)"><rect x="-21" y="-21" width="42" height="42" rx="8"/><text class="n" y="8">${t}</text><text class="mu" x="-31" y="7" style="opacity:${m}">×</text></g>`;
+const mv=(id,x,y,m)=>{const e=$('#'+id);e.style.transform=`translate(${x}px,${y}px)`;if(m!==undefined)e.querySelector('.mu').style.opacity=m};
+const br=(cl,a,b,y,t,sous=1)=>{const m=(a+b)/2,s=sous?1:-1;return `<g class="${cl}"><path class="br" d="M${a} ${y}q0 ${7*s} 9 ${7*s}H${m-8}q8 0 8 ${7*s}q0 ${-7*s} 8 ${-7*s}H${b-9}q9 0 9 ${-7*s}"/><text class="bt" x="${m}" y="${sous?y+33:y-20}" fill="var(--a)">${t}</text></g>`};
+const h=(s,i)=>`<span class="h" id="${i}">${s}</span>`,va=(e,x,y)=>{$(e).style.transform=`translate(${x}px,${y}px)`},eur=x=>x.toFixed(x%1?2:0).replace('.',',')+' €',cal=t=>$('#cal').innerHTML=t,PC='&nbsp;%';
+/* une grille de 100 cases, remplie colonne par colonne */
+const G=24,gcx=(i,x0)=>x0+Math.floor(i/10)*G,gcy=(i,y0)=>y0+(i%10)*G;
+const grille=(x0,y0,n=100,cl='')=>[...Array(n).keys()].map(i=>`<rect class="mvt pa ca ${cl}" id="${cl}g${i}" width="21.5" height="21.5" rx="3" style="transform:translate(${gcx(i,x0)}px,${gcy(i,y0)}px)"/>`).join('');
+const bloc=(x0,y0,t)=>`<g class="mvt" id="bl"><rect class="pl" x="${x0}" y="${y0}" width="238" height="238" rx="10"/><text class="nv" x="${x0+119}" y="${y0+130}" font-size="34">${t}</text></g>`;
+const teinte=(i,c='var(--bq)',p='')=>{const e=$('#'+p+'g'+i);e.style.fill=c;e.style.stroke=c};
+/* fraction avec le sens de chaque nombre */
+const pf=(a,b,ta,tb,r)=>`<div class="pf"><span class="lb"><b>${ta}</b><span>${tb}</span></span>${M(fr(`<b class="o">${a}</b>`,b)+r)}</div>`;
+const tir=n=>Math.floor(Math.random()*n),dort=ms=>new Promise(r=>setTimeout(r,ms)),N1='\u00a0';
+const PIP={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]};
+const face=v=>`<rect x="-24" y="-24" width="48" height="48" rx="11"/>`+PIP[v].map(([a,b])=>`<circle cx="${a*12.5}" cy="${b*12.5}" r="4.8"/>`).join('');
+const dz=(id,x,y,v,s=1,cl='')=>`<g class="mvt de dz ${cl}" id="${id}" style="transform:translate(${x}px,${y}px)"><g class="fa" transform="scale(${s})">${face(v)}</g></g>`;
+/* fraction dans une figure */
+const fsv=(x,y,a,b,z=19,c='currentColor')=>`<g fill="${c}"><text x="${x}" y="${y-5}" font-size="${z}">${a}</text><path d="M${x-z*.62} ${y}h${z*1.24}" stroke="${c}" stroke-width="1.7"/><text x="${x}" y="${y+z*.86}" font-size="${z}">${b}</text></g>`;
+const pgcd=(a,b)=>b?pgcd(b,a%b):a,simp=(a,b)=>{const g=pgcd(a,b);return g===1||a===0?'':a===b?' = 1':' = '+fr(a/g,b/g)};
+const bille=(x,y,c,r=13,id='',cl='')=>`<g class="mvt ${cl}" ${id?`id="${id}"`:''} style="transform:translate(${x}px,${y}px)"><circle r="${r}" fill="${c}"/><ellipse cx="${-r*.34}" cy="${-r*.4}" rx="${r*.3}" ry="${r*.2}" fill="#fff" opacity=".65"/></g>`;
+const sac=(x,y,k=1,t='?')=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-34 -52C-20 -62 20 -62 34 -52C30 -42 26 -38 26 -34H-26C-26 -38 -30 -42 -34 -52Z" fill="light-dark(#d8bd92,#a48a5f)"/><path d="M-26 -30C-66 -8 -76 60 -34 68H34C76 60 66 -8 26 -30Z" fill="light-dark(#c9a874,#8f754b)"/><rect x="-29" y="-36" width="58" height="9" rx="4.5" fill="var(--bq)"/>${t?`<text y="38" font-size="46" fill="light-dark(#7a5a2a,#f1e2c4)">${t}</text>`:''}</g>`;
+const la=()=>{const e=$('#main').firstElementChild;return ()=>$('#main').firstElementChild===e};
+const mil=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u00a0'),vir=(x,d)=>x.toFixed(d).replace('.',','),fpf=(id,a,b)=>`<div class="pf" id="${id}"><span class="lb"><b>${a}</b><span>${b}</span></span><span class="m" id="${id}v"></span></div>`;
+/* avance de a à b (échelle multiplicative) en ms millisecondes */
+const monte=async(o,a,b,ms,f)=>{if(!o.vite){const d=performance.now();for(;;){const u=Math.min(1,(performance.now()-d)/ms);f(a*Math.pow(b/a,u));if(u===1)break;await o.w(28)}}f(b)};
+const lance=(n,p=.5)=>Array.from({length:n},()=>Math.random()<p?1:0),som=t=>t.reduce((a,b)=>a+b,0);
+const pc=(x,y,p,cl='')=>`<g class="mvt ${cl}" style="transform:translate(${x}px,${y}px)"><circle r="16.5" fill="var(--${p?'bq':'bl'})"/><circle r="12.8" fill="none" stroke="var(--${p?'bg':'navy'})" stroke-width="1.2" opacity=".5"/><text y="6.5" font-size="18" fill="var(--${p?'bg':'navy'})">${p?'P':'F'}</text></g>`;
+let SR;
+/* pièce : cinq séries pour chaque nombre de lancers */
+const NL=[10,100,1000,100000],HP=150,BA=186,GX=i=>90+i*152;
+/* dé : six fréquences en barres */
+const HB=380;const barres=n=>{const c=Array(6).fill(0);for(let i=0;i<n;i++)c[tir(6)]++;c.forEach((k,i)=>{const f=k/n,g=Math.min(f,.5);$('#h'+i).style.transform=`scaleY(${Math.max(g,.003)})`;const t=$('#t'+i);t.style.transform=`translateY(${-HB*g}px)`;t.textContent=vir(100*f,n>999?1:0)+N1+'%'});$('#nl').textContent=`${mil(n)} lancers`};
+const DIT={10:'Très irrégulier : relancez, tout change.',100:'Encore des écarts, mais les barres se rapprochent du pointillé.',1000:'Les fréquences sont proches de '+M(fr(1,6))+'.',100000:'Relancez : presque rien ne bouge.'};
+/* sac mystère */
+let nb0,Nt,Nb;
+const grad=(x0,w,y)=>[0,1,2,3,4,5,6,7,8,9,10].map(i=>`<path class="axe" d="M${x0+w*i/10} ${y}v${i%5?8:12}"/><text class="axt" x="${x0+w*i/10}" y="${y+29}" style="font-size:15px">${i%10?'0,'+i:i/10}</text>`).join('');
+const T=[['Une pièce',[
+{t:'1 chance sur 2 : sur 10 lancers, a-t-on toujours 5 piles ?',c:()=>{do SR=[0,1,2,3,4].map(()=>lance(10));while(new Set(SR.map(som)).size<3||SR.filter(s=>som(s)===5).length>2);return sc(620,250,`<text class="bt" x="530" y="14" fill="var(--mut)" style="font-size:16px">fréquence de pile</text>`+SR.map((s,l)=>`<text class="bt q${l}" x="2" y="${50+l*46}" fill="var(--mut)" style="font-size:16px;text-anchor:start">série ${l+1}</text>`+s.map((p,i)=>pc(88+i*38.5,44+l*46,p,'q'+l)).join('')+`<g class="h r${l}">${fsv(500,45+l*46,`<tspan fill="var(--a)">${som(s)}</tspan>`,10,17)}<text x="556" y="${51+l*46}" font-size="21">= ${vir(som(s)/10,1)}</text></g>`).join(''),780)+`<div class="ok h" id="ok"><span style="font-size:1.25em">${M(`<span style="font-family:var(--c-police);font-size:.82em">Fréquence de pile</span> = ${fr('nombre de piles','nombre de lancers')}`)}</span><br>Sur 10 lancers, elle change beaucoup d’une série à l’autre.</div>`},
+ j:async o=>{if(!o.vite){[0,1,2,3,4].forEach(l=>op('.q'+l,0));await o.w(1500);for(let l=0;l<5;l++){for(const e of $$('.q'+l)){e.style.opacity=1;await o.w(l?55:170)}await o.w(250);o.v('.r'+l);await o.w(l?450:1100)}}else [0,1,2,3,4].forEach(l=>o.v('.r'+l));await o.w(900);o.v('#ok')}},
+{t:'Et si on lance la pièce un très grand nombre de fois ?',c:()=>`<p id="cal"><b>1 barre = 1 série de lancers.</b> On refait chaque série 5 fois pour comparer.</p>`+sc(660,264,`<text class="axt" x="18" y="15" style="text-anchor:start">fréquence de pile</text>`+NL.map((n,i)=>`<g class="h g${i}"><rect x="${GX(i)-72}" y="24" width="144" height="236" rx="14" fill="var(--panel)"/>${[0,1,2,3,4].map(q=>`<rect class="bb" id="h${i}${q}" x="${GX(i)-64+q*26}" y="${BA}" width="23" height="0" rx="3" fill="var(--b1)"/>`).join('')}<path class="axe" d="M${GX(i)-66} ${BA}h132"/><text class="bt" x="${GX(i)}" y="${BA+20}" fill="var(--mut)" style="font-size:16px">5 séries de</text><text class="bt" x="${GX(i)}" y="${BA+40}" style="font-size:17px">${mil(n)} lancers</text><text class="bt" id="e${i}" x="${GX(i)}" y="${BA+64}" fill="var(--a)" style="font-size:16px"></text></g>`).join('')+`<path d="M14 ${BA-HP/2}H620" stroke="var(--bq)" stroke-width="2.6" stroke-dasharray="8 6"/>${fsv(642,BA-HP/2,1,2,20,'var(--a)')}`,740)+`<div class="bt2"><button id="rl" class="plein" disabled>Tout relancer</button></div><div class="ok h" id="ok">Plus on lance, plus la fréquence se rapproche de ${M(fr(1,2))} : c’est la <b>loi des grands nombres</b>.<br>La <b>probabilité</b> est cette « <b>fréquence théorique</b> ».</div>`,
+ j:async o=>{const B=$('#rl'),ici=la();
+  /* les 5 séries d'un même nombre de lancers avancent ensemble */
+  const jette=async(i,ms,att)=>{const n=NL[i],s=[0,0,0,0,0];let k=0;$('#e'+i).textContent='';const d=performance.now();for(;;){const u=ms?Math.min(1,(performance.now()-d)/ms):1,v=Math.max(1,Math.round(n*u));while(k<v){for(let q=0;q<5;q++)s[q]+=Math.random()<.5;k++}s.forEach((x,q)=>{const e=$('#h'+i+q),g=Math.max(1.5,HP*x/k);e.setAttribute('y',BA-g);e.setAttribute('height',g)});if(u===1)break;await att(n===10?110:32);if(!ici())return}
+   const f=s.map(x=>vir(x/n,i===0?1:i===1?2:3)).sort();$('#e'+i).textContent=f[0]===f[4]?`environ ${f[0]}`:`de ${f[0]} à ${f[4]}`};
+  for(let i=0;i<4;i++){await o.w(i?1000:1500);o.v('.g'+i);await jette(i,o.vite?0:1500,o.w)}
+  await o.w(1000);cal(`<b>1 barre = 1 série de lancers.</b> Avec 10 lancers, les 5 barres sont très différentes. Avec 100${N1}000, elles sont presque égales.`);o.v('#ok');B.disabled=false;B.onclick=async()=>{B.disabled=true;await Promise.all(NL.map((_,i)=>jette(i,1100,dort)));if(ici())B.disabled=false}}}]],
+['Un dé',[
+{t:'Quelle est la fréquence de chaque face ?',c:()=>sc(640,268,`<text class="bt" id="nl" x="320" y="22" style="font-size:24px"></text>`+[0,1,2,3,4,5].map(i=>`<g transform="translate(${70+i*96} 212)"><rect class="bh" id="h${i}" x="-32" y="${-HB}" width="64" height="${HB}" fill="var(--b1)" style="transform:scaleY(.003)"/></g>`+dz('d'+i,70+i*96,241,i+1,.78)).join('')+`<path class="axe" d="M22 212H600"/><path d="M22 ${212-HB/6}H600" stroke="var(--bq)" stroke-width="2.6" stroke-dasharray="8 6"/>${fsv(622,212-HB/6,1,6,20,'var(--a)')}${[0,1,2,3,4,5].map(i=>`<g transform="translate(${70+i*96} 212)"><text class="bh hal2" id="t${i}" y="-9" font-size="20"></text></g>`).join('')}`,715)+`<div class="bt2"><button data-n="10">10 lancers</button><button data-n="100">100</button><button data-n="1000">1${N1}000</button><button data-n="100000">100${N1}000</button><button id="rl" class="plein">Relancer</button></div><p id="cal">&nbsp;</p><div class="ok h" id="ok">La <b>probabilité</b> d’une face est sa « <b>fréquence théorique</b> », ${M(fr(1,6))} :<br>celle dont on s’approche quand on lance le dé un très grand nombre de fois.</div>`,
+ j:async o=>{let n0=10;const F=n=>{n0=n;barres(n);cal(DIT[n]);$$('.bt2 button[data-n]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));if(n>=1000)$('#ok').classList.remove('h');if(!calme.matches)$$('.dz').forEach(e=>e.firstElementChild.animate([{rotate:'0deg'},{rotate:'-14deg'},{rotate:'12deg'},{rotate:'0deg'}],{duration:420,delay:Math.random()*120}))};
+  $$('.bt2 button[data-n]').forEach(b=>b.onclick=()=>F(+b.dataset.n));$('#rl').onclick=()=>F(n0);if(!o.vite)await o.w(700);F(o.vite?100000:10)}}]],
+['Le sac mystère',[
+{t:'Combien y a-t-il de billes bleues dans ce sac ?',c:()=>{nb0=[2,3,4,6,7,8][tir(6)];Nt=Nb=0;return `<p>Le sac contient 10 billes, bleues ou rouges. On tire une bille, on note sa couleur et on la remet dans le sac.</p>`+sc(640,232,sac(84,112,1.2)+`<g id="bi"></g><g id="su"></g><rect x="212" y="${96}" width="396" height="20" rx="10" fill="color-mix(in srgb,var(--ink) 13%,var(--bg))"/><rect id="ju" x="212" y="96" height="20" rx="10" width="0" fill="var(--b1)" style="transition:width .35s"/>${grad(212,396,120)}<text class="axt" x="410" y="166">fréquence des billes bleues</text><g id="re"></g>`,690)+`<div class="pfp bleu">${fpf('fr','nombre de billes bleues','nombre de tirages')}</div>`+`<div class="bt2 libre"><button data-n="1">1 tirage</button><button data-n="10">10 tirages</button><button data-n="1000">1${N1}000 tirages</button><button id="ouv">Ouvrir le sac</button><button id="aut">Autre sac</button></div><div class="ok h" id="ok"></div>`},
+ j:async o=>{let pris=false;const ici=la(),maj=()=>{const f=Nt?Nb/Nt:0;$('#ju').style.width=396*f+'px';$('#ju').setAttribute('width',396*f);$('#frv').innerHTML=Nt?`${fr(`<b class="z">${mil(Nb)}</b>`,mil(Nt))} = <b class="z">${vir(f,Nt<100?2:3)}</b>`:fr('?','?')};
+  const un=async(att,vite)=>{const b=Math.random()<nb0/10;const c=b?'var(--b1)':'var(--r)',g=$('#bi');g.innerHTML=bille(84,60,c,15,'bb');$('#bb').getBoundingClientRect();va('#bb',84,16);await att(vite?210:650);if(!ici())return;Nt++;Nb+=b;if(Nt<=40)$('#su').insertAdjacentHTML('beforeend',bille(222+((Nt-1)%20)*20,(Nt<21?22:46),c,8));maj();va('#bb',84,60);await att(vite?110:450)};
+  const bt=v=>$$('.libre button').forEach(b=>b.disabled=v);
+  maj();if(!o.vite){bt(true);await o.w(1200);await un(o.w);await un(o.w);bt(false)}
+  $$('.libre button[data-n]').forEach(b=>b.onclick=async()=>{const n=+b.dataset.n;bt(true);if(n<=10){for(let i=0;i<n;i++){await un(dort,n>1);if(!ici())return}}else{$('#bi').innerHTML='';for(let j=0;j<40;j++){for(let i=0;i<n/40;i++){Nt++;Nb+=Math.random()<nb0/10}maj();await dort(28);if(!ici())return}}bt(false)});
+  $('#ouv').onclick=()=>{$('#re').innerHTML=[...Array(10).keys()].map(i=>bille(84,130,i<nb0?'var(--b1)':'var(--r)',15,'rr'+i)).join('');$('#rr0').getBoundingClientRect();[...Array(10).keys()].forEach(i=>va('#rr'+i,238+i*38,204));const k=$('#ok');k.innerHTML=`Il y a <b>${nb0} billes bleues</b> sur 10 : la probabilité d’obtenir une bille bleue est ${M(`${fr(nb0,10)} = 0,${nb0}`)}.`;k.classList.remove('h');$('#ouv').disabled=true};
+  $('#aut').onclick=()=>{k=k;joue(true)}}}]]];
+let S;onglets(T);
+joue(true);
+}
+</script>
+</body>
+</html>
