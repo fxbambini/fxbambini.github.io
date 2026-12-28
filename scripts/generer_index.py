@@ -256,8 +256,9 @@ def deroule(niveau, racine, depots):
                            + pages(c.get("qcm", [])), f"qcm-{d}")
         banim, panim = liste('<i class="ic lire"></i>Animations', pages(c.get("animations", []))
                              + fichiers(racine, d, "animations/*.html", c.get("noms", {})), f"anim-{d}")
-        bjeux, pjeux = liste('<i class="ic manette"></i>Jeux', fichiers(racine, d, "jeux/*.html", c.get("noms", {}))
-                             + pages(c.get("jeux", [])), f"jeux-{d}")
+        # un seul jeu dans le chapitre : le bouton y mène directement, comme Cours et Exercices
+        jeux, manette = fichiers(racine, d, "jeux/*.html", c.get("noms", {})) + pages(c.get("jeux", [])), '<i class="ic manette"></i>Jeux'
+        bjeux, pjeux = (bouton(manette, jeux), "") if len(jeux) == 1 else liste(manette, jeux, f"jeux-{d}")
         panneau += pqcm + panim + pjeux
         boutons = [
             bouton('<i class="ic feuille"></i>Cours', fichiers(racine, d, "cours.pdf")),
