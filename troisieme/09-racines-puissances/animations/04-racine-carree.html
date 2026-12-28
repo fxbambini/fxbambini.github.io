@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="anim">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qu’est-ce qu’une racine carrée ?</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--A:light-dark(#fdebdc,#4a2d10);--a:light-dark(#b94406,#ffb27a);--V:light-dark(#dcf3f0,#123b3a);--v:light-dark(#0b6b66,#6fdcd4);--b1:light-dark(#5b78d6,#8ea6ff);--b2:light-dark(#e07a2f,#ff9d54);--or:light-dark(#f2cf63,#d9b23f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:calc(100svh - var(--bandeau, 0px));display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.4;overflow-x:clip}
+.m{font-family:"STIX Two Text","Palatino Linotype",Palatino,serif;white-space:nowrap;font-size:1.12em}
+sub{font-size:.68em;line-height:0;vertical-align:-.28em}
+.top{padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}.top h1{margin:0}
+main{flex:1;width:100%;max-width:1080px;margin:0 auto;padding:18px 16px 14px;display:grid;gap:14px;align-content:start}
+h2{margin:0;text-align:center;font-size:clamp(1.3rem,2.6vw,1.8rem);line-height:1.2;color:var(--navy);text-wrap:balance}
+p{margin:0;text-align:center;text-wrap:balance}.grand{font-size:1.25em}
+.ok{justify-self:center;border:1.5px solid var(--navy);border-radius:12px;padding:9px 22px;text-align:center;text-wrap:balance}
+.h{visibility:hidden}.o{color:var(--a)}.v{color:var(--v)}.z{color:var(--navy)}
+.neuf{animation:ap .6s ease-out both}@keyframes ap{from{opacity:0;transform:translateY(-6px)}}
+.vol{position:absolute;left:0;top:0;transform-origin:0 0;z-index:9;pointer-events:none;background:var(--bg);font-weight:700;border-radius:8px;padding:.05em .3em;box-shadow:0 3px 14px #0003;line-height:1.3}
+.nav{position:sticky;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px;display:flex;justify-content:center;gap:12px}
+.nav button{font-weight:600;font-size:18px;min-height:48px;padding:8px 26px;border-radius:8px;cursor:pointer;border:1px solid var(--navy);color:var(--navy);background:var(--bg)}.nav #next{background:var(--navy);color:var(--bg);min-width:170px}.nav button:disabled{opacity:.35;cursor:default}
+.fr{display:inline-grid;vertical-align:middle;font-size:.86em;line-height:1.15;text-align:center}.fr>i,.fr>span{font-style:normal;padding:0 .25em}.fr>*+*{border-top:1.5px solid currentColor}
+.ref{justify-self:center;font:600 16px var(--c-police);min-height:40px;padding:6px 18px;border-radius:20px;cursor:pointer;border:1px solid var(--line);color:var(--navy);background:var(--panel)}
+.de{display:block;width:var(--t,54px);height:var(--t,54px)}.de rect{fill:light-dark(#fff,#e9ecf8);stroke:light-dark(#8b93b5,#aab2d6);stroke-width:2}.de circle{fill:#1d2445}
+@media(max-width:760px){main{padding:9px 12px 8px;gap:8px}body{font-size:15.5px}.nav{padding:8px 16px}.nav button{padding:8px 18px}.nav #next{min-width:140px}.ok{padding:6px 14px}.ref{font-size:14.5px;min-height:36px}.grand{font-size:1.15em}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%}.tabs button{font:600 16px var(--c-police);padding:7px 16px;border-radius:8px;border:1px solid var(--navy);background:var(--bg);color:var(--navy);cursor:pointer}.tabs button[aria-pressed=true]{background:var(--navy);color:var(--bg)}
+sup{font-size:.7em;line-height:0}.big{font-size:1.6em;line-height:1.5}.quest{justify-self:center;background:var(--navy);color:var(--bg);font-weight:700;font-size:1.35em;border-radius:14px;padding:.45em .9em;text-align:center;text-wrap:balance}.ok{text-wrap:balance}
+@media(max-width:760px){.big{font-size:1.32em}.quest{font-size:1.15em}.tabs button{font-size:14.5px;padding:6px 10px}}
+/* tuiles et accolades */
+.sc{display:block;width:100%;margin:0 auto;font:700 21px "STIX Two Text",Palatino,serif;fill:currentColor;overflow:visible}.sc text{text-anchor:middle}.sc .neuf{animation:apo .6s ease-out both}@keyframes apo{from{opacity:0}}
+.tu{transition:transform 1s cubic-bezier(.5,0,.2,1),opacity .5s}.tu rect{fill:var(--navy)}.tu.c2 rect{fill:var(--a)}.tu .n{fill:var(--bg);font-size:25px}.mu{font-size:22px;transition:opacity .4s}.br{fill:none;stroke:currentColor;stroke-width:2}.bt{font:600 18px var(--c-police)}
+.ac{display:inline-grid;justify-items:center;vertical-align:top;gap:1px}.ac svg{width:100%;height:11px;display:block}.ac small{font:600 .5em/1.2 var(--c-police);color:var(--a)}
+.lig{display:grid;grid-template-columns:auto auto auto;justify-content:center;align-items:start;gap:14px .4em;font-size:1.5em;line-height:1.35}.lig>:nth-child(3n+1){text-align:right}.lig .m{font-size:1.05em}
+.lf{align-items:center}.e{color:var(--a);font-weight:700}
+.rg{font-size:1.75em;min-height:1.7em}.ok .rg{min-height:0;font-size:1.5em}.ok .fr{line-height:1.25}
+.tabs .m{font-size:1.05em;font-weight:700}.tabs .fr{font-size:.72em;line-height:1.05}
+.rac{display:inline-flex;align-items:stretch;line-height:1.05;vertical-align:middle}.rac>svg{width:.55em;flex:none}.rac>span{border-top:.065em solid currentColor;padding:.08em .1em 0 .06em}
+.bt2{display:flex;justify-content:center;gap:12px;align-items:center;flex-wrap:wrap}.bt2 button{font:600 18px var(--c-police);padding:8px 18px;min-width:50px;border-radius:8px;border:1px solid var(--navy);color:var(--navy);background:var(--bg);cursor:pointer}.bt2 button:disabled{opacity:.35}
+@media(max-width:760px){.lig{font-size:1.16em;gap:9px .3em}.rg{font-size:1.35em}.ok .rg{font-size:1.25em}.bt2 button{font-size:15.5px}}
+.ac{display:inline-block;position:relative;vertical-align:baseline}.ac>svg{position:absolute;left:0;top:100%}.ac>small{position:absolute;left:50%;top:calc(100% + 11px);transform:translateX(-50%);white-space:nowrap}
+.lig:has(.ac)>*{padding-bottom:1em}p.big:has(.ac){padding-bottom:1.1em}.ok .big:has(.ac){display:block;padding-bottom:1em}
+.ca{fill:color-mix(in srgb,var(--navy) 16%,var(--bg));stroke:var(--navy);stroke-width:2.5}.un{fill:color-mix(in srgb,var(--navy) 16%,var(--bg));stroke:var(--navy);stroke-width:1.4}.or{fill:color-mix(in srgb,var(--a) 28%,var(--bg));stroke:var(--a);stroke-width:3}.tir{stroke:var(--a);stroke-width:3;fill:none}
+.cot{fill:var(--a);font-size:28px}.cartes{display:grid;grid-template-columns:repeat(2,minmax(0,400px));gap:22px;justify-content:center}.carte{background:var(--panel);border-radius:14px;padding:16px;display:grid;gap:10px;align-content:start}
+.enc{display:grid;grid-template-columns:auto auto auto auto auto;justify-content:center;gap:3px .5em;font-size:1.2em}.pt{fill:var(--a)}.gr{stroke:var(--ink);stroke-width:2}.zo{stroke:var(--a);stroke-width:9;opacity:.35}
+@media(max-width:760px){.cartes{gap:8px}.carte{padding:9px 6px}.enc{font-size:1em}}
+</style>
+</head>
+<body>
+<header class="top"><h1>Qu’est-ce qu’une racine carrée ?</h1></header>
+<main id="main"></main>
+<footer class="nav"><button id="prev">Précédent</button><button id="next">Suivant</button></footer>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),M=s=>`<span class="m">${s}</span>`;
+const calme=matchMedia('(prefers-reduced-motion:reduce)'),nb=x=>String(x).replace('-','−').replace('.',',');
+const PT={1:[[2,2]],2:[[1,1],[3,3]],3:[[1,1],[2,2],[3,3]],4:[[1,1],[1,3],[3,1],[3,3]],5:[[1,1],[1,3],[2,2],[3,1],[3,3]],6:[[1,1],[1,2],[1,3],[3,1],[3,2],[3,3]]};
+const de=v=>`<svg class="de" viewBox="0 0 60 60" role="img" aria-label="dé : ${v}"><rect x="2" y="2" width="56" height="56" rx="12"/>${PT[v].map(([x,y])=>`<circle cx="${x*15}" cy="${y*15}" r="5.6"/>`).join('')}</svg>`;
+const alea=()=>1+Math.floor(Math.random()*6);
+let k=0,tour=0,occupe=false;
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+const taille=e=>parseFloat(getComputedStyle(e).fontSize)*(e.closest('svg')&&e.getScreenCTM?e.getScreenCTM().a:1);
+async function vole(a,b,ms=900){const p=$(a),q=$(b),v=document.createElement('span'),r=p.getBoundingClientRect(),t=q.getBoundingClientRect(),cs=getComputedStyle(p),rond=q.tagName==='circle';
+  v.className='vol m';v.innerHTML=p.closest('svg')?p.textContent:p.innerHTML.replace(/ id="[^"]*"/g,'');v.style.fontSize=taille(p)+'px';v.style.color=rond?'var(--a)':p.closest('svg')?cs.fill:cs.color;document.body.append(v);const w=v.getBoundingClientRect(),z=rond?.6:taille(q)/taille(p);
+  const o=(x,e)=>`translate(${x.left+x.width/2+scrollX-w.width*e/2}px,${x.top+x.height/2+scrollY-w.height*e/2}px) scale(${e})`;
+  try{await v.animate([{transform:o(r,1)},{transform:o(t,z)}],{duration:ms,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'}).finished}catch{}v.remove()}
+async function joue(anim){const id=++tour,E=S[k],vite=!anim||calme.matches,vu=()=>{if(id!==tour)throw 0};$$('.vol').forEach(e=>e.remove());
+  $('#main').innerHTML=`<h2${E.q?' class="quest"':''}>${E.t}</h2>`+E.c();$('#prev').disabled=!k;$('#next').textContent=k===S.length-1?'Recommencer':'Suivant';occupe=!vite;
+  const o={vite,w:async ms=>{vu();if(!vite){await pause(ms);vu()}},v:s=>{vu();$$(s).forEach(e=>{e.classList.remove('h');if(!vite)e.classList.add('neuf')})},
+    fly:async(a,b,ms)=>{vu();if(!vite){await vole(a,b,ms);vu()}},
+    roule:async(sel,ms,f)=>{vu();if(vite)return;for(let t=0;t<ms;t+=70){$$(sel).forEach(e=>e.innerHTML=f());await pause(70);vu()}}};
+  try{await E.j(o);occupe=false}catch(e){if(e!==0)throw e}}
+const suite=()=>{if(occupe)return joue(false);k=(k+1)%S.length;scrollTo(0,0);joue(true)};
+const avant=()=>{if(k){k--;scrollTo(0,0);joue(false)}};
+$('#next').onclick=suite;$('#prev').onclick=avant;
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&(k<S.length-1||occupe))suite();if(e.key==='ArrowLeft')avant()});
+
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+/* écriture mathématique : lettres en italique, x^2, signe moins */
+const mt=s=>s.replace(/([a-z])/g,'<i>$1</i>').replace(/\^(\d)/g,'<sup>$1</sup>').replace(/-/g,'−');
+const onglets=T=>{const n=$('#tabs');n.innerHTML=T.map(t=>`<button>${t[0]}</button>`).join('');const v=i=>{S=T[i][1];k=0;[...n.children].forEach((b,j)=>i===j?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'))};[...n.children].forEach((b,i)=>b.onclick=()=>{v(i);scrollTo(0,0);joue(true)});v(0)};
+const P=(a,n)=>`${a}<sup class="e">${n}</sup>`,I=s=>`<i>${s}</i>`,op=(s,v)=>$$(s).forEach(e=>e.style.opacity=v);
+const aco='<svg viewBox="0 0 100 11" preserveAspectRatio="none"><path d="M1 1Q1 6 12 6H38Q50 6 50 10Q50 6 62 6H88Q99 6 99 1" fill="none" stroke="currentColor" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>';
+const ac=(h,t)=>`<span class="ac"><span>${h}</span>${aco}<small>${t}</small></span>`;
+const fois=(a,n)=>Array(n).fill(a).join(' × ');
+/* scène SVG : tuiles qui se déplacent */
+const sc=(w,h,s,max=w)=>`<svg class="sc" viewBox="0 0 ${w} ${h}" style="max-width:${max}px" role="img">${s}</svg>`;
+const tu=(id,x,y,t,c=1,m=0)=>`<g class="tu c${c}" id="${id}" style="transform:translate(${x}px,${y}px)"><rect x="-21" y="-21" width="42" height="42" rx="8"/><text class="n" y="8">${t}</text><text class="mu" x="-31" y="7" style="opacity:${m}">×</text></g>`;
+const mv=(id,x,y,m)=>{const e=$('#'+id);e.style.transform=`translate(${x}px,${y}px)`;if(m!==undefined)e.querySelector('.mu').style.opacity=m};
+const br=(cl,a,b,y,t,sous=1)=>{const m=(a+b)/2,s=sous?1:-1;return `<g class="${cl}"><path class="br" d="M${a} ${y}q0 ${7*s} 9 ${7*s}H${m-8}q8 0 8 ${7*s}q0 ${-7*s} 8 ${-7*s}H${b-9}q9 0 9 ${-7*s}"/><text class="bt" x="${m}" y="${sous?y+33:y-20}" fill="var(--a)">${t}</text></g>`};
+const rac=s=>`<span class="rac"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><path d="M.5 12.5L2.6 11.2L5.6 19L9.7 .6" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><span>${s}</span></span>`;
+/* radical dans une figure */
+const rs=(x,y,t,z,cl='cot')=>{const w=String(t).length*z*.52;return `<g class="${cl}"><path d="M${x-w/2-z*.62} ${y-z*.3}l${z*.14} ${-z*.08}l${z*.2} ${z*.44}l${z*.24} ${-z*.98}H${x+w/2+3}" fill="none" stroke="currentColor" stroke-width="${z*.075}" style="stroke:var(--a)"/><text x="${x}" y="${y}" style="font-size:${z}px;fill:var(--a)">${t}</text></g>`};
+const gri=(x,y,n,c,cl='')=>Array.from({length:n*n},(_,i)=>`<rect class="un ${cl}" x="${x+i%n*c}" y="${y+Math.floor(i/n)*c}" width="${c}" height="${c}"/>`).join('');
+const R2=Math.SQRT2,f6=(v,d)=>nb(v.toFixed(d));
+function axe(lo,hi,pas,d,g){const X=v=>40+540*(v-lo)/(hi-lo);let s=`<path class="gr" d="M20 70H600"/>`;if(g)s+=`<path class="zo" d="M${X(g[0])} 70H${X(g[1])}"/>`;
+  for(let i=Math.ceil(lo/pas-1e-6);i<=hi/pas+1e-6;i++){const v=i*pas,b=g&&(Math.abs(v-g[0])<pas/9||Math.abs(v-g[1])<pas/9),e=Math.abs(v-lo)<pas/9||Math.abs(v-hi)<pas/9;s+=`<path class="gr" d="M${X(v)} ${b||e?60:64}V${b||e?80:76}"/>`;if(b||(e&&!(g&&(Math.abs(g[0]-v)<pas*1.4||Math.abs(g[1]-v)<pas*1.4))))s+=`<text x="${X(v)}" y="${b?104:104}" font-size="${b?21:18}" ${b?(Math.abs(v-g[0])<pas/9?'style="text-anchor:end"':'style="text-anchor:start"'):''}>${f6(v,b||pas<.05?d:d>1?d-1:v%1<1e-6?0:1)}</text>`}
+  return s+`<circle class="pt" cx="${X(R2)}" cy="70" r="6"/>${rs(X(R2)+4,46,2,28)}`}
+const NIV=[[1,2,.1,1],[1.4,1.5,.01,2],[1.41,1.42,.001,3],[1.414,1.415,.0001,4]].map(([a,b,p,d])=>{const q=Math.floor(R2/p+1e-9)*p;return {a,b,p,d,g:[q,q+p]}});
+const car=(x,d)=>nb((Math.round(x*10**d)**2/10**(2*d)).toFixed(2*d));
+const S=[
+{t:'Un carré a une aire de 9. Combien mesure son côté ?',c:()=>sc(340,262,gri(70,12,3,72,'k')+`<g class="h" id="co"><path class="tir" d="M70 238H286M70 231v14M286 231v14"/><text class="cot" x="178" y="260" style="fill:var(--a)">3</text></g>`,400)+`<div class="ok h" id="ok"><span class="big">${M(`${rac(9)} = 3`)}&ensp;car&ensp;${M('3<sup>2</sup> = 9')}</span></div>`,
+ j:async o=>{const K=$$('.k');if(!o.vite){K.forEach(e=>e.style.opacity=0);for(const e of K){await o.w(220);e.style.opacity=1}}await o.w(1200);o.v('#co');await o.w(1200);o.v('#ok')}},
+{t:'La racine carrée, c’est le côté du carré',c:()=>sc(620,268,`<g class="h g1">${gri(20,150,2,40)}<text class="cot" x="60" y="260" style="fill:var(--a)">2</text><text x="60" y="140" class="bt">aire 4</text></g><g class="h g2">${gri(170,70,4,40)}<text class="cot" x="250" y="260" style="fill:var(--a)">4</text><text x="250" y="60" class="bt">aire 16</text></g><g class="h g3"><rect class="ca" x="400" y="30" width="200" height="200"/><text x="500" y="140" font-size="26">aire <tspan font-style="italic">a</tspan></text><g font-style="italic">${rs(504,261,'a',30)}</g></g>`,740)+`<div class="ok h" id="ok">${M(rac(I('a')))} est le nombre <b>positif</b> dont le carré vaut ${M(I('a'))}.<br><span class="big">${M(`${rac(I('a'))} ⩾ 0`)}&ensp;et&ensp;${M(`(${rac(I('a'))})<sup>2</sup> = ${I('a')}`)}</span></div>`,
+ j:async o=>{for(const s of ['.g1','.g2','.g3']){await o.w(1100);o.v(s)}await o.w(1300);o.v('#ok')}},
+{t:'Attention aux signes',c:()=>`<div class="cartes"><div class="carte h" id="a"><p class="big">${M('(−3)<sup>2</sup> = 9')}</p><p>Mais un côté n’est jamais négatif :</p><p class="big">${M(`${rac(9)} = <b class="v">3</b>`)}</p><p class="big">${M(`${rac(9)} ≠ <b class="o">−3</b>`)}</p></div><div class="carte h" id="b"><p class="big">${M(rac('−9'))}</p><p>Un carré n’a jamais une aire négative :</p><p class="big">${M(rac('−9'))} <b class="o">n’existe pas</b></p></div></div>`,
+ j:async o=>{await o.w(700);o.v('#a');await o.w(2600);o.v('#b')}},
+{t:'Un carré d’aire 2, ça existe ?',c:()=>`<p id="cal">4 petits carrés d’aire 1.</p>${sc(300,270,`${gri(30,10,2,120)}<g class="h" id="tl"><path class="or" d="M150 10L270 130L150 250L30 130Z"/><path d="M150 10V250M30 130H270" stroke="var(--navy)" stroke-width="1.2" stroke-dasharray="5 5"/></g><g class="h" id="cc">${rs(232,60,2,32)}</g><text class="h bt" id="ai" x="150" y="136" style="font-size:22px;paint-order:stroke;stroke:color-mix(in srgb,var(--a) 28%,var(--bg));stroke-width:9">aire 2</text>`,370)}<div class="ok h" id="ok">Son côté mesure ${M(rac(2))}. Entre 1 et 2, car ${M('1<sup>2</sup> = 1')} et ${M('2<sup>2</sup> = 4')}.</div>`,
+ j:async o=>{await o.w(1900);$('#cal').innerHTML='On garde la moitié de chaque petit carré : 4 moitiés, donc une aire de 2.';o.v('#tl');await o.w(1900);o.v('#ai');await o.w(1200);o.v('#cc');await o.w(1000);o.v('#ok')}},
+{t:'Quel est ce nombre ? On zoome',c:()=>`<svg class="sc" id="ax" viewBox="0 0 620 116" style="max-width:720px" role="img" aria-label="racine de 2 sur un axe">${axe(1,2,.1,1)}</svg><div class="enc">${NIV.map((n,i)=>['g',0,'d'].map(s=>s?`<span class="h e${i} m">${f6(n.g[s==='g'?0:1],n.d)}<sup>2</sup> = ${car(n.g[s==='g'?0:1],n.d)}</span>`:`<span class="h e${i}">&lt;</span><b class="h e${i} o m">2</b><span class="h e${i}">&lt;</span>`).join('')).join('')}</div><div class="ok h" id="ok">On ne tombe jamais exactement sur 2, et aucune fraction ne convient non plus.<br>Alors on l’écrit ${M(rac(2))}. &ensp;${M(`${rac(2)} ≈ 1,414`)}</div>`,
+ j:async o=>{const A=$('#ax');for(let i=0;i<4;i++){const n=NIV[i];await o.w(i?700:1500);A.innerHTML=axe(n.a,n.b,n.p,n.d,n.g);o.v('.e'+i);await o.w(1900);const m=NIV[i+1];if(m&&!o.vite)for(let t=1;t<=32;t++){const u=t/32,w=(n.b-n.a)*(.1**u),K=(1-.1**u)/.9,lo=n.a+(m.a-n.a)*K;A.innerHTML=axe(lo,lo+w,u<.5?n.p:m.p,m.d);await o.w(22)}}o.v('#ok')}},
+{t:'Avec ou sans le symbole ?',c:()=>{const X=v=>30+170*v;return sc(620,190,`<path class="gr" d="M10 100H612"/>${[0,1,2,3].map(v=>`<path class="gr" d="M${X(v)} 88V112"/><text x="${X(v)}" y="140" font-size="24">${v}</text>`).join('')}`+[1,2,3,4,5,6,7,8,9,10].map(v=>{const e=Number.isInteger(Math.sqrt(v)),x=X(Math.sqrt(v));return `<g class="h ${e?'en':'no'}"><circle cx="${x}" cy="100" r="7" fill="var(--${e?'v':'a'})"/>${rs(x+4,e?46:74,v,v>9?21:e?30:21).replace(/var\(--a\)/g,`var(--${e?'v':'a'})`)}</g>`}).join(''),840)+`<p class="grand h" id="p1">${M(`<span class="v">${rac(1)} = 1</span>`)}, ${M(`<span class="v">${rac(4)} = 2</span>`)}, ${M(`<span class="v">${rac(9)} = 3</span>`)} : on n’a pas besoin du symbole.</p><div class="ok h" id="ok">${M(`<span class="o">${rac(2)}, ${rac(3)}, ${rac(5)}</span>`)}… ne peuvent s’écrire exactement qu’avec le symbole ${M(rac('&ensp;'))}.</div>`},
+ j:async o=>{await o.w(1100);o.v('.en');await o.w(600);o.v('#p1');await o.w(2100);o.v('.no');await o.w(1200);o.v('#ok')}}];
+joue(true);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="anim">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Règles de calcul sur les puissances</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--A:light-dark(#fdebdc,#4a2d10);--a:light-dark(#b94406,#ffb27a);--V:light-dark(#dcf3f0,#123b3a);--v:light-dark(#0b6b66,#6fdcd4);--b1:light-dark(#5b78d6,#8ea6ff);--b2:light-dark(#e07a2f,#ff9d54);--or:light-dark(#f2cf63,#d9b23f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:calc(100svh - var(--bandeau, 0px));display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.4;overflow-x:clip}
+.m{font-family:"STIX Two Text","Palatino Linotype",Palatino,serif;white-space:nowrap;font-size:1.12em}
+sub{font-size:.68em;line-height:0;vertical-align:-.28em}
+.top{padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}.top h1{margin:0}
+main{flex:1;width:100%;max-width:1080px;margin:0 auto;padding:18px 16px 14px;display:grid;gap:14px;align-content:start}
+h2{margin:0;text-align:center;font-size:clamp(1.3rem,2.6vw,1.8rem);line-height:1.2;color:var(--navy);text-wrap:balance}
+p{margin:0;text-align:center;text-wrap:balance}.grand{font-size:1.25em}
+.ok{justify-self:center;border:1.5px solid var(--navy);border-radius:12px;padding:9px 22px;text-align:center;text-wrap:balance}
+.h{visibility:hidden}.o{color:var(--a)}.v{color:var(--v)}.z{color:var(--navy)}
+.neuf{animation:ap .6s ease-out both}@keyframes ap{from{opacity:0;transform:translateY(-6px)}}
+.vol{position:absolute;left:0;top:0;transform-origin:0 0;z-index:9;pointer-events:none;background:var(--bg);font-weight:700;border-radius:8px;padding:.05em .3em;box-shadow:0 3px 14px #0003;line-height:1.3}
+.nav{position:sticky;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px;display:flex;justify-content:center;gap:12px}
+.nav button{font-weight:600;font-size:18px;min-height:48px;padding:8px 26px;border-radius:8px;cursor:pointer;border:1px solid var(--navy);color:var(--navy);background:var(--bg)}.nav #next{background:var(--navy);color:var(--bg);min-width:170px}.nav button:disabled{opacity:.35;cursor:default}
+.fr{display:inline-grid;vertical-align:middle;font-size:.86em;line-height:1.15;text-align:center}.fr>i,.fr>span{font-style:normal;padding:0 .25em}.fr>*+*{border-top:1.5px solid currentColor}
+.ref{justify-self:center;font:600 16px var(--c-police);min-height:40px;padding:6px 18px;border-radius:20px;cursor:pointer;border:1px solid var(--line);color:var(--navy);background:var(--panel)}
+.de{display:block;width:var(--t,54px);height:var(--t,54px)}.de rect{fill:light-dark(#fff,#e9ecf8);stroke:light-dark(#8b93b5,#aab2d6);stroke-width:2}.de circle{fill:#1d2445}
+@media(max-width:760px){main{padding:9px 12px 8px;gap:8px}body{font-size:15.5px}.nav{padding:8px 16px}.nav button{padding:8px 18px}.nav #next{min-width:140px}.ok{padding:6px 14px}.ref{font-size:14.5px;min-height:36px}.grand{font-size:1.15em}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%}.tabs button{font:600 16px var(--c-police);padding:7px 16px;border-radius:8px;border:1px solid var(--navy);background:var(--bg);color:var(--navy);cursor:pointer}.tabs button[aria-pressed=true]{background:var(--navy);color:var(--bg)}
+sup{font-size:.7em;line-height:0}.big{font-size:1.6em;line-height:1.5}.quest{justify-self:center;background:var(--navy);color:var(--bg);font-weight:700;font-size:1.35em;border-radius:14px;padding:.45em .9em;text-align:center;text-wrap:balance}.ok{text-wrap:balance}
+@media(max-width:760px){.big{font-size:1.32em}.quest{font-size:1.15em}.tabs button{font-size:14.5px;padding:6px 10px}}
+/* tuiles et accolades */
+.sc{display:block;width:100%;margin:0 auto;font:700 21px "STIX Two Text",Palatino,serif;fill:currentColor;overflow:visible}.sc text{text-anchor:middle}.sc .neuf{animation:apo .6s ease-out both}@keyframes apo{from{opacity:0}}
+.tu{transition:transform 1s cubic-bezier(.5,0,.2,1),opacity .5s}.tu rect{fill:var(--navy)}.tu.c2 rect{fill:var(--a)}.tu .n{fill:var(--bg);font-size:25px}.mu{font-size:22px;transition:opacity .4s}.br{fill:none;stroke:currentColor;stroke-width:2}.bt{font:600 18px var(--c-police)}
+.ac{display:inline-grid;justify-items:center;vertical-align:top;gap:1px}.ac svg{width:100%;height:11px;display:block}.ac small{font:600 .5em/1.2 var(--c-police);color:var(--a)}
+.lig{display:grid;grid-template-columns:auto auto auto;justify-content:center;align-items:start;gap:14px .4em;font-size:1.5em;line-height:1.35}.lig>:nth-child(3n+1){text-align:right}.lig .m{font-size:1.05em}
+.lf{align-items:center}.e{color:var(--a);font-weight:700}
+.rg{font-size:1.75em;min-height:1.7em}.ok .rg{min-height:0;font-size:1.5em}.ok .fr{line-height:1.25}
+.tabs .m{font-size:1.05em;font-weight:700}.tabs .fr{font-size:.72em;line-height:1.05}
+.rac{display:inline-flex;align-items:stretch;line-height:1.05;vertical-align:middle}.rac>svg{width:.55em;flex:none}.rac>span{border-top:.065em solid currentColor;padding:.08em .1em 0 .06em}
+.bt2{display:flex;justify-content:center;gap:12px;align-items:center;flex-wrap:wrap}.bt2 button{font:600 18px var(--c-police);padding:8px 18px;min-width:50px;border-radius:8px;border:1px solid var(--navy);color:var(--navy);background:var(--bg);cursor:pointer}.bt2 button:disabled{opacity:.35}
+@media(max-width:760px){.lig{font-size:1.16em;gap:9px .3em}.rg{font-size:1.35em}.ok .rg{font-size:1.25em}.bt2 button{font-size:15.5px}}
+.ac{display:inline-block;position:relative;vertical-align:baseline}.ac>svg{position:absolute;left:0;top:100%}.ac>small{position:absolute;left:50%;top:calc(100% + 11px);transform:translateX(-50%);white-space:nowrap}
+.lig:has(.ac)>*{padding-bottom:1em}p.big:has(.ac){padding-bottom:1.1em}.ok .big:has(.ac){display:block;padding-bottom:1em}
+.cad{fill:none;stroke:var(--mut);stroke-width:2;stroke-dasharray:6 5;transition:opacity .5s}.ro .tu rect{width:38px}
+.gp{font-size:1.7em;vertical-align:middle;line-height:.6}.rg sup{vertical-align:baseline;position:relative;top:-.55em}.rg .gp+.e,.rg .e{top:-.55em}.rg .gp+sup{top:-1em}
+</style>
+</head>
+<body>
+<header class="top"><h1>Règles de calcul sur les puissances</h1><nav class="tabs" id="tabs"></nav></header>
+<main id="main"></main>
+<footer class="nav"><button id="prev">Précédent</button><button id="next">Suivant</button></footer>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),M=s=>`<span class="m">${s}</span>`;
+const calme=matchMedia('(prefers-reduced-motion:reduce)'),nb=x=>String(x).replace('-','−').replace('.',',');
+const PT={1:[[2,2]],2:[[1,1],[3,3]],3:[[1,1],[2,2],[3,3]],4:[[1,1],[1,3],[3,1],[3,3]],5:[[1,1],[1,3],[2,2],[3,1],[3,3]],6:[[1,1],[1,2],[1,3],[3,1],[3,2],[3,3]]};
+const de=v=>`<svg class="de" viewBox="0 0 60 60" role="img" aria-label="dé : ${v}"><rect x="2" y="2" width="56" height="56" rx="12"/>${PT[v].map(([x,y])=>`<circle cx="${x*15}" cy="${y*15}" r="5.6"/>`).join('')}</svg>`;
+const alea=()=>1+Math.floor(Math.random()*6);
+let k=0,tour=0,occupe=false;
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+const taille=e=>parseFloat(getComputedStyle(e).fontSize)*(e.closest('svg')&&e.getScreenCTM?e.getScreenCTM().a:1);
+async function vole(a,b,ms=900){const p=$(a),q=$(b),v=document.createElement('span'),r=p.getBoundingClientRect(),t=q.getBoundingClientRect(),cs=getComputedStyle(p),rond=q.tagName==='circle';
+  v.className='vol m';v.innerHTML=p.closest('svg')?p.textContent:p.innerHTML.replace(/ id="[^"]*"/g,'');v.style.fontSize=taille(p)+'px';v.style.color=rond?'var(--a)':p.closest('svg')?cs.fill:cs.color;document.body.append(v);const w=v.getBoundingClientRect(),z=rond?.6:taille(q)/taille(p);
+  const o=(x,e)=>`translate(${x.left+x.width/2+scrollX-w.width*e/2}px,${x.top+x.height/2+scrollY-w.height*e/2}px) scale(${e})`;
+  try{await v.animate([{transform:o(r,1)},{transform:o(t,z)}],{duration:ms,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'}).finished}catch{}v.remove()}
+async function joue(anim){const id=++tour,E=S[k],vite=!anim||calme.matches,vu=()=>{if(id!==tour)throw 0};$$('.vol').forEach(e=>e.remove());
+  $('#main').innerHTML=`<h2${E.q?' class="quest"':''}>${E.t}</h2>`+E.c();$('#prev').disabled=!k;$('#next').textContent=k===S.length-1?'Recommencer':'Suivant';occupe=!vite;
+  const o={vite,w:async ms=>{vu();if(!vite){await pause(ms);vu()}},v:s=>{vu();$$(s).forEach(e=>{e.classList.remove('h');if(!vite)e.classList.add('neuf')})},
+    fly:async(a,b,ms)=>{vu();if(!vite){await vole(a,b,ms);vu()}},
+    roule:async(sel,ms,f)=>{vu();if(vite)return;for(let t=0;t<ms;t+=70){$$(sel).forEach(e=>e.innerHTML=f());await pause(70);vu()}}};
+  try{await E.j(o);occupe=false}catch(e){if(e!==0)throw e}}
+const suite=()=>{if(occupe)return joue(false);k=(k+1)%S.length;scrollTo(0,0);joue(true)};
+const avant=()=>{if(k){k--;scrollTo(0,0);joue(false)}};
+$('#next').onclick=suite;$('#prev').onclick=avant;
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&(k<S.length-1||occupe))suite();if(e.key==='ArrowLeft')avant()});
+
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+/* écriture mathématique : lettres en italique, x^2, signe moins */
+const mt=s=>s.replace(/([a-z])/g,'<i>$1</i>').replace(/\^(\d)/g,'<sup>$1</sup>').replace(/-/g,'−');
+const onglets=T=>{const n=$('#tabs');n.innerHTML=T.map(t=>`<button>${t[0]}</button>`).join('');const v=i=>{S=T[i][1];k=0;[...n.children].forEach((b,j)=>i===j?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'))};[...n.children].forEach((b,i)=>b.onclick=()=>{v(i);scrollTo(0,0);joue(true)});v(0)};
+const P=(a,n)=>`${a}<sup class="e">${n}</sup>`,I=s=>`<i>${s}</i>`,op=(s,v)=>$$(s).forEach(e=>e.style.opacity=v);
+const aco='<svg viewBox="0 0 100 11" preserveAspectRatio="none"><path d="M1 1Q1 6 12 6H38Q50 6 50 10Q50 6 62 6H88Q99 6 99 1" fill="none" stroke="currentColor" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>';
+const ac=(h,t)=>`<span class="ac"><span>${h}</span>${aco}<small>${t}</small></span>`;
+const fois=(a,n)=>Array(n).fill(a).join(' × ');
+/* scène SVG : tuiles qui se déplacent */
+const sc=(w,h,s,max=w)=>`<svg class="sc" viewBox="0 0 ${w} ${h}" style="max-width:${max}px" role="img">${s}</svg>`;
+const tu=(id,x,y,t,c=1,m=0)=>`<g class="tu c${c}" id="${id}" style="transform:translate(${x}px,${y}px)"><rect x="-21" y="-21" width="42" height="42" rx="8"/><text class="n" y="8">${t}</text><text class="mu" x="-31" y="7" style="opacity:${m}">×</text></g>`;
+const mv=(id,x,y,m)=>{const e=$('#'+id);e.style.transform=`translate(${x}px,${y}px)`;if(m!==undefined)e.querySelector('.mu').style.opacity=m};
+const br=(cl,a,b,y,t,sous=1)=>{const m=(a+b)/2,s=sous?1:-1;return `<g class="${cl}"><path class="br" d="M${a} ${y}q0 ${7*s} 9 ${7*s}H${m-8}q8 0 8 ${7*s}q0 ${-7*s} 8 ${-7*s}H${b-9}q9 0 9 ${-7*s}"/><text class="bt" x="${m}" y="${sous?y+33:y-20}" fill="var(--a)">${t}</text></g>`};
+const a=I('a'),b=I('b'),n=I('n'),p=I('p'),R=[0,1,2,3,4,5,6,7,8,9,10,11];
+const regle=s=>`<div class="ok h" id="ok"><p class="rg">${M(s)}</p></div>`,ex=s=>`<p class="rg">${M(s)}</p>`,h=(s,i)=>`<span class="h" id="${i}">${s}</span>`;
+const quo=(t,N,D,res,ok)=>({t,c:()=>{const x0=300-(Math.max(N,D)-1)*31;return ex(`${fr(P(2,N),P(2,D))}${res}`)+sc(600,196,R.slice(0,N).map(i=>tu('n'+i,x0+i*62,62,2,1,i?1:0)).join('')+`<path class="br" d="M${x0-34} 98H${x0+(Math.max(N,D)-1)*62+34}"/>`+R.slice(0,D).map(i=>tu('d'+i,x0+i*62,134,2,2,i?1:0)).join('')+(N<D?`<text class="h" id="un" x="300" y="72" font-size="34">1</text>`:'')+`<g class="h b1">${br('',x0+Math.min(N,D)*62-24,x0+(Math.max(N,D)-1)*62+24,N>D?35:161,`il en reste ${Math.abs(N-D)}`,N<D)}</g>`,760)+ok},
+ j:async o=>{const m=Math.min(N,D);await o.w(1600);for(let i=0;i<m;i++){op(`#n${i},#d${i}`,.16);await o.w(750)}$$(`#n${m} .mu,#d${m} .mu`).forEach(e=>e.style.opacity=0);if(N<D)o.v('#un');await o.w(500);o.v('.b1');await o.w(1300);o.v('#e1');await o.w(1200);if(N<D){o.v('#e2');await o.w(1200)}o.v('#ok')}});
+const T=[[M(`${a}<sup>${n}</sup> × ${a}<sup>${p}</sup>`),[
+{t:'Produit de puissances d’un même nombre',c:()=>ex(`${P(2,3)} × ${P(2,4)}${h(` = 2<sup class="e">3 + 4</sup> = ${P(2,7)}`,'e1')}`)+sc(600,150,[0,1,2].map(i=>tu('t'+i,74+i*62,50,2,1,i?1:0)).join('')+'<text class="fo" x="269" y="60" font-size="30" style="transition:opacity .4s">×</text>'+[3,4,5,6].map(i=>tu('t'+i,340+(i-3)*62,50,2,2,i>3?1:0)).join('')+`<g class="av">${br('',50,222,84,'3 facteurs')}${br('',316,550,84,'4 facteurs')}</g><g class="h ap">${br('',90,510,84,'3 + 4 = 7 facteurs')}</g>`,760)+regle(`${P(a,n)} × ${P(a,p)} = ${a}<sup class="e">${n} + ${p}</sup>`),
+ j:async o=>{await o.w(2300);op('.av,.fo',0);R.slice(0,7).forEach(i=>mv('t'+i,114+i*62,50,i?1:0));await o.w(1300);o.v('.ap');await o.w(1100);o.v('#e1');await o.w(1500);o.v('#ok')}}]],
+[M(fr(`${a}<sup>${n}</sup>`,`${a}<sup>${p}</sup>`)),[
+ quo('Quotient de puissances d’un même nombre',5,3,h(` = 2<sup class="e">5 − 3</sup> = ${P(2,2)}`,'e1'),regle(`${fr(P(a,n),P(a,p))} = ${a}<sup class="e">${n} − ${p}</sup>`)),
+ quo('Et s’il y a plus de facteurs en bas ?',3,5,h(` = ${fr(1,P(2,2))} = ${P(2,'−2')}`,'e1')+h(` = 2<sup class="e">3 − 5</sup>`,'e2'),`<div class="ok h" id="ok">La même règle marche encore, grâce à la notation de l’exposant négatif.</div>`)]],
+[M(`(${a}<sup>${n}</sup>)<sup>${p}</sup>`),[
+{t:'Puissance d’une puissance',c:()=>ex(`(${P(2,3)})<sup class="v"><b>4</b></sup>${h(` = 2<sup class="e">3 × 4</sup> = ${P(2,12)}`,'e1')}`)+sc(600,262,[0,1,2,3].map(l=>`<rect class="cad c${l}" x="194" y="${8+l*54}" width="212" height="48" rx="12"/>`+[0,1,2].map(i=>tu(`t${l*3+i}`,238+i*62,32+l*54,2,1,i?1:0)).join('')+(l?`<text class="c${l}" x="176" y="${39+l*54}">×</text>`:'')).join('')+`<g class="h ap1"><text class="bt" x="110" y="120" fill="var(--v)" font-size="22">4 lignes</text></g><g class="h ap2">${br('',216,386,222,'3 facteurs par ligne')}</g>`,690)+regle(`(${P(a,n)})<sup class="v"><b>${p}</b></sup> = ${a}<sup class="e">${n} × <span class="v">${p}</span></sup>`),
+ j:async o=>{const L=[1,2,3];if(!o.vite)L.forEach(l=>{op('.c'+l,0);[0,1,2].forEach(i=>{op('#t'+(l*3+i),0);mv('t'+(l*3+i),238+i*62,32)})});await o.w(1600);o.v('.ap2');for(const l of L){await o.w(800);[0,1,2].forEach(i=>{op('#t'+(l*3+i),1);mv('t'+(l*3+i),238+i*62,32+l*54)});await o.w(700);op('.c'+l,1)}o.v('.ap1');await o.w(1300);o.v('#e1');await o.w(1500);o.v('#ok')}}]],
+[M(`(${a}${b})<sup>${n}</sup>`),[
+{t:'Puissance d’un produit',c:()=>ex(`(2 × 5)<sup class="e">3</sup>${h(` = ${P(2,3)} × ${P(5,3)}`,'e1')}`)+sc(600,150,[0,1,2].map(i=>`<rect class="cad" x="${60+i*166}" y="20" width="148" height="60" rx="14"/>`+tu('x'+i,103+i*166,50,2,1,0)+tu('y'+i,165+i*166,50,5,2,1)+(i?`<text class="fo" x="${51+i*166}" y="57" style="transition:opacity .4s">×</text>`:'')).join('')+'<text class="h" id="gx" x="300" y="60" font-size="30">×</text>'+`<g class="h ap">${br('',80,252,84,'3 facteurs')}${br('',348,520,84,'3 facteurs')}</g>`,760)+regle(`(${a}${b})<sup class="e">${n}</sup> = ${P(a,n)}${P(b,n)}`),
+ j:async o=>{await o.w(2200);op('.cad,.fo',0);$$('.tu .mu').forEach(e=>e.style.opacity=0);await o.w(300);R.slice(0,3).forEach(i=>{mv('x'+i,104+i*62,50);mv('y'+i,372+i*62,50)});await o.w(1200);R.slice(1,3).forEach(i=>$$(`#x${i} .mu,#y${i} .mu`).forEach(e=>e.style.opacity=1));o.v('#gx');o.v('.ap');await o.w(1200);o.v('#e1');await o.w(1500);o.v('#ok')}}]],
+[M(`(${fr(a,b)})<sup>${n}</sup>`),[
+{t:'Puissance d’un quotient',c:()=>ex(`<span class="gp">(</span>${fr(2,5)}<span class="gp">)</span><sup class="e">3</sup>${h(` = ${fr(P(2,3),P(5,3))}`,'e1')}`)+sc(600,216,[0,1,2].map(i=>tu('x'+i,180+i*120,66,2,1,0)+tu('y'+i,180+i*120,134,5,2,0)+`<path class="br fo" d="M${150+i*120} 100h60" style="transition:opacity .4s"/>`+(i?`<text class="fo" x="${120+i*120}" y="107" style="transition:opacity .4s">×</text>`:'')).join('')+`<path class="br h" id="gb" d="M206 100H394"/><g class="h ap">${br('',216,384,38,'3 facteurs',0)}${br('',216,384,162,'3 facteurs')}</g>`,760)+regle(`<span class="gp">(</span>${fr(a,b)}<span class="gp">)</span><sup class="e">${n}</sup> = ${fr(P(a,n),P(b,n))}`),
+ j:async o=>{await o.w(2200);op('.fo',0);R.slice(0,3).forEach(i=>{mv('x'+i,238+i*62,66,i?1:0);mv('y'+i,238+i*62,134,i?1:0)});await o.w(700);o.v('#gb');await o.w(700);o.v('.ap');await o.w(1100);o.v('#e1');await o.w(1500);o.v('#ok')}}]]];
+let S;onglets(T);
+joue(true);
+}
+</script>
+</body>
+</html>
