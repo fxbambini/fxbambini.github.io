@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="anim">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Augmenter ou diminuer d’un pourcentage</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--A:light-dark(#fdebdc,#4a2d10);--a:light-dark(#b94406,#ffb27a);--V:light-dark(#dcf3f0,#123b3a);--v:light-dark(#0b6b66,#6fdcd4);--b1:light-dark(#5b78d6,#8ea6ff);--b2:light-dark(#e07a2f,#ff9d54);--or:light-dark(#f2cf63,#d9b23f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:calc(100svh - var(--bandeau, 0px));display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.4;overflow-x:clip}
+.m{font-family:"STIX Two Text","Palatino Linotype",Palatino,serif;white-space:nowrap;font-size:1.12em}
+sub{font-size:.68em;line-height:0;vertical-align:-.28em}
+.top{padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}.top h1{margin:0}
+main{flex:1;width:100%;max-width:1080px;margin:0 auto;padding:18px 16px 14px;display:grid;gap:14px;align-content:start}
+h2{margin:0;text-align:center;font-size:clamp(1.3rem,2.6vw,1.8rem);line-height:1.2;color:var(--navy);text-wrap:balance}
+p{margin:0;text-align:center;text-wrap:balance}.grand{font-size:1.25em}
+.ok{justify-self:center;border:1.5px solid var(--navy);border-radius:12px;padding:9px 22px;text-align:center;text-wrap:balance}
+.h{visibility:hidden}.o{color:var(--a)}.v{color:var(--v)}.z{color:var(--navy)}
+.neuf{animation:ap .6s ease-out both}@keyframes ap{from{opacity:0;transform:translateY(-6px)}}
+.vol{position:absolute;left:0;top:0;transform-origin:0 0;z-index:9;pointer-events:none;background:var(--bg);font-weight:700;border-radius:8px;padding:.05em .3em;box-shadow:0 3px 14px #0003;line-height:1.3}
+.nav{position:sticky;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px;display:flex;justify-content:center;gap:12px}
+.nav button{font-weight:600;font-size:18px;min-height:48px;padding:8px 26px;border-radius:8px;cursor:pointer;border:1px solid var(--navy);color:var(--navy);background:var(--bg)}.nav #next{background:var(--navy);color:var(--bg);min-width:170px}.nav button:disabled{opacity:.35;cursor:default}
+.fr{display:inline-grid;vertical-align:middle;font-size:.86em;line-height:1.15;text-align:center}.fr>i,.fr>span{font-style:normal;padding:0 .25em}.fr>*+*{border-top:1.5px solid currentColor}
+.ref{justify-self:center;font:600 16px var(--c-police);min-height:40px;padding:6px 18px;border-radius:20px;cursor:pointer;border:1px solid var(--line);color:var(--navy);background:var(--panel)}
+.de{display:block;width:var(--t,54px);height:var(--t,54px)}.de rect{fill:light-dark(#fff,#e9ecf8);stroke:light-dark(#8b93b5,#aab2d6);stroke-width:2}.de circle{fill:#1d2445}
+@media(max-width:760px){main{padding:9px 12px 8px;gap:8px}body{font-size:15.5px}.nav{padding:8px 16px}.nav button{padding:8px 18px}.nav #next{min-width:140px}.ok{padding:6px 14px}.ref{font-size:14.5px;min-height:36px}.grand{font-size:1.15em}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%}.tabs button{font:600 16px var(--c-police);padding:7px 16px;border-radius:8px;border:1px solid var(--navy);background:var(--bg);color:var(--navy);cursor:pointer}.tabs button[aria-pressed=true]{background:var(--navy);color:var(--bg)}
+sup{font-size:.7em;line-height:0}.big{font-size:1.6em;line-height:1.5}.quest{justify-self:center;background:var(--navy);color:var(--bg);font-weight:700;font-size:1.35em;border-radius:14px;padding:.45em .9em;text-align:center;text-wrap:balance}.ok{text-wrap:balance}
+@media(max-width:760px){.big{font-size:1.32em}.quest{font-size:1.15em}.tabs button{font-size:14.5px;padding:6px 10px}}
+/* tuiles et accolades */
+.sc{display:block;width:100%;margin:0 auto;font:700 21px "STIX Two Text",Palatino,serif;fill:currentColor;overflow:visible}.sc text{text-anchor:middle}.sc .neuf{animation:apo .6s ease-out both}@keyframes apo{from{opacity:0}}
+.tu{transition:transform 1s cubic-bezier(.5,0,.2,1),opacity .5s}.tu rect{fill:var(--navy)}.tu.c2 rect{fill:var(--a)}.tu .n{fill:var(--bg);font-size:25px}.mu{font-size:22px;transition:opacity .4s}.br{fill:none;stroke:currentColor;stroke-width:2}.bt{font:600 18px var(--c-police)}
+.ac{display:inline-grid;justify-items:center;vertical-align:top;gap:1px}.ac svg{width:100%;height:11px;display:block}.ac small{font:600 .5em/1.2 var(--c-police);color:var(--a)}
+.lig{display:grid;grid-template-columns:auto auto auto;justify-content:center;align-items:start;gap:14px .4em;font-size:1.5em;line-height:1.35}.lig>:nth-child(3n+1){text-align:right}.lig .m{font-size:1.05em}
+.lf{align-items:center}.e{color:var(--a);font-weight:700}
+.rg{font-size:1.75em;min-height:1.7em}.ok .rg{min-height:0;font-size:1.5em}.ok .fr{line-height:1.25}
+.tabs .m{font-size:1.05em;font-weight:700}.tabs .fr{font-size:.72em;line-height:1.05}
+.rac{display:inline-flex;align-items:stretch;line-height:1.05;vertical-align:middle}.rac>svg{width:.55em;flex:none}.rac>span{border-top:.065em solid currentColor;padding:.08em .1em 0 .06em}
+.bt2{display:flex;justify-content:center;gap:12px;align-items:center;flex-wrap:wrap}.bt2 button{font:600 18px var(--c-police);padding:8px 18px;min-width:50px;border-radius:8px;border:1px solid var(--navy);color:var(--navy);background:var(--bg);cursor:pointer}.bt2 button:disabled{opacity:.35}
+@media(max-width:760px){.lig{font-size:1.16em;gap:9px .3em}.rg{font-size:1.35em}.ok .rg{font-size:1.25em}.bt2 button{font-size:15.5px}}
+.ac{display:inline-block;position:relative;vertical-align:baseline}.ac>svg{position:absolute;left:0;top:100%}.ac>small{position:absolute;left:50%;top:calc(100% + 11px);transform:translateX(-50%);white-space:nowrap}
+.lig:has(.ac)>*{padding-bottom:1em}p.big:has(.ac){padding-bottom:1.1em}.ok .big:has(.ac){display:block;padding-bottom:1em}
+:root{--r:light-dark(#c22f2f,#ff8f88);--pa:color-mix(in srgb,var(--navy) 14%,var(--bg))}
+.mvt{transition:transform 1.2s cubic-bezier(.5,0,.2,1),opacity .5s}.pl{fill:var(--navy)}.pa{fill:var(--pa);stroke:var(--navy);stroke-width:1.4;transition:fill .5s}.or{fill:var(--a)}.pt{fill:none;stroke:var(--a);stroke-width:2;stroke-dasharray:6 5}.cl{fill:var(--bg)!important}.sc .g{text-anchor:start}.sc .f{text-anchor:end}
+.cartes{display:grid;grid-template-columns:repeat(2,minmax(0,400px));gap:22px;justify-content:center}.carte{background:var(--panel);border-radius:14px;padding:16px;display:grid;gap:8px;align-content:start}
+.cur{width:min(560px,92%);accent-color:var(--a);justify-self:center;height:30px}.gp{font-size:1.7em;vertical-align:middle;line-height:.6}
+@media(max-width:760px){.cartes{gap:8px}.carte{padding:9px 6px}.rg{font-size:1.2em}}
+/* figure à gauche, étapes à droite */
+.dg{display:grid;grid-template-columns:minmax(0,370px) minmax(0,470px);gap:16px 44px;align-items:center;justify-content:center;width:100%}.et{display:grid;gap:8px;justify-items:start;text-align:left}.et .rg{font-size:1.65em;min-height:0}.et p{margin:0}.et .sep{margin-top:10px}
+.pf{display:flex;justify-content:center;align-items:center;gap:.5em;font-size:1.75em}.pf .lb{display:grid;font:600 .56em/1.2 var(--c-police);text-align:right;gap:.95em}.pf .lb b{color:var(--a)}
+.pp{color:var(--a);font-weight:700}
+.trois{display:grid;grid-template-columns:repeat(3,minmax(0,290px));gap:20px;justify-content:center}.trois .carte{text-align:center;padding:14px}.trois .carte p{margin:0}
+@media(max-width:760px){.dg{grid-template-columns:minmax(0,1fr);gap:6px}.dg .sc{max-width:235px!important}.et{justify-items:center;text-align:center;gap:4px}.et .rg{font-size:1.25em}.et .sep{margin-top:4px}.pf{font-size:1.3em}.pf .lb{font-size:.6em;gap:.9em}
+.trois{grid-template-columns:minmax(0,1fr);gap:8px}.trois .carte{grid-template-columns:104px 1fr;align-items:center;padding:7px 12px;gap:2px 12px;text-align:left}.trois .carte .sc{grid-row:1/3}}
+/* barres claires, briques orange */
+.pl{fill:var(--bl)}:root{--bl:light-dark(#ccd9fb,#34457f);--bq:light-dark(#dd6527,#ffb27a)}.or{fill:var(--bq)}.nv{fill:var(--navy)}
+.hal{paint-order:stroke;stroke:var(--bg);stroke-width:7;stroke-linejoin:round}.regl{fill:none;stroke:var(--mut);stroke-width:1.6}.rf{stroke:var(--bq);stroke-width:5;stroke-linecap:round;fill:none}.ote{fill:url(#ha);stroke:var(--bq);stroke-width:2.4}
+.pa{fill:var(--bl);stroke:var(--bl)}.ca{rx:5px}.bal2{fill:var(--bq);stroke:var(--bq)}
+.gp{font-size:1.7em;vertical-align:middle;line-height:.6}.et .lg3{display:grid;grid-template-columns:auto auto;gap:7px .4em;align-items:center;justify-content:start;font-size:1.5em}.et .ac{margin-bottom:.95em}
+@media(max-width:760px){.et .lg3{font-size:1.16em;gap:4px .35em;justify-content:center}}
+.et .lg3+.au{margin:.2em 0 0}@media(max-width:760px){.dg:has(.lg3) .sc{max-width:178px!important}#cc{display:none}.et .au{margin:0}.ok .gp{font-size:1.3em}}
+</style>
+</head>
+<body>
+<header class="top"><h1>Augmenter ou diminuer d’un pourcentage</h1><nav class="tabs" id="tabs"></nav></header>
+<main id="main"></main>
+<footer class="nav"><button id="prev">Précédent</button><button id="next">Suivant</button></footer>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),M=s=>`<span class="m">${s}</span>`;
+const calme=matchMedia('(prefers-reduced-motion:reduce)'),nb=x=>String(x).replace('-','−').replace('.',',');
+const PT={1:[[2,2]],2:[[1,1],[3,3]],3:[[1,1],[2,2],[3,3]],4:[[1,1],[1,3],[3,1],[3,3]],5:[[1,1],[1,3],[2,2],[3,1],[3,3]],6:[[1,1],[1,2],[1,3],[3,1],[3,2],[3,3]]};
+const de=v=>`<svg class="de" viewBox="0 0 60 60" role="img" aria-label="dé : ${v}"><rect x="2" y="2" width="56" height="56" rx="12"/>${PT[v].map(([x,y])=>`<circle cx="${x*15}" cy="${y*15}" r="5.6"/>`).join('')}</svg>`;
+const alea=()=>1+Math.floor(Math.random()*6);
+let k=0,tour=0,occupe=false;
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+const taille=e=>parseFloat(getComputedStyle(e).fontSize)*(e.closest('svg')&&e.getScreenCTM?e.getScreenCTM().a:1);
+async function vole(a,b,ms=900){const p=$(a),q=$(b),v=document.createElement('span'),r=p.getBoundingClientRect(),t=q.getBoundingClientRect(),cs=getComputedStyle(p),rond=q.tagName==='circle';
+  v.className='vol m';v.innerHTML=p.closest('svg')?p.textContent:p.innerHTML.replace(/ id="[^"]*"/g,'');v.style.fontSize=taille(p)+'px';v.style.color=rond?'var(--a)':p.closest('svg')?cs.fill:cs.color;document.body.append(v);const w=v.getBoundingClientRect(),z=rond?.6:taille(q)/taille(p);
+  const o=(x,e)=>`translate(${x.left+x.width/2+scrollX-w.width*e/2}px,${x.top+x.height/2+scrollY-w.height*e/2}px) scale(${e})`;
+  try{await v.animate([{transform:o(r,1)},{transform:o(t,z)}],{duration:ms,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'}).finished}catch{}v.remove()}
+async function joue(anim){const id=++tour,E=S[k],vite=!anim||calme.matches,vu=()=>{if(id!==tour)throw 0};$$('.vol').forEach(e=>e.remove());
+  $('#main').innerHTML=`<h2${E.q?' class="quest"':''}>${E.t}</h2>`+E.c();$('#prev').disabled=!k;$('#next').textContent=k===S.length-1?'Recommencer':'Suivant';occupe=!vite;
+  const o={vite,w:async ms=>{vu();if(!vite){await pause(ms);vu()}},v:s=>{vu();$$(s).forEach(e=>{e.classList.remove('h');if(!vite)e.classList.add('neuf')})},
+    fly:async(a,b,ms)=>{vu();if(!vite){await vole(a,b,ms);vu()}},
+    roule:async(sel,ms,f)=>{vu();if(vite)return;for(let t=0;t<ms;t+=70){$$(sel).forEach(e=>e.innerHTML=f());await pause(70);vu()}}};
+  try{await E.j(o);occupe=false}catch(e){if(e!==0)throw e}}
+const suite=()=>{if(occupe)return joue(false);k=(k+1)%S.length;scrollTo(0,0);joue(true)};
+const avant=()=>{if(k){k--;scrollTo(0,0);joue(false)}};
+$('#next').onclick=suite;$('#prev').onclick=avant;
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&(k<S.length-1||occupe))suite();if(e.key==='ArrowLeft')avant()});
+
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+/* écriture mathématique : lettres en italique, x^2, signe moins */
+const mt=s=>s.replace(/([a-z])/g,'<i>$1</i>').replace(/\^(\d)/g,'<sup>$1</sup>').replace(/-/g,'−');
+const onglets=T=>{const n=$('#tabs');n.innerHTML=T.map(t=>`<button>${t[0]}</button>`).join('');const v=i=>{S=T[i][1];k=0;[...n.children].forEach((b,j)=>i===j?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'))};[...n.children].forEach((b,i)=>b.onclick=()=>{v(i);scrollTo(0,0);joue(true)});v(0)};
+const P=(a,n)=>`${a}<sup class="e">${n}</sup>`,I=s=>`<i>${s}</i>`,op=(s,v)=>$$(s).forEach(e=>e.style.opacity=v);
+const aco='<svg viewBox="0 0 100 11" preserveAspectRatio="none"><path d="M1 1Q1 6 12 6H38Q50 6 50 10Q50 6 62 6H88Q99 6 99 1" fill="none" stroke="currentColor" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>';
+const ac=(h,t)=>`<span class="ac"><span>${h}</span>${aco}<small>${t}</small></span>`;
+const fois=(a,n)=>Array(n).fill(a).join(' × ');
+/* scène SVG : tuiles qui se déplacent */
+const sc=(w,h,s,max=w)=>`<svg class="sc" viewBox="0 0 ${w} ${h}" style="max-width:${max}px" role="img">${s}</svg>`;
+const tu=(id,x,y,t,c=1,m=0)=>`<g class="tu c${c}" id="${id}" style="transform:translate(${x}px,${y}px)"><rect x="-21" y="-21" width="42" height="42" rx="8"/><text class="n" y="8">${t}</text><text class="mu" x="-31" y="7" style="opacity:${m}">×</text></g>`;
+const mv=(id,x,y,m)=>{const e=$('#'+id);e.style.transform=`translate(${x}px,${y}px)`;if(m!==undefined)e.querySelector('.mu').style.opacity=m};
+const br=(cl,a,b,y,t,sous=1)=>{const m=(a+b)/2,s=sous?1:-1;return `<g class="${cl}"><path class="br" d="M${a} ${y}q0 ${7*s} 9 ${7*s}H${m-8}q8 0 8 ${7*s}q0 ${-7*s} 8 ${-7*s}H${b-9}q9 0 9 ${-7*s}"/><text class="bt" x="${m}" y="${sous?y+33:y-20}" fill="var(--a)">${t}</text></g>`};
+const h=(s,i)=>`<span class="h" id="${i}">${s}</span>`,va=(e,x,y)=>{$(e).style.transform=`translate(${x}px,${y}px)`},eur=x=>x.toFixed(x%1?2:0).replace('.',',')+' €',cal=t=>$('#cal').innerHTML=t,PC='&nbsp;%';
+/* une grille de 100 cases, remplie colonne par colonne */
+const G=24,gcx=(i,x0)=>x0+Math.floor(i/10)*G,gcy=(i,y0)=>y0+(i%10)*G;
+const grille=(x0,y0,n=100,cl='')=>[...Array(n).keys()].map(i=>`<rect class="mvt pa ca ${cl}" id="${cl}g${i}" width="21.5" height="21.5" rx="3" style="transform:translate(${gcx(i,x0)}px,${gcy(i,y0)}px)"/>`).join('');
+const bloc=(x0,y0,t)=>`<g class="mvt" id="bl"><rect class="pl" x="${x0}" y="${y0}" width="238" height="238" rx="10"/><text class="nv" x="${x0+119}" y="${y0+130}" font-size="34">${t}</text></g>`;
+const teinte=(i,c='var(--bq)',p='')=>{const e=$('#'+p+'g'+i);e.style.fill=c;e.style.stroke=c};
+/* fraction avec le sens de chaque nombre */
+const pf=(a,b,ta,tb,r)=>`<div class="pf"><span class="lb"><b>${ta}</b><span>${tb}</span></span>${M(fr(`<b class="o">${a}</b>`,b)+r)}</div>`;
+const q15=fr('<b class="o">15</b>','<b class="o">100</b>'),PR=s=>`<span class="gp">(</span>${s}<span class="gp">)</span>`,I2=I('t');
+const auto='<p class="h au"><b>On automatise la procédure</b> : on met 120 en facteur.</p>';
+const lignes=(S,nom,co,res)=>`<div class="lg3"><span></span><span>${M(`${ac('<span id="v1">120</span>','prix de départ')} ${S} ${ac(`<span id="v2">120</span> × ${q15}`,nom)}`)}</span></div>${auto}<div class="lg3"><span class="h l1">=</span><span>${M(`<span class="h" id="v0"><b class="v">120</b></span><span class="h l1"> × ${PR(`1 ${S} ${q15}`)}</span>`)}</span><span class="h l2">=</span><span class="h l2">${M(`120 × <b class="o">${co}</b><span class="h l3"> = ${res} €</span>`)}</span></div>`;
+const regle=(v,S)=>`<div class="ok h" id="ok"><b>${v}</b> un nombre de ${M(I2)}${PC}, c’est le multiplier par ${M(PR(`1 ${S} ${fr(I2,100)}`))}.</div>`;
+const fini4=async(o)=>{await o.w(1500);o.v('.au');await o.w(1500);o.fly('#v1','#v0',1000).catch(()=>{});await o.fly('#v2','#v0',1000);o.v('#v0');o.v('.l1');await o.w(1900);o.v('.l2');o.v('#cc');if($('#pq')){$('#ct').textContent='115 parts au lieu de 100';$('#pq').textContent=''}else $('#ct').textContent='85 parts au lieu de 100';await o.w(1500);o.v('.l3');await o.w(1300);o.v('#ok')};
+const bar=(x,y,w,cl,t,id='',z=22)=>`<g class="mvt" ${id?`id="${id}"`:''} style="transform:translate(${x}px,${y}px)"><rect class="${cl}" width="${w}" height="46" rx="9"/><text class="${cl==='or'?'cl':cl==='ote'?'o':'nv'}" x="${w/2}" y="${23+z*.35}" font-size="${z}"${cl==='ote'?' fill="var(--a)"':''}>${t}</text></g>`;
+const N='\u00a0',A0=98,U=3.1,V1=135*U,V2=162*U,H1=V1/5,H2=V2/5;
+const E=3.4,W1=135*E,W2=162*E,p1=W1/5,p2=W2/5,K=2.9;
+const T=[['Augmenter',[
+{t:`Un produit coûte 120 €. Son prix augmente de 15${PC}`,c:()=>`<div class="dg">${sc(300,274,grille(30,4)+bloc(30,4,'120 €')+`<text class="bt" id="ct" x="150" y="268" fill="var(--a)" style="font-size:20px"></text>`,370)}<div class="et"><p class="h e1">On partage 120 € en <b>100 parts égales</b>.</p><p class="rg h e1">${M(`${fr(120,'<b class="o">100</b>')}<span class="h e2"> = 1,20 €</span>`)}</p><p class="h e3 sep">On en prend <b>15</b>.</p><p class="rg h e3">${M(`<b class="o">15</b> × 1,20<span class="h e4"> = 18 €</span>`)}</p></div></div><div class="ok h" id="ok">L’augmentation est de ${M(`120 × ${q15} = 18`)} €.</div>`,
+ j:async o=>{const C=$('#ct');await o.w(1900);o.v('.e1');op('#bl',0);await o.w(1700);teinte(0);C.textContent='1 part : 1,20 €';o.v('.e2');await o.w(2200);o.v('.e3');for(let i=1;i<15;i++){teinte(i);C.textContent=`${i+1} parts`;await o.w(110)}await o.w(600);C.textContent='15 parts : 18 €';o.v('.e4');await o.w(1400);o.v('#ok')}},
+{t:'On ajoute ces 18 € au prix de départ',c:()=>`<div class="dg">${sc(340,284,grille(20,4)+grille(268,4,15,'n')+`<text class="bt" id="ct" x="139" y="272" style="font-size:18px">100 parts : 120 €</text><text class="bt h" id="pq" x="290" y="272" fill="var(--a)" style="font-size:18px">+ 15</text>`,390)}<div class="et">${lignes('+','augmentation','1,15',138)}<p class="h" id="cc">115 parts au lieu de 100 : ${M(`${fr(115,100)} = <b class="o">1,15</b>`)}</p></div></div>${regle('Augmenter','+')}`,
+ j:async o=>{for(let i=0;i<15;i++){teinte(i,'var(--bq)','n');teinte(i)}if(!o.vite){for(let i=0;i<15;i++){const e=$('#ng'+i);e.style.transition='none';e.style.transform=`translate(${gcx(i,20)}px,${gcy(i,4)}px)`}$('#ng0').getBoundingClientRect();for(let i=0;i<15;i++)$('#ng'+i).style.transition='';await o.w(1300);for(let i=0;i<15;i++)va('#ng'+i,gcx(i,268),gcy(i,4));await o.w(1200)}for(let i=0;i<15;i++){const e=$('#g'+i);e.style.fill=e.style.stroke=''}o.v('#pq');await fini4(o)}}]],
+['Diminuer',[
+{t:`Un produit coûte 120 €. Son prix diminue de 15${PC}`,c:()=>`<div class="dg">${sc(340,284,[...Array(15).keys()].map(i=>`<rect class="pt h tr" x="${gcx(85+i,20)}" y="${gcy(85+i,4)}" width="21.5" height="21.5" rx="3"/>`).join('')+grille(20,4)+`<text class="bt" id="ct" x="139" y="272" style="font-size:18px">100 parts : 120 €</text>`,390)}<div class="et">${lignes('−','diminution','0,85',102)}<p class="h" id="cc">85 parts au lieu de 100 : ${M(`${fr(85,100)} = <b class="o">0,85</b>`)}</p></div></div>${regle('Diminuer','−')}`,
+ j:async o=>{const C=$('#ct');await o.w(1700);for(let i=99;i>84;i--){teinte(i);await o.w(80)}C.textContent='15 parts : 18 €';C.style.fill='var(--a)';await o.w(1900);for(let i=85;i<100;i++){va('#g'+i,gcx(i,20)+70,gcy(i,4)+20);op('#g'+i,0)}o.v('.tr');await o.w(900);C.textContent='il reste 85 parts';C.style.fill='';await fini4(o)}}]],
+['Le piège',[
+{t:`+ 20${PC} puis − 20${PC} : retrouve-t-on le prix de départ ?`,c:()=>{const g=(y,s,o)=>`<text class="bt f" x="${A0-14}" y="${y+30}" ${o?'fill="var(--a)"':''} style="font-size:19px">${s}</text>`,
+  regl=(cl,y,W,s)=>`<g class="h ${cl}a"><path class="regl" d="M${A0} ${y}H${A0+W}${[0,1,2,3,4,5].map(i=>`M${A0+i*W/5} ${y-5}v10`).join('')}"/></g><g class="h ${cl}b"><path class="rf" d="M${A0+.8*W+3} ${y}H${A0+W-3}"/><text class="bt f hal" x="${A0+W}" y="${y+25}" fill="var(--a)" style="font-size:18px">${s}</text></g>`;
+  return sc(620,274,`<defs><pattern id="ha" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="var(--bg)"/><path d="M0 0V9" stroke="var(--bq)" stroke-width="5" opacity=".22"/></pattern></defs>`+g(4,'départ')+bar(A0,4,V1,'pl','','r1')+`<text class="nv" id="tx1" x="${A0+V1/2}" y="35" font-size="24" style="transition:opacity .5s">135${N}€</text><g class="h" id="q1">${bar(A0+.8*V1,4,H1,'or',`27${N}€`,'',21)}</g>`+`<g class="h" id="l2">${g(98,`+ 20${PC}`,1)}</g><g class="h" id="l3">${g(192,`− 20${PC}`,1)}</g>`+regl('c',60,V1,`20${PC} de 135${N}€`)+bar(A0+V1+2,98,H1-2,'or',`+ 27${N}€`,'m1',21)+bar(A0,98,V1,'pl',`135${N}€`,'r2',24)+bar(A0,192,129.6*U,'pl',`129,60${N}€`,'r3',24)+`<path class="h" id="tr" d="M${A0+V1+1} 0V252" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="3 5" stroke-linecap="round"/><text class="bt h tr2" x="${A0+V1}" y="270" fill="var(--mut)" style="font-size:16px">prix de départ</text>`+regl('d',154,V2,`20${PC} de 162${N}€`)+`<text class="bt h ca hal" x="${A0+V1*.4}" y="85" fill="var(--navy)" style="font-size:20px">135${N}€</text><text class="bt h da hal" x="${A0+V2*.4}" y="179" fill="var(--navy)" style="font-size:20px">162${N}€</text>`+bar(A0+129.6*U+2,192,H2-2,'ote','','m3').replace('</g>',`<text class="o hal" x="${H2/2+7}" y="29" font-size="17.5" fill="var(--a)" style="stroke-width:4">− 32,40${N}€</text></g>`)+bar(A0+129.6*U+2,192,H2-2,'or',`32,40${N}€`,'m2',20),840)+`<div class="ok h" id="ok">Non : la seconde brique est <b>plus grande</b>, car on prend 20${PC} d’un prix plus grand.</div>`},
+ j:async o=>{const F=A0+129.6*U+2;op('#m3',0);if(o.vite)op('#tx1',0);if(!o.vite){op('#m1,#m2,#r2,#r3',0);va('#m1',A0+.8*V1,4);va('#m2',F,98);await o.w(2300);o.v('.ca');op('#tx1',0);await o.w(1000);o.v('.cb');o.v('#q1');await o.w(1700);o.v('#l2');op('#r2,#m1',1);await o.w(500)}va('#m1',A0+.8*V1,98);await o.w(1250);va('#m1',A0+V1+2,98);await o.w(1500);o.v('.da');await o.w(1700);o.v('#l3');o.v('.db');await o.w(700);op('#m2',1);await o.w(1300);op('#r3',1);await o.w(300);va('#m2',F,192);await o.w(1500);op('#m3',1);op('#m2',0);await o.w(1300);o.v('#tr');o.v('.tr2');await o.w(1300);['.ca','.cb','#q1','#l2'].forEach(s=>o.v(s));o.v('#ok')}},
+{t:`20${PC} de 135${N}€ et 20${PC} de 162${N}€ : la même taille ?`,c:()=>{const B=(y,w,t,cl)=>`<text class="bt g" x="20" y="${y-9}" style="font-size:19px">${t}</text>`+[0,1,2,3,4].map(i=>`<rect class="pl ${i?'':cl}" x="${20+i*w}" y="${y}" width="${w-4}" height="42" rx="8" style="transition:fill .5s"/><text class="nv ${i?'':cl+'t'}" x="${18+(i+.5)*w}" y="${y+28}" font-size="19" style="transition:fill .5s">20${PC}</text>`).join('');
+  const Z=(id,y,w,t)=>`<rect class="or gr3" id="${id}" x="0" y="0" width="${w*K-4}" height="48" rx="9" style="transform:translate(20px,${y}px);width:${w*K-4}px"/><text class="cl h zt" x="${20+w*K/2}" y="${y+33}" font-size="24">${t}</text>`;
+  return sc(620,326,B(28,p1,`prix de départ : 135${N}€`,'c1')+B(110,p2,`prix augmenté : 162${N}€`,'c2')+Z('z1',206,p1,`27${N}€`)+Z('z2',266,p2,`32,40${N}€`)+`<g class="h" id="df"><rect class="pt" x="${20+p1*K}" y="207" width="${(p2-p1)*K-5}" height="46" rx="8"/><text class="bt g" x="${20+p2*K+12}" y="236" fill="var(--a)" style="font-size:19px">5,40${N}€ de plus</text></g>`,780)+`<div class="ok h" id="ok">Le même pourcentage, mais pas de la même valeur :<br>la baisse est <b>plus grande</b> que la hausse.</div>`},
+ j:async o=>{const Y={z1:[28,206,p1],z2:[110,266,p2]},col=()=>{$$('.c1,.c2').forEach(e=>e.style.fill='var(--bq)');$$('.c1t,.c2t').forEach(e=>e.style.fill='var(--bg)')};if(!o.vite){op('.gr3',0);for(const z in Y){const e=$('#'+z);e.style.transition='none';e.style.transform=`translate(20px,${Y[z][0]}px)`;e.style.width=Y[z][2]-4+'px'}$('#z1').getBoundingClientRect();await o.w(1900);col();await o.w(1300);for(const z in Y){const e=$('#'+z);e.style.transition='transform 1.4s cubic-bezier(.5,0,.2,1),width 1.4s cubic-bezier(.5,0,.2,1)';e.style.opacity=1;e.style.transform=`translate(20px,${Y[z][1]}px)`;e.style.width=Y[z][2]*K-4+'px';await o.w(500)}await o.w(1100)}col();o.v('.zt');await o.w(1400);o.v('#df');await o.w(1400);o.v('#ok')}}]]];
+let S;onglets(T);
+joue(true);
+}
+</script>
+</body>
+</html>
