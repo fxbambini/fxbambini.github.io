@@ -78,6 +78,10 @@ sup{font-size:.7em;line-height:0}.big{font-size:1.6em;line-height:1.5}.quest{jus
 .axe{stroke:var(--mut);stroke-width:1.6;fill:none}.axt{font:600 16px var(--c-police);fill:var(--mut)}
 
 #main svg text{paint-order:stroke}
+.ds circle{stroke:transparent;stroke-width:2.4}.ds.rg1 circle{stroke:var(--a)}.cp{font-size:1.25em;min-height:1.6em}
+@media(max-width:760px){.cp{font-size:1.05em;min-height:3.1em}}
+.fl{fill:none;stroke:var(--a);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ds.on circle{fill:var(--bq)!important}
 </style>
 </head>
 <body>
@@ -160,6 +164,11 @@ let LA;const melange=()=>{const n=5+tir(5);LA=Array.from({length:n},()=>2+tir(18
 /* valeurs extrêmes */
 const E0=[6,8,9,10,12,14,18],XA=v=>50+27*v;let Z;
 const gens=(NOs=[])=>{let r=[];NO.forEach((n,i)=>{for(let q=0;q<EF[i];q++)r.push(n)});return r},EC=EF.map((_,i)=>tot(EF.slice(0,i+1)));
+const XG=i=>20+i*25,TE=['var(--bl)','color-mix(in srgb,var(--b1) 45%,var(--bg))','color-mix(in srgb,var(--v) 40%,var(--bg))'],colo=(i,c)=>$('#g'+i+' circle').style.fill=c?TE[c]:'';
+const liste=(H,plus,y)=>sc(640,H,gens().map((n,i)=>`<g class="ds" id="g${i}" transform="translate(${XG(i)} ${y})"><circle r="11.8"/><text y="5">${n}</text></g>`).join('')+plus,840);
+const table=v=>`<table class="tbs"><tr><th>Note</th>${NO.map((n,i)=>`<td class="c${i}">${n}</td>`).join('')}</tr><tr><th>Effectif</th>${EF.map((n,i)=>`<td${v?` class="c${i}"`:''}>${n}</td>`).join('')}</tr><tr><th>Effectif cumulé croissant</th>${EC.map((n,i)=>`<td><span class="${v?'h ':''}p${i}">${n}</span></td>`).join('')}</tr></table>`;
+/* accolade droite sous (ou au-dessus de) la liste : les k premières notes */
+const acc=(k,y,haut=0)=>{const a=XG(0)-11,b=XG(k-1)+11,s=haut?-1:1,Y=haut?y+4:y+19;return `<path class="br" d="M${a} ${Y}v${9*s}H${b}v${-9*s}"/><text class="bt" x="${Math.max(34,(a+b)/2)}" y="${haut?Y-17:Y+29}" fill="var(--a)">${k} note${k>1?'s':''}</text>`};
 const T=[['Effectif impair',[ex('Trouver la médiane de 7 notes',[12,5,9,17,8,14,10],'La <b>médiane</b> partage la série en deux groupes de même effectif :<br>autant de notes en dessous qu’au-dessus.')]],
 ['Effectif pair',[ex('Et avec 8 notes ?',[13,6,18,9,16,4,14,11],'Il n’y a pas de note au milieu : la médiane n’est pas forcément une note de la série.')]],
 ['À vous',[{t:'Quelle est la médiane ?',c:()=>{if(!LA)melange();return `<div id="jeu"></div><p class="rg" id="f" style="font-size:1.45em"></p><div class="bt2 libre"><button id="vo2">Voir la réponse</button><button id="au">Autre série</button></div>`},
@@ -167,7 +176,17 @@ const T=[['Effectif impair',[ex('Trouver la médiane de 7 notes',[12,5,9,17,8,14
 ['Valeurs extrêmes',[{t:'Que se passe-t-il si on change les notes extrêmes ?',c:()=>{Z=[...E0];return `<p id="cal">&nbsp;</p>`+sc(640,236,`<path class="axe" d="M36 126H604"/>${[0,5,10,15,20].map(v=>`<path class="axe" d="M${XA(v)} 126v8"/><text class="axt" x="${XA(v)}" y="153">${v}</text>`).join('')}<path d="M${XA(10)} 40V126" stroke="var(--b1)" stroke-width="3"/><text class="bt" x="${XA(10)}" y="28" fill="var(--b1)" style="font-size:19px">médiane : 10</text><g id="gm"><path d="M0 160L-10 178H10Z" fill="var(--bq)"/><text class="bt hal2" id="tm" y="197" fill="var(--a)" style="font-size:19px"></text></g>${Z.map((v,i)=>`<g class="cd ${i===3?'':i%6?'':'on'}" id="z${i}"><circle r="30" fill="transparent"/><circle r="13.2" fill="var(--${i===3?'b1':i%6?'bl':'bq'})"/><text y="5.5" style="font-size:16px;fill:var(--${i===3||!(i%6)?'bg':'navy'})">${v}</text></g>`).join('')}<text class="bt" x="${XA(4.6)}" y="228" fill="var(--mut)" style="font-size:16px">3 notes en dessous</text><text class="bt" x="${XA(15.4)}" y="228" fill="var(--mut)" style="font-size:16px">3 notes au-dessus</text>`,820)+`<div class="ok h" id="ok">La <b>médiane</b> ne change pas : il y a toujours 3 notes en dessous et 3 au-dessus.<br>La <b>moyenne</b>, elle, change à chaque fois.</div>`},
  j:async o=>{const f=()=>{Z.forEach((v,i)=>{$('#z'+i).setAttribute('transform',`translate(${XA(v)} 108)`);$('#z'+i+' text').textContent=Math.round(v)});const m=tot(Z)/7;$('#gm').setAttribute('transform',`translate(${XA(m)} 0)`);$('#tm').textContent='moyenne '+dec(tot(Z.map(Math.round))/7,1).join(' ').replace('= ',': ')};f();
   const g=async(i,b,ms=36)=>{const a=Z[i];if(!o.vite)for(let q=1;q<=ms;q++){Z[i]=a+(b-a)*q/ms;f();await o.w(30)}Z[i]=b;f()};
-  await o.w(1700);cal('La meilleure note passe de 18 à 20.');await g(6,20);await o.w(1500);cal('La plus mauvaise note passe de 6 à 0.');await g(0,0,50);await o.w(1700);o.v('#ok');await o.w(1300);cal('<b>Faites glisser</b> les deux notes orange.');glisse($('#z0'),x=>{Z[0]=borne2(Math.round((x-50)/27),0,7);f()});glisse($('#z6'),x=>{Z[6]=borne2(Math.round((x-50)/27),15,20);f()})}}]]];
+  await o.w(1700);cal('La meilleure note passe de 18 à 20.');await g(6,20);await o.w(1500);cal('La plus mauvaise note passe de 6 à 0.');await g(0,0,50);await o.w(1700);o.v('#ok');await o.w(1300);cal('<b>Faites glisser</b> les deux notes orange.');glisse($('#z0'),x=>{Z[0]=borne2(Math.round((x-50)/27),0,7);f()});glisse($('#z6'),x=>{Z[6]=borne2(Math.round((x-50)/27),15,20);f()})}}]],
+['Avec des effectifs',[
+{t:'25 notes : laquelle est la médiane ?',c:()=>liste(96,`<g class="h" id="b1">${br('',XG(0)-11,XG(11)+11,48,'12 notes')}</g><g class="h" id="b2">${br('',XG(13)-11,XG(24)+11,48,'12 notes')}</g><text class="bt h" id="md" x="${XG(12)}" y="81" fill="var(--a)" style="font-size:18px">13ᵉ</text>`,30)+`<p id="cal" class="cp">&nbsp;</p><p class="rg h" id="f" style="font-size:1.45em">${M('25 = 12 + <b class="o">1</b> + 12')}</p><div class="ok h" id="ok">La <b>médiane</b> est la 13<sup>e</sup> note.</div>`,
+ j:async o=>{await o.w(1500);cal('On fait deux groupes de même effectif.');for(let i=0;i<12;i++){colo(i,1);colo(24-i,2);await o.w(150)}o.v('#b1');o.v('#b2');await o.w(900);$('#g12').classList.add('on');o.v('#md');o.v('#f');await o.w(1300);o.v('#ok')}},
+{t:'On compte les notes au fur et à mesure',c:()=>liste(130,`<g id="ac"></g><path class="fl" d="M${XG(12)} 30V46m-5 -7l5 7l5 -7"/><text class="bt" x="${XG(12)}" y="22" fill="var(--a)" style="font-size:18px">13ᵉ</text>`,64)+table(1)+`<p id="cal" class="cp">On cherche la 13<sup>e</sup> note.</p><div class="ok h" id="ok">La 13<sup>e</sup> note est 10 : la <b>médiane</b> est <b>10</b>.</div>`,
+ j:async o=>{let k=0;const fin=()=>$$('.fort').forEach(e=>e.classList.remove('fort'));await o.w(1900);for(let i=0;i<7;i++){const a=k;$$('.c'+i).forEach(e=>e.classList.add('fort'));for(;k<a+EF[i];k++){$('#g'+k).classList.add('on');$('#ac').innerHTML=acc(k+1,64);await o.w(330)}
+  if(i){$('.p'+(i-1)).parentNode.classList.add('fort');cal(`${M(`${a} + ${EF[i]} = <b class="o">${k}</b>`)} notes inférieures ou égales à ${M(NO[i])}`)}else cal(`${M('<b class="o">1</b>')} note inférieure ou égale à ${M(2)}`);
+  await o.w(700);o.v('.p'+i);await o.w(i<3?1200:850);
+  if(i>4){await o.w(500);cal(i<6?'Les 11 premières notes vont jusqu’à 9 : pas encore la 13<sup>e</sup>.':'Les 15 premières notes vont jusqu’à 10 : on a dépassé la 13<sup>e</sup>.');await o.w(2400)}
+  fin();for(let q=a;q<k;q++){$('#g'+q).classList.remove('on');colo(q,1)}}
+  $$('td.c6')[0].classList.add('fort');$('.p6').parentNode.classList.add('fort');cal('La 12<sup>e</sup>, la 13<sup>e</sup>, la 14<sup>e</sup> et la 15<sup>e</sup> note sont égales à 10.');for(let q=11;q<15;q++){$('#g'+q).classList.add('rg1');await o.w(450)}await o.w(900);$('#g12').classList.add('on');await o.w(900);o.v('#ok');await o.w(1500);for(let i=7;i<11;i++){o.v('.p'+i);await o.w(450)}}}]]];
 const montre1=s=>$$(s).forEach(e=>e.classList.remove('h'));
 let S;onglets(T);
 joue(true);
