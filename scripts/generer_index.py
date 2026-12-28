@@ -18,6 +18,7 @@ Il suffit de déposer un fichier au bon endroit pour que le bouton s'active :
     terminale/<chapitre>/exercices.pdf
     terminale/<chapitre>/corrections/05.pdf, 01-02-03.pdf… (numéros des exercices)
     terminale/<chapitre>/animations/*.html
+    terminale/<chapitre>/jeux/*.html
     terminale/<chapitre>/qcm/*.html
         (style/qcm.js : moteur commun des QCM de Terminale, questions tirées au sort)
 Sujets du bac : bac-2027/<centre>/sujet-1.pdf, corrige-1.pdf, sujet-2.pdf, corrige-2.pdf
@@ -255,13 +256,16 @@ def deroule(niveau, racine, depots):
                            + pages(c.get("qcm", [])), f"qcm-{d}")
         banim, panim = liste('<i class="ic lire"></i>Animations', pages(c.get("animations", []))
                              + fichiers(racine, d, "animations/*.html", c.get("noms", {})), f"anim-{d}")
-        panneau += pqcm + panim
+        bjeux, pjeux = liste('<i class="ic manette"></i>Jeux', fichiers(racine, d, "jeux/*.html", c.get("noms", {}))
+                             + pages(c.get("jeux", [])), f"jeux-{d}")
+        panneau += pqcm + panim + pjeux
         boutons = [
             bouton('<i class="ic feuille"></i>Cours', fichiers(racine, d, "cours.pdf")),
             bouton('<i class="ic crayon"></i>Exercices', fichiers(racine, d, "exercices.pdf")),
             bcor,
             bqcm,
             banim,
+            bjeux,
         ]
         blocs.append(
             f'      <li><span class="n">{numero}</span><div>'
@@ -1119,23 +1123,25 @@ MODELE = """<!DOCTYPE html>
   .bs {{ display:flex; flex-wrap:wrap; gap:.5rem; align-items:flex-start; }}
   .b {{ display:inline-block; padding:.4rem .8rem; border:1px solid var(--bord); border-radius:8px;
        font-size:.92rem; line-height:1.3; text-decoration:none; color:var(--cb, var(--accent)); background:var(--fb, none); cursor:pointer; }}
-  /* boutons des chapitres : gris pour les PDF, vert pour les QCM, ambre pour les animations */
+  /* boutons des chapitres : gris pour les PDF, vert pour les QCM, ambre pour les animations, violet pour les jeux */
   .chapitres .b, .cel a.b {{ --fb:light-dark(#f1f2f7, #232a46); --cb:var(--texte); border-color:transparent; font-weight:400; }}
   .chapitres .vide.vide {{ border-color:var(--c-trait); color:var(--doux); }}
   .b.b:has(> .coche) {{ --fb:light-dark(#e7f1ea, #1c3a2a); --cb:light-dark(#2c6243, #9fd9b5); }}
   .b.b:has(> .lire) {{ --fb:light-dark(#faf0dc, #3d3118); --cb:light-dark(#7a5310, #efcf8f); }}
+  .b.b:has(> .manette) {{ --fb:light-dark(#ece9fd, #30295c); --cb:light-dark(#4f3bb0, #c9c0fb); }}
   .b > :is(.feuille, .crayon, .valide) {{ color:var(--accent); }} .b:is(:focus-visible, [aria-expanded=true]) > .ic {{ color:inherit; }}
   .b:focus-visible, details[open] > .b {{ background:var(--accent); color:var(--carte); }}
   @media (hover:hover) {{ .b:hover {{ background:var(--accent); color:var(--carte); }} .b:hover > .ic.ic {{ color:inherit; }}
     /* chapitres : au survol, un simple contour ; seul le bouton ouvert est plein */
     .chapitres .b:not([aria-expanded=true]):hover, .cel a.b.b.b:hover, .encarts .b:not([aria-expanded=true]):hover {{ background:var(--fb); color:var(--cb); border-color:currentColor; }} }}  /* au doigt, le survol resterait affiché */
-  /* repères des pages interactives : coche des QCM, triangle des animations */
+  /* repères des pages interactives : coche des QCM, triangle des animations, manette des jeux */
   .ic {{ display:inline-block; width:.95em; height:.95em; margin-right:.38em; vertical-align:-.12em; background:currentColor; -webkit-mask:var(--i) center/contain no-repeat; mask:var(--i) center/contain no-repeat; }}
   .feuille {{ --i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20d%3D%22M3%201.8h7l3%203v9.4H3zM5.6%207.6h4.8M5.6%2010.6h4.8%22/%3E%3C/svg%3E"); }}
   .crayon {{ --i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20d%3D%22M2.2%2013.8l.8-3.4%207.9-7.9%202.6%202.6-7.9%207.9z%22/%3E%3C/svg%3E"); }}
   .valide {{ --i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20d%3D%22M3%208.6l3.2%203.4L13%204.4%22/%3E%3C/svg%3E"); }}
   .coche {{ --i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20d%3D%22M2.2%202.2h11.6v11.6H2.2zM5%208.2l2.2%202.2L11.2%206%22/%3E%3C/svg%3E"); }}
   .lire {{ --i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M4.5%202.6l8.2%205.4-8.2%205.4z%22/%3E%3C/svg%3E"); }}
+  .manette {{ --i:url("data:image/svg+xml,%3Csvg%20xmlns=%22http%3A//www.w3.org/2000/svg%22%20viewBox=%220%200%2016%2016%22%3E%3Cpath%20fill-rule=%22evenodd%22%20d=%22M4.7%203.2h6.6a3.9%203.9%200%200%201%203.8%203l.8%204.3a2%202%200%200%201-3.4%201.8L10.7%2010.6H5.3l-1.8%201.7A2%202%200%200%201%20.1%2010.5l.8-4.3a3.9%203.9%200%200%201%203.8-3zM4.3%205v1.3H3v1.4h1.3V9h1.4V7.7H7V6.3H5.7V5zM10%207a1%201%200%201%200%200%202a1%201%200%201%200%200-2zM12%205a1%201%200%201%200%200%202a1%201%200%201%200%200-2z%22/%3E%3C/svg%3E"); width:1.15em; height:1.15em; vertical-align:-.24em; }}
   .vide, .vide:hover {{ background:none; border:1px dashed var(--bord); color:var(--doux); cursor:default; }}
   summary {{ list-style:none; }}
   summary::-webkit-details-marker {{ display:none; }}
@@ -1165,7 +1171,7 @@ MODELE = """<!DOCTYPE html>
   .liste ul, .bs details ul {{ list-style:none; margin:.1rem 0 0; padding-left:.15rem; font-size:.95rem; }} .liste li, .bs details li {{ margin:0; }}
   .liste.liste a, .bs details li a {{ display:inline-block; min-width:0; padding:.22rem 0; border:0; font-size:inherit; text-align:left; text-decoration:none; }}
   .liste.liste a {{ display:inline-flex; }} .liste .ic {{ flex:none; margin-top:.24em; }} .cor.liste span {{ margin:0; color:inherit; font-size:inherit; }}
-  .liste .coche {{ color:light-dark(#2c6243, #9fd9b5); }} .liste .lire {{ color:light-dark(#b27a1c, #efcf8f); }}
+  .liste .coche {{ color:light-dark(#2c6243, #9fd9b5); }} .liste .lire {{ color:light-dark(#b27a1c, #efcf8f); }} .liste .manette {{ color:light-dark(#6a54d8, #c9c0fb); margin-top:.16em; }}
   @media (hover:hover) {{ .liste.liste a:hover, .bs details li a:hover {{ text-decoration:underline; text-underline-offset:3px; }} }} .liste.liste a:focus-visible {{ text-decoration:underline; }}
   footer {{ margin-top:3rem; text-align:center; color:var(--doux); font-size:.8rem; }} footer p {{ margin:.2rem 0; }} footer p:first-child {{ margin-bottom:.8rem; }} @font-face {{ font-family:"Source Serif Claude"; src:url(style/source-serif-claude.woff2) format("woff2"); font-weight:500; font-display:swap; }} .cl {{ color:light-dark(#b8552f, #e08a68); font:500 1.12em/1 "Source Serif Claude",Georgia,serif; }} .sig {{ display:inline-block; width:4.1em; height:2.35em; margin:0 .2em -.95em 0; background:currentColor; -webkit-mask:url(style/signature.svg?v=2) center/contain no-repeat; mask:url(style/signature.svg?v=2) center/contain no-repeat; }}
   /* Grand Oral */
