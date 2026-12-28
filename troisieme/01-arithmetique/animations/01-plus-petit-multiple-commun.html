@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="../../../style/etapes.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>@media(max-width:900px){.enonce .panel{order:-1;border-top:0;border-bottom:1px solid var(--line)}}@media(max-width:900px){.fleurs .vue{height:400px;max-height:none}}</style>
 </head>
 <body>
 <main class="stage">
@@ -26,6 +27,19 @@ const facteurs = n => { const f = {}; for (let p = 2; n > 1; p++) while (n % p =
 const ecrit = f => maths(Object.entries(f).map(([p, e]) => e > 1 ? `${p}^${e}` : p).join(' * '));
 const c = k => `var(--${k})`;
 const mots = (x, y, t, o = {}) => out.push(`<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" font-size="${o.z || 20}" font-weight="${o.g || 400}" opacity="${o.op ?? 1}" style="fill:${c(o.c || 'ink')}">${t}</text>`);
+
+/* la situation : deux lignes de bus qui partent ensemble à 8 h */
+const heure = m => `${8 + Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`;
+function bus(t) {
+  const l = L(), x0 = W < 500 ? 26 : 70, x1 = W - x0 - 10, X = m => x0 + (x1 - x0) * m / l, r = Math.min(24, (x1 - x0) * Math.min(a, b) / l * .44), z = r * .95, Y = [H * .3, H * .66], m = t * l * 1.001;
+  [[a, 'blue', 'A'], [b, 'red', 'B']].forEach(([v, k, n], i) => {
+    mots(x0 - r, Y[i] - r - 16, `Ligne ${n} : toutes les ${v} minutes`, { a: 'start', z: W < 500 ? 17 : 22, c: k, g: 600 });
+    out.push(`<line x1="${x0}" x2="${x1}" y1="${Y[i]}" y2="${Y[i]}" stroke="${c(k)}" stroke-width="3"/>`);
+    for (let q = 0; q < l; q += v) if (q <= m) { out.push(`<circle cx="${X(q)}" cy="${Y[i]}" r="${r}" fill="${c(k)}"/>`); out.push(`<text x="${X(q)}" y="${Y[i] + z * .34}" text-anchor="middle" font-size="${z}" font-weight="600" style="fill:var(--c-carte);stroke:none">${q}</text>`); }
+    if (t > .97) { out.push(`<circle cx="${X(l)}" cy="${Y[i]}" r="${r}" fill="var(--c-juste-fond)" stroke="${c('green')}" stroke-width="3"/>`); mots(X(l), Y[i] + z * .38, '?', { z: z * 1.1, c: 'green', g: 600 }); }
+  });
+  mots(X(0) - r, Y[1] + r + 34, '8 h 00', { a: 'start', z: W < 500 ? 16 : 20, c: 'mut' });
+}
 
 /* méthode 1 : les deux tables s'écrivent ligne par ligne, jusqu'au premier résultat commun.
    On continue toujours la table qui a le plus petit résultat. */
@@ -80,14 +94,15 @@ const M1 = '<h2>Méthode 1 : écrire les tables</h2>', M2 = '<h2>Méthode 2 : le
 const res = () => { const fa = facteurs(a), fb = facteurs(b), f = { ...fa }; for (const p in fb) f[p] = Math.max(f[p] || 0, fb[p]); return f; };
 const decomp = () => `<p style="font-size:1.25em">${A()} = ${ecrit(facteurs(a))} &emsp; ${B()} = ${ecrit(facteurs(b))}</p>`;
 const ETAPES = [
-  [() => ordre().length * .85, tables, () => M1 + `<p>On écrit la table de ${A()} et la table de ${B()}, ligne après ligne, jusqu’à tomber sur un résultat commun.</p><div class="box" id="commun"><p><b class="c-v">${L()}</b> est le premier nombre qui apparaît dans les deux tables.</p><p>Le plus petit multiple commun non nul à ${a} et ${b} est <b class="c-v">${L()}</b>.</p></div>`],
+  [4, bus, () => `<h2>Deux lignes de bus</h2><p>Un bus de la ligne A part toutes les ${A()} minutes, un bus de la ligne B toutes les ${B()} minutes.</p><p>À 8 h 00, les deux bus partent en même temps.</p><div class="box"><p><b>À quelle heure repartiront-ils en même temps ?</b></p></div><p>Le nombre de minutes doit être dans la table de ${a} <b>et</b> dans la table de ${b}. On cherche le plus petit : c’est le <b>plus petit multiple commun</b>.</p>`],
+  [() => ordre().length * .85, tables, () => M1 + `<p>On écrit la table de ${A()} et la table de ${B()}, ligne après ligne, jusqu’à tomber sur un résultat commun.</p><div class="box" id="commun"><p><b class="c-v">${L()}</b> est le premier nombre qui apparaît dans les deux tables.</p><p>Le plus petit multiple commun non nul à ${a} et ${b} est <b class="c-v">${L()}</b>.</p><p>Les bus repartiront ensemble à <b class="c-v">${heure(L())}</b>.</p></div>`],
   [0, t => blocs(t, 0), () => M2 + `<p>On décompose les deux nombres en produits de facteurs premiers.</p>` + decomp()],
   [2.2, t => blocs(t, 1), () => M2 + decomp() + `<p>On prend <b>tous</b> les facteurs premiers présents, chacun avec son <b>plus grand</b> exposant.</p><div class="box"><p>Le plus petit multiple commun non nul à ${a} et ${b} est :</p><p style="font-size:1.25em">${ecrit(res())} = <b class="c-v">${L()}</b></p></div>`],
   [1, t => blocs(t, 2), () => M2 + `<h3>Pourquoi ça marche ?</h3><p>Dans <b class="c-v">${L()}</b>, on retrouve tous les facteurs de ${A()} et tous ceux de ${B()} :</p><p style="font-size:1.15em"><span class="mt"><b class="c-v">${L()}</b> = ${A()} × ${L() / a}</span><br><span class="mt"><b class="c-v">${L()}</b> = ${B()} × ${L() / b}</span></p><p>C’est donc un multiple des deux. Et si on enlève un seul facteur, ce n’en est plus un : <b class="c-v">${L()}</b> est bien le plus petit.</p>` + (a * b > L() ? `<p class="hint">${a} × ${b} = ${a * b} est aussi un multiple commun, mais ce n’est pas le plus petit.</p>` : '')],
 ];
 let etape = 0, tt = 1;
 function trace(t) { tt = t; const r = $('#g').getBoundingClientRect(); W = r.width; H = r.height; if (!W) return; out = []; ETAPES[etape][1](t); $('#g').innerHTML = out.join(''); }
-const E = Etapes({ n: 4, parties: [['Avec les tables', 1], ['Avec les facteurs premiers', 3]], dessine(i) { etape = i; $('#texte').innerHTML = ETAPES[i][2](); const d = ETAPES[i][0]; anime(d.call ? d() : d, trace); } });
+const E = Etapes({ n: 5, parties: [['Le problème', 1], ['Avec les tables', 1], ['Avec les facteurs premiers', 3]], dessine(i) { etape = i; document.body.classList.toggle('enonce', i < 1);document.body.classList.toggle('fleurs', !!$('#commun')); $('#texte').innerHTML = ETAPES[i][2](); const d = ETAPES[i][0]; anime(d.call ? d() : d, trace); } });
 
 const choix = (t, f) => { const x = document.createElement('button'); x.className = 'chip'; x.type = 'button'; x.textContent = t; x.onclick = () => { $$('#outil .chip').forEach(y => y.setAttribute('aria-pressed', y === x)); f(); E.refait(); }; $('#outil').append(x); return x; };
 PAIRES.forEach(([p, q], i) => choix(`${p} et ${q}`, () => { a = p; b = q; }).setAttribute('aria-pressed', !i));

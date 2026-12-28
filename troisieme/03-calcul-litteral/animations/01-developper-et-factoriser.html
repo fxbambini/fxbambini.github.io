@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr" data-s="anim">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Développer et factoriser</title>
+<link rel="stylesheet" href="../../../style/commun.css">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--A:light-dark(#fdebdc,#4a2d10);--a:light-dark(#b94406,#ffb27a);--V:light-dark(#dcf3f0,#123b3a);--v:light-dark(#0b6b66,#6fdcd4);--b1:light-dark(#5b78d6,#8ea6ff);--b2:light-dark(#e07a2f,#ff9d54);--or:light-dark(#f2cf63,#d9b23f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:calc(100svh - var(--bandeau, 0px));display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.4;overflow-x:clip}
+.m{font-family:"STIX Two Text","Palatino Linotype",Palatino,serif;white-space:nowrap;font-size:1.12em}
+sub{font-size:.68em;line-height:0;vertical-align:-.28em}
+.top{padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}.top h1{margin:0}
+main{flex:1;width:100%;max-width:1080px;margin:0 auto;padding:18px 16px 14px;display:grid;gap:14px;align-content:start}
+h2{margin:0;text-align:center;font-size:clamp(1.3rem,2.6vw,1.8rem);line-height:1.2;color:var(--navy);text-wrap:balance}
+p{margin:0;text-align:center;text-wrap:balance}.grand{font-size:1.25em}
+.ok{justify-self:center;border:1.5px solid var(--navy);border-radius:12px;padding:9px 22px;text-align:center;text-wrap:balance}
+.h{visibility:hidden}.o{color:var(--a)}.v{color:var(--v)}.z{color:var(--navy)}
+.neuf{animation:ap .6s ease-out both}@keyframes ap{from{opacity:0;transform:translateY(-6px)}}
+.vol{position:absolute;left:0;top:0;transform-origin:0 0;z-index:9;pointer-events:none;background:var(--bg);font-weight:700;border-radius:8px;padding:.05em .3em;box-shadow:0 3px 14px #0003;line-height:1.3}
+.nav{position:sticky;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px;display:flex;justify-content:center;gap:12px}
+.nav button{font-weight:600;font-size:18px;min-height:48px;padding:8px 26px;border-radius:8px;cursor:pointer;border:1px solid var(--navy);color:var(--navy);background:var(--bg)}.nav #next{background:var(--navy);color:var(--bg);min-width:170px}.nav button:disabled{opacity:.35;cursor:default}
+.fr{display:inline-grid;vertical-align:middle;font-size:.86em;line-height:1.15;text-align:center}.fr>i,.fr>span{font-style:normal;padding:0 .25em}.fr>*+*{border-top:1.5px solid currentColor}
+.ref{justify-self:center;font:600 16px var(--c-police);min-height:40px;padding:6px 18px;border-radius:20px;cursor:pointer;border:1px solid var(--line);color:var(--navy);background:var(--panel)}
+.de{display:block;width:var(--t,54px);height:var(--t,54px)}.de rect{fill:light-dark(#fff,#e9ecf8);stroke:light-dark(#8b93b5,#aab2d6);stroke-width:2}.de circle{fill:#1d2445}
+@media(max-width:760px){main{padding:9px 12px 8px;gap:8px}body{font-size:15.5px}.nav{padding:8px 16px}.nav button{padding:8px 18px}.nav #next{min-width:140px}.ok{padding:6px 14px}.ref{font-size:14.5px;min-height:36px}.grand{font-size:1.15em}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%}.tabs button{font:600 16px var(--c-police);padding:7px 16px;border-radius:8px;border:1px solid var(--navy);background:var(--bg);color:var(--navy);cursor:pointer}.tabs button[aria-pressed=true]{background:var(--navy);color:var(--bg)}
+sup{font-size:.7em;line-height:0}.big{font-size:1.6em;line-height:1.5}.quest{justify-self:center;background:var(--navy);color:var(--bg);font-weight:700;font-size:1.35em;border-radius:14px;padding:.45em .9em;text-align:center;text-wrap:balance}.ok{text-wrap:balance}
+@media(max-width:760px){.big{font-size:1.32em}.quest{font-size:1.15em}.tabs button{font-size:14.5px;padding:6px 10px}}
+.sv{display:block;width:100%;max-width:680px;margin:0 auto;font:700 19px "STIX Two Text",Palatino,serif;fill:currentColor}.bo{transition:transform 1.3s cubic-bezier(.5,0,.2,1)}.lot{fill:none;stroke:var(--a);stroke-width:2.5;stroke-dasharray:7 5;transition:opacity .6s}
+.cf{color:var(--a);font-weight:700}.lig{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:12px .45em;font-size:1.55em;line-height:1.2}.lig .m{white-space:normal;font-size:1.05em}.lig>:nth-child(odd){color:var(--mut)}
+.deux{display:grid;grid-template-columns:auto auto auto;justify-content:center;align-items:center;gap:6px 22px}.fle{display:grid;gap:14px;text-align:center;font-weight:700}.fle span{display:block;line-height:1}.fle svg{display:block;width:150px;height:14px;margin:3px auto}
+.un{opacity:.75}
+@media(max-width:760px){.lig{font-size:1.14em;gap:9px .3em}.deux{gap:4px 8px}.fle{font-size:.86em}.fle svg{width:78px}.deux .big{font-size:1.12em}}
+.sp{display:block;width:100%;max-width:270px;margin:0 auto;font:700 19px "STIX Two Text",Palatino,serif;fill:currentColor}
+.surb{display:grid;grid-template-columns:240px 40px 240px;justify-content:center;width:100%;max-width:680px;margin:0 auto;text-align:center;font-size:1.6em;grid-template-columns:46.2% 7.6% 46.2%}
+.deux{grid-template-columns:minmax(0,300px) auto minmax(0,300px)}
+.deux>.big{text-align:center}.sp{max-width:228px}.deux{row-gap:4px}
+.cais{display:grid;grid-template-columns:minmax(0,340px) minmax(0,340px);gap:8px 40px;justify-content:center;text-align:center}.cais .sp{max-width:250px}
+@media(max-width:760px){.cais{gap:6px 10px}.cais .big{font-size:1.2em}.cais .sp{max-width:160px}}
+.lo{transition:transform 1.3s cubic-bezier(.5,0,.2,1),opacity .5s}.sg{transition:opacity .6s .5s}.gs{font-size:54px;fill:var(--a)}.pt{font-size:30px;fill:currentColor}.lot.plein{fill:var(--bg)}.cais .sp{max-width:276px}.sp{max-width:252px}
+@media(max-width:760px){.cais .sp{max-width:172px}}
+</style>
+</head>
+<body>
+<header class="top"><h1>Développer et factoriser</h1><nav class="tabs" id="tabs"></nav></header>
+<main id="main"></main>
+<footer class="nav"><button id="prev">Précédent</button><button id="next">Suivant</button></footer>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),M=s=>`<span class="m">${s}</span>`;
+const calme=matchMedia('(prefers-reduced-motion:reduce)'),nb=x=>String(x).replace('-','−').replace('.',',');
+const PT={1:[[2,2]],2:[[1,1],[3,3]],3:[[1,1],[2,2],[3,3]],4:[[1,1],[1,3],[3,1],[3,3]],5:[[1,1],[1,3],[2,2],[3,1],[3,3]],6:[[1,1],[1,2],[1,3],[3,1],[3,2],[3,3]]};
+const de=v=>`<svg class="de" viewBox="0 0 60 60" role="img" aria-label="dé : ${v}"><rect x="2" y="2" width="56" height="56" rx="12"/>${PT[v].map(([x,y])=>`<circle cx="${x*15}" cy="${y*15}" r="5.6"/>`).join('')}</svg>`;
+const alea=()=>1+Math.floor(Math.random()*6);
+let k=0,tour=0,occupe=false;
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+const taille=e=>parseFloat(getComputedStyle(e).fontSize)*(e.closest('svg')&&e.getScreenCTM?e.getScreenCTM().a:1);
+async function vole(a,b,ms=900){const p=$(a),q=$(b),v=document.createElement('span'),r=p.getBoundingClientRect(),t=q.getBoundingClientRect(),cs=getComputedStyle(p),rond=q.tagName==='circle';
+  v.className='vol m';v.innerHTML=p.closest('svg')?p.textContent:p.innerHTML.replace(/ id="[^"]*"/g,'');v.style.fontSize=taille(p)+'px';v.style.color=rond?'var(--a)':p.closest('svg')?cs.fill:cs.color;document.body.append(v);const w=v.getBoundingClientRect(),z=rond?.6:taille(q)/taille(p);
+  const o=(x,e)=>`translate(${x.left+x.width/2+scrollX-w.width*e/2}px,${x.top+x.height/2+scrollY-w.height*e/2}px) scale(${e})`;
+  try{await v.animate([{transform:o(r,1)},{transform:o(t,z)}],{duration:ms,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'}).finished}catch{}v.remove()}
+async function joue(anim){const id=++tour,E=S[k],vite=!anim||calme.matches,vu=()=>{if(id!==tour)throw 0};$$('.vol').forEach(e=>e.remove());
+  $('#main').innerHTML=`<h2${E.q?' class="quest"':''}>${E.t}</h2>`+E.c();$('#prev').disabled=!k;$('#next').textContent=k===S.length-1?'Recommencer':'Suivant';occupe=!vite;
+  const o={vite,w:async ms=>{vu();if(!vite){await pause(ms);vu()}},v:s=>{vu();$$(s).forEach(e=>{e.classList.remove('h');if(!vite)e.classList.add('neuf')})},
+    fly:async(a,b,ms)=>{vu();if(!vite){await vole(a,b,ms);vu()}},
+    roule:async(sel,ms,f)=>{vu();if(vite)return;for(let t=0;t<ms;t+=70){$$(sel).forEach(e=>e.innerHTML=f());await pause(70);vu()}}};
+  try{await E.j(o);occupe=false}catch(e){if(e!==0)throw e}}
+const suite=()=>{if(occupe)return joue(false);k=(k+1)%S.length;scrollTo(0,0);joue(true)};
+const avant=()=>{if(k){k--;scrollTo(0,0);joue(false)}};
+$('#next').onclick=suite;$('#prev').onclick=avant;
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&(k<S.length-1||occupe))suite();if(e.key==='ArrowLeft')avant()});
+
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+/* écriture mathématique : lettres en italique, x^2, signe moins */
+const mt=s=>s.replace(/([a-z])/g,'<i>$1</i>').replace(/\^(\d)/g,'<sup>$1</sup>').replace(/-/g,'−');
+const onglets=T=>{const n=$('#tabs');n.innerHTML=T.map(t=>`<button>${t[0]}</button>`).join('');const v=i=>{S=T[i][1];k=0;[...n.children].forEach((b,j)=>i===j?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'))};[...n.children].forEach((b,i)=>b.onclick=()=>{v(i);scrollTo(0,0);joue(true)});v(0)};
+/* huit bouteilles : rangées par sorte, ou par paires */
+const bout=(c,t)=>`<path d="M-7 -44h14v14c0 6 9 9 9 18v48c0 5-3 8-8 8h-16c-5 0-8-3-8-8v-48c0-9 9-12 9-18z" fill="${c}"/><rect x="-8" y="-52" width="16" height="9" rx="2" fill="${c}"/><rect x="-16" y="-2" width="32" height="26" fill="#fff"/><text y="17" text-anchor="middle" fill="#1d2445" class="px">${t}</text>`;
+/* les mêmes bouteilles : en 4 lots (l), les lots empilés « 4 × un lot » (p), ou par sorte « 4 cocas + 4 oranginas » (r) */
+const ou=(m,i)=>m==='p'?[98+i*12,88-i*12]:[4+(i%2)*138,8+(i>>1)*126];
+const pb=(m,s,i)=>{const [x,y]=ou(m,i);return m==='r'?`translate(${45+i*62}px,${60+s*149}px) scale(.88)`:`translate(${x+31+s*68}px,${y+64}px)`};
+const pl=(m,i)=>{const [x,y]=ou(m,i);return `translate(${x}px,${y}px)`};
+const petit=(id,m,a,b)=>`<svg class="sp h" id="${id}" viewBox="0 0 276 254" role="img" aria-label="${m==='p'?'4 fois un lot : un coca plus un orangina':'4 cocas plus 4 oranginas'}"><g class="sg" data-m="r"><rect class="lot" x="6" y="3" width="264" height="100" rx="14"/><rect class="lot" x="6" y="153" width="264" height="98" rx="14"/><text class="gs" x="138" y="143" text-anchor="middle">+</text></g><text class="sg gs" data-m="p" x="4" y="162">4 ×</text>${[3,2,1,0].map(i=>`<g class="lo" data-i="${i}"><rect class="lot plein" width="130" height="114" rx="14"/><text class="pt" x="65" y="76" text-anchor="middle">+</text></g>${[0,1].map(s=>`<g class="bo" data-s="${s}" data-i="${i}">${bout(s?'#ee8322':'#6b3823',s?b:a)}</g>`).join('')}`).join('')}</svg>`;
+const range=(id,m)=>{const q=s=>$$('#'+id+' '+s);q('.bo').forEach(e=>e.style.transform=pb(m,+e.dataset.s,+e.dataset.i));q('.lo').forEach(e=>{e.style.transform=pl(m,+e.dataset.i);e.style.opacity=m==='r'?0:1});q('.sg').forEach(e=>e.style.opacity=e.dataset.m===m?1:0)};
+const deux=async o=>{range('f1','p');range('f2','l');await o.w(700);o.v('#gp');o.v('#f1');o.v('.l1');await o.w(1900);o.v('#de');await o.w(500);o.v('#f2');await o.w(900);range('f2','r');await o.w(1500);o.v('#gs');o.v('.l2');await o.w(2000);o.v('#fa');if(!o.vite){range('f1','r');await o.w(1500);range('f1','l');await o.w(1500)}range('f1','p');await o.w(1500);o.v('#ok')};
+const fl=(g,c)=>`<svg viewBox="0 0 150 14"><path d="${g?'M148 7H4M12 1L4 7L12 13':'M2 7H146M138 1L146 7L138 13'}" fill="none" stroke="var(--${c})" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const sens=(p,s,a,b)=>`<div class="deux"><div class="big h" id="gp">${M(p)}</div><div class="fle"><span class="v h" id="de">développer${fl(0,'v')}</span><span class="o h" id="fa">${fl(1,'a')}factoriser</span></div><div class="big h" id="gs">${M(s)}</div><p class="h l1">un produit</p><span></span><p class="h l2">une somme</p>${petit("f1","p",a,b)}<span></span>${petit("f2","r",a,b)}</div>`;
+const Q='<b class="cf">4</b>';
+/* t : termes [signe, facteur commun placé en premier ?, autre facteur] */
+const ex=(titre,e,c,t,fin,dit)=>({t:titre,c:()=>`<p id="cal">On cherche un facteur commun aux deux termes.</p><div class="lig"><span></span><span>${M(mt(e))}</span><span class="h l1">=</span><span class="h l1 m">${t.map(([s,av,f],i)=>{const C=`<b class="cf" id="c${i}">${mt(c)}</b>`,O=`<span id="o${i}">${mt(f)}</span>`;return `${s?` ${mt(s)} `:''}${av?C+' × '+O:O+' × '+C}`}).join('')}</span><span class="h l2">=</span><span class="m"><b class="cf h" id="cc">${mt(c)}</b><span class="h l2"> ${fin.length>1?'[':'('}</span>${t.map(([s,,f],i)=>`${s?`<span class="h" id="s${i}"> ${mt(s)} </span>`:''}<span class="h" id="p${i}">${mt(f)}</span>`).join('')}<span class="h l2">${fin.length>1?']':')'}</span></span>${fin.map((r,i)=>`<span class="h f${i}">=</span><span class="h f${i} m">${mt(r).replace('{','<b class="cf">').replace('}','</b>')}</span>`).join('')}</div><div class="ok h" id="ok">${dit}</div>`,
+ j:async o=>{await o.w(1500);o.v('.l1');$('#cal').innerHTML=`Le facteur commun est ${M(`<b class="cf">${mt(c)}</b>`)}.`;await o.w(2000);$('#cal').innerHTML='On écrit le facteur commun une seule fois, devant une parenthèse.';if(!o.vite)o.fly('#c1','#cc',1100).catch(()=>{});await o.fly('#c0','#cc',1100);o.v('#cc');o.v('.l2');await o.w(500);for(const i of [0,1]){if(t[i][0])o.v('#s'+i);await o.fly('#o'+i,'#p'+i,900);o.v('#p'+i);await o.w(200)}
+  for(let i=0;i<fin.length;i++){await o.w(1500);o.v('.f'+i)}$('#cal').innerHTML='On a transformé une somme en produit : on a <b class="o">factorisé</b>.';await o.w(1200);o.v('#ok')}});
+const verif=s=>`On vérifie en <b class="v">développant</b> :<br>${s.split('|').map(x=>M(mt(x))).join(' ')}`;
+const T=[['À la caisse',[
+{t:'4 cocas et 4 oranginas',c:()=>`<p>Un coca coûte 2 €, un orangina coûte 3 €. Combien paie-t-on ?</p><div class="cais"><p class="h" id="t1">On prend 4 fois le même lot :<br>on <b>multiplie</b>.</p><p class="h" id="t2">On compte les cocas et les oranginas :<br>on <b>ajoute</b>.</p><p class="big h" id="e1">${M(`${Q} × (2 + 3)`)}<span class="h" id="r1">${M('&nbsp;= 20 €')}</span></p><p class="big h" id="e2">${M(`${Q} × 2 + ${Q} × 3`)}<span class="h" id="r2">${M('&nbsp;= 20 €')}</span></p>${petit('f1','p','2 €','3 €')}${petit('f2','r','2 €','3 €')}</div><div class="ok h" id="ok">On paie 20 € dans les deux cas : c’est le même calcul, écrit autrement.</div>`,
+ j:async o=>{range('f1','r');range('f2','l');if(!o.vite)$$('.sg').forEach(e=>e.style.opacity=0);await o.w(1500);o.v('#t1');o.v('#f1');await o.w(900);range('f1','l');await o.w(1700);range('f1','p');await o.w(1500);o.v('#e1');await o.w(1100);o.v('#r1');await o.w(1500);o.v('#t2');o.v('#f2');await o.w(900);range('f2','r');await o.w(1500);o.v('#e2');await o.w(1100);o.v('#r2');await o.w(1100);o.v('#ok')}},
+{t:'Développer ou factoriser',c:()=>`${sens(`${Q} × (2 + 3)`,`${Q} × 2 + ${Q} × 3`,'2 €','3 €')}<div class="ok h" id="ok"><b class="v">Développer</b>, c’est transformer un produit en somme.<br><b class="o">Factoriser</b>, c’est transformer une somme en produit.</div>`,
+ j:deux},
+{t:'Et si on ne connaît pas les prix ?',c:()=>`<p>On note ${M('<i>x</i>')} le prix d’un coca et ${M('<i>y</i>')} le prix d’un orangina.</p>${sens(`${Q}(<i>x</i> + <i>y</i>)`,`${Q}<i>x</i> + ${Q}<i>y</i>`,'x','y')}<div class="ok h" id="ok">4 est le <b class="o">facteur commun</b>. Cela marche avec tous les nombres : ${M('<b class="cf"><i>k</i></b>(<i>a</i> + <i>b</i>) = <b class="cf"><i>k</i></b><i>a</i> + <b class="cf"><i>k</i></b><i>b</i>')}</div>`,
+ j:async o=>{$$('.px').forEach(e=>e.style.fontStyle='italic');await deux(o)}}]],
+['Expressions simples',[
+ ex('Factoriser 10x + 15','10x + 15','5',[['',1,'2x'],['+',1,'3']],['{5}(2x + 3)'].slice(1),verif('5(2x + 3) =|5 × 2x + 5 × 3 =|10x + 15')),
+ ex('Factoriser 4x² + 10x','4x^2 + 10x','2x',[['',1,'2x'],['+',1,'5']],[],verif('2x(2x + 5) =|2x × 2x + 2x × 5 =|4x^2 + 10x')),
+ ex('Factoriser 18a + 9','18a + 9','9',[['',1,'2a'],['+',1,'1']],[],`Il ne faut pas oublier le ${M('1')}, car ${M('9 = 9 × 1')}.<br>`+verif('9(2a + 1) =|9 × 2a + 9 × 1 =|18a + 9'))]],
+['Avec des parenthèses',[
+ ex('Le facteur commun est une parenthèse','x(x + 1) + 3(x + 1)','(x + 1)',[['',0,'x'],['+',0,'3']],[],`${M(mt('(x + 1)'))} joue le même rôle que le 4 des bouteilles.`),
+ ex('Deux produits de parenthèses','(2x + 3)(2x - 1) + (2x + 3)(3x + 2)','(2x + 3)',[['',1,'(2x - 1)'],['+',1,'(3x + 2)']],['{(2x + 3)}[2x - 1 + 3x + 2]','{(2x + 3)}(5x + 1)'],'Dans les crochets, on enlève les parenthèses, puis on réduit.'),
+ ex('Avec un signe moins','(x + 2)(2x - 1) - (x + 2)(x - 2)','(x + 2)',[['',1,'(2x - 1)'],['-',1,'(x - 2)']],['{(x + 2)}[2x - 1 - x + 2]','{(x + 2)}(x + 1)'],`Attention au signe : ${M(mt('-(x - 2) = -x + 2'))}.`)]]];
+let S;onglets(T);
+joue(true);
+}
+</script>
+</body>
+</html>
