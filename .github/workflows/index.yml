@@ -3,8 +3,6 @@ name: Mettre à jour l'index
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: "17 4 * * *"   # tous les jours vers 5 h (heure de Paris)
   workflow_dispatch:        # bouton « Run workflow » pour une mise à jour immédiate
 
 permissions:
