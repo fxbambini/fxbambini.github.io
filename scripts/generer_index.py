@@ -635,9 +635,9 @@ def parcoursup(dossier):
     <dialog class="visionneuse film" aria-label="Vidéo"><button class="vf" aria-label="Fermer">✕</button><div class="vi"></div></dialog>""")
 
 
-# moteurs de recherche : False = le site demande à ne pas être référencé (choix du 26 décembre 2026) ;
-# True = tout est indexé, sauf les dossiers HORS_MOTEURS (évaluations, documents d'autres auteurs)
-REFERENCE = False
+# moteurs de recherche : True = tout est indexé, sauf les dossiers HORS_MOTEURS (évaluations, documents d'autres auteurs),
+# choix du 1er janvier 2027 ; False = le site demande à ne pas être référencé
+REFERENCE = True
 ADRESSE = "https://mathsfxb.fr/"
 DESCRIPTION = ("Cours, exercices corrigés, QCM et animations de mathématiques pour la Terminale spécialité et la Troisième, "
                "avec des rubriques sur le bac, le brevet, le Grand Oral et Parcoursup.")
